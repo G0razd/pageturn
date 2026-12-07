@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { shownTitle } from "../book/displayTitle.ts";
 import { runningHeads } from "../book/runningHeads.ts";
 import { unitCount, type Book, type Location, type Target } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
@@ -165,6 +166,7 @@ export function Reader({
   const style = typographyStyle(settings) as CSSProperties;
   const units = unitCount(book);
   const percent = formatPercent(scrub ?? position.fraction);
+  const title = shownTitle(book.title, settings.cleanTitles);
   const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
     book.kind === "paged" && position.page !== undefined
@@ -177,7 +179,7 @@ export function Reader({
 
   return (
     <div
-      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}`}
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}`}
       onCopy={copyAsPlainText}
       style={style}
     >
@@ -187,8 +189,8 @@ export function Reader({
           <Icon name="back" />
         </button>
         <div className="pt-title">
-          <strong>{book.title}</strong>
-          {subtitle !== book.title && <span>{subtitle}</span>}
+          <strong>{title}</strong>
+          {subtitle !== book.title && subtitle !== title && <span>{subtitle}</span>}
         </div>
         <div className="pt-actions">
           <button
@@ -307,6 +309,7 @@ export function Reader({
             geometry={geometry}
             turn={settings.pageTurn}
             light={light}
+            parallax={settings.parallax}
             highlight={highlight}
             {...viewProps}
           />
@@ -320,6 +323,7 @@ export function Reader({
             geometry={geometry}
             turn={settings.pageTurn}
             light={light}
+            parallax={settings.parallax}
             {...viewProps}
           />
         )}

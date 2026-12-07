@@ -21,6 +21,7 @@ export function PagedBookView({
   geometry,
   turn,
   light,
+  parallax,
   initial,
   onPosition,
   ref,
@@ -29,6 +30,7 @@ export function PagedBookView({
   geometry: GeometryOptions;
   turn: PageTurn;
   light: boolean;
+  parallax: boolean;
   initial: Location;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
@@ -118,6 +120,7 @@ export function PagedBookView({
           source={source}
           turn={turn}
           light={light}
+          parallax={parallax}
           onFlip={(index) => {
             location.current = { unit: index, progress: 0 };
             onPosition({

@@ -17,6 +17,7 @@ export function FlipBook({
   onPageClick,
   turn,
   light,
+  parallax = true,
   ref,
 }: {
   source: PageSource;
@@ -24,6 +25,7 @@ export function FlipBook({
   onPageClick?(event: MouseEvent): void;
   turn: PageTurn;
   light: boolean;
+  parallax?: boolean;
   ref?: Ref<FlipBookHandle>;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -32,6 +34,8 @@ export function FlipBook({
   const onClickRef = useRef(onPageClick);
   const turnRef = useRef(effectiveTurn(turn, light, prefersReducedMotion()));
   const lightRef = useRef(light);
+  const parallaxRef = useRef(parallax);
+  parallaxRef.current = parallax;
   onFlipRef.current = onFlip;
   onClickRef.current = onPageClick;
   turnRef.current = effectiveTurn(turn, light, prefersReducedMotion());
@@ -57,6 +61,7 @@ export function FlipBook({
       turnStyle: () => turnRef.current,
       window: () => flipWindow(lightRef.current),
       light: () => lightRef.current || prefersReducedMotion(),
+      parallax: parallaxRef.current,
       onFlip: (index) => onFlipRef.current(index),
       onPageClick: (event) => onClickRef.current?.(event),
     });
@@ -66,6 +71,8 @@ export function FlipBook({
       engine.current = null;
     };
   }, [source]);
+
+  useEffect(() => engine.current?.setParallax(parallax), [parallax]);
 
   return (
     <div

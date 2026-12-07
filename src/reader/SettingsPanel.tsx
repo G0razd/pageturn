@@ -151,6 +151,30 @@ function SettingControl({
           onChange={(justify) => onChange({ justify })}
         />
       );
+    case "parallax":
+      return (
+        <Toggle
+          label={t("setting.parallax")}
+          checked={settings.parallax}
+          onChange={(parallax) => onChange({ parallax })}
+        />
+      );
+    case "bookCase":
+      return (
+        <Toggle
+          label={t("setting.bookCase")}
+          checked={settings.bookCase}
+          onChange={(bookCase) => onChange({ bookCase })}
+        />
+      );
+    case "cleanTitles":
+      return (
+        <Toggle
+          label={t("setting.cleanTitles")}
+          checked={settings.cleanTitles}
+          onChange={(cleanTitles) => onChange({ cleanTitles })}
+        />
+      );
     case "hyphenate":
       return (
         <Toggle

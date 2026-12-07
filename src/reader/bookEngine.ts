@@ -32,6 +32,7 @@ export interface BookEngineOptions {
   turnStyle(): TurnStyle;
   window(): FlipWindow;
   light(): boolean;
+  parallax: boolean;
   onFlip(index: number): void;
   onPageClick(event: MouseEvent): void;
 }
@@ -97,6 +98,7 @@ export class BookEngine {
   private tiltFrame = 0;
   private prefetchTimer = 0;
   private tiltTarget = { x: 0, y: 0 };
+  private parallax = false;
 
   constructor(host: HTMLElement, options: BookEngineOptions) {
     this.host = host;
@@ -127,8 +129,7 @@ export class BookEngine {
     this.host.addEventListener("pointercancel", this.onPointerCancel);
     this.host.addEventListener("click", this.onClick);
     this.host.addEventListener("pointerleave", this.onPagesLeave);
-    this.area.addEventListener("pointermove", this.onTilt);
-    this.area.addEventListener("pointerleave", this.onTiltLeave);
+    this.setParallax(options.parallax);
 
     this.settle(this.spread);
     options.onFlip(this.current());
@@ -155,6 +156,22 @@ export class BookEngine {
     this.go(spreadOfPage(target, this.source.spread));
   }
 
+  setParallax(on: boolean) {
+    if (on === this.parallax) return;
+    this.parallax = on;
+    if (on) {
+      this.area.addEventListener("pointermove", this.onTilt);
+      this.area.addEventListener("pointerleave", this.onTiltLeave);
+      return;
+    }
+    this.area.removeEventListener("pointermove", this.onTilt);
+    this.area.removeEventListener("pointerleave", this.onTiltLeave);
+    cancelAnimationFrame(this.tiltFrame);
+    this.tiltFrame = 0;
+    this.host.style.removeProperty("--tilt-x");
+    this.host.style.removeProperty("--tilt-y");
+  }
+
   destroy() {
     this.finishActive();
     cancelAnimationFrame(this.tiltFrame);
@@ -165,8 +182,7 @@ export class BookEngine {
     this.host.removeEventListener("pointercancel", this.onPointerCancel);
     this.host.removeEventListener("click", this.onClick);
     this.host.removeEventListener("pointerleave", this.onPagesLeave);
-    this.area.removeEventListener("pointermove", this.onTilt);
-    this.area.removeEventListener("pointerleave", this.onTiltLeave);
+    this.setParallax(false);
     for (const [index, mounted] of this.mounted) this.source.clear?.(index, mounted.page);
     this.mounted.clear();
     this.host.replaceChildren();

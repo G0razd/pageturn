@@ -21,6 +21,9 @@ export interface ReaderSettings {
   columnWidth: number;
   spreadMode: SpreadMode;
   pageTurn: PageTurn;
+  parallax: boolean;
+  bookCase: boolean;
+  cleanTitles: boolean;
   performance: PerformanceSetting;
   view: ViewMode;
 }
@@ -50,14 +53,21 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   columnWidth: 40,
   spreadMode: "auto",
   pageTurn: "auto",
+  parallax: true,
+  bookCase: true,
+  cleanTitles: true,
   performance: "auto",
   view: "book",
 };
 
 const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
 
+const BOOK_TOGGLES = ["parallax", "bookCase", "cleanTitles"] as const;
+
 export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {
   const settings = { ...DEFAULT_SETTINGS, ...stored } as ReaderSettings;
+  for (const key of BOOK_TOGGLES)
+    if (typeof settings[key] !== "boolean") settings[key] = DEFAULT_SETTINGS[key];
   const turn: unknown = stored?.pageTurn;
   if (turn === "flip") return { ...settings, pageTurn: "book3d" };
   if (typeof turn !== "string" || !PAGE_TURNS.includes(turn))

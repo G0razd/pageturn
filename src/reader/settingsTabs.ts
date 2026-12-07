@@ -24,15 +24,15 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
   const book = view === "book";
   switch (tab) {
     case "theme":
-      return ["theme"];
+      return ["theme", "cleanTitles"];
     case "text":
       return reflow ? ["scale", "font", "lineHeight", "justify", "hyphenate"] : [];
     case "spacing":
       return reflow ? ["paragraphSpacing", "wordSpacing", "marginX", "marginY"] : [];
     case "page":
-      return book ? ["pageWidth", "spreadMode"] : ["columnWidth"];
+      return book ? ["pageWidth", "spreadMode", "bookCase"] : ["columnWidth"];
     case "motion":
-      return book ? ["pageTurn", "performance"] : ["performance"];
+      return book ? ["pageTurn", "parallax", "performance"] : ["performance"];
   }
 }
 

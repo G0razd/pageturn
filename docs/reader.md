@@ -96,17 +96,29 @@ tabs show for reflow vs paged books and book vs scroll view live in the pure `se
 
 | Tab     | Settings                                                                                                                         |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white)                                         |
+| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); clean up titles                        |
 | Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation |
 | Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                  |
-| Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                            |
-| Motion  | page turn auto/curl/3D book/slide/none (book view), performance auto/smooth/light                                                |
+| Page    | book view: page width, pages shown auto/one/two, book case; scroll view: column width 30 em-full                                 |
+| Motion  | page turn auto/curl/3D book/slide/none, parallax tilt (book view), performance auto/smooth/light                                 |
 
 Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page falls back to the display font).
 `typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
 paragraph and word spacing, margins, page width, spread mode); a change re-paginates the book view after a 220 ms
 debounce so dragging a slider paginates once. Theme, page turn, performance and column width do not re-paginate.
 Margins also pad the scroll column (`--pt-margin-x/y`); column width is `--pt-column`.
+
+Three on/off switches, all on by default (`migrateSettings` fills a missing or non-boolean value with the default):
+
+- **Parallax tilt** (`parallax`): `BookEngine.setParallax` adds or removes the mouse tilt listeners; off clears
+  `--tilt-x` / `--tilt-y`, so the book stays flat.
+- **Book case** (`bookCase`): off puts `case-off` on `.pt-reader`, which hides the leather board and the page-stack
+  edges (`book3d.css`), so an open book is just its two pages.
+- **Clean up titles** (`cleanTitles`): `src/book/displayTitle.ts` shows `Hemingway_Ernest-Fiesta` as
+  `Hemingway Ernest Fiesta` in the reader title bar, the library cards (`shownBook`) and the converter
+  (`cleanFileName`, extension kept). Hyphens, `+` and dots only split a title that looks like a file name (no spaces,
+  an underscore or two separators); decimals stay. Stored metadata is never changed (`test/displayTitle.test.ts`).
+  The landing hero book ignores all three.
 
 ## Focus and fullscreen
 

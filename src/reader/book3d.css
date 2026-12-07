@@ -159,6 +159,11 @@
   display: none;
 }
 
+.pt-reader.case-off .book3d-board,
+.pt-reader.case-off .book3d-edge {
+  display: none;
+}
+
 .pt-reader.perf-light .book3d-enter {
   animation: none;
 }

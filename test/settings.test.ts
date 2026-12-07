@@ -23,6 +23,9 @@ const base: ReaderSettings = {
   columnWidth: 40,
   spreadMode: "auto",
   pageTurn: "auto",
+  parallax: true,
+  bookCase: true,
+  cleanTitles: true,
   performance: "auto",
   view: "book",
 };
@@ -108,6 +111,26 @@ describe("migrateSettings", () => {
   it("keeps a known page turn", () => {
     expect(migrateSettings({ pageTurn: "curl" }).pageTurn).toBe("curl");
     expect(migrateSettings({ pageTurn: "slide" }).pageTurn).toBe("slide");
+  });
+
+  it("turns the book look toggles on for settings stored before them", () => {
+    expect(migrateSettings({ scale: 1.2 })).toMatchObject({
+      parallax: true,
+      bookCase: true,
+      cleanTitles: true,
+    });
+    expect(migrateSettings({ parallax: "yes", bookCase: 0 })).toMatchObject({
+      parallax: true,
+      bookCase: true,
+    });
+  });
+
+  it("keeps the book look toggles a reader turned off", () => {
+    expect(migrateSettings({ parallax: false, bookCase: false, cleanTitles: false })).toMatchObject({
+      parallax: false,
+      bookCase: false,
+      cleanTitles: false,
+    });
   });
 
   it("falls back to Auto for a missing or unknown page turn", () => {

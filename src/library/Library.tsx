@@ -1,9 +1,11 @@
-import { useRef, useState, type DragEvent } from "react";
+import { useMemo, useRef, useState, type DragEvent } from "react";
+import { shownBook } from "../book/displayTitle.ts";
 import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
 import { FreeShelf } from "../catalog/FreeShelf.tsx";
 import { CONVERT_HASH } from "../convert/route.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
+import { useSettings } from "../reader/settings.ts";
 import "../remote/remote.css";
 import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
@@ -58,6 +60,8 @@ export function Library({
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [link, setLink] = useState("");
+  const [{ cleanTitles }] = useSettings();
+  const shelf = useMemo(() => books.map((entry) => shownBook(entry, cleanTitles)), [books, cleanTitles]);
 
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
@@ -154,7 +158,7 @@ export function Library({
           </section>
 
           <ContinueShelf
-            books={books}
+            books={shelf}
             loaded={loaded}
             onBrowse={() => input.current?.click()}
             onOpenEntry={onOpenEntry}
@@ -171,7 +175,7 @@ export function Library({
           )}
           {loaded && books.length > 0 && (
             <ContinueShelf
-              books={books}
+              books={shelf}
               loaded={loaded}
               seeAll={false}
               onBrowse={() => input.current?.click()}
@@ -179,7 +183,7 @@ export function Library({
             />
           )}
           <LibraryShelf
-            books={books}
+            books={shelf}
             loaded={loaded}
             onBrowse={() => input.current?.click()}
             onOpenEntry={onOpenEntry}

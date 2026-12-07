@@ -26,6 +26,7 @@ export function ReflowBookView({
   geometry: geometryOptions,
   turn,
   light,
+  parallax,
   initial,
   highlight,
   onPosition,
@@ -36,6 +37,7 @@ export function ReflowBookView({
   geometry: GeometryOptions;
   turn: PageTurn;
   light: boolean;
+  parallax: boolean;
   initial: Location;
   highlight: Highlight | null;
   onPosition(position: ViewPosition): void;
@@ -164,6 +166,7 @@ export function ReflowBookView({
           source={state.source}
           turn={turn}
           light={light}
+          parallax={parallax}
           onFlip={onFlip}
           onPageClick={(event) => {
             const link = internalLink(event);

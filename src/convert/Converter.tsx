@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { cleanFileName } from "../book/displayTitle.ts";
 import { ACCEPTED_EXTENSIONS, detectFormat } from "../book/open.ts";
 import { ExportStatus } from "../export/ExportStatus.tsx";
 import { PrintOptionsForm } from "../export/PrintOptionsForm.tsx";
@@ -8,6 +9,7 @@ import { usePrintSetup } from "../export/usePrintSetup.ts";
 import { useExport } from "../export/useExport.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
+import { useSettings } from "../reader/settings.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { convertFile } from "./convertFile.ts";
@@ -27,6 +29,7 @@ type Picked = { file: File; format: string | null | undefined } | null;
 
 export function Converter({ route }: { route: ConvertRoute }) {
   const t = useT();
+  const [{ cleanTitles }] = useSettings();
   const input = useRef<HTMLInputElement>(null);
   const [picked, setPicked] = useState<Picked>(null);
   const [target, setTarget] = useState<ConvertTarget>(route.to ?? "epub");
@@ -100,7 +103,7 @@ export function Converter({ route }: { route: ConvertRoute }) {
           {route.from && !picked && <p className="pt-muted">{t("convert.expected", { from: route.from })}</p>}
           {picked && (
             <p className="pt-convert-file">
-              <strong>{picked.file.name}</strong>
+              <strong>{cleanTitles ? cleanFileName(picked.file.name) : picked.file.name}</strong>
               {picked.format && (
                 <span className="pt-muted">
                   {" "}

@@ -40,12 +40,16 @@ describe("tabSettings", () => {
   });
 
   it("switches page settings with the view", () => {
-    expect(tabSettings("page", reflowBook)).toEqual(["pageWidth", "spreadMode"]);
+    expect(tabSettings("page", reflowBook)).toEqual(["pageWidth", "spreadMode", "bookCase"]);
     expect(tabSettings("page", pagedScroll)).toEqual(["columnWidth"]);
   });
 
+  it("puts clean titles in the theme tab", () => {
+    expect(tabSettings("theme", pagedScroll)).toEqual(["theme", "cleanTitles"]);
+  });
+
   it("offers page turn only in the book view", () => {
-    expect(tabSettings("motion", pagedBook)).toEqual(["pageTurn", "performance"]);
+    expect(tabSettings("motion", pagedBook)).toEqual(["pageTurn", "parallax", "performance"]);
     expect(tabSettings("motion", reflowScroll)).toEqual(["performance"]);
   });
 });
@@ -86,12 +90,19 @@ describe("tabResetPatch", () => {
     columnWidth: 40,
     spreadMode: "auto",
     pageTurn: "auto",
+    parallax: true,
+    bookCase: true,
+    cleanTitles: true,
     performance: "auto",
     view: "scroll",
   } satisfies ReaderSettings;
 
   it("resets only the settings of the tab", () => {
     expect(tabResetPatch("motion", reflowScroll, defaults)).toEqual({ performance: "auto" });
-    expect(tabResetPatch("page", reflowBook, defaults)).toEqual({ pageWidth: 760, spreadMode: "auto" });
+    expect(tabResetPatch("page", reflowBook, defaults)).toEqual({
+      pageWidth: 760,
+      spreadMode: "auto",
+      bookCase: true,
+    });
   });
 });
