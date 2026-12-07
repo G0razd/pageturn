@@ -35,7 +35,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: "How do I open a MOBI file online?",
-    a: "Drop the .mobi, .epub, .azw3 or .pdf file on this page or press “Open a book”. It opens instantly in your browser — nothing is uploaded.",
+    a: "Drop the .mobi, .epub, .azw3, .pdf or .djvu file on this page or press “Open a book”. It opens instantly in your browser — nothing is uploaded.",
   },
   {
     q: "Does it work on my phone?",
@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: "Which formats are supported?",
-    a: "MOBI, AZW3 (KF8), AZW and PRC Kindle books without DRM, EPUB and PDF. FB2 is coming next.",
+    a: "MOBI, AZW3 (KF8), AZW and PRC Kindle books without DRM, EPUB, PDF and DjVu. FB2 is coming next.",
   },
   {
     q: "Is it free?",
@@ -135,10 +135,10 @@ export function Library({
         <div className="pt-hero-copy">
           <p className="pt-eyebrow">Free online e-book reader</p>
           <h1>
-            Read <em>MOBI</em>, EPUB and PDF books like a real book.
+            Read <em>MOBI</em>, EPUB, PDF and DjVu books like a real book.
           </h1>
           <p className="pt-lead">
-            Open a Kindle or PDF file and turn its pages with a fully animated flip — or read it as one
+            Open a Kindle, PDF or DjVu file and turn its pages with a fully animated flip — or read it as one
             continuous web page. Pictures, chapters, links and full-text search included. Nothing is uploaded.
           </p>
           <div className="pt-hero-actions">
@@ -190,6 +190,7 @@ export function Library({
                     "application/x-mobipocket-ebook",
                     "application/epub+zip",
                     "application/pdf",
+                    "image/vnd.djvu",
                   ].join(",")
                 : undefined
             }
@@ -288,7 +289,7 @@ export function Library({
           <a href="https://github.com/johnfactotum/foliate-js" target="_blank" rel="noreferrer">
             foliate-js
           </a>
-          , PDF by pdf.js, page turns by StPageFlip.
+          , PDF by pdf.js, DjVu by DjVu.js (GPL-2.0+), page turns by StPageFlip.
         </p>
       </footer>
 

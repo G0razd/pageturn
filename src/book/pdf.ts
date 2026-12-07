@@ -1,6 +1,6 @@
 import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import type { PdfBook, TocItem } from "./types.ts";
+import type { PagedBook, TocItem } from "./types.ts";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -27,7 +27,7 @@ async function outlineToToc(pdf: PDFDocumentProxy, outline: Outline | null): Pro
   return items;
 }
 
-export async function openPdf(file: Blob, fileName: string): Promise<PdfBook> {
+export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> {
   const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const { info } = (await pdf.getMetadata().catch(() => ({ info: {} }))) as {
     info: { Title?: string; Author?: string; Language?: string };
@@ -35,9 +35,8 @@ export async function openPdf(file: Blob, fileName: string): Promise<PdfBook> {
   const toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
   const texts = new Map<number, Promise<string>>();
   return {
-    kind: "pdf",
+    kind: "paged",
     format: "pdf",
-    pdf,
     pageCount: pdf.numPages,
     title: info.Title?.trim() || fileName.replace(/\.pdf$/i, ""),
     author: info.Author?.trim() ?? "",
@@ -55,6 +54,24 @@ export async function openPdf(file: Blob, fileName: string): Promise<PdfBook> {
         texts.set(index, text);
       }
       return text;
+    },
+    async pageAspect() {
+      const viewport = (await pdf.getPage(1)).getViewport({ scale: 1 });
+      return viewport.width / viewport.height;
+    },
+    async renderPage(index, canvas, cssWidth, pixelRatio, signal) {
+      const page = await pdf.getPage(index + 1);
+      if (signal?.aborted) return;
+      const viewport = page.getViewport({
+        scale: (cssWidth / page.getViewport({ scale: 1 }).width) * pixelRatio,
+      });
+      canvas.width = Math.round(viewport.width);
+      canvas.height = Math.round(viewport.height);
+      const task = page.render({ canvasContext: canvas.getContext("2d")!, viewport });
+      signal?.addEventListener("abort", () => task.cancel(), { once: true });
+      await task.promise.catch((error: unknown) => {
+        if (!(error instanceof Error && error.name === "RenderingCancelledException")) throw error;
+      });
     },
     destroy() {
       void pdf.destroy();

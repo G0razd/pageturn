@@ -1,13 +1,13 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import type { Location, NavRequest, PdfBook } from "../book/types.ts";
+import type { Location, NavRequest, PagedBook } from "../book/types.ts";
 import { pdfScrollWidth } from "./layout.ts";
-import { pageAspect, renderPdfPage, type PdfRendering } from "./pdfRender.ts";
+import { renderBookPage, type PageRendering } from "./pageRender.ts";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const PAGE_GAP = 16;
 
-export function PdfScrollView({
+export function PagedScrollView({
   book,
   columnWidth,
   light,
@@ -15,7 +15,7 @@ export function PdfScrollView({
   onPosition,
   ref,
 }: {
-  book: PdfBook;
+  book: PagedBook;
   columnWidth: number;
   light: boolean;
   initial: Location;
@@ -31,7 +31,7 @@ export function PdfScrollView({
 
   useEffect(() => {
     let cancelled = false;
-    void pageAspect(book.pdf).then((value) => {
+    void Promise.resolve(book.pageAspect(0)).then((value) => {
       if (!cancelled) setAspect(value);
     });
     return () => {
@@ -66,7 +66,7 @@ export function PdfScrollView({
     const element = scroller.current;
     if (!element || !stride) return;
     element.scrollTop = location.current.unit * stride;
-    const renderings = new Map<number, PdfRendering>();
+    const renderings = new Map<number, PageRendering>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -76,7 +76,7 @@ export function PdfScrollView({
             const canvas = document.createElement("canvas");
             canvas.className = "pt-pdf-canvas";
             page.replaceChildren(canvas);
-            renderings.set(index, renderPdfPage(book.pdf, index, canvas, width, light));
+            renderings.set(index, renderBookPage(book, index, canvas, width, light));
           } else if (!entry.isIntersecting && renderings.has(index)) {
             renderings.get(index)!.cancel();
             renderings.delete(index);

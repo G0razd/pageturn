@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
 const DESCRIPTION =
-  "Free online e-book reader for MOBI, EPUB, AZW3 and PDF: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
+  "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
 
 export default defineConfig({
   plugins: [
@@ -38,6 +38,7 @@ export default defineConfig({
               "application/vnd.amazon.ebook": [".azw3"],
               "application/epub+zip": [".epub"],
               "application/pdf": [".pdf"],
+              "image/vnd.djvu": [".djvu", ".djv"],
               "application/x-fictionbook+xml": [".fb2"],
               "application/vnd.comicbook+zip": [".cbz"],
               "application/vnd.comicbook-rar": [".cbr"],

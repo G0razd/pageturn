@@ -3,7 +3,7 @@ import { decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
 import { textBook } from "./txt.ts";
 import type { ArchiveEntries, Book } from "./types.ts";
 
-const BOOK_EXTENSIONS = /\.(?:epub|mobi|azw3|azw|prc|fb2|pdf|cbz)$/i;
+const BOOK_EXTENSIONS = /\.(?:epub|mobi|azw3|azw|prc|fb2|pdf|djvu|djv|cbz)$/i;
 const PAGE_EXTENSIONS = /\.(?:txt|html?)$/i;
 const HTML_EXTENSION = /\.html?$/i;
 

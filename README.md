@@ -1,8 +1,8 @@
-# Pageturn — free online MOBI, EPUB, AZW3 & PDF e-book reader
+# Pageturn — free online MOBI, EPUB, AZW3, PDF & DjVu e-book reader
 
 **[pageturn-ebook-reader.vercel.app](https://pageturn-ebook-reader.vercel.app/)**
 
-Open a Kindle (`.mobi`, `.azw3`, `.azw`, `.prc`), EPUB or PDF file in your browser and read it like a real book:
+Open a Kindle (`.mobi`, `.azw3`, `.azw`, `.prc`), EPUB, PDF or DjVu (`.djvu`, `.djv`) file in your browser and read it like a real book:
 
 - **Animated page-flip book**: two-page spreads on wide screens, one page with swipe turns on phones.
 - **Website-like view**: one continuous, uninterrupted column you just scroll.
@@ -10,7 +10,7 @@ Open a Kindle (`.mobi`, `.azw3`, `.azw`, `.prc`), EPUB or PDF file in your brows
 - **Full-text search**: case- and accent-insensitive, with the match highlighted on the page.
 - **Chapters and links**: table of contents, footnotes and cross-references work in both views.
 - **Private and offline**: nothing is uploaded. It's an installable PWA, keeps your books in the browser, and
-  remembers where you stopped. Installed on desktop Chrome/Edge, it opens `.mobi`/`.azw3`/`.epub`/`.pdf` files from the OS.
+  remembers where you stopped. Installed on desktop Chrome/Edge, it opens `.mobi`/`.azw3`/`.epub`/`.pdf`/`.djvu` files from the OS.
 
 FB2 is next.
 
@@ -28,7 +28,8 @@ How the code fits together: [docs/README.md](docs/README.md).
 ## Credits
 
 MOBI/KF8 and EPUB parsing: [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). PDF rendering:
-[pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0). Page turns: [StPageFlip](https://github.com/Nodlik/StPageFlip)
+[pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0). DjVu decoding:
+[DjVu.js](https://github.com/RussCoder/djvujs) by RussCoder (GPL-2.0+), shipped unmodified as a separate file in `public/vendor/djvu`. Page turns: [StPageFlip](https://github.com/Nodlik/StPageFlip)
 (MIT). Sample book: _Alice's Adventures in Wonderland_, illustrated by Arthur Rackham, from
 [Project Gutenberg](https://www.gutenberg.org/ebooks/28885) (public domain in the USA).
 

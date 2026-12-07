@@ -6,7 +6,7 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 | Book kind | Book view                                | Scroll view        |
 | --------- | ---------------------------------------- | ------------------ |
 | reflow    | `ReflowBookView` (paginated, `FlipBook`) | `ReflowScrollView` |
-| pdf       | `PdfBookView` (canvases, `FlipBook`)     | `PdfScrollView`    |
+| paged     | `PagedBookView` (canvases, `FlipBook`)   | `PagedScrollView`  |
 
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
 keeps it.
@@ -32,7 +32,7 @@ Without options it keeps the old automatic values (a phone screen, under 600 px,
   never; `double` from 640 px up. Never on a phone.
 - Below "fill" the page is `min(0.7 × height, pageWidth, slot)` wide, height capped at 1100 px. At "fill" the
   page takes its whole slot (half the width in a spread) and the height cap is gone.
-- `pdfPageSize` takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max width, "none" at 70 em) and
+- `pdfPageSize` (PDF and DjVu) takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max width, "none" at 70 em) and
   `pdfScrollWidth` (23 px per em) turn the scroll-view column width into sizes.
   Each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content width, fixed
   height). The column count gives its page count, after fonts and images have settled. `PageMap` turns

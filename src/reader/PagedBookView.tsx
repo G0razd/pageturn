@@ -1,10 +1,10 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
-import type { Location, NavRequest, PdfBook } from "../book/types.ts";
+import type { Location, NavRequest, PagedBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle, type PageSource } from "./FlipBook.tsx";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import type { PageTurn } from "../perf/policy.ts";
 import { pdfPageSize, type GeometryOptions } from "./layout.ts";
-import { pageAspect, renderPdfPage, type PdfRendering } from "./pdfRender.ts";
+import { renderBookPage, type PageRendering } from "./pageRender.ts";
 import { useDebounced } from "./useDebounced.ts";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
@@ -12,7 +12,7 @@ import type { ViewHandle, ViewPosition } from "./view.ts";
 const MARGIN = 24;
 const LAYOUT_SETTLE_MS = 220;
 
-export function PdfBookView({
+export function PagedBookView({
   book,
   geometry,
   turn,
@@ -21,7 +21,7 @@ export function PdfBookView({
   onPosition,
   ref,
 }: {
-  book: PdfBook;
+  book: PagedBook;
   geometry: GeometryOptions;
   turn: PageTurn;
   light: boolean;
@@ -41,7 +41,7 @@ export function PdfBookView({
 
   useEffect(() => {
     let cancelled = false;
-    void pageAspect(book.pdf).then((value) => {
+    void Promise.resolve(book.pageAspect(0)).then((value) => {
       if (!cancelled) setAspect(value);
     });
     return () => {
@@ -58,7 +58,7 @@ export function PdfBookView({
       aspect,
       settledGeometry,
     );
-    const renderings = new Map<number, PdfRendering>();
+    const renderings = new Map<number, PageRendering>();
     return {
       count: book.pageCount,
       width: pageWidth,
@@ -71,7 +71,7 @@ export function PdfBookView({
         const canvas = document.createElement("canvas");
         canvas.className = "pt-pdf-canvas";
         element.replaceChildren(canvas);
-        const rendering = renderPdfPage(book.pdf, index, canvas, pageWidth, lightRef.current);
+        const rendering = renderBookPage(book, index, canvas, pageWidth, lightRef.current);
         renderings.set(index, rendering);
         return rendering.done;
       },
@@ -101,7 +101,9 @@ export function PdfBookView({
 
   return (
     <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area}>
-      {!source && <LayoutProgress done={0} total={1} label="Opening PDF" />}
+      {!source && (
+        <LayoutProgress done={0} total={1} label={`Opening ${book.format === "djvu" ? "DjVu" : "PDF"}`} />
+      )}
       {source && (
         <FlipBook
           ref={flip}

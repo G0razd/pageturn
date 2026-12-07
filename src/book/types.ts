@@ -1,5 +1,3 @@
-import type { PDFDocumentProxy } from "pdfjs-dist";
-
 export interface Target {
   unit: number;
   anchor?: string;
@@ -33,17 +31,24 @@ export interface ReflowBook extends BookMeta {
   destroy(): void;
 }
 
-export interface PdfBook extends BookMeta {
-  kind: "pdf";
-  format: "pdf";
-  pdf: PDFDocumentProxy;
+export interface PagedBook extends BookMeta {
+  kind: "paged";
+  format: "pdf" | "djvu";
   pageCount: number;
   toc: TocItem[];
   pageText(index: number): Promise<string>;
+  pageAspect(index: number): Promise<number> | number;
+  renderPage(
+    index: number,
+    canvas: HTMLCanvasElement,
+    cssWidth: number,
+    pixelRatio: number,
+    signal?: AbortSignal,
+  ): Promise<void>;
   destroy(): void;
 }
 
-export type Book = ReflowBook | PdfBook;
+export type Book = ReflowBook | PagedBook;
 
 export type ArchiveEntries = Map<string, Uint8Array>;
 
@@ -57,4 +62,4 @@ export type NavRequest =
   | { kind: "location"; location: Location }
   | { kind: "text"; unit: number; start: number; end: number };
 
-export const unitCount = (book: Book) => (book.kind === "pdf" ? book.pageCount : book.chapters.length);
+export const unitCount = (book: Book) => (book.kind === "paged" ? book.pageCount : book.chapters.length);

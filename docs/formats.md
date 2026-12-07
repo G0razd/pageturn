@@ -1,7 +1,7 @@
 # Opening books
 
 `openBook(file, name)` (`src/book/open.ts`) sniffs the bytes first and the extension second (`detectFormat`). The
-first 2 KB decide: `%PDF-` → PDF, `BOOKMOBI` at offset 60 → MOBI (`.azw3` by name → `azw3`), `Rar!` → RAR, a ZIP
+first 2 KB decide: `%PDF-` → PDF, `AT&TFORM` with `DJVU` or `DJVM` at offset 12 → DjVu, `BOOKMOBI` at offset 60 → MOBI (`.azw3` by name → `azw3`), `Rar!` → RAR, a ZIP
 (`PK`) → EPUB (first entry `mimetype` = `application/epub+zip`, or a `.epub` name), FBZ (first entry `.fb2`, or
 a `.fbz` / `.fb2.zip` name), CBZ (first entry an image, or a `.cbz` name) or else the generic ZIP. Text content with no
 NUL bytes → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!doctype html` / `<html` root; a `.html`,
@@ -74,7 +74,7 @@ ZIP (fflate, `zip.ts#openZip`) and RAR (`node-unrar-js`, MIT, wasm loaded with a
 chunk) both produce `entries: Map<path, bytes>` and share `archive.ts#openArchive`. `.cbr` is a RAR and goes the same
 way, so the book type is decided after listing the entries:
 
-1. An e-book inside (`epub`, `mobi`, `azw3`, `azw`, `prc`, `fb2`, `pdf`, `cbz`; the largest if several) is opened
+1. An e-book inside (`epub`, `mobi`, `azw3`, `azw`, `prc`, `fb2`, `pdf`, `djvu`, `djv`, `cbz`; the largest if several) is opened
    through `openBook`.
 2. More than half the files are images → comic (`openComic`).
 3. More than half are `.txt` / `.html` files → a page-per-file text book: pages are natural-sorted by path, and
@@ -93,3 +93,18 @@ or multi-volume RARs fail with the extractor's error.
 
 pdf.js 4.10.38 (same version as vymenne-listy). Units are pages. The outline becomes the TOC, with destinations
 resolved to page indexes. `pageText(i)` extracts and caches page text for search.
+
+Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `pageText(i)`, `pageAspect(i)` and
+`renderPage(i, canvas, cssWidth, pixelRatio, signal)`. The views and the library thumbnail call it through
+`reader/pageRender.ts#renderBookPage`, which applies the performance pixel ratio and aborts on `cancel()`.
+
+## DjVu (`src/book/djvu.ts`)
+
+DjVu.js 0.5.4 by RussCoder, GPL-2.0+, is vendored unmodified at `public/vendor/djvu/djvu.js` (licence texts beside it).
+It is never imported into the bundle: it stays a separate file, injected once as a `<script>` on the first DjVu
+open (promise-cached) and used through the global `DjVu` (`src/types/djvu.d.ts`). It is excluded from the precache.
+A `DjVu.Worker` holds the document. Pages are decoded one at a time through a queue (aborted renders are skipped) and
+the last 6 decoded `ImageData` objects are cached. The page is drawn scaled to `cssWidth × pixelRatio`. The page
+aspect comes from the page info (`getWidth` / `getHeight`) without decoding the image. Search text is `getText()` and
+the TOC is the NAVM bookmarks, with `#<page>` URLs mapped to page indexes (named targets get no link). Rotated pages
+(DjVu flags 5 and 6) report the unrotated aspect. Files that are not a DjVu are rejected by the sniff.

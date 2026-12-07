@@ -8,8 +8,8 @@ import { Icon } from "../ui/Icon.tsx";
 import { ChromeIcon } from "./ChromeIcons.tsx";
 import { Drawer } from "./Drawer.tsx";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
-import { PdfBookView } from "./PdfBookView.tsx";
-import { PdfScrollView } from "./PdfScrollView.tsx";
+import { PagedBookView } from "./PagedBookView.tsx";
+import { PagedScrollView } from "./PagedScrollView.tsx";
 import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
 import { SearchPanel } from "./SearchPanel.tsx";
@@ -55,11 +55,11 @@ export function Reader({
 
   const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book]);
   const unitLabel = useCallback(
-    (unit: number) => (book.kind === "pdf" ? `Page ${unit + 1}` : (heads[unit] ?? `Section ${unit + 1}`)),
+    (unit: number) => (book.kind === "paged" ? `Page ${unit + 1}` : (heads[unit] ?? `Section ${unit + 1}`)),
     [book, heads],
   );
   const textOf = useCallback(
-    (unit: number) => (book.kind === "pdf" ? book.pageText(unit) : book.chapters[unit]!.text),
+    (unit: number) => (book.kind === "paged" ? book.pageText(unit) : book.chapters[unit]!.text),
     [book],
   );
 
@@ -144,7 +144,7 @@ export function Reader({
   const percent = Math.round((scrub ?? position.fraction) * 100);
   const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
-    book.kind === "pdf" && position.page !== undefined
+    book.kind === "paged" && position.page !== undefined
       ? `Page ${position.page + 1} of ${book.pageCount}`
       : settings.view === "book" && position.pages
         ? `${position.page === 0 ? "Cover" : `Page ${position.page}`} of ${position.pages - 2}`
@@ -258,8 +258,8 @@ export function Reader({
         {book.kind === "reflow" && settings.view === "scroll" && (
           <ReflowScrollView book={book} highlight={highlight} {...viewProps} />
         )}
-        {book.kind === "pdf" && settings.view === "book" && (
-          <PdfBookView
+        {book.kind === "paged" && settings.view === "book" && (
+          <PagedBookView
             book={book}
             geometry={geometry}
             turn={settings.pageTurn}
@@ -267,8 +267,8 @@ export function Reader({
             {...viewProps}
           />
         )}
-        {book.kind === "pdf" && settings.view === "scroll" && (
-          <PdfScrollView book={book} columnWidth={settings.columnWidth} light={light} {...viewProps} />
+        {book.kind === "paged" && settings.view === "scroll" && (
+          <PagedScrollView book={book} columnWidth={settings.columnWidth} light={light} {...viewProps} />
         )}
       </main>
 

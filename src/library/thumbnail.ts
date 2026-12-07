@@ -1,5 +1,5 @@
 import type { Book } from "../book/types.ts";
-import { renderPdfPage } from "../reader/pdfRender.ts";
+import { renderBookPage } from "../reader/pageRender.ts";
 
 const WIDTH = 240;
 
@@ -18,7 +18,7 @@ export async function thumbnail(book: Book): Promise<string | undefined> {
   try {
     if (book.kind === "reflow") return book.coverUrl ? await imageThumbnail(book.coverUrl) : undefined;
     const canvas = document.createElement("canvas");
-    await renderPdfPage(book.pdf, 0, canvas, WIDTH / 1.5).done;
+    await renderBookPage(book, 0, canvas, WIDTH / 1.5).done;
     return canvas.toDataURL("image/jpeg", 0.82);
   } catch {
     return undefined;

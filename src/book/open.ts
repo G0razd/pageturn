@@ -1,6 +1,7 @@
 import type { Book } from "./types.ts";
 
-type BookFormat = "mobi" | "azw3" | "epub" | "pdf" | "fb2" | "fbz" | "cbz" | "zip" | "rar" | "txt" | "html";
+type BookFormat =
+  "mobi" | "azw3" | "epub" | "pdf" | "djvu" | "fb2" | "fbz" | "cbz" | "zip" | "rar" | "txt" | "html";
 
 export const ACCEPTED_EXTENSIONS = [
   ".epub",
@@ -9,6 +10,8 @@ export const ACCEPTED_EXTENSIONS = [
   ".azw",
   ".prc",
   ".pdf",
+  ".djvu",
+  ".djv",
   ".fb2",
   ".fbz",
   ".fb2.zip",
@@ -36,6 +39,7 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
   const head = new Uint8Array(await file.slice(0, SNIFF_BYTES).arrayBuffer());
   const ascii = (from: number, to: number) => String.fromCharCode(...head.slice(from, to));
   if (ascii(0, 5) === "%PDF-") return "pdf";
+  if (ascii(0, 8) === "AT&TFORM" && /^DJV[MU]$/.test(ascii(12, 16))) return "djvu";
   if (ascii(60, 68) === "BOOKMOBI") return /\.azw3$/i.test(name) ? "azw3" : "mobi";
   if (ascii(0, 4) === "PK\x03\x04") {
     if (ascii(30, 58) === "mimetypeapplication/epub+zip" || /\.epub$/i.test(name)) return "epub";
@@ -58,6 +62,7 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
 export async function openBook(file: Blob, name: string): Promise<Book> {
   const format = await detectFormat(file, name);
   if (format === "pdf") return (await import("./pdf.ts")).openPdf(file, name);
+  if (format === "djvu") return (await import("./djvu.ts")).openDjvu(file, name);
   if (format === "epub") return (await import("./epub.ts")).openEpub(file);
   if (format === "mobi" || format === "azw3") return (await import("./mobi.ts")).openMobi(file, format);
   if (format === "fb2") return (await import("./fb2.ts")).openFb2(file);
@@ -68,6 +73,6 @@ export async function openBook(file: Blob, name: string): Promise<Book> {
   if (format === "txt") return (await import("./txt.ts")).openText(file, name);
   if (format === "html") return (await import("./html.ts")).openHtml(file, name);
   throw new Error(
-    `“${name}” is not a supported book file (EPUB, MOBI, AZW3, PDF, FB2, CBZ, CBR, ZIP, RAR, TXT or HTML).`,
+    `“${name}” is not a supported book file (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT or HTML).`,
   );
 }
