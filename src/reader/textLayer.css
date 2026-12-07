@@ -60,6 +60,7 @@
   color: var(--ink);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
   font-size: 0.85rem;
+  animation: pt-fade 240ms var(--ease) both;
 }
 
 .pt-text-fix-notice button {
