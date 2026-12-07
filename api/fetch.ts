@@ -1,4 +1,4 @@
-import { MAX_REMOTE_BYTES, allowedUrl } from "../src/remote/allowedUrl.ts";
+import { MAX_REMOTE_BYTES, allowedUrl } from "../src/remote/allowedUrl";
 
 export const config = { runtime: "edge" };
 
