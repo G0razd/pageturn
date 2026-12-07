@@ -49,6 +49,7 @@ export const en = {
     "Open a Kindle, PDF or DjVu file and turn its pages with a fully animated flip — or read it as one continuous web page. Pictures, chapters, links and full-text search included. Nothing is uploaded.",
   "home.openBook": "Open a book",
   "home.sample": "Try Alice in Wonderland",
+  "home.openInReader": "Open in reader",
   "home.linkPlaceholder": "Paste a link to an e-book",
   "home.linkOpen": "Open",
   "home.formats": "{formats} — or drop a file anywhere",

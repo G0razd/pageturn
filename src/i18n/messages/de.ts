@@ -49,6 +49,7 @@ export const de: Messages = {
     "Öffne eine Kindle-, PDF- oder DjVu-Datei und blättere mit einer vollständig animierten Umblätter-Animation – oder lies sie als eine durchgehende Webseite. Bilder, Kapitel, Links und Volltextsuche inklusive. Es wird nichts hochgeladen.",
   "home.openBook": "Buch öffnen",
   "home.sample": "Alice im Wunderland ausprobieren (auf Englisch)",
+  "home.openInReader": "Im Reader öffnen",
   "home.linkPlaceholder": "Link zu einem E-Book einfügen",
   "home.linkOpen": "Öffnen",
   "home.formats": "{formats} – oder Datei einfach hierher ziehen",

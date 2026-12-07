@@ -577,28 +577,114 @@
 
 .pt-hero-art {
   display: grid;
-  place-items: center;
+  justify-items: center;
+  gap: 40px;
   animation: pt-fade 900ms 150ms var(--ease) both;
+}
+
+.pt-hero-stage {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 14 / 10;
 }
 
 .pt-hero-book {
   --book-depth: 26px;
   --cover-ink: #6b2417;
-  position: relative;
-  display: block;
-  width: min(250px, 60vw);
-  aspect-ratio: 7 / 10;
-  padding: 0;
-  border: 0;
-  background: none;
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 100%;
   cursor: pointer;
   perspective: 1100px;
+  transition: opacity 420ms var(--ease);
 }
 
-.pt-hero-book:focus-visible {
+.pt-hero-art.live .pt-hero-book {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pt-hero-live {
+  --paper: #fdfaf4;
+  --ink: #23201b;
+  --ink-soft: #8a7f70;
+  --spine: rgba(60, 45, 25, 0.16);
+  --pt-highlight: rgba(232, 140, 60, 0.38);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms var(--ease);
+}
+
+.pt-hero-art.live .pt-hero-live {
+  opacity: 1;
+}
+
+.pt-hero-live-float {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: pt-hero-live-float 6s ease-in-out infinite;
+}
+
+.pt-hero-live:hover .pt-hero-live-float,
+.pt-hero-live:active .pt-hero-live-float {
+  animation-play-state: paused;
+}
+
+.pt-hero-live .book3d {
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pt-hero-live.spread.closed .book3d {
+  transform: translateX(-25%);
+}
+
+.pt-hero-live .book3d-enter {
+  animation: none;
+}
+
+.pt-hero-live .book3d-floor {
+  display: none;
+}
+
+.pt-hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pt-hero-turn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.pt-hero-turn:hover {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+
+.pt-hero-turn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pt-hero-turn:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 12px;
-  border-radius: 8px;
+  outline-offset: 2px;
 }
 
 .pt-hero-book-float {
@@ -710,6 +796,12 @@
   }
 }
 
+@keyframes pt-hero-live-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 @keyframes pt-hero-shadow {
   50% {
     transform: scaleX(0.9);
@@ -719,7 +811,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pt-hero-book-float,
-  .pt-hero-book-shadow {
+  .pt-hero-book-shadow,
+  .pt-hero-live-float {
     animation: none;
   }
 
@@ -730,10 +823,19 @@
 }
 
 @media (max-width: 820px) {
+  .pt-hero-art {
+    gap: 28px;
+  }
+
+  .pt-hero-stage {
+    width: min(230px, 62vw);
+    aspect-ratio: 7 / 10;
+  }
+
   .pt-hero-book {
-    width: min(170px, 44vw);
     --book-depth: 18px;
-    margin-bottom: 18px;
+    left: 0;
+    width: 100%;
   }
 }
 

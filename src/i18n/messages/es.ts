@@ -49,6 +49,7 @@ export const es: Messages = {
     "Abre un archivo de Kindle, PDF o DjVu y pasa sus páginas con una animación de volteo completa, o léelo como una sola página web continua. Imágenes, capítulos, enlaces y búsqueda en todo el texto incluidos. No se sube nada.",
   "home.openBook": "Abrir un libro",
   "home.sample": "Probar Alicia en el país de las maravillas (en inglés)",
+  "home.openInReader": "Abrir en el lector",
   "home.linkPlaceholder": "Pega un enlace a un libro electrónico",
   "home.linkOpen": "Abrir",
   "home.formats": "{formats} — o suelta un archivo en cualquier lugar",

@@ -108,6 +108,10 @@
   inset: 0;
 }
 
+.book3d-page[style*="visibility: hidden"] .flip-page * {
+  visibility: hidden !important;
+}
+
 .book3d-shade {
   position: absolute;
   inset: 0;

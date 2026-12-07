@@ -1,0 +1,133 @@
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from "react";
+import { openBook } from "../book/open.ts";
+import { runningHeads } from "../book/runningHeads.ts";
+import type { Location, ReflowBook } from "../book/types.ts";
+import { FlipBook, type FlipBookHandle } from "../reader/FlipBook.tsx";
+import type { PageSource } from "../reader/bookEngine.ts";
+import { Paginator, reflowSource } from "../reader/paginator.ts";
+import { DEFAULT_SETTINGS, typographyStyle } from "../reader/settings.ts";
+import { useElementSize } from "../reader/useElementSize.ts";
+import { heroGeometry, heroLocation, SAMPLE } from "./hero.ts";
+
+export interface HeroLiveBookHandle {
+  next(): void;
+  prev(): void;
+}
+
+const HERO_TYPOGRAPHY = typographyStyle({
+  ...DEFAULT_SETTINGS,
+  scale: 0.7,
+  lineHeight: 1.5,
+}) as CSSProperties;
+
+interface Ready {
+  source: PageSource;
+  paginator: Paginator;
+}
+
+export function HeroLiveBook({
+  file,
+  onReady,
+  onFailed,
+  onLocation,
+  ref,
+}: {
+  file: Blob;
+  onReady(): void;
+  onFailed(): void;
+  onLocation(location: Location): void;
+  ref?: Ref<HeroLiveBookHandle>;
+}) {
+  const stage = useRef<HTMLDivElement>(null);
+  const size = useElementSize(stage);
+  const flip = useRef<FlipBookHandle>(null);
+  const location = useRef<Location>({ unit: 0, progress: 0 });
+  const onReadyRef = useRef(onReady);
+  const onLocationRef = useRef(onLocation);
+  const onFailedRef = useRef(onFailed);
+  onReadyRef.current = onReady;
+  onFailedRef.current = onFailed;
+  onLocationRef.current = onLocation;
+  const [book, setBook] = useState<ReflowBook | null>(null);
+  const [ready, setReady] = useState<Ready | null>(null);
+  const [closed, setClosed] = useState(true);
+
+  useImperativeHandle(
+    ref,
+    () => ({ next: () => flip.current?.next(), prev: () => flip.current?.prev() }),
+    [],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    let opened: { destroy(): void } | null = null;
+    openBook(file, SAMPLE.name).then(
+      (result) => {
+        opened = result;
+        if (cancelled) return result.destroy();
+        if (result.kind === "reflow") setBook(result);
+        else onFailedRef.current();
+      },
+      () => {
+        if (!cancelled) onFailedRef.current();
+      },
+    );
+    return () => {
+      cancelled = true;
+      opened?.destroy();
+    };
+  }, [file]);
+
+  useEffect(() => {
+    const host = stage.current;
+    if (!book || !size || !host || size.width === 0 || size.height === 0) return;
+    let cancelled = false;
+    const paginator = new Paginator(book, heroGeometry(size.width, size.height), host);
+    void (async () => {
+      await document.fonts.ready;
+      const finished = await paginator.paginate(
+        () => cancelled,
+        () => undefined,
+      );
+      if (!finished || cancelled) return;
+      const at = location.current;
+      const source = reflowSource({
+        book,
+        paginator,
+        startPage: at.unit === 0 && at.progress === 0 ? 0 : paginator.map.indexOf(at),
+        chapterTitles: runningHeads(book),
+      });
+      setReady({ source, paginator });
+    })();
+    return () => {
+      cancelled = true;
+      paginator.destroy();
+    };
+  }, [book, size]);
+
+  useEffect(() => {
+    if (ready) onReadyRef.current();
+  }, [ready]);
+
+  const onFlip = (index: number) => {
+    if (!ready) return;
+    setClosed(index === 0);
+    location.current = heroLocation(index, ready.paginator.map);
+    onLocationRef.current(location.current);
+  };
+
+  return (
+    <div
+      className={`pt-hero-live${closed ? " closed" : ""}${ready?.source.spread ? " spread" : ""}`}
+      ref={stage}
+      style={HERO_TYPOGRAPHY}
+    >
+      {book && <style>{book.css}</style>}
+      {ready && (
+        <div className="pt-hero-live-float">
+          <FlipBook ref={flip} source={ready.source} turn="auto" light={false} onFlip={onFlip} />
+        </div>
+      )}
+    </div>
+  );
+}

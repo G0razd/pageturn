@@ -12,9 +12,20 @@
   `#root`, so there is no blank flash before JS loads; React keeps it until the library store has loaded and at
   least 650 ms since navigation start (`splashRemaining`), with no minimum under reduced motion or for a deep link.
   The Pageturn logo's orange page turns back and forth; light and dark follow `prefers-color-scheme`.
-- **Home hero** (`library/HeroBook.tsx`): a CSS 3D closed book with the Alice cover
-  (`public/samples/alice-in-wonderland-cover.jpg`, extracted once from the sample's EXTH 201 cover record, 280x400).
-  It floats gently, tilts toward a mouse pointer and opens the sample on click; reduced motion keeps it still.
+- **Home hero** (`library/HeroBook.tsx`, `HeroLiveBook.tsx`, rules in `library/hero.ts`, `test/hero.test.ts`): a
+  live mini book of the Alice sample that the visitor can turn on the landing page (corner curl, drag, clicks on the
+  page edges, arrow buttons under it, swipes), drawn by the reader's own `FlipBook` with no reader chrome. It starts
+  closed on its cover (centred: the spread is shifted by a quarter until the first turn) and floats gently while
+  idle (paused on hover, off under reduced motion). A spread in the desktop hero column, one page in a portrait
+  stage under 820 px. The page first paints the static CSS 3D cover (`public/samples/alice-in-wonderland-cover.jpg`,
+  280x400) in the same box; after `requestIdleCallback` it fetches the sample and dynamically imports
+  `HeroLiveBook`, which opens and paginates the book (`heroGeometry`) and fades in over the cover, so nothing moves.
+  `heroGoesLive` keeps the static cover on a slow device or Save-Data (`classifyDevice`, reduced motion does not
+  count) and when the download or parse fails. "Open in reader" (`home.openInReader`) opens the sample in the full
+  reader through `onSample`: with the downloaded blob (no second download) at `heroLocation` (the middle of the page
+  the visitor turned to, the start on the cover, the last text page from the end page), else by downloading it. The
+  hero is only rendered on the landing page, so returning readers (library view) never load it. Unmount destroys
+  the book, the paginator and the engine.
 - **Formats line**: the landing page and the empty shelf name format families (`home.formatGroups`); the full
   extension list sits behind an "All formats" disclosure (landing) or a tooltip (empty shelf).
 - **Free books** (`catalog/freeBooks.ts`, `catalog/FreeShelf.tsx`): a "Free books in <language>" shelf under the

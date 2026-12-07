@@ -49,6 +49,7 @@ export const nl: Messages = {
     "Open een Kindle-, PDF- of DjVu-bestand en blader door de pagina’s met een volledig geanimeerde omslag – of lees het als één doorlopende webpagina. Afbeeldingen, hoofdstukken, links en zoeken in de volledige tekst inbegrepen. Er wordt niets geüpload.",
   "home.openBook": "Een boek openen",
   "home.sample": "Probeer Alice in Wonderland (Engelstalig)",
+  "home.openInReader": "Openen in de lezer",
   "home.linkPlaceholder": "Plak een link naar een e-boek",
   "home.linkOpen": "Openen",
   "home.formats": "{formats} – of sleep een bestand ergens naartoe",

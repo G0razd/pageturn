@@ -49,6 +49,7 @@ export const ko: Messages = {
     "Kindle, PDF, DjVu 파일을 열고 생생한 애니메이션으로 페이지를 넘기거나, 하나로 이어진 웹 페이지처럼 읽어 보세요. 이미지, 챕터, 링크, 전체 텍스트 검색까지 모두 지원합니다. 아무것도 업로드되지 않습니다.",
   "home.openBook": "책 열기",
   "home.sample": "『이상한 나라의 앨리스』 체험하기 (영어)",
+  "home.openInReader": "리더에서 열기",
   "home.linkPlaceholder": "전자책 링크 붙여넣기",
   "home.linkOpen": "열기",
   "home.formats": "{formats} — 또는 파일을 아무 곳에나 놓으세요",

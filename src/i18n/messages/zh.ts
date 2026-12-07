@@ -49,6 +49,7 @@ export const zh: Messages = {
     "打开 Kindle、PDF 或 DjVu 文件，用完整的翻页动画逐页翻阅，也可以当作一整页连续的网页来阅读。图片、章节、链接和全文搜索一应俱全。不会上传任何内容。",
   "home.openBook": "打开图书",
   "home.sample": "试读《爱丽丝梦游仙境》（英文）",
+  "home.openInReader": "在阅读器中打开",
   "home.linkPlaceholder": "粘贴电子书链接",
   "home.linkOpen": "打开",
   "home.formats": "{formats} — 或将文件拖放到任意位置",

@@ -49,6 +49,7 @@ export const pl: Messages = {
     "Otwórz plik z Kindle, PDF lub DjVu i przewracaj strony w pełni animowanym efektem – albo czytaj go jako jedną ciągłą stronę internetową. Obrazy, rozdziały, linki i wyszukiwanie w całym tekście w komplecie. Nic nie jest przesyłane.",
   "home.openBook": "Otwórz książkę",
   "home.sample": "Wypróbuj Alicję w Krainie Czarów (po angielsku)",
+  "home.openInReader": "Otwórz w czytniku",
   "home.linkPlaceholder": "Wklej link do e-booka",
   "home.linkOpen": "Otwórz",
   "home.formats": "{formats} – albo upuść plik w dowolnym miejscu",

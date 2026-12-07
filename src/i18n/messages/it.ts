@@ -49,6 +49,7 @@ export const it: Messages = {
     "Apri un file Kindle, PDF o DjVu e sfoglia le pagine con un’animazione completa, oppure leggilo come un’unica pagina web continua. Immagini, capitoli, link e ricerca nel testo inclusi. Non viene caricato nulla.",
   "home.openBook": "Apri un libro",
   "home.sample": "Prova Alice nel Paese delle Meraviglie (in inglese)",
+  "home.openInReader": "Apri nel lettore",
   "home.linkPlaceholder": "Incolla il link a un e-book",
   "home.linkOpen": "Apri",
   "home.formats": "{formats} — oppure trascina un file ovunque",

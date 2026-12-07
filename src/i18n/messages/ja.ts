@@ -49,6 +49,7 @@ export const ja: Messages = {
     "Kindle、PDF、DjVu のファイルを開いて、アニメーション付きでページをめくったり、1 枚の連続したウェブページとして読んだりできます。画像、章、リンク、全文検索にも対応。ファイルはアップロードされません。",
   "home.openBook": "本を開く",
   "home.sample": "『不思議の国のアリス』を試す（英語）",
+  "home.openInReader": "リーダーで開く",
   "home.linkPlaceholder": "電子書籍のリンクを貼り付け",
   "home.linkOpen": "開く",
   "home.formats": "{formats} — またはファイルをどこにでもドロップ",

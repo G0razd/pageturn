@@ -44,7 +44,9 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   grab zone); a click there completes that peel, a drag continues it. Turns that involve a hard page (the cover) use
   the `book3d` rotation. The curl's `requestAnimationFrame` loop runs only while the corner animates and is cancelled
   when the turn settles or the book is destroyed; drags write styles from `pointermove`.
-- **Click and drag**: a click on the right half turns forward, the left half back (on a single page the middle third
+- **Click and drag**: pointer and click listeners sit on the `.book3d` host, not `.book3d-pages`: inside a peeled
+  corner Chromium hit-tests the 3D-transformed pages to the plain `.book3d-enter` box, so a press there never reached
+  the pages. A click on the right half turns forward, the left half back (on a single page the middle third
   is left for the focus-mode bars, and the click is `preventDefault`ed so the stage does not also toggle them).
   Links, a text selection and a drag never turn on click. Touch drags anywhere; a mouse drags from the outer 18 %
   of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
@@ -55,7 +57,8 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   (compact) drop the board, edges, floor and tilt.
 - **Pages in the DOM**: only the current spread is mounted at once; neighbours are prefetched one by one after a turn
   lands (`prefetchOrder`, nearest ahead first, 3 behind / 6 ahead, 1 / 2 in Light mode) and evicted beyond 14
-  (6). Inactive pages are `visibility: hidden` in a `contain: strict` box, never `display: none`, so showing one costs
+  (6). Inactive pages are `visibility: hidden` (their descendants too, `!important`, because a book's scoped CSS can
+  expand `all: initial` to `visibility: visible`) in a `contain: strict` box, never `display: none`, so showing one costs
   a repaint, not a new column layout.
 
 ## Pagination (`paginator.ts`, `layout.ts`)

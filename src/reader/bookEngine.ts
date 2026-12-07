@@ -121,12 +121,12 @@ export class BookEngine {
     host.replaceChildren(floor, enter);
     host.style.setProperty("--page-w", `${this.source.width}px`);
 
-    this.pages.addEventListener("pointerdown", this.onPointerDown);
-    this.pages.addEventListener("pointermove", this.onPointerMove);
-    this.pages.addEventListener("pointerup", this.onPointerUp);
-    this.pages.addEventListener("pointercancel", this.onPointerCancel);
-    this.pages.addEventListener("click", this.onClick);
-    this.pages.addEventListener("pointerleave", this.onPagesLeave);
+    this.host.addEventListener("pointerdown", this.onPointerDown);
+    this.host.addEventListener("pointermove", this.onPointerMove);
+    this.host.addEventListener("pointerup", this.onPointerUp);
+    this.host.addEventListener("pointercancel", this.onPointerCancel);
+    this.host.addEventListener("click", this.onClick);
+    this.host.addEventListener("pointerleave", this.onPagesLeave);
     this.area.addEventListener("pointermove", this.onTilt);
     this.area.addEventListener("pointerleave", this.onTiltLeave);
 
@@ -159,12 +159,12 @@ export class BookEngine {
     this.finishActive();
     cancelAnimationFrame(this.tiltFrame);
     clearTimeout(this.prefetchTimer);
-    this.pages.removeEventListener("pointerdown", this.onPointerDown);
-    this.pages.removeEventListener("pointermove", this.onPointerMove);
-    this.pages.removeEventListener("pointerup", this.onPointerUp);
-    this.pages.removeEventListener("pointercancel", this.onPointerCancel);
-    this.pages.removeEventListener("click", this.onClick);
-    this.pages.removeEventListener("pointerleave", this.onPagesLeave);
+    this.host.removeEventListener("pointerdown", this.onPointerDown);
+    this.host.removeEventListener("pointermove", this.onPointerMove);
+    this.host.removeEventListener("pointerup", this.onPointerUp);
+    this.host.removeEventListener("pointercancel", this.onPointerCancel);
+    this.host.removeEventListener("click", this.onClick);
+    this.host.removeEventListener("pointerleave", this.onPagesLeave);
     this.area.removeEventListener("pointermove", this.onTilt);
     this.area.removeEventListener("pointerleave", this.onTiltLeave);
     for (const [index, mounted] of this.mounted) this.source.clear?.(index, mounted.page);

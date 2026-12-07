@@ -9,7 +9,7 @@ import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import "./library.css";
 import { ContinueShelf } from "./ContinueShelf.tsx";
-import { HeroBook } from "./HeroBook.tsx";
+import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
 import { LIBRARY_HASH } from "./shelf.ts";
 import { HOME_HASH } from "./start.ts";
@@ -51,7 +51,7 @@ export function Library({
   onOpenFree(url: string): void;
   onOpenEntry(entry: LibraryEntry): void;
   onRemove(entry: LibraryEntry): void;
-  onSample(): void;
+  onSample(sample?: SampleOpen): void;
   onInstall(): void;
 }) {
   const t = useT();
@@ -120,9 +120,6 @@ export function Library({
                 <button className="pt-button" onClick={() => input.current?.click()}>
                   <Icon name="upload" /> {t("home.openBook")}
                 </button>
-                <button className="pt-button secondary" onClick={onSample}>
-                  {t("home.sample")}
-                </button>
               </div>
               <form
                 className="pt-open-link"
@@ -153,7 +150,7 @@ export function Library({
                 </p>
               )}
             </div>
-            <HeroBook label={t("home.sample")} onOpen={onSample} />
+            <HeroBook onOpen={onSample} />
           </section>
 
           <ContinueShelf

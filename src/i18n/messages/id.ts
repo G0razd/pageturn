@@ -49,6 +49,7 @@ export const id: Messages = {
     "Buka berkas Kindle, PDF, atau DjVu dan balik halamannya dengan animasi penuh, atau baca sebagai satu halaman web yang menyambung. Gambar, bab, tautan, dan pencarian teks lengkap sudah termasuk. Tidak ada yang diunggah.",
   "home.openBook": "Buka buku",
   "home.sample": "Coba Alice in Wonderland (bahasa Inggris)",
+  "home.openInReader": "Buka di pembaca",
   "home.linkPlaceholder": "Tempel tautan e-book",
   "home.linkOpen": "Buka",
   "home.formats": "{formats} — atau jatuhkan berkas di mana saja",

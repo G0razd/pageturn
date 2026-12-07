@@ -49,6 +49,7 @@ export const tr: Messages = {
     "Bir Kindle, PDF veya DjVu dosyası açın, sayfaları tam animasyonlu çevirerek okuyun ya da tek parça bir web sayfası gibi kaydırın. Resimler, bölümler, bağlantılar ve tam metin arama dahil. Hiçbir şey yüklenmez.",
   "home.openBook": "Kitap aç",
   "home.sample": "Alice Harikalar Diyarında’yı deneyin (İngilizce)",
+  "home.openInReader": "Okuyucuda aç",
   "home.linkPlaceholder": "Bir e-kitap bağlantısı yapıştırın",
   "home.linkOpen": "Aç",
   "home.formats": "{formats} — veya dosyayı herhangi bir yere bırakın",

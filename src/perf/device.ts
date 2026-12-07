@@ -1,4 +1,4 @@
-import { classifyDevice, classifyFrames, type DeviceClass } from "./policy.ts";
+import { classifyDevice, classifyFrames, type DeviceClass, type DeviceSignals } from "./policy.ts";
 
 interface NavigatorHints {
   deviceMemory?: number;
@@ -15,15 +15,18 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-export function detectDeviceClass(): DeviceClass {
+export function deviceSignals(): DeviceSignals {
   const hints = navigator as Navigator & NavigatorHints;
-  const reducedMotion = prefersReducedMotion();
-  return classifyDevice({
+  return {
     cores: navigator.hardwareConcurrency || undefined,
     memoryGb: hints.deviceMemory,
     saveData: hints.connection?.saveData,
-    reducedMotion,
-  });
+    reducedMotion: prefersReducedMotion(),
+  };
+}
+
+export function detectDeviceClass(): DeviceClass {
+  return classifyDevice(deviceSignals());
 }
 
 export function probeFrameClass(durationMs = PROBE_MS): Promise<DeviceClass> {

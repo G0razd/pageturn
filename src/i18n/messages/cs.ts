@@ -49,6 +49,7 @@ export const cs: Messages = {
     "Otevřete soubor z Kindlu, PDF nebo DjVu a listujte v něm plně animovaným překlápěním stránek – nebo si ho přečtěte jako jednu souvislou webovou stránku. Obrázky, kapitoly, odkazy i fulltextové vyhledávání jsou samozřejmostí. Nic se nenahrává.",
   "home.openBook": "Otevřít knihu",
   "home.sample": "Vyzkoušet Alenku v říši divů (anglicky)",
+  "home.openInReader": "Otevřít ve čtečce",
   "home.linkPlaceholder": "Vložte odkaz na e-knihu",
   "home.linkOpen": "Otevřít",
   "home.formats": "{formats} – nebo soubor přetáhněte kamkoli",

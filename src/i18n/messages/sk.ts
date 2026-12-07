@@ -49,6 +49,7 @@ export const sk: Messages = {
     "Otvorte súbor z Kindle, PDF alebo DjVu a listujte v ňom plne animovaným prevracaním strán – alebo si ho prečítajte ako jednu súvislú webovú stránku. Obrázky, kapitoly, odkazy aj fulltextové vyhľadávanie sú samozrejmosťou. Nič sa nenahráva.",
   "home.openBook": "Otvoriť knihu",
   "home.sample": "Vyskúšať Alicu v krajine zázrakov (po anglicky)",
+  "home.openInReader": "Otvoriť v čítačke",
   "home.linkPlaceholder": "Vložte odkaz na e-knihu",
   "home.linkOpen": "Otvoriť",
   "home.formats": "{formats} – alebo súbor presuňte kamkoľvek",

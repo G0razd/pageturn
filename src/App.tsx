@@ -5,6 +5,7 @@ import { parseConvertRoute } from "./convert/route.ts";
 import { useLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
+import { SAMPLE } from "./library/hero.ts";
 import { Library } from "./library/Library.tsx";
 import { isDeepLink, isReturning, rememberReturning, splashRemaining, startView } from "./library/start.ts";
 import {
@@ -26,8 +27,6 @@ import { Reader } from "./reader/Reader.tsx";
 import { OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { Splash } from "./ui/Splash.tsx";
 import { parseLaunchParams } from "./share/links.ts";
-
-const SAMPLE = { url: "/samples/alice-in-wonderland.azw3", name: "alice-in-wonderland.azw3" };
 
 interface Reading {
   id: string;
@@ -280,7 +279,11 @@ export function App() {
         window.location.hash = `#/read/${entry.id}`;
       }}
       onRemove={(entry) => void removeBook(entry.id).then(refresh)}
-      onSample={() => {
+      onSample={(sample) => {
+        if (sample) {
+          void openFile(sample.file, SAMPLE.name, { at: sample.at });
+          return;
+        }
         setBusy(t("app.downloadingSample"));
         fetch(SAMPLE.url)
           .then((response) => {
