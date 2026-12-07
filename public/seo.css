@@ -1,0 +1,129 @@
+:root {
+  --bg: #f5efe3;
+  --surface: #fffdf8;
+  --text: #1d1915;
+  --muted: #6f655a;
+  --line: rgba(29, 25, 21, 0.12);
+  --accent: #c8642d;
+  --accent-ink: #fff8f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14120f;
+    --surface: #1d1a16;
+    --text: #ece5d8;
+    --muted: #a39887;
+    --line: rgba(236, 229, 216, 0.12);
+    --accent: #e07a3f;
+    --accent-ink: #1a0f08;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.65 "Inter",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+a {
+  color: var(--accent);
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font:
+    700 1.2rem "Literata",
+    "Iowan Old Style",
+    Georgia,
+    serif;
+  color: var(--text);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Literata", "Iowan Old Style", Georgia, serif;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 2rem 0 0.75rem;
+  font-size: 2rem;
+}
+
+h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.small {
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}

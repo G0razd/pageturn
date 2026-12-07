@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Embed an E-book Reader on Your Website | Pageturn</title>
+    <meta
+      name="description"
+      content="Embed a free e-book reader with an iframe, or share links that open a book at the same page. Open from ?url= links."
+    />
+    <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:title" content="Embed an E-book Reader on Your Website | Pageturn" />
+    <meta
+      property="og:description"
+      content="Embed a free e-book reader with an iframe, or share links that open a book at the same page. Open from ?url= links."
+    />
+    <meta property="og:url" content="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Embed an E-book Reader on Your Website | Pageturn" />
+    <meta
+      name="twitter:description"
+      content="Embed a free e-book reader with an iframe, or share links that open a book at the same page. Open from ?url= links."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I open a book from a link?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Add ?url= and the web address of the file to the Pageturn address."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does a share link contain?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The address of the book and an optional position, so it reopens at the same place."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does embed mode change?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It hides the library and install prompt, saves nothing in the browser, and shows an Open in Pageturn link."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which formats can be linked?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Any format Pageturn reads, such as MOBI, EPUB, AZW3, PDF, DjVu, FB2 and CBZ."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a size limit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Files larger than 100 MB are refused when opened from a link."
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Pageturn",
+          "url": "https://pageturn-ebook-reader.vercel.app/",
+          "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
+          "applicationCategory": "BookApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a>
+      <a class="button small" href="/">Open the reader</a>
+    </header>
+    <main>
+      <h1>Embed an e-book reader and share links</h1>
+      <p class="lead">
+        Pageturn can open a book from a web address, share a link that reopens at the same place, and run
+        inside an iframe on your own site.
+      </p>
+      <p><a class="button" href="/">Open the reader</a></p>
+      <p class="note">
+        Your file is opened inside your browser and is never uploaded to a server, so the book stays private.
+      </p>
+      <h2>Overview</h2>
+      <p>
+        If you publish an e-book, a manual or a public-domain text as a file, readers usually have to download
+        it and find an app to open it. With Pageturn you can give them a link instead. The reader loads the
+        file from its address and opens it in the browser.
+      </p>
+      <p>
+        The same reader can be embedded in a page with an iframe. In embed mode the library, back button and
+        install prompt are hidden, nothing is saved to the visitor's browser, and a small link lets them open
+        the book in the full app.
+      </p>
+      <h2>Steps</h2>
+      <ol>
+        <li>
+          Host your e-book file at a public web address. The server must allow the file to be fetched, or
+          Pageturn falls back to its own proxy.
+        </li>
+        <li>Build the link as the Pageturn address followed by ?url= and the encoded file address.</li>
+        <li>
+          To restore a position, add the at parameter that the share menu generates when you copy a link from
+          the reader.
+        </li>
+        <li>To embed, put the same link with &amp;embed=1 into the src of an iframe on your page.</li>
+        <li>Open the link once yourself to check that the book loads before you publish it.</li>
+      </ol>
+      <h2>Good to know</h2>
+      <ul>
+        <li>
+          The share menu in the reader copies a link with the current position when the book was opened from a
+          web address
+        </li>
+        <li>The same menu offers a ready-made iframe embed code</li>
+        <li>A book opened from a local file cannot be shared, because the file lives only on your device</li>
+        <li>Files over 100 MB, web pages and non-public addresses are refused</li>
+      </ul>
+      <h2>Frequently asked questions</h2>
+      <h3>How do I open a book from a link?</h3>
+      <p>Add ?url= and the web address of the file to the Pageturn address.</p>
+      <h3>What does a share link contain?</h3>
+      <p>The address of the book and an optional position, so it reopens at the same place.</p>
+      <h3>What does embed mode change?</h3>
+      <p>
+        It hides the library and install prompt, saves nothing in the browser, and shows an Open in Pageturn
+        link.
+      </p>
+      <h3>Which formats can be linked?</h3>
+      <p>Any format Pageturn reads, such as MOBI, EPUB, AZW3, PDF, DjVu, FB2 and CBZ.</p>
+      <h3>Is there a size limit?</h3>
+      <p>Yes. Files larger than 100 MB are refused when opened from a link.</p>
+      <p><a class="button" href="/">Open the reader</a></p>
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="/epub-reader/">EPUB reader</a></li>
+        <li><a href="/pdf-reader/">PDF reader</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

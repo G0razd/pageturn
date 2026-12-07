@@ -1,6 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
+
+const SEO_PAGE_PATH =
+  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about)(?:\/|$)/;
 
 const DESCRIPTION =
   "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
@@ -30,35 +34,22 @@ export default defineConfig({
           { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
           { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
         ],
-        file_handlers: [
-          {
-            action: "/",
-            accept: {
-              "application/x-mobipocket-ebook": [".mobi", ".azw", ".prc"],
-              "application/vnd.amazon.ebook": [".azw3"],
-              "application/epub+zip": [".epub"],
-              "application/pdf": [".pdf"],
-              "image/vnd.djvu": [".djvu", ".djv"],
-              "application/x-fictionbook+xml": [".fb2"],
-              "application/vnd.comicbook+zip": [".cbz"],
-              "application/vnd.comicbook-rar": [".cbr"],
-              "application/vnd.rar": [".rar"],
-              "application/x-rar-compressed": [".rar"],
-              "application/zip": [".zip", ".fbz"],
-              "text/plain": [".txt", ".text"],
-              "text/html": [".html", ".htm"],
-              "application/xhtml+xml": [".xhtml"],
-            },
-          },
-        ],
+        file_handlers: fileHandlers(FILE_TYPES),
         launch_handler: { client_mode: "focus-existing" },
       },
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,ico,woff2}"],
-        globIgnores: ["**/unrar*.wasm", "vendor/**"],
+        globIgnores: [
+          "**/unrar*.wasm",
+          "vendor/**",
+          "file-icons/**",
+          "windows/**",
+          "*/index.html",
+          "seo.css",
+        ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/api\//, /^\/vendor\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/vendor\//, SEO_PAGE_PATH],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,

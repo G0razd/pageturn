@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://pageturn-ebook-reader.vercel.app/sitemap.xml
