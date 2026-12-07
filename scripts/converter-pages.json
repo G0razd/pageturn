@@ -1,0 +1,982 @@
+{
+  "formats": {
+    "mobi": "MOBI",
+    "azw": "AZW",
+    "azw3": "AZW3",
+    "prc": "PRC",
+    "epub": "EPUB",
+    "fb2": "FB2",
+    "fbz": "FBZ",
+    "pdf": "PDF",
+    "djvu": "DjVu",
+    "cbz": "CBZ",
+    "cbr": "CBR",
+    "txt": "TXT",
+    "html": "HTML",
+    "md": "Markdown"
+  },
+  "pairs": [
+    {
+      "from": "mobi",
+      "to": "epub",
+      "description": "Turn a MOBI book into an EPUB for Kobo, Apple Books and most readers. Chapters, cover and images stay. Free, in your browser, nothing uploaded.",
+      "lead": "MOBI is Amazon's old format and few devices outside Kindle still love it. EPUB opens almost everywhere else, so this is the usual first step when a book has to move to a new reader.",
+      "body": [
+        "Pageturn opens the MOBI in your browser, rebuilds its chapters as proper EPUB sections and packs them with the cover and images into a standard EPUB file. The result works on Kobo, Apple Books, Google Play Books, PocketBook and in any desktop reader.",
+        "Kindle owners are not left out: Amazon accepts EPUB through Send to Kindle, so the converted file can go back to a Kindle that way."
+      ],
+      "carries": [
+        "The cover, embedded images and the chapter order",
+        "The table of contents, rebuilt from the book's own chapter structure",
+        "Title and author from the file's metadata",
+        "Paragraph breaks, headings, bold and italics"
+      ],
+      "limits": [
+        "Books with Amazon DRM cannot be opened, so they cannot be converted either.",
+        "Complex fixed layouts from the Kindle store are flattened to ordinary reflowable text."
+      ],
+      "faq": [
+        {
+          "q": "Is MOBI to EPUB conversion lossy?",
+          "a": "For ordinary novels and non-fiction it is not: text, images, chapters and the cover carry over. Only exotic Kindle layout tricks are simplified."
+        },
+        {
+          "q": "Can I convert back from EPUB to MOBI here?",
+          "a": "No. Pageturn writes EPUB, PDF, TXT, Markdown and HTML but not MOBI or AZW3. For a Kindle, send the EPUB with Send to Kindle."
+        },
+        {
+          "q": "Why does my MOBI not open at all?",
+          "a": "It is most likely DRM protected. Files you bought with copy protection have to be handled by the store's own app."
+        }
+      ]
+    },
+    {
+      "from": "mobi",
+      "to": "pdf",
+      "description": "Make a PDF from a MOBI e-book using your browser's Save as PDF. Good for printing or sharing. Free, private, no file upload.",
+      "lead": "A PDF is the safe choice when a MOBI has to be printed, emailed to someone without an e-reader, or read on a tablet with a fixed page layout.",
+      "body": [
+        "Pageturn lays the book out as clean pages and hands them to your browser's print dialog. Choose Save as PDF as the destination and the dialog writes the file, so the PDF engine is the one built into Chrome, Edge, Firefox or Safari.",
+        "Because the pages come from a reflowable book, you pick paper size and margins in that dialog. A5 or letter with generous margins reads best."
+      ],
+      "carries": [
+        "Chapter headings with page breaks between chapters",
+        "Images at their place in the text",
+        "Text stays selectable and searchable in the PDF",
+        "The cover as the first page"
+      ],
+      "limits": [
+        "The PDF has fixed pages, so it cannot be resized to a phone the way the MOBI could.",
+        "Page numbers and a clickable contents list depend on the print dialog of your browser."
+      ],
+      "faq": [
+        {
+          "q": "Where do I click to get the PDF?",
+          "a": "Pick PDF as the target. Your browser's print window opens; set the destination to Save as PDF and press Save."
+        },
+        {
+          "q": "Can I choose the paper size?",
+          "a": "Yes, in the print window. The book is reflowed to whatever size and margins you pick there."
+        },
+        {
+          "q": "Will the PDF look like the Kindle edition?",
+          "a": "It looks like a plain printed book: your fonts are not embedded from the MOBI, and the layout follows the print settings."
+        }
+      ]
+    },
+    {
+      "from": "mobi",
+      "to": "txt",
+      "description": "Extract the plain text of a MOBI e-book as a TXT file, free and in your browser. No images, no formatting, no upload of your book.",
+      "lead": "Sometimes you only want the words: for a word count, a text-to-speech app, a quick grep or an old device that reads nothing but plain text.",
+      "body": [
+        "Pageturn reads the MOBI and writes every chapter as unformatted text in reading order, with the chapter titles on their own lines. The file is UTF-8, so accented letters and non-Latin scripts survive.",
+        "Everything visual is dropped by design. If you want to keep headings and emphasis, convert to Markdown instead."
+      ],
+      "carries": [
+        "All body text in reading order",
+        "Chapter titles as separate lines",
+        "Accented and non-Latin characters in UTF-8"
+      ],
+      "limits": [
+        "Images, covers, tables of contents and every kind of styling are left out.",
+        "Footnotes appear where the book placed them, not as notes."
+      ],
+      "faq": [
+        {
+          "q": "Is the text file encoded as UTF-8?",
+          "a": "Yes. Open it in any modern editor and the characters come out right."
+        },
+        {
+          "q": "Can I just copy the text instead of saving a file?",
+          "a": "Yes. The converter also has a Copy all text button that puts the whole book on your clipboard."
+        },
+        {
+          "q": "Are the chapters separated?",
+          "a": "Each chapter starts with its title on its own line, followed by a blank line, so you can still find your way around."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "epub",
+      "description": "Convert AZW3 (KF8) to EPUB in your browser. Keeps cover, chapters, images and contents. Free, private, nothing is uploaded.",
+      "lead": "AZW3 is Kindle's newer KF8 format, and it is the closest thing Amazon has to EPUB. That makes the move to EPUB the cleanest of all Kindle conversions.",
+      "body": [
+        "KF8 already stores the book as HTML and CSS, so Pageturn mostly unpacks it, repairs the structure and writes it again as an EPUB. Styles, embedded images and the navigation tree come along, which is why the result usually looks like the original.",
+        "Use the file on Kobo, in Apple Books or in a desktop reader such as Calibre's viewer."
+      ],
+      "carries": [
+        "Cover, images and the chapter structure",
+        "Most CSS styling, including heading and block styles",
+        "The navigation contents list",
+        "Author, title and language"
+      ],
+      "limits": [
+        "DRM protected AZW3 files cannot be read.",
+        "Kindle-only features such as X-Ray and Whispersync data are not part of the file and are not converted."
+      ],
+      "faq": [
+        {
+          "q": "Is AZW3 the same as KF8?",
+          "a": "Yes. AZW3 is the file extension used for Kindle Format 8, the HTML-based successor to MOBI."
+        },
+        {
+          "q": "Can the converter write AZW3 as well?",
+          "a": "No. It reads AZW3 but does not write MOBI or AZW3. To get a book onto a Kindle, convert to EPUB and use Send to Kindle."
+        },
+        {
+          "q": "Will fonts from the book be kept?",
+          "a": "Fonts embedded in the file are carried over when the book includes them; otherwise your reader's own font is used."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "pdf",
+      "description": "Save an AZW3 Kindle book as a PDF through your browser's print dialog. Printable and shareable. Free, private, no upload.",
+      "lead": "Need an AZW3 on paper, or in a form a colleague can open without a Kindle app? A PDF does that.",
+      "body": [
+        "Pageturn renders the book in your browser and sends it to the print dialog. Select Save as PDF and you get an ordinary PDF file made by your own browser, with images and chapter breaks in place.",
+        "Set the paper size, margins and scale in the dialog. For reading on a phone, a small custom page size gives bigger text than A4."
+      ],
+      "carries": [
+        "Images and cover",
+        "Headings, emphasis and chapter page breaks",
+        "Selectable text inside the PDF"
+      ],
+      "limits": [
+        "The PDF is paginated for one paper size and does not reflow afterwards.",
+        "Heavily styled Kindle layouts are printed in a simple, readable style."
+      ],
+      "faq": [
+        {
+          "q": "Why does a print window appear?",
+          "a": "Browsers create PDFs through the print dialog. Choosing Save as PDF there is how the file is written, and nothing leaves your computer."
+        },
+        {
+          "q": "Can I get a PDF that fits an e-ink screen?",
+          "a": "Set a small custom page size in the print window, around six inches, with narrow margins."
+        },
+        {
+          "q": "Will the table of contents be clickable?",
+          "a": "That depends on your browser's PDF writer. Chapter titles are always printed as headings."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "txt",
+      "description": "Pull the plain text out of an AZW3 Kindle book into a TXT file. Free, runs in your browser, your book is never uploaded.",
+      "lead": "A bare text file is handy for search tools, text-to-speech, language learning lists or just archiving the words of a book you own.",
+      "body": [
+        "Pageturn reads the AZW3, walks the chapters in order and writes their text without markup, one chapter after another. Chapter titles stay as lines of their own.",
+        "Nothing but text is kept. Cover, pictures and fonts are not part of a TXT file."
+      ],
+      "carries": ["Complete body text in reading order", "Chapter titles", "Non-Latin scripts in UTF-8"],
+      "limits": ["No images, no styling, no contents list.", "Tables are flattened into running text."],
+      "faq": [
+        {
+          "q": "Can I keep the headings?",
+          "a": "Not in TXT. Choose Markdown as the target if you want headings and emphasis marked up."
+        },
+        {
+          "q": "Does a text file work with Kindle?",
+          "a": "Not directly. For a Kindle, convert the book to EPUB and send it with Send to Kindle."
+        },
+        {
+          "q": "How big will the file be?",
+          "a": "Usually a few hundred kilobytes for a novel, far smaller than the AZW3 because the images are gone."
+        }
+      ]
+    },
+    {
+      "from": "azw",
+      "to": "epub",
+      "description": "Convert an AZW Kindle book to EPUB in the browser, free. Cover, text and images are kept. Nothing is uploaded; DRM files do not open.",
+      "lead": "AZW is the extension Amazon gave to its own MOBI files, which is why a download from an old Kindle library is often named book.azw.",
+      "body": [
+        "Under the extension an AZW is a MOBI container, and Pageturn reads it as one. Drop the file in, pick EPUB, and the book is rewritten with real chapters, its cover and its pictures.",
+        "The EPUB then opens on Kobo, in Apple Books and on most phones and tablets."
+      ],
+      "carries": ["Text, headings and chapter order", "Cover and inline images", "Title and author"],
+      "limits": [
+        "Most AZW files from the Kindle store carry DRM and cannot be converted.",
+        "Files without DRM, such as your own documents sent to Kindle, work normally."
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between AZW and AZW3?",
+          "a": "AZW is a MOBI-style file, AZW3 holds the newer KF8 format. Pageturn reads both."
+        },
+        {
+          "q": "Why does my AZW show an error?",
+          "a": "Store-bought Kindle books are usually DRM protected. Only DRM-free files can be opened."
+        },
+        {
+          "q": "Can I convert to MOBI instead?",
+          "a": "No, MOBI and AZW3 are not written. EPUB is the format Amazon accepts through Send to Kindle."
+        }
+      ]
+    },
+    {
+      "from": "prc",
+      "to": "epub",
+      "description": "Convert PRC (Palm and Mobipocket) e-books to EPUB online. Keeps text, chapters and images. Free, private, no upload.",
+      "lead": "PRC files come from the Palm and Mobipocket days: old libraries, abandoned downloads and backups from a long-gone handheld.",
+      "body": [
+        "Most PRC books are MOBI files with another name, and Pageturn opens them that way. Drop the file in, choose EPUB, and the old book becomes a modern file that any current reader can handle.",
+        "It is a good way to rescue a collection from a drawer before the files are lost for good."
+      ],
+      "carries": ["Text and chapter structure", "Images stored in the book", "Title and author when present"],
+      "limits": [
+        "PRC is also used by other Palm formats; only Mobipocket-style books can be read.",
+        "Very old files may lack a contents list, so chapters are detected from headings."
+      ],
+      "faq": [
+        {
+          "q": "Is every .prc file a book?",
+          "a": "No. Palm used the extension for applications and databases too. Books in the Mobipocket format are the ones that convert."
+        },
+        {
+          "q": "Will special characters come out right?",
+          "a": "Pageturn detects the book's text encoding, so old accented text normally displays correctly. Broken characters are flagged."
+        },
+        {
+          "q": "Can I read the PRC without converting?",
+          "a": "Yes, open it in Pageturn as it is. Converting is only for moving it to another device."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "pdf",
+      "description": "Convert EPUB to PDF with your browser's Save as PDF. Printing, archiving, sharing. Free, in your browser, nothing is uploaded.",
+      "lead": "EPUB reflows to fit any screen, which is wonderful until you need fixed pages: a print-out, a file for a school portal, a copy for someone with no reader.",
+      "body": [
+        "Pageturn renders the EPUB with its chapters, images and styles and passes the pages to the print dialog. Pick Save as PDF as the destination and your browser writes the file.",
+        "Page size and margins are yours to set in that dialog, so the same EPUB can become a pocket-sized PDF or a roomy A4 one."
+      ],
+      "carries": [
+        "Chapters with page breaks, images and cover",
+        "Fonts and CSS styling of the EPUB",
+        "Real, selectable text"
+      ],
+      "limits": [
+        "A PDF cannot reflow after it is made.",
+        "Fixed-layout EPUBs, such as picture books, print as the browser renders them."
+      ],
+      "faq": [
+        {
+          "q": "Is the PDF searchable?",
+          "a": "Yes. The text is real text, not a picture of the pages."
+        },
+        {
+          "q": "Can I make the pages smaller for a phone?",
+          "a": "Yes. Choose a custom paper size in the print window and reduce the margins."
+        },
+        {
+          "q": "Does the EPUB leave my computer?",
+          "a": "No. Everything, including the PDF writing, happens inside your browser."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "txt",
+      "description": "Export an EPUB as plain text (TXT) in your browser. All chapters in order, UTF-8, no upload. Free and private.",
+      "lead": "Strip an EPUB down to its words for text-to-speech, quick searching, wordlists or a reader that shows nothing but plain text.",
+      "body": [
+        "Pageturn follows the EPUB's reading order and writes each chapter as unformatted text under its title. The output is a single UTF-8 file.",
+        "Navigation files, covers and style sheets are not part of the text, so what you get is lean."
+      ],
+      "carries": ["Every chapter's text in reading order", "Chapter titles", "UTF-8 for all languages"],
+      "limits": [
+        "Images, styling and the contents list are dropped.",
+        "Footnotes follow the text instead of being linked."
+      ],
+      "faq": [
+        {
+          "q": "Can I convert only some chapters?",
+          "a": "Not yet; the whole book is exported. You can delete what you do not need in any editor."
+        },
+        {
+          "q": "Is there a way to keep bold and headings?",
+          "a": "Pick Markdown instead of TXT; headings and emphasis are written with Markdown marks."
+        },
+        {
+          "q": "Why not just copy the text?",
+          "a": "You can. The converter also offers Copy all text to put the entire book on your clipboard."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "md",
+      "description": "Convert an EPUB to Markdown in your browser. Headings, emphasis and links stay as Markdown. Free, no upload.",
+      "lead": "Markdown is what notes apps, static site generators and writers' tools speak. Turning an EPUB into Markdown makes the book editable and quotable.",
+      "body": [
+        "Pageturn reads the EPUB chapter by chapter and writes headings as # marks, emphasis as asterisks and links as Markdown links. Paragraphs stay separated by blank lines.",
+        "Drop the result into Obsidian, a repository or a docs tool, and you can edit, annotate or republish a book you have the rights to."
+      ],
+      "carries": [
+        "Heading levels",
+        "Bold, italic and block quotes",
+        "Links and lists",
+        "Paragraph structure"
+      ],
+      "limits": [
+        "Images are not embedded in the Markdown file.",
+        "CSS styling and complex tables are simplified."
+      ],
+      "faq": [
+        {
+          "q": "Which Markdown flavour is it?",
+          "a": "Plain, widely supported Markdown: headings, emphasis, lists, quotes and links."
+        },
+        {
+          "q": "Are images included?",
+          "a": "No. Choose HTML or EPUB if you need pictures."
+        },
+        {
+          "q": "Is one file written, or one per chapter?",
+          "a": "One file for the whole book, with a heading for every chapter."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "html",
+      "description": "Turn an EPUB into one clean HTML page in your browser. Chapters, headings and links kept. Free, private, nothing uploaded.",
+      "lead": "An EPUB is a zip of web pages. Sometimes you want them as one page: for a website, a quick read on any device with a browser, or to paste into a CMS.",
+      "body": [
+        "Pageturn merges the chapters into a single HTML document, keeps headings, paragraphs, emphasis and links, and removes scripts and unsafe markup on the way. The page opens in any browser, offline.",
+        "It is the right target when you want formatting kept but have no use for e-book packaging."
+      ],
+      "carries": [
+        "Headings, paragraphs, lists and emphasis",
+        "Links between and within chapters",
+        "Chapter order"
+      ],
+      "limits": [
+        "Scripts and unsafe elements are removed on purpose.",
+        "Publisher CSS is replaced by a plain stylesheet."
+      ],
+      "faq": [
+        {
+          "q": "Is the HTML safe to publish?",
+          "a": "The markup is sanitised, so scripts and active content are stripped. You are still responsible for having the rights to publish the text."
+        },
+        {
+          "q": "Will it work offline?",
+          "a": "Yes, it is a normal file that opens in any browser without a connection."
+        },
+        {
+          "q": "What about the images?",
+          "a": "Use EPUB or PDF as the target when you want pictures, since a single plain HTML page does not carry them."
+        }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "epub",
+      "description": "Convert FB2 (FictionBook) to EPUB in the browser. Sections, covers and notes kept. Free, nothing uploaded, no software.",
+      "lead": "FictionBook is popular in Russian and Eastern European libraries, and almost no Western device opens it. EPUB fixes that.",
+      "body": [
+        "Pageturn parses the FB2's XML, turns its nested sections into EPUB chapters and embeds the cover and pictures that are stored inside the file in Base64. Poems, epigraphs and footnotes keep their structure.",
+        "The resulting EPUB opens on Kobo, Apple Books, PocketBook and Android readers. For a Kindle, use Send to Kindle with the EPUB."
+      ],
+      "carries": [
+        "Nested sections as chapters",
+        "Cover and embedded images",
+        "Epigraphs, poems and footnotes",
+        "Author, title and annotation"
+      ],
+      "limits": [
+        "Series data and some custom FB2 genres are not written into the EPUB.",
+        "The converter does not write MOBI or AZW3."
+      ],
+      "faq": [
+        {
+          "q": "Does Cyrillic text survive?",
+          "a": "Yes. FB2 is Unicode XML and the EPUB is written as UTF-8, so Cyrillic, Czech, Polish and other scripts stay intact."
+        },
+        {
+          "q": "What about .fb2.zip files?",
+          "a": "Those are FBZ files. Pageturn reads them too, see the FBZ to EPUB page."
+        },
+        {
+          "q": "Can I get a Kindle version?",
+          "a": "Convert to EPUB and send it with Send to Kindle; Pageturn does not create MOBI or AZW3 files."
+        }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "pdf",
+      "description": "Make a PDF from an FB2 book using Save as PDF in your browser. Print or share it. Free, private, no upload.",
+      "lead": "An FB2 book is a poor gift to someone without the right app, and nobody prints XML. A PDF solves both problems.",
+      "body": [
+        "Pageturn lays the FB2 out as pages, with sections as chapters, the cover first and images where the author placed them. The browser's print dialog does the final step: choose Save as PDF.",
+        "Pick the paper size there. A5 with moderate margins suits a novel."
+      ],
+      "carries": [
+        "Cover and embedded pictures",
+        "Sections and poems with their line breaks",
+        "Unicode text in any script",
+        "Selectable text in the PDF"
+      ],
+      "limits": ["The pages are fixed once the PDF is saved.", "Fonts are the ones your browser provides."],
+      "faq": [
+        {
+          "q": "Will Cyrillic print correctly?",
+          "a": "Yes, as long as your system has a font with those letters, which every modern desktop does."
+        },
+        {
+          "q": "Can I print only part of the book?",
+          "a": "The print dialog lets you choose a page range."
+        },
+        {
+          "q": "Is anything sent to a server?",
+          "a": "No. The book is opened and printed inside your browser."
+        }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "txt",
+      "description": "Extract the text of an FB2 book as a plain TXT file in your browser. UTF-8, chapters in order, free, no upload.",
+      "lead": "FictionBook wraps text in XML tags. If all you need is the words, TXT removes the markup and leaves a file any editor opens.",
+      "body": [
+        "Pageturn reads the FB2 sections in order and writes the text with their titles. Poems keep their line breaks, and paragraphs are separated by blank lines.",
+        "Images, cover and annotations' styling are not part of a TXT file."
+      ],
+      "carries": [
+        "Text of every section",
+        "Section titles",
+        "Line breaks in poems",
+        "UTF-8 for Cyrillic and other scripts"
+      ],
+      "limits": [
+        "Pictures and formatting are dropped.",
+        "Footnotes are written where the book refers to them, not linked."
+      ],
+      "faq": [
+        {
+          "q": "Why UTF-8?",
+          "a": "It holds every script. Older tools that expect Windows-1251 may need you to choose UTF-8 when opening the file."
+        },
+        {
+          "q": "Is the book annotation included?",
+          "a": "The annotation is written at the top as plain text, followed by the chapters."
+        },
+        {
+          "q": "Can I keep the formatting?",
+          "a": "Convert the FB2 to EPUB instead; that keeps sections, emphasis and images."
+        }
+      ]
+    },
+    {
+      "from": "fbz",
+      "to": "epub",
+      "description": "Convert FBZ (zipped FB2) to EPUB online. Unzips, keeps sections, cover and notes. Free, private, nothing is uploaded.",
+      "lead": "An FBZ file is simply an FB2 book inside a zip archive, common on book sites that compress their downloads.",
+      "body": [
+        "Pageturn unzips the archive in your browser, reads the FictionBook inside and writes a standard EPUB with chapters, cover and images. You do not have to extract anything yourself.",
+        "Use the EPUB on Kobo, Apple Books, Android readers and desktop apps."
+      ],
+      "carries": [
+        "Everything an FB2 carries: sections, poems, notes",
+        "Cover and images stored in the archive",
+        "Unicode text including Cyrillic"
+      ],
+      "limits": [
+        "An archive holding several books is read as its first book.",
+        "No MOBI or AZW3 output; use EPUB with Send to Kindle for a Kindle."
+      ],
+      "faq": [
+        {
+          "q": "Is FBZ the same as .fb2.zip?",
+          "a": "Yes. FBZ is the short name for a zipped FB2, and Pageturn reads both extensions."
+        },
+        {
+          "q": "Do I need to unzip it first?",
+          "a": "No. Drop the file as it is."
+        },
+        {
+          "q": "What if the archive is broken?",
+          "a": "The converter reports that the file cannot be read instead of producing an empty EPUB."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "epub",
+      "description": "Convert a PDF to EPUB by extracting its text layer in your browser. Reflowable output. Scanned PDFs give no text. Free, private.",
+      "lead": "A PDF has fixed pages and tiny print on a phone. Turn its text into an EPUB and it reflows to any screen size.",
+      "body": [
+        "Pageturn reads the text layer of the PDF page by page and builds EPUB chapters from it, so the book can be resized, re-fonted and read on an e-reader. Everything runs in your browser.",
+        "This works well for novels and articles that were typeset as plain text. Magazines, textbooks with columns and anything scanned are a harder case, see the limits below."
+      ],
+      "carries": [
+        "Text in reading order, as the PDF stores it",
+        "Paragraph breaks where they can be detected",
+        "Title from the file's properties"
+      ],
+      "limits": [
+        "Only the text layer is extracted. A scanned PDF without text produces an empty book.",
+        "Images, multi-column layouts, tables and headers or footers are not rebuilt.",
+        "Pageturn writes EPUB, not MOBI or AZW3."
+      ],
+      "faq": [
+        {
+          "q": "Why is my converted book empty?",
+          "a": "The PDF is probably a scan, which holds pictures of pages rather than text. It needs OCR first."
+        },
+        {
+          "q": "Will the images be kept?",
+          "a": "No. This conversion carries text only."
+        },
+        {
+          "q": "Can I read it on a Kindle afterwards?",
+          "a": "Yes, send the EPUB through Send to Kindle; Amazon converts it for the device."
+        },
+        {
+          "q": "Why do page numbers show up in the text?",
+          "a": "Running headers and page numbers are part of the PDF's text layer, so they can appear between paragraphs."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "txt",
+      "description": "Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text stay empty. No upload.",
+      "lead": "To search a document, feed it to a speech tool or reuse a quote, plain text from a PDF is often all you need.",
+      "body": [
+        "Pageturn pulls the text layer out of every page with the PDF engine inside your browser and writes it in reading order as one UTF-8 file. Pages are separated by blank lines.",
+        "No file leaves your computer, which matters when the PDF is a contract, a report or a school paper."
+      ],
+      "carries": [
+        "All selectable text, page by page",
+        "Line and paragraph breaks where the PDF encodes them",
+        "Unicode characters"
+      ],
+      "limits": [
+        "A PDF made of scanned images has no text layer, so the result is empty.",
+        "Tables, columns and footnotes come out in the order the PDF stores them, which can look jumbled."
+      ],
+      "faq": [
+        {
+          "q": "How do I know if my PDF has a text layer?",
+          "a": "Try selecting a word in any PDF viewer. If you can, there is text to extract."
+        },
+        {
+          "q": "Can this read scans with OCR?",
+          "a": "No. It extracts existing text only and does not recognise characters in pictures."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "No fixed limit. Very large PDFs depend on your device's memory, since the work is done locally."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "md",
+      "description": "Convert a PDF to Markdown by extracting its text layer in your browser. Free, private, no upload. Scans without text stay empty.",
+      "lead": "Notes tools and documentation sites like Markdown. Getting the text of a PDF into that shape saves a lot of copy and paste.",
+      "body": [
+        "Pageturn extracts the text layer, joins lines into paragraphs and separates pages and sections with blank lines. The output is a single Markdown file ready for a notes app or a repository.",
+        "Treat it as a strong first draft: PDF stores positioned text rather than structure, so headings and lists often need a quick tidy."
+      ],
+      "carries": [
+        "Paragraph text in reading order",
+        "Blank-line separation of pages and sections",
+        "Unicode characters"
+      ],
+      "limits": [
+        "Headings, lists and tables are not reliably detected in PDF text.",
+        "Images are left out and scanned pages give no text."
+      ],
+      "faq": [
+        {
+          "q": "Will headings turn into # marks?",
+          "a": "Only where they can be recognised. Most PDFs do not mark headings, so expect to add some by hand."
+        },
+        {
+          "q": "Is formatting kept?",
+          "a": "Bold and italic are not recovered from PDF. The output is mostly clean running text."
+        },
+        {
+          "q": "Is my document uploaded?",
+          "a": "No. The PDF is read inside the browser tab and nothing is sent anywhere."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "html",
+      "description": "Turn the text of a PDF into a simple HTML page in your browser. Text layer only, no upload. Free and private.",
+      "lead": "An HTML page reads on any screen, can be linked to and is easy to paste into a CMS. This turns a PDF's words into exactly that.",
+      "body": [
+        "Pageturn extracts the text layer, groups lines into paragraphs and writes a plain HTML document with the pages one after another. It opens in any browser, offline, and wraps to the window width.",
+        "It does not reproduce the PDF's design. For that, keep the PDF."
+      ],
+      "carries": ["Paragraph text in reading order", "Page separation", "Unicode characters"],
+      "limits": [
+        "Layout, fonts, images and tables of the PDF are not reproduced.",
+        "Scanned PDFs without a text layer give an empty page."
+      ],
+      "faq": [
+        {
+          "q": "Does it keep the page design?",
+          "a": "No. It gives you the readable text, not a visual copy."
+        },
+        {
+          "q": "Can I publish the result?",
+          "a": "Technically yes, if you hold the rights to the content. The markup is plain and sanitised."
+        },
+        {
+          "q": "What if my PDF is a scan?",
+          "a": "The result is empty, because there is no text to extract without OCR."
+        }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "pdf",
+      "description": "Convert DjVu to PDF in your browser using Save as PDF. Pages keep their scanned look. Free, no upload, no software to install.",
+      "lead": "DjVu is great for scanned books and awful for compatibility. A PDF opens everywhere, on phones, in school portals and in print shops.",
+      "body": [
+        "Pageturn renders every DjVu page as an image and sends the pages to your browser's print dialog, where you choose Save as PDF. The scan looks the way it did in the DjVu viewer.",
+        "Large scans take a while and some memory, because each page is decoded on your device instead of on a server."
+      ],
+      "carries": ["Every page as it was scanned", "Page order", "Colour and greyscale scans"],
+      "limits": [
+        "The result is a picture of each page, so the PDF has no searchable text unless the DjVu had its own text layer.",
+        "Very large books may be slow or hit your browser's memory limit."
+      ],
+      "faq": [
+        {
+          "q": "Will the PDF be much bigger than the DjVu?",
+          "a": "Usually yes. DjVu compresses scans very well, and a PDF made from page images is larger."
+        },
+        {
+          "q": "Can I get searchable text?",
+          "a": "Convert to TXT or EPUB to get the DjVu's text layer if it has one. A DjVu without one has no text to extract."
+        },
+        {
+          "q": "How long does a big book take?",
+          "a": "A few seconds for a short document, a minute or more for several hundred pages."
+        }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "txt",
+      "description": "Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text give an empty file.",
+      "lead": "Some DjVu files carry a hidden text layer from OCR. This pulls it out so you can search it, copy it or feed it to other tools.",
+      "body": [
+        "Pageturn reads the text stored in each DjVu page and writes it as UTF-8, one page after another. Nothing is recognised from the images, only existing text is read.",
+        "If the file is a bare scan without OCR, the TXT will be empty."
+      ],
+      "carries": ["The OCR text of each page", "Page order", "Unicode characters"],
+      "limits": [
+        "A DjVu without a text layer gives no output, because no OCR is performed here.",
+        "OCR mistakes in the original stay as they are."
+      ],
+      "faq": [
+        {
+          "q": "Why is my TXT empty?",
+          "a": "Your DjVu is a plain scan with no text layer. It would need an OCR tool first."
+        },
+        {
+          "q": "Do I get the images?",
+          "a": "No. For pages as images, convert DjVu to PDF."
+        },
+        {
+          "q": "Is the DjVu uploaded for the extraction?",
+          "a": "No, it is decoded locally in your browser."
+        }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "epub",
+      "description": "Convert DjVu to EPUB by taking its text layer, in your browser. Reflowable result. Scans without text stay empty. Free, private.",
+      "lead": "Scanned DjVu books cannot be resized on a phone. If the file has OCR text, an EPUB made from it can.",
+      "body": [
+        "Pageturn reads the DjVu's text layer and builds EPUB chapters from it, producing a reflowable book you can read with any font size on an e-reader or phone.",
+        "Pictures and the visual look of the scan are not part of this conversion; for those, go to PDF."
+      ],
+      "carries": [
+        "OCR text in page order",
+        "Paragraphs, where the text layer shows them",
+        "A generated title from the file name"
+      ],
+      "limits": [
+        "Without an OCR text layer the EPUB is empty.",
+        "Images and page layout are not included.",
+        "Recognition errors in the original text are not corrected."
+      ],
+      "faq": [
+        {
+          "q": "How can I tell whether my DjVu has text?",
+          "a": "Open it in Pageturn and use the search. If it finds words, the file has a text layer."
+        },
+        {
+          "q": "Can I keep the scan pictures in the EPUB?",
+          "a": "Not with this conversion. Use DjVu to PDF for page images."
+        },
+        {
+          "q": "Will it work on a Kindle?",
+          "a": "Send the EPUB through Send to Kindle. Pageturn does not write MOBI or AZW3."
+        }
+      ]
+    },
+    {
+      "from": "cbz",
+      "to": "pdf",
+      "description": "Convert a CBZ comic to PDF in your browser with Save as PDF. Pages in order, full size. Free, nothing uploaded.",
+      "lead": "CBZ is a zip of page images, perfect for comic apps and useless when you need one printable or shareable file. PDF is that file.",
+      "body": [
+        "Pageturn reads the images in the archive in their natural order, one page each, and sends them to your browser's print dialog. Choose Save as PDF, and set the paper size to match the comic.",
+        "Everything is decoded locally, so a collection you own never travels to a conversion server."
+      ],
+      "carries": [
+        "Every page image, in order",
+        "Full image resolution",
+        "Double-page spreads as single pages"
+      ],
+      "limits": [
+        "Comics are images, so this is a picture-only PDF without searchable text.",
+        "Size grows with the images; a long comic can make a very large PDF."
+      ],
+      "faq": [
+        {
+          "q": "Will the pages be in the right order?",
+          "a": "They follow the file names inside the archive, numbered naturally, so page 2 comes before page 10."
+        },
+        {
+          "q": "Can I make a smaller PDF?",
+          "a": "The print dialog's scale and quality options help; the images themselves are not recompressed."
+        },
+        {
+          "q": "Does it work for manga that reads right to left?",
+          "a": "Pages keep their original order, so a right-to-left book stays that way in the PDF."
+        }
+      ]
+    },
+    {
+      "from": "cbr",
+      "to": "pdf",
+      "description": "Convert a CBR comic (RAR archive) to PDF in your browser with Save as PDF. Free, no upload, no extra software to install.",
+      "lead": "CBR is a RAR archive of comic pages, a format few phones and no printers understand. Saving it as a PDF makes the comic portable.",
+      "body": [
+        "Pageturn opens the RAR in your browser using a small built-in extractor, lines the page images up in order and hands them to the print dialog. Select Save as PDF and set the page size.",
+        "The archive is never sent anywhere, which also makes it safe for large personal collections."
+      ],
+      "carries": ["Page images in natural file order", "Original image quality", "Cover as the first page"],
+      "limits": [
+        "Password-protected or multi-volume RAR files cannot be opened.",
+        "The PDF holds pictures only, with no text layer."
+      ],
+      "faq": [
+        {
+          "q": "Is a CBR the same as a RAR?",
+          "a": "Yes, a CBR is a renamed RAR archive that holds images. Pageturn reads it directly."
+        },
+        {
+          "q": "Why is my CBR refused?",
+          "a": "It may be encrypted or split into several parts. Combine or decrypt it first."
+        },
+        {
+          "q": "Is there a CBR to CBZ option?",
+          "a": "Not here. PDF is the only comic output."
+        }
+      ]
+    },
+    {
+      "from": "txt",
+      "to": "epub",
+      "description": "Turn a plain TXT file into an EPUB e-book in your browser, with chapters detected. Free, private, nothing is uploaded.",
+      "lead": "A text file has no cover, no chapters and no memory of where you stopped. As an EPUB it gets all of them.",
+      "body": [
+        "Pageturn splits the text into chapters where it finds headings such as Chapter or Part, joins hard-wrapped lines into paragraphs and packs everything into an EPUB with a generated title page and contents list.",
+        "It is a tidy way to read a long fan fiction, a public domain book or your own manuscript on an e-reader."
+      ],
+      "carries": [
+        "Chapters detected from headings",
+        "Paragraphs rebuilt from wrapped lines",
+        "UTF-8 text in any language",
+        "A contents list generated from the chapters"
+      ],
+      "limits": [
+        "Plain text carries no images, fonts or emphasis, so none appear.",
+        "If no chapter headings are found the book is one long section.",
+        "Pageturn writes EPUB, not MOBI; for a Kindle use Send to Kindle."
+      ],
+      "faq": [
+        {
+          "q": "How are chapters found?",
+          "a": "From lines that look like headings, such as Chapter 3 or Part II. If your file uses another pattern, it stays one section."
+        },
+        {
+          "q": "My text has odd characters. What now?",
+          "a": "Pageturn detects the file's encoding and flags text that looks broken, so you can choose a better one."
+        },
+        {
+          "q": "Can I add a cover?",
+          "a": "Not in this converter. The EPUB gets a plain generated title page."
+        }
+      ]
+    },
+    {
+      "from": "txt",
+      "to": "pdf",
+      "description": "Make a PDF from a plain TXT file in your browser using Save as PDF. Clean page layout. Free, nothing uploaded.",
+      "lead": "Need a text file as a PDF for an application, a printout or a quick share? It takes one drop and one print dialog.",
+      "body": [
+        "Pageturn sets the text in a readable serif face, rebuilds paragraphs from wrapped lines and passes the pages to your browser's print dialog. Choose Save as PDF and you have a neat document.",
+        "Choose the paper size and margins in the dialog; the text reflows to fit them."
+      ],
+      "carries": ["All text, in a readable font", "Paragraph structure", "Non-Latin scripts"],
+      "limits": [
+        "Plain text has no styling, so the PDF is simple black on white.",
+        "Very long lines in code or tables are wrapped instead of kept in columns."
+      ],
+      "faq": [
+        {
+          "q": "Can I choose the font?",
+          "a": "The layout uses a fixed readable font. Your browser's print options control size and margins."
+        },
+        {
+          "q": "Will code stay aligned?",
+          "a": "Not necessarily. This is meant for prose; use a code editor's own export for source files."
+        },
+        {
+          "q": "Is the text uploaded anywhere?",
+          "a": "No. The file is read and printed inside your browser."
+        }
+      ]
+    },
+    {
+      "from": "html",
+      "to": "epub",
+      "description": "Convert an HTML file to an EPUB e-book in your browser. Headings become chapters, scripts are removed. Free, no upload.",
+      "lead": "A saved web article or a long page of notes reads far better as an e-book, with a contents list and the place you stopped remembered.",
+      "body": [
+        "Pageturn sanitises the HTML, removes scripts and trackers, splits it into chapters at its top-level headings and writes an EPUB. Images that are embedded in the page file stay with the book.",
+        "It works well for articles saved with Save page as, documentation exports and long blog posts."
+      ],
+      "carries": [
+        "Headings as chapters",
+        "Paragraphs, lists, links and emphasis",
+        "Images embedded as data in the file"
+      ],
+      "limits": [
+        "Scripts, forms and tracking elements are removed on purpose.",
+        "Images that live on the web are not downloaded.",
+        "Site navigation and sidebars saved with the page are kept as text."
+      ],
+      "faq": [
+        {
+          "q": "Will linked images show up?",
+          "a": "Only if they are embedded in the file. Pageturn does not fetch anything from the web for you."
+        },
+        {
+          "q": "Is the HTML cleaned?",
+          "a": "Yes. Scripts and active content are removed before the EPUB is written."
+        },
+        {
+          "q": "How do I get a Kindle copy?",
+          "a": "Convert to EPUB and send it with Send to Kindle. MOBI and AZW3 are not written."
+        }
+      ]
+    },
+    {
+      "from": "html",
+      "to": "pdf",
+      "description": "Save an HTML file as a PDF in your browser through the print dialog. Clean, sanitised output. Free and private, no upload.",
+      "lead": "Printing a saved web page straight from the browser often drags along menus and cookie banners. This renders only the content.",
+      "body": [
+        "Pageturn cleans the HTML, drops scripts and active elements, lays out the headings and paragraphs in a calm reading style and sends them to the print dialog. Choose Save as PDF and set the paper size.",
+        "It suits articles, documentation exports and receipts that you saved as a file."
+      ],
+      "carries": [
+        "Headings, paragraphs, lists and emphasis",
+        "Links as readable text",
+        "Images embedded in the file"
+      ],
+      "limits": [
+        "Page-specific design and CSS are replaced by a plain reading style.",
+        "Content loaded by scripts after the page opened is not in the saved file and so not in the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Why does the PDF look different from the web page?",
+          "a": "The converter keeps the content and discards the site's own styling to give a consistent, readable page."
+        },
+        {
+          "q": "Does it download pictures from the site?",
+          "a": "No. Only images embedded in the file are included."
+        },
+        {
+          "q": "Is the file uploaded for conversion?",
+          "a": "No. It is read and printed locally."
+        }
+      ]
+    }
+  ],
+  "hub": {
+    "title": "Free E-book Converter: MOBI, EPUB, PDF, FB2 and More",
+    "description": "Convert e-books in your browser: MOBI, AZW3, EPUB, FB2, PDF, DjVu, comics to EPUB, PDF, TXT, Markdown, HTML. Free, private, no upload.",
+    "lead": "Drop a book, pick a format, save the result. The Pageturn converter runs inside your browser, so your files are never uploaded, and it is free with no sign-up.",
+    "faq": [
+      {
+        "q": "Is the converter really free?",
+        "a": "Yes, with no limits on the number or size of files other than what your device can handle, and no account."
+      },
+      {
+        "q": "Are my books uploaded anywhere?",
+        "a": "No. Reading and converting happen in your browser tab, so the files stay on your device."
+      },
+      {
+        "q": "Which formats can it read?",
+        "a": "MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, TXT and HTML."
+      },
+      {
+        "q": "Which formats can it write?",
+        "a": "EPUB, PDF (through your browser's Save as PDF), TXT, Markdown and HTML. It also has a Copy all text button."
+      },
+      {
+        "q": "Can it make a MOBI or AZW3 for my Kindle?",
+        "a": "No. Convert to EPUB and use Amazon's Send to Kindle, which accepts EPUB."
+      },
+      {
+        "q": "Does it handle scanned PDFs?",
+        "a": "Only their text layer is read, so a scan without text gives an empty result."
+      }
+    ]
+  }
+}

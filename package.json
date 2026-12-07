@@ -18,7 +18,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "knip": "knip"
+    "knip": "knip",
+    "seo:converter": "node scripts/converter-pages.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.6",
