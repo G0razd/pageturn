@@ -90,7 +90,7 @@ function fallbackToc(chapters: Chapter[]): TocItem[] {
   return chapters.map((chapter, unit) => ({ label: chapter.title, target: { unit }, children: [] }));
 }
 
-export function textOf(value: FoliateText | undefined): string {
+function textOf(value: FoliateText | undefined): string {
   if (!value) return "";
   if (typeof value === "string") return value.trim();
   return (Object.values(value)[0] ?? "").trim();
