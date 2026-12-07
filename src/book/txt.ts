@@ -8,7 +8,7 @@ const textOf = (html: string) => {
   return element.textContent ?? "";
 };
 
-export function textBook(text: string, title: string): ReflowBook {
+export function textBook(text: string, title: string, format: "txt" | "doc" = "txt"): ReflowBook {
   const sections = splitText(text);
   if (!sections.length) throw new Error(t("error.emptyText"));
   const chapters: Chapter[] = sections.map((section, index) => {
@@ -21,7 +21,7 @@ export function textBook(text: string, title: string): ReflowBook {
   });
   return {
     kind: "reflow",
-    format: "txt",
+    format,
     title,
     author: "",
     css: "",

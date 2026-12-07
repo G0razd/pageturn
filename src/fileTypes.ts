@@ -25,6 +25,18 @@ export const FILE_TYPES: FileType[] = [
     id: "html",
     accept: { "text/html": [".html", ".htm"], "application/xhtml+xml": [".xhtml"] },
   },
+  {
+    id: "docx",
+    accept: {
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+      "application/vnd.ms-word.document.macroEnabled.12": [".docm"],
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.template": [".dotx"],
+      "application/vnd.ms-word.template.macroEnabled.12": [".dotm"],
+    },
+  },
+  { id: "odt", accept: { "application/vnd.oasis.opendocument.text": [".odt"] } },
+  { id: "rtf", accept: { "application/rtf": [".rtf"], "text/rtf": [".rtf"] } },
+  { id: "doc", accept: { "application/msword": [".doc"] } },
 ];
 
 export function extensionsOf(type: FileType): string[] {

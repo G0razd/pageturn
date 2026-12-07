@@ -1,77 +1,94 @@
 import type { PagedBook } from "../book/types.ts";
-import { escapeHtml } from "./escape.ts";
+import { t } from "../i18n/translate.ts";
 import type { ExportBook } from "./model.ts";
+import { buildPagesDocument, buildPrintDocument } from "./printDocument.ts";
+import type { PrintSetup } from "./printOptions.ts";
 import type { ProgressOptions } from "./text.ts";
 
-export const PRINT_ROOT_CLASS = "pt-print-root";
+const PRINT_FRAME_CLASS = "pt-print-frame";
 
 const RENDER_WIDTH = 794;
 const RENDER_PIXEL_RATIO = 1.5;
+const FONT_WAIT_MS = 3000;
 
-const PRINT_STYLES = `
-@media screen { .${PRINT_ROOT_CLASS} { display: none; } }
-@media print {
-  body > *:not(.${PRINT_ROOT_CLASS}) { display: none !important; }
-  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
-  .${PRINT_ROOT_CLASS} { display: block; color: #000; background: #fff; font: 11pt/1.55 Georgia, "Times New Roman", serif; }
-  .${PRINT_ROOT_CLASS} h1, .${PRINT_ROOT_CLASS} h2, .${PRINT_ROOT_CLASS} h3 { break-after: avoid; line-height: 1.25; }
-  .${PRINT_ROOT_CLASS} p { orphans: 3; widows: 3; }
-  .${PRINT_ROOT_CLASS} img { max-width: 100%; height: auto; break-inside: avoid; }
-  .${PRINT_ROOT_CLASS} .pt-print-title { text-align: center; margin-top: 30vh; }
-  .${PRINT_ROOT_CLASS} .pt-print-author { text-align: center; }
-  .${PRINT_ROOT_CLASS} .pt-print-chapter { break-before: page; }
-  .${PRINT_ROOT_CLASS} .pt-print-page { break-after: page; text-align: center; }
-  .${PRINT_ROOT_CLASS} .pt-print-page img { width: 100%; }
+interface ActivePrint {
+  frame: HTMLIFrameElement;
+  url: string;
+  callbacks: (() => void)[];
 }
-`;
 
-function printMarkup(book: ExportBook): string {
-  const chapters = book.chapters.map(
-    (chapter) => `<section class="pt-print-chapter">${chapter.html}</section>`,
+let active: ActivePrint | null = null;
+
+function finish() {
+  const current = active;
+  if (!current) return;
+  active = null;
+  current.frame.remove();
+  URL.revokeObjectURL(current.url);
+  current.callbacks.forEach((callback) => callback());
+}
+
+export function afterPrint(callback: () => void) {
+  if (active) active.callbacks.push(callback);
+  else callback();
+}
+
+const timeout = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+async function settle(frameDocument: Document) {
+  const images = Array.from(frameDocument.images).map((image) => image.decode().catch(() => undefined));
+  await Promise.race([Promise.all([...images, frameDocument.fonts?.ready]), timeout(FONT_WAIT_MS)]);
+}
+
+async function printHtml(html: string, signal?: AbortSignal) {
+  finish();
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  const frame = document.createElement("iframe");
+  frame.className = PRINT_FRAME_CLASS;
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.style.cssText =
+    "position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none;";
+  const current: ActivePrint = { frame, url, callbacks: [] };
+  active = current;
+  const loaded = new Promise<void>((resolve) =>
+    frame.addEventListener("load", () => resolve(), { once: true }),
   );
-  return [
-    `<h1 class="pt-print-title">${escapeHtml(book.title)}</h1>`,
-    book.author ? `<p class="pt-print-author">${escapeHtml(book.author)}</p>` : "",
-    ...chapters,
-  ].join("\n");
+  frame.src = url;
+  document.body.append(frame);
+  try {
+    await loaded;
+    const view = frame.contentWindow;
+    if (!view) throw new Error("The print frame did not load");
+    await settle(view.document);
+    signal?.throwIfAborted();
+    view.addEventListener("afterprint", finish, { once: true });
+    window.addEventListener("afterprint", finish, { once: true });
+    view.focus();
+    view.print();
+  } catch (error) {
+    if (active === current) finish();
+    throw error;
+  }
 }
 
-function mountAndPrint(root: HTMLElement) {
-  root.classList.add(PRINT_ROOT_CLASS);
-  const style = document.createElement("style");
-  style.textContent = PRINT_STYLES;
-  const cleanup = () => {
-    window.removeEventListener("afterprint", cleanup);
-    root.remove();
-    style.remove();
-  };
-  window.addEventListener("afterprint", cleanup);
-  document.head.append(style);
-  document.body.append(root);
-  window.print();
+export async function printBook(book: ExportBook, setup: PrintSetup, signal?: AbortSignal) {
+  await printHtml(buildPrintDocument(book, setup, { contents: t("export.printContents") }), signal);
 }
 
-export function printBook(book: ExportBook) {
-  const root = document.createElement("div");
-  root.innerHTML = printMarkup(book);
-  mountAndPrint(root);
-}
-
-export async function printRenderedPages(book: PagedBook, { onProgress, signal }: ProgressOptions = {}) {
-  const root = document.createElement("div");
+export async function printRenderedPages(
+  book: PagedBook,
+  setup: PrintSetup,
+  { onProgress, signal }: ProgressOptions = {},
+) {
+  const images: string[] = [];
   for (let index = 0; index < book.pageCount; index++) {
     signal?.throwIfAborted();
     const canvas = document.createElement("canvas");
     await book.renderPage(index, canvas, RENDER_WIDTH, RENDER_PIXEL_RATIO, signal);
-    const image = document.createElement("img");
-    image.alt = "";
-    image.src = canvas.toDataURL("image/jpeg", 0.85);
-    const page = document.createElement("section");
-    page.className = "pt-print-page";
-    page.append(image);
-    root.append(page);
+    images.push(canvas.toDataURL("image/jpeg", 0.85));
     onProgress?.(index + 1, book.pageCount);
   }
   signal?.throwIfAborted();
-  mountAndPrint(root);
+  await printHtml(buildPagesDocument(images, setup.options), signal);
 }

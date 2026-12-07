@@ -39,7 +39,7 @@ describe("file types", () => {
 
   it("builds one manifest handler per type with its icons", () => {
     const [mobi] = fileHandlers(FILE_TYPES);
-    expect(fileHandlers(FILE_TYPES)).toHaveLength(12);
+    expect(fileHandlers(FILE_TYPES)).toHaveLength(16);
     expect(mobi).toEqual({
       action: "/",
       accept: { "application/x-mobipocket-ebook": [".mobi", ".azw", ".prc"] },

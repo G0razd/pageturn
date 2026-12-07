@@ -124,6 +124,11 @@
   will-change: transform;
 }
 
+.book3d-curl-back {
+  visibility: visible;
+  background: color-mix(in srgb, var(--paper) 94%, #000);
+}
+
 .book3d.dragging {
   cursor: grabbing;
   user-select: none;

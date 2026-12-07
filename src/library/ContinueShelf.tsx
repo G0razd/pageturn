@@ -10,11 +10,13 @@ const CONTINUE_LIMIT = 3;
 export function ContinueShelf({
   books,
   loaded,
+  seeAll = true,
   onBrowse,
   onOpenEntry,
 }: {
   books: LibraryEntry[];
   loaded: boolean;
+  seeAll?: boolean;
   onBrowse(): void;
   onOpenEntry(entry: LibraryEntry): void;
 }) {
@@ -31,14 +33,17 @@ export function ContinueShelf({
   }
 
   const continuing = continueReading(books, CONTINUE_LIMIT);
+  if (!seeAll && continuing.length === 0) return null;
 
   return (
     <section className="pt-bookshelf" aria-labelledby="continue-title">
       <div className="pt-shelf-head">
         <h2 id="continue-title">{continuing.length > 0 ? t("shelf.continue") : t("shelf.yourLibrary")}</h2>
-        <a className="pt-see-all" href={LIBRARY_HASH}>
-          {t("shelf.seeAll", { books: bookCountLabel(books.length) })}
-        </a>
+        {seeAll && (
+          <a className="pt-see-all" href={LIBRARY_HASH}>
+            {t("shelf.seeAll", { books: bookCountLabel(books.length) })}
+          </a>
+        )}
       </div>
       {continuing.length > 0 && (
         <ul className="pt-continue-list" aria-labelledby="continue-title">

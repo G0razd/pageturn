@@ -1,4 +1,6 @@
-import type { FlipWindow, PageTurn } from "../perf/policy.ts";
+import type { FlipWindow, TurnStyle } from "../perf/policy.ts";
+import { cornerYFor, curlStart, curlTravel, restCorner, type CurlSize, type Point } from "./curl.ts";
+import { CurlTurn, type CurlLayer } from "./curlTurn.ts";
 import {
   anchorPage,
   dragProgress,
@@ -27,7 +29,7 @@ export interface PageSource {
 
 export interface BookEngineOptions {
   source: PageSource;
-  turnStyle(): PageTurn;
+  turnStyle(): TurnStyle;
   window(): FlipWindow;
   light(): boolean;
   onFlip(index: number): void;
@@ -46,6 +48,9 @@ interface ActiveFlip {
   roles: FlipRoles;
   animations: Animation[];
   duration: number;
+  curl: CurlTurn | null;
+  curlBack: HTMLElement | null;
+  peek: boolean;
 }
 
 interface Press {
@@ -58,6 +63,7 @@ interface Press {
   moved: boolean;
   dragging: boolean;
   progress: number;
+  corner: Point;
 }
 
 const FLIP_MS = 760;
@@ -69,6 +75,9 @@ const SLIDE_SHIFT = 48;
 const MOUSE_GRAB_ZONE = 0.18;
 const PREFETCH_DELAY_MS = 160;
 const PREFETCH_STEP_MS = 50;
+const PEEL_MS = 200;
+const PEEL_SIZE = 0.16;
+const RELEASE_MS = 520;
 
 export class BookEngine {
   private readonly host: HTMLElement;
@@ -84,6 +93,7 @@ export class BookEngine {
   private active: ActiveFlip | null = null;
   private press: Press | null = null;
   private suppressClick = false;
+  private leaving: ActiveFlip | null = null;
   private tiltFrame = 0;
   private prefetchTimer = 0;
   private tiltTarget = { x: 0, y: 0 };
@@ -116,6 +126,7 @@ export class BookEngine {
     this.pages.addEventListener("pointerup", this.onPointerUp);
     this.pages.addEventListener("pointercancel", this.onPointerCancel);
     this.pages.addEventListener("click", this.onClick);
+    this.pages.addEventListener("pointerleave", this.onPagesLeave);
     this.area.addEventListener("pointermove", this.onTilt);
     this.area.addEventListener("pointerleave", this.onTiltLeave);
 
@@ -124,8 +135,7 @@ export class BookEngine {
   }
 
   current(): number {
-    const spread = this.active ? this.active.to : this.spread;
-    return anchorPage(spread, this.source.count, this.source.spread);
+    return anchorPage(this.target(), this.source.count, this.source.spread);
   }
 
   pageElement(index: number): HTMLElement | undefined {
@@ -133,11 +143,11 @@ export class BookEngine {
   }
 
   next() {
-    this.go((this.active?.to ?? this.spread) + 1);
+    this.go(this.target() + 1);
   }
 
   prev() {
-    this.go((this.active?.to ?? this.spread) - 1);
+    this.go(this.target() - 1);
   }
 
   turnTo(index: number) {
@@ -154,6 +164,7 @@ export class BookEngine {
     this.pages.removeEventListener("pointerup", this.onPointerUp);
     this.pages.removeEventListener("pointercancel", this.onPointerCancel);
     this.pages.removeEventListener("click", this.onClick);
+    this.pages.removeEventListener("pointerleave", this.onPagesLeave);
     this.area.removeEventListener("pointermove", this.onTilt);
     this.area.removeEventListener("pointerleave", this.onTiltLeave);
     for (const [index, mounted] of this.mounted) this.source.clear?.(index, mounted.page);
@@ -161,19 +172,48 @@ export class BookEngine {
     this.host.replaceChildren();
   }
 
+  private target(): number {
+    const flip = this.active;
+    if (!flip) return this.spread;
+    return flip.peek ? flip.from : flip.to;
+  }
+
+  private styleFor(to: number): TurnStyle {
+    const style = this.options.turnStyle();
+    if (style !== "curl") return style;
+    const roles = flipRoles(this.spread, to, this.source.count, this.source.spread);
+    const hard = [roles.front, roles.back].some((index) => index !== null && this.source.isHard?.(index));
+    return hard ? "book3d" : "curl";
+  }
+
   private go(target: number) {
     const to = Math.max(0, Math.min(target, this.total - 1));
-    const interrupted = this.active !== null;
+    const active = this.active;
+    if (active?.peek && active.to === to && active.curl) {
+      active.peek = false;
+      this.options.onFlip(anchorPage(to, this.source.count, this.source.spread));
+      this.finishCurl(active, true, FLIP_MS * 0.75);
+      return;
+    }
+    const interrupted = active !== null && !active.peek;
     this.finishActive();
     if (to === this.spread) return;
-    const style = this.options.turnStyle();
+    const style = this.styleFor(to);
     this.mountSpread(to);
     this.options.onFlip(anchorPage(to, this.source.count, this.source.spread));
     if (style === "none") {
       this.settle(to);
       return;
     }
-    const flip = this.begin(to, style, interrupted ? FAST_FLIP_MS : FLIP_MS, false);
+    const flipMs = interrupted ? FAST_FLIP_MS : FLIP_MS;
+    if (style === "curl") {
+      const flip = this.beginCurl(to, this.source.height, false);
+      void flip.curl!.animate(this.curlEnd(flip, true), flipMs, "arc").then((done) => {
+        if (done && this.active === flip) this.settle(flip.to);
+      });
+      return;
+    }
+    const flip = this.begin(to, style, flipMs, false);
     void Promise.all(flip.animations.map((animation) => animation.finished)).then(
       () => {
         if (this.active === flip) this.settle(flip.to);
@@ -182,7 +222,79 @@ export class BookEngine {
     );
   }
 
-  private begin(to: number, style: PageTurn, flipMs: number, scrub: boolean): ActiveFlip {
+  private curlSize(): CurlSize {
+    return { width: this.source.width, height: this.source.height };
+  }
+
+  private curlEnd(flip: ActiveFlip, complete: boolean): Point {
+    const cornerY = flip.curl?.cornerY ?? this.source.height;
+    if (complete) return restCorner(true, cornerY, this.curlSize());
+    return this.curlStartOf(flip.roles.direction, cornerY);
+  }
+
+  private curlStartOf(direction: 1 | -1, cornerY: number): Point {
+    return curlStart(this.source.spread, direction === 1, cornerY, this.curlSize());
+  }
+
+  private beginCurl(to: number, cornerY: number, peek: boolean): ActiveFlip {
+    const from = this.spread;
+    const roles = flipRoles(from, to, this.source.count, this.source.spread);
+    const { width, spread } = this.source;
+    this.showBoard(from, to);
+    const used = [roles.front, roles.back, roles.under, roles.stay];
+    for (const [index, mounted] of this.mounted) {
+      mounted.wrap.style.visibility = used.includes(index) ? "" : "hidden";
+    }
+    const layer = (index: number | null, z: number): CurlLayer | null => {
+      if (index === null) return null;
+      const mounted = this.mounted.get(index);
+      if (!mounted) return null;
+      mounted.wrap.style.zIndex = String(z);
+      const left = placementOf(index, spread) === "left";
+      return { wrap: mounted.wrap, shade: mounted.shade, origin: left ? -width : 0 };
+    };
+    const forward = roles.direction === 1;
+    let curlBack: HTMLElement | null = null;
+    let back = layer(roles.back, 4);
+    if (!back && forward) {
+      curlBack = div("book3d-page book3d-curl-back");
+      const shade = div("book3d-shade");
+      curlBack.append(shade);
+      curlBack.style.zIndex = "4";
+      curlBack.style.left = spread ? "0px" : `${-width}px`;
+      this.pages.append(curlBack);
+      back = { wrap: curlBack, shade, origin: -width };
+    }
+    const size = this.curlSize();
+    const curl = new CurlTurn(
+      {
+        mirror: !forward,
+        front: layer(roles.front, 3),
+        back,
+        revealed: layer(roles.under, 1),
+        covered: layer(roles.stay, 1),
+      },
+      size,
+      this.curlStartOf(roles.direction, cornerY),
+      cornerY,
+    );
+    const flip: ActiveFlip = { from, to, roles, animations: [], duration: FLIP_MS, curl, curlBack, peek };
+    this.active = flip;
+    this.host.classList.add("turning");
+    return flip;
+  }
+
+  private finishCurl(flip: ActiveFlip, complete: boolean, ms: number) {
+    const curl = flip.curl;
+    if (!curl) return;
+    void curl.animate(this.curlEnd(flip, complete), ms, "line").then((done) => {
+      if (!done || this.active !== flip) return;
+      if (complete) this.settle(flip.to);
+      else this.rollback(flip);
+    });
+  }
+
+  private begin(to: number, style: TurnStyle, flipMs: number, scrub: boolean): ActiveFlip {
     const from = this.spread;
     const roles = flipRoles(from, to, this.source.count, this.source.spread);
     const slide = style === "slide";
@@ -248,7 +360,16 @@ export class BookEngine {
         );
       }
     }
-    const flip = { from, to, roles, animations, duration };
+    const flip: ActiveFlip = {
+      from,
+      to,
+      roles,
+      animations,
+      duration,
+      curl: null,
+      curlBack: null,
+      peek: false,
+    };
     this.active = flip;
     this.host.classList.add("turning");
     return flip;
@@ -257,12 +378,15 @@ export class BookEngine {
   private finishActive() {
     const flip = this.active;
     if (!flip) return;
-    this.settle(flip.to);
+    this.settle(flip.peek ? flip.from : flip.to);
   }
 
   private settle(spread: number) {
     const animations = this.active?.animations ?? [];
+    this.active?.curl?.dispose();
+    this.active?.curlBack?.remove();
     this.active = null;
+    this.leaving = null;
     this.spread = spread;
     this.host.classList.remove("turning");
     this.mountSpread(spread);
@@ -352,6 +476,82 @@ export class BookEngine {
     return rect.width > 0 ? (clientX - rect.left) / rect.width : 0.5;
   }
 
+  private leafPoint(clientX: number, clientY: number): Point {
+    const { width, height, spread } = this.source;
+    const rect = this.pages.getBoundingClientRect();
+    const layoutWidth = spread ? width * 2 : width;
+    const x = rect.width > 0 ? ((clientX - rect.left) * layoutWidth) / rect.width : 0;
+    const y = rect.height > 0 ? ((clientY - rect.top) * height) / rect.height : 0;
+    return { x: x - (spread ? width : 0), y };
+  }
+
+  private peelZone(event: PointerEvent): { to: number; cornerY: number } | null {
+    const { width, height, spread } = this.source;
+    const point = this.leafPoint(event.clientX, event.clientY);
+    const zone = width * MOUSE_GRAB_ZONE;
+    const zoneY = Math.min(height * 0.22, zone * 1.6);
+    const cornerY = point.y < zoneY ? 0 : point.y > height - zoneY ? height : null;
+    if (cornerY === null) return null;
+    const leftEdge = spread ? -width : 0;
+    const to =
+      point.x > width - zone && point.x <= width
+        ? this.spread + 1
+        : point.x < leftEdge + zone && point.x >= leftEdge
+          ? this.spread - 1
+          : null;
+    if (to === null || to < 0 || to >= this.total) return null;
+    return { to, cornerY };
+  }
+
+  private hover(event: PointerEvent) {
+    if (event.pointerType !== "mouse" || event.buttons !== 0) return;
+    const active = this.active;
+    if (active && !active.peek) return;
+    const zone = this.peelZone(event);
+    if (active) {
+      const leaving = this.leaving === active;
+      if (zone && zone.to === active.to) {
+        if (leaving) this.peel(active);
+        return;
+      }
+      if (!leaving) this.unpeel(active);
+      return;
+    }
+    if (!zone || this.styleFor(zone.to) !== "curl") return;
+    this.mountSpread(zone.to);
+    this.peel(this.beginCurl(zone.to, zone.cornerY, true));
+  }
+
+  private peel(flip: ActiveFlip) {
+    const curl = flip.curl;
+    if (!curl) return;
+    this.leaving = null;
+    const size = this.curlSize();
+    const peel = Math.min(size.width, size.height) * PEEL_SIZE;
+    const corner = this.curlStartOf(flip.roles.direction, curl.cornerY);
+    void curl.animate(
+      { x: corner.x - peel, y: corner.y + (curl.cornerY === 0 ? peel : -peel) },
+      PEEL_MS,
+      "line",
+    );
+  }
+
+  private unpeel(flip: ActiveFlip) {
+    const curl = flip.curl;
+    if (!curl) return;
+    this.leaving = flip;
+    void curl.animate(this.curlEnd(flip, false), PEEL_MS, "line").then((done) => {
+      if (!done || this.active !== flip) return;
+      this.leaving = null;
+      this.settle(flip.from);
+    });
+  }
+
+  private readonly onPagesLeave = () => {
+    const active = this.active;
+    if (active?.peek && this.leaving !== active && !this.press) this.unpeel(active);
+  };
+
   private readonly onPointerDown = (event: PointerEvent) => {
     this.suppressClick = false;
     if (event.button !== 0 || this.press) return;
@@ -369,37 +569,75 @@ export class BookEngine {
       moved: false,
       dragging: false,
       progress: 0,
+      corner: { x: 0, y: 0 },
     };
   };
 
+  private startDrag(press: Press, event: PointerEvent): boolean {
+    const to = this.spread + press.direction;
+    const active = this.active;
+    const peeled = active?.peek && active.to === to && active.curl ? active : null;
+    if (!peeled) this.finishActive();
+    if (to < 0 || to >= this.total || this.options.turnStyle() === "none") return false;
+    const style = this.styleFor(to);
+    if (peeled?.curl) {
+      peeled.peek = false;
+      this.leaving = null;
+      peeled.curl.stop();
+      press.corner = peeled.curl.corner;
+    } else if (style === "curl") {
+      this.mountSpread(to);
+      const start = this.leafPoint(press.x0, press.y0);
+      const flip = this.beginCurl(to, cornerYFor(start.y, this.curlSize()), false);
+      press.corner = flip.curl!.corner;
+    } else {
+      this.mountSpread(to);
+      const flip = this.begin(to, style, FLIP_MS, true);
+      for (const animation of flip.animations) animation.pause();
+    }
+    press.dragging = true;
+    window.getSelection()?.removeAllRanges();
+    this.pages.setPointerCapture(event.pointerId);
+    this.host.classList.add("dragging");
+    return true;
+  }
+
   private readonly onPointerMove = (event: PointerEvent) => {
     const press = this.press;
-    if (!press || press.pointerId !== event.pointerId) return;
+    if (!press) {
+      this.hover(event);
+      return;
+    }
+    if (press.pointerId !== event.pointerId) return;
     const dx = event.clientX - press.x0;
     const dy = event.clientY - press.y0;
     if (Math.hypot(dx, dy) > 6) press.moved = true;
     if (!press.dragging) {
       const horizontal = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2;
       if (!press.grab || !horizontal || dx * press.direction > 0) return;
-      this.finishActive();
-      const to = this.spread + press.direction;
-      if (to < 0 || to >= this.total || this.options.turnStyle() === "none") {
+      if (!this.startDrag(press, event)) {
         this.press = null;
         return;
       }
-      this.mountSpread(to);
-      const flip = this.begin(to, this.options.turnStyle(), FLIP_MS, true);
-      for (const animation of flip.animations) animation.pause();
-      press.dragging = true;
-      window.getSelection()?.removeAllRanges();
-      this.pages.setPointerCapture(event.pointerId);
-      this.host.classList.add("dragging");
     }
     const flip = this.active;
     if (!flip) return;
-    const travel = this.pages.getBoundingClientRect().width * (this.source.spread ? 0.8 : 1);
-    press.progress = dragProgress(dx, press.direction, travel);
-    for (const animation of flip.animations) animation.currentTime = press.progress * flip.duration;
+    if (flip.curl) {
+      const start = this.leafPoint(press.x0, press.y0);
+      const now = this.leafPoint(event.clientX, event.clientY);
+      const mirror = flip.roles.direction === 1 ? 1 : -1;
+      const origin = this.curlStartOf(flip.roles.direction, flip.curl.cornerY);
+      const reach = this.source.spread ? 1 : (origin.x + this.source.width) / this.source.width;
+      flip.curl.set({
+        x: press.corner.x + (now.x - start.x) * mirror * reach,
+        y: press.corner.y + (now.y - start.y),
+      });
+      press.progress = curlTravel(flip.curl.corner, origin, this.curlSize());
+    } else {
+      const travel = this.pages.getBoundingClientRect().width * (this.source.spread ? 0.8 : 1);
+      press.progress = dragProgress(dx, press.direction, travel);
+      for (const animation of flip.animations) animation.currentTime = press.progress * flip.duration;
+    }
     event.preventDefault();
   };
 
@@ -412,7 +650,7 @@ export class BookEngine {
     this.host.classList.remove("dragging");
     const elapsed = Math.max(1, event.timeStamp - press.t0);
     const velocity = (event.clientX - press.x0) / elapsed;
-    this.release(shouldCompleteDrag(press.progress, velocity, press.direction));
+    this.release(shouldCompleteDrag(press.progress, velocity, press.direction), press.progress);
   };
 
   private readonly onPointerCancel = (event: PointerEvent) => {
@@ -420,13 +658,18 @@ export class BookEngine {
     if (!press || press.pointerId !== event.pointerId) return;
     this.press = null;
     this.host.classList.remove("dragging");
-    if (press.dragging) this.release(false);
+    if (press.dragging) this.release(false, press.progress);
   };
 
-  private release(complete: boolean) {
+  private release(complete: boolean, progress: number) {
     const flip = this.active;
     if (!flip) return;
     if (complete) this.options.onFlip(anchorPage(flip.to, this.source.count, this.source.spread));
+    if (flip.curl) {
+      const remaining = complete ? 1 - progress : progress;
+      this.finishCurl(flip, complete, Math.max(140, RELEASE_MS * remaining));
+      return;
+    }
     for (const animation of flip.animations) {
       if (complete) animation.play();
       else animation.reverse();

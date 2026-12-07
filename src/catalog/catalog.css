@@ -1,0 +1,30 @@
+.pt-free-shelf {
+  padding-top: 8px;
+}
+
+.pt-free-shelf.collapsed {
+  padding-bottom: 24px;
+}
+
+.pt-free-note {
+  margin: -8px 0 20px;
+}
+
+.pt-free-toggle {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pt-free-toggle:hover {
+  text-decoration: underline;
+}
+
+.pt-free-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr));
+}

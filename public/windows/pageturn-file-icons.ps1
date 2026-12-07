@@ -18,6 +18,10 @@ $Icons = [ordered]@{
   "rar" = "rar"
   "txt" = "txt"; "text" = "txt"
   "html" = "html"; "htm" = "html"; "xhtml" = "html"
+  "docx" = "docx"; "docm" = "docx"; "dotx" = "docx"; "dotm" = "docx"
+  "odt" = "odt"
+  "rtf" = "rtf"
+  "doc" = "doc"
 }
 
 $Folder = Join-Path $env:LOCALAPPDATA "Pageturn\file-icons"

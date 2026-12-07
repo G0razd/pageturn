@@ -11,7 +11,7 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
 keeps it.
 
-## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `book3d.css`)
+## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 
 Our own engine, not a library (StPageFlip ran a `requestAnimationFrame` loop forever that rewrote the style of every
 page each frame, and `destroy()` never stopped it, so every re-layout added another loop). `FlipBook` is a thin React
@@ -25,6 +25,25 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   `rotateY` around the spine with `backface-visibility: hidden`; its back face turns from ±180° to 0 at the same time.
   Shades fade on the leaf, the uncovered page and the page being covered. Slide is a short translate+fade, None
   swaps at once. A new turn while one runs finishes it at once and runs the next at half length (fast flipping).
+- **Page turn styles** (setting `pageTurn`, resolved per turn by `effectiveTurn(turn, light, reducedMotion)` in
+  `perf/policy.ts`, `test/perf.test.ts`): `auto` (default) is `curl` on a fast device, `slide` in Light mode, `none`
+  under `prefers-reduced-motion`; `curl` and `book3d` become `slide` in Light mode; explicit choices are kept under
+  reduced motion. A stored `"flip"` (before the curl) loads as `book3d` (`migrateSettings`, `test/settings.test.ts`).
+  `FlipBook` reads the style through a ref, so a change applies to the next turn without rebuilding the book.
+- **Curl** (`curl.ts` pure, `test/curl.test.ts`; `curlTurn.ts` writes the DOM): the page-flip curl inside the 3D book.
+  Geometry runs in one model frame: spine at x 0, the turning leaf on [0, W], its outer corner resting at (W, 0 or H)
+  (top or bottom half grabbed). The fold is the perpendicular bisector of the rest corner and the dragged corner; the
+  leaf's own face is clipped (`clip-path: polygon`) to the spine side, its other face is the same polygon reflected
+  over the fold (a `matrix()` transform, a rotation, so text is not mirrored), and fold shadows are linear gradients on
+  each page's `.book3d-shade`. A backward turn uses the mirrored frame (`mirror`), so the left page curls from its own
+  outer corner. The corner stays within W of the spine corner and within the diagonal of the other spine corner
+  (`clampCorner`). On a single page the leaf's back is a blank paper sheet (`.book3d-curl-back`); a backward single
+  turn starts at the spine (`curlStart`) so the previous page curls in from the left at once. Clicks and keys move the
+  corner along a lifted arc (`arcCorner`), a drag sets it from the pointer, and release animates it to the end or back
+  (`curlTravel` decides with `shouldCompleteDrag`). The corner peels on mouse hover over an outer page corner (the
+  grab zone); a click there completes that peel, a drag continues it. Turns that involve a hard page (the cover) use
+  the `book3d` rotation. The curl's `requestAnimationFrame` loop runs only while the corner animates and is cancelled
+  when the turn settles or the book is destroyed; drags write styles from `pointermove`.
 - **Click and drag**: a click on the right half turns forward, the left half back (on a single page the middle third
   is left for the focus-mode bars, and the click is `preventDefault`ed so the stage does not also toggle them).
   Links, a text selection and a drag never turn on click. Touch drags anywhere; a mouse drags from the outer 18 %
@@ -78,7 +97,7 @@ tabs show for reflow vs paged books and book vs scroll view live in the pure `se
 | Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation |
 | Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                  |
 | Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                            |
-| Motion  | page turn flip/slide/none (book view), performance auto/smooth/light                                                             |
+| Motion  | page turn auto/curl/3D book/slide/none (book view), performance auto/smooth/light                                                |
 
 Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page falls back to the display font).
 `typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
@@ -144,8 +163,43 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   and inlined as data URLs, failed ones removed. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first
   and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, invalid XML characters
   stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
-- **PDF** (`print.ts`): a `.pt-print-root` is appended to the body with an injected `@media print` style that hides
-  the rest of the page, and removed on `afterprint`. DjVu pages are drawn to canvases and printed as images.
+- **PDF** (`print.ts`, `printDocument.ts`, `printOptions.ts`): the book is printed from a hidden iframe (a blob URL
+  of one built HTML document), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
+  and `afterPrint(callback)` runs a callback then (or at once when nothing is printing). The document is a real book:
+  a cover page (the cover image filling the page, `object-fit: contain`, margin 0), a title page, an optional contents
+  page (links, no page numbers: no browser supports `target-counter`), then the text inside `.book-content` with the viewer's typography
+  (reader font, line height, paragraph spacing, justify, hyphenation in the book's `lang`; 11pt, 10pt on A5 and
+  6x9) and the book css after it, as in the viewer. Pages have mirrored margins (inner wider than outer:
+  `@page` sets the right page, `@page :left` swaps them). Tables may break across pages (a Gutenberg illustration
+  table with `break-inside: avoid` left most of a page empty); only figures avoid breaks, and runs of three or more
+  `<br>` spacers are hidden. Running heads use CSS Paged Media margin boxes: `@page :left`
+  carries the book title (`bookHead`: subtitle after `/`, `|` or `: ` dropped) top left, and each section gets a
+  named page (`page: pt-s<n>`) whose `@page pt-s<n>:right` rule carries its head top right; `@bottom-center` holds
+  `counter(page)`. Cover and front pages are the named pages `pt-cover` and `pt-front` with every margin box off.
+  Titles go into CSS through `cssString` (quotes, backslashes, controls and `<`/`>` escaped) and `shortHead` (60
+  characters). `printSections` cuts each unit at its top-level chapter starts (the top heading level among the
+  unit's direct children, h1 or h2, or `class="chapter"`; never before the first content; single wrapper elements
+  are kept around every part), because Gutenberg books hold the whole book in one unit. A section's head is its first
+  real heading (h1 to h4, then the viewer's `HEADING_SELECTOR`), else the unit's running head. The contents page
+  (`printTocLines`) lists the sections that start with a heading (repeats and "Contents" entries dropped), and falls
+  back to the book's toc when that has at least as many entries; every section has the id `pt-s<n>`. Options
+  (`PrintOptions`): paper A4, Letter, A5, 6x9 in (`defaultPaper`: Letter for US, CA, MX and other Letter regions of
+  the first browser language, else A4), margins normal or narrow (`pageGeometry`: top, inner, outer, bottom; A5 normal 22/22/18/22 mm), header, footer, contents; stored
+  with the typography as `pageturn-print` by `usePrintSetup`, and `runExport` reads that store when the caller
+  passes no `print` setup (the reader does not). DjVu pages are drawn to canvases and printed one image per page on
+  the chosen paper (`buildPagesDocument`).
+  - **Browser support.** Chromium 131+ (Chrome, Edge) prints the margin boxes and named pages. Chromium has no
+    `:nth()` page selector and `:first` matches only the first page of the document, so a chapter's opening page
+    still shows its running head; `break-before: right` acts as a plain page break, so chapters start on a new page,
+    not always a right one. Firefox and Safari ignore the margin boxes: the same layout prints with no header or
+    footer.
+- **Print options and preview** (`PrintOptionsForm.tsx`, `PrintPreview.tsx`, `printPreview.ts`): the export panel
+  shows the options under the formats when `pdf-print` is offered; the converter shows them for a PDF target (paper
+  only for DjVu, none for a PDF source, which downloads the original). For a reflow source the converter opens the
+  book a second time (`usePreviewBook`, destroyed when the file changes) and renders `buildPreviewDocument` in a
+  scaled `sandbox="allow-same-origin"` iframe: the cover or title page, then the first two pages of the first
+  section with 400 or more characters, with the same body css and drawn header and footer. Its page numbers assume
+  one page per earlier section, so they are approximate; the page break is cut at the content height, not at a line.
 - `download.ts`: `downloadBlob`, `copyAllText` (clipboard API, textarea fallback).
 
 **Where the UI lives.** `exportController.ts` is a framework-free state machine (`idle`, `running` with optional
@@ -161,17 +215,17 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
 - **Converter** (`src/convert/`): `#/convert?from=<ext>&to=<epub|pdf|txt|md|html>` (`route.ts`, `parseConvertRoute`;
   unknown values are dropped). `Converter.tsx` takes a file (button or drop), shows the detected format
   (`detectFormat`), a target picker preselected from `to`, and runs `convertFile`: `openBook`, `runExport`, then
-  `book.destroy()` (after `afterprint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
+  `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/export{Formats,Text,Containers,Controller}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/export{Formats,Text,Containers,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 
 Setting: Auto / Smooth / Light. `isLight(setting, device)` is true for Light, or for Auto on a slow device.
 Light mode (class `perf-light` on `.pt-reader`):
 
-- page turn Flip becomes Slide (`effectiveTurn`); no page shadows, gradients, backdrop blur or entry animations;
+- page turn Curl and 3D book become Slide, Auto picks Slide (`effectiveTurn`); no page shadows, gradients, backdrop blur or entry animations;
 - FlipBook window 1 behind / 2 ahead / keep 6 (Smooth: 3 / 6 / 14), `flipWindow`;
 - PDF pixel ratio 1 (Smooth: `min(2.5, devicePixelRatio × 1.5)`), `pdfPixelRatio`;
 - pagination yields to the event loop after every chapter (Smooth: every 4th), `paginationYieldEvery`.

@@ -1,0 +1,77 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-1661",
+      "source": "gutenberg",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/1661/pg1661-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-84",
+      "source": "gutenberg",
+      "title": "Frankenstein",
+      "author": "Mary Wollstonecraft Shelley",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/84/pg84-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-1260",
+      "source": "gutenberg",
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/1260/pg1260-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-345",
+      "source": "gutenberg",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/345/pg345.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-174",
+      "source": "gutenberg",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/174/pg174-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/174/pg174.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-64317",
+      "source": "gutenberg",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/64317/pg64317-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/64317/pg64317.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-43",
+      "source": "gutenberg",
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "author": "Robert Louis Stevenson",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/43/pg43-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/43/pg43.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-2701",
+      "source": "gutenberg",
+      "title": "Moby Dick",
+      "author": "Herman Melville",
+      "language": "en",
+      "url": "https://www.gutenberg.org/cache/epub/2701/pg2701-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg"
+    }
+  ]
+}

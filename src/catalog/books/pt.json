@@ -1,0 +1,59 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-55752",
+      "source": "gutenberg",
+      "title": "Dom Casmurro",
+      "author": "Machado de Assis",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/55752/pg55752-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/55752/pg55752.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-54829",
+      "source": "gutenberg",
+      "title": "Memórias Póstumas de Brás Cubas",
+      "author": "Machado de Assis",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/54829/pg54829-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/54829/pg54829.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-3333",
+      "source": "gutenberg",
+      "title": "Os Lusíadas",
+      "author": "Luís de Camões",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/3333/pg3333-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/3333/pg3333.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-67740",
+      "source": "gutenberg",
+      "title": "Iracema",
+      "author": "José de Alencar",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/67740/pg67740-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/67740/pg67740.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-40409",
+      "source": "gutenberg",
+      "title": "Os Maias",
+      "author": "Eça de Queirós",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/40409/pg40409-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/40409/pg40409.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-69187",
+      "source": "gutenberg",
+      "title": "O Cortiço",
+      "author": "Aluísio Azevedo",
+      "language": "pt",
+      "url": "https://www.gutenberg.org/cache/epub/69187/pg69187-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/69187/pg69187.cover.medium.jpg"
+    }
+  ]
+}

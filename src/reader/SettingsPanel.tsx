@@ -44,7 +44,9 @@ const FONTS: { value: FontFamily; label: MessageKey; style: { fontFamily: string
 ];
 
 const TURNS: { value: PageTurn; label: MessageKey }[] = [
-  { value: "flip", label: "turn.flip" },
+  { value: "auto", label: "option.auto" },
+  { value: "curl", label: "settings.turnCurl" },
+  { value: "book3d", label: "settings.turnBook3d" },
   { value: "slide", label: "turn.slide" },
   { value: "none", label: "turn.none" },
 ];

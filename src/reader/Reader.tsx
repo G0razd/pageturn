@@ -22,6 +22,7 @@ import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
 import { SearchPanel } from "./SearchPanel.tsx";
 import { SettingsPanel } from "./SettingsPanel.tsx";
+import { ReaderNotice } from "./ReaderNotice.tsx";
 import { TextFixNotice } from "./TextFixNotice.tsx";
 import { geometryOptions, typographyKey, typographyStyle, useSettings } from "./settings.ts";
 import { TocPanel } from "./TocPanel.tsx";
@@ -285,6 +286,11 @@ export function Reader({
           if (isMiddleThird(event.clientX, window.innerWidth)) setPeek((shown) => !shown);
         }}
       >
+        {book.kind === "reflow" && book.notice && (
+          <ReaderNotice>
+            <span>{book.notice}</span>
+          </ReaderNotice>
+        )}
         {textFix && (
           <TextFixNotice
             enabled={textFixOn}

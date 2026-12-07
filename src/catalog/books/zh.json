@@ -1,0 +1,68 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-23962",
+      "source": "gutenberg",
+      "title": "西遊記",
+      "author": "吴承恩",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/23962/pg23962-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/23962/pg23962.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-24264",
+      "source": "gutenberg",
+      "title": "紅樓夢",
+      "author": "曹雪芹",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/24264/pg24264-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/24264/pg24264.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-23950",
+      "source": "gutenberg",
+      "title": "三國志演義",
+      "author": "罗贯中",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/23950/pg23950-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/23950/pg23950.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-23863",
+      "source": "gutenberg",
+      "title": "水滸傳",
+      "author": "施耐庵",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/23863/pg23863-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/23863/pg23863.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-27166",
+      "source": "gutenberg",
+      "title": "吶喊",
+      "author": "鲁迅",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/27166/pg27166-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/27166/pg27166.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-23839",
+      "source": "gutenberg",
+      "title": "論語",
+      "author": "孔子",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/23839/pg23839-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/23839/pg23839.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-7337",
+      "source": "gutenberg",
+      "title": "道德經",
+      "author": "老子",
+      "language": "zh",
+      "url": "https://www.gutenberg.org/cache/epub/7337/pg7337-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/7337/pg7337.cover.medium.jpg"
+    }
+  ]
+}

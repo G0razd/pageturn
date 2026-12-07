@@ -8,11 +8,13 @@ import { bookToMarkdown } from "./markdown.ts";
 import { pagedExportBook, reflowExportBook } from "./model.ts";
 import type { ExportBook } from "./model.ts";
 import { printBook, printRenderedPages } from "./print.ts";
+import { loadPrintSetup, type PrintSetup } from "./printOptions.ts";
 import { bookToText, extractPageTexts } from "./text.ts";
 import type { ProgressOptions } from "./text.ts";
 
 export interface ExportOptions extends ProgressOptions {
   originalFile?: Blob;
+  print?: PrintSetup;
 }
 
 export type ExportResult =
@@ -34,7 +36,7 @@ async function download(book: Book, format: ExportFormat, blob: Blob): Promise<E
 export async function runExport(
   book: Book,
   format: ExportFormat,
-  { originalFile, ...progress }: ExportOptions = {},
+  { originalFile, print, ...progress }: ExportOptions = {},
 ): Promise<ExportResult> {
   if (!exportFormats(book).includes(format)) throw new Error(`Cannot export this book as ${format}`);
   const mime = exportFileType(format)?.mime ?? "application/octet-stream";
@@ -43,8 +45,9 @@ export async function runExport(
     return download(book, format, new Blob([originalFile], { type: mime }));
   }
   if (format === "pdf-print") {
-    if (book.kind === "paged") await printRenderedPages(book, progress);
-    else printBook(reflowExportBook(book));
+    const setup = print ?? loadPrintSetup();
+    if (book.kind === "paged") await printRenderedPages(book, setup, progress);
+    else await printBook(reflowExportBook(book), setup, progress.signal);
     return { kind: "printed" };
   }
   const exportBook = await toExportBook(book, progress);

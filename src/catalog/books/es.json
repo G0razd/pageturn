@@ -1,0 +1,59 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-2000",
+      "source": "gutenberg",
+      "title": "Don Quijote",
+      "author": "Miguel de Cervantes Saavedra",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/2000/pg2000-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/2000/pg2000.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-320",
+      "source": "gutenberg",
+      "title": "Lazarillo de Tormes",
+      "author": "Anónimo",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/320/pg320-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/320/pg320.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-49836",
+      "source": "gutenberg",
+      "title": "Niebla",
+      "author": "Miguel de Unamuno",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/49836/pg49836-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/49836/pg49836.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-52894",
+      "source": "gutenberg",
+      "title": "Azul...",
+      "author": "Rubén Darío",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/52894/pg52894-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/52894/pg52894.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-61851",
+      "source": "gutenberg",
+      "title": "El crimen y el castigo",
+      "author": "Fiódor Dostoyevski",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/61851/pg61851-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/61851/pg61851.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-58221",
+      "source": "gutenberg",
+      "title": "La Odisea",
+      "author": "Homero",
+      "language": "es",
+      "url": "https://www.gutenberg.org/cache/epub/58221/pg58221-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/58221/pg58221.cover.medium.jpg"
+    }
+  ]
+}

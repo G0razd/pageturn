@@ -1,14 +1,43 @@
 # Library, PWA, SEO
 
-- **Routing**: the hash, `#/` for the library, `#/read/<id>` for a book and `#/convert[?from=<ext>&to=<format>]` for the converter (`src/convert/`, see reader.md). `openFile` sets the route state
+- **Start and routing**: the hash, `#/home` for the landing page, `#/library` for the library, `#/read/<id>` for a book and `#/convert[?from=<ext>&to=<format>]` for the converter (`src/convert/`, see reader.md). `openFile` sets the route state
   together with the opened book, so the route effect never destroys a book that was just opened.
+  `/` and `#/` are the app's start: `library/start.ts#startView` sends a first visit to the landing page and a
+  returning reader (a non-empty library, or the `pageturn-returning` flag set on the first successful open) to the
+  Library view, so an installed PWA and the browser both behave like an app. The library then shows "Continue
+  reading" (latest first) above the full shelf. The landing page stays one click away ("About Pageturn" in the
+  library header, `#/home`). Deep links win: `#/read/`, `#/convert`, `#/open?url=`, `?url=` and `launchQueue` files
+  render before the start view (`isDeepLink`). Tests: `test/start.test.ts`.
+- **Splash** (`ui/Splash.tsx`, styles inline in `index.html`): `index.html` ships the same splash markup inside
+  `#root`, so there is no blank flash before JS loads; React keeps it until the library store has loaded and at
+  least 650 ms since navigation start (`splashRemaining`), with no minimum under reduced motion or for a deep link.
+  The Pageturn logo's orange page turns back and forth; light and dark follow `prefers-color-scheme`.
+- **Home hero** (`library/HeroBook.tsx`): a CSS 3D closed book with the Alice cover
+  (`public/samples/alice-in-wonderland-cover.jpg`, extracted once from the sample's EXTH 201 cover record, 280x400).
+  It floats gently, tilts toward a mouse pointer and opens the sample on click; reduced motion keeps it still.
+- **Formats line**: the landing page and the empty shelf name format families (`home.formatGroups`); the full
+  extension list sits behind an "All formats" disclosure (landing) or a tooltip (empty shelf).
+- **Free books** (`catalog/freeBooks.ts`, `catalog/FreeShelf.tsx`): a "Free books in <language>" shelf under the
+  Library view, 4-8 public-domain Project Gutenberg EPUBs per UI language (`cache/epub/<id>/pg<id>-images-3.epub`,
+  covers `pg<id>.cover.medium.jpg`). The list is data: `catalog/books/<lang>.json` (one file per language, named
+  after a `LOCALES` code; `{ "books": [{ id, source, title, author, language, url, cover, year?, subjects? }] }`,
+  shelf order = file order), described by `catalog/books/schema.json` and loaded with an eager `import.meta.glob`
+  (the whole list is a few kB). `test/freeBooks.test.ts` checks every file against the schema, unique ids and URLs,
+  and the language of each book. `freeBooksFor(locale)` falls back to English for a language with fewer than 4
+  (sk, uk, ru, tr, ar, hi, ko, id). A click opens the book through `openRemote` (Gutenberg sends no CORS header, so
+  it goes through `/api/fetch`) and saves it with its `sourceUrl`; a book already saved from that URL opens from the
+  library instead. "Hide" collapses the shelf to a "Show free books" button, remembered in `localStorage`
+  (`pageturn-free-books-hidden`). Every entry was checked (EPUB, cover and the live proxy all 200) before it was
+  added; a new one needs the same check: `pnpm check:free-books [lang] [--no-proxy]`
+  (`scripts/check-free-books.mjs`) fetches the first bytes of each EPUB (must be a ZIP) and cover (must be an
+  image) and the EPUB through the live proxy, and exits 1 on any dead link. Tests: `test/freeBooks.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
   settles. When IndexedDB fails (private mode), the book still opens from memory.
 - **Thumbnails**: the cover, or PDF page 1, drawn to a 240 px JPEG data URL.
 - **Shelf** (`library/ContinueShelf.tsx`, `LibraryShelf.tsx`, `Shelf.tsx` shared parts, `BookCover.tsx`,
-  `library.css`): the home screen shows a "Continue reading" row (the three latest unfinished books) and a "See all
-  N books" link to `#/library`. `App.tsx` reads the hash into a `view` (`home` or `library`), so the browser back
+  `library.css`): the landing page shows a "Continue reading" row (the three latest unfinished books) and a "See all
+  N books" link to `#/library`. `App.tsx` turns the hash into a `view` with `startView`, so the browser back
   button works. The Library view lists every book as a cover grid (a shelf look on screens from 900 px) or a list,
   with search (title/author), sort (recent, title, author, progress), format chips built from the formats present
   and a count. Sort and layout persist in `localStorage` (`pageturn-shelf`). A book without a thumbnail gets a
@@ -20,7 +49,7 @@
   installed app open every picker format from the OS (Open with).
 - **File types and icons** (`src/fileTypes.ts`): one table drives the manifest, one `file_handlers` entry per
   type so each gets its own icon (`public/file-icons/<id>.{svg,png,ico}`, not precached). The OS picks the
-  default app; Pageturn only becomes the default for a type that had none, so ZIP, TXT and HTML keep theirs.
+  default app; Pageturn only becomes the default for a type that had none, so Word documents, ZIP, RAR, TXT and HTML keep theirs (Pageturn is only offered under Open with: nothing in the manifest claims a default, and the icon script only fills Pageturn's own ProgIDs, never an extension's default value or UserChoice).
   Chrome, Edge and Brave write each handler's Windows ProgID with an empty `DefaultIcon`, so those files show a
   blank icon; `public/windows/pageturn-file-icons.ps1` finds the Pageturn ProgIDs through each extension's
   `OpenWithProgids` (matched on `Application\ApplicationName`), downloads the `.ico` to
@@ -66,6 +95,28 @@
 - A new page needs its folder, a `sitemap.xml` entry, a footer link in every page and its slug in `SEO_PAGE_PATH`.
   Tests: `test/seoPages.test.ts`.
 - Converter landing pages: the hub `convert` and 29 pair pages `<from>-to-<to>` (`mobi-to-epub`, `pdf-to-txt`, ...) are generated, not hand-edited. Content is `scripts/converter-pages.json`; `pnpm seo:converter` (`scripts/converter-pages.mjs`) writes the pages, the `sitemap.xml` entries and the "E-book converter" footer link of the older pages, formatted with prettier so a rerun changes nothing. `SEO_PAGE_PATH` matches `convert` and any `-to-` slug. Each pair's call to action is `/#/convert?from=<from>&to=<to>`. Tests: `test/converterPages.test.ts`.
+- Converter sitemap entries stay where they are on a rerun (inserted at the first converter entry), so `seo:converter`
+  and `seo:blog` can run in any order and a rerun of either changes nothing.
+- **Blog**: static, generated articles. English lives at `/blog/` and `/blog/<slug>/`, every other language at
+  `/<lang>/blog/` and `/<lang>/blog/<localized slug>/` (`SEO_PAGE_PATH` matches `blog` and `<xx>/blog`; `globIgnores`
+  keeps `blog/**` and `*/blog/**` out of the precache). `pnpm seo:blog` (`scripts/blog-pages.mjs`) writes the pages,
+  the sitemap entries (with `xhtml:link` alternates) and the "Blog" link in the shared footer, formatted with prettier
+  so a rerun changes nothing; it deletes and rewrites every `blog` folder, so never hand-edit `public/**/blog/`.
+  - `scripts/blog-posts.json` is shared and language-free: the 19 app languages (`code`, `name`, `dir`, same as
+    `src/i18n/locales.ts`) and per post its `id` (the English slug), `date`, `related` post ids, `guides` (hrefs of
+    static pages) and `cta` (an app link: `/`, `/#/convert?...` or `/?url=...`). Posts are listed newest first, ties
+    in file order.
+  - Each language is one folder, `scripts/blog/<lang>/`, owned by whoever translates it: `meta.json` (`ui` template
+    strings, `minRead` with `{n}`; `blog` index texts; `guides` labels by href; `posts` by id with `slug`, `title` <
+    60, `description` < 155, `summary`, `ctaLabel`, `ctaText`) and one body fragment per post, `<id>.html`, starting
+    at `h2`. Inside a body, link another post as `href="post:<id>"`; the generator points it at that post in the same
+    language, or in English when it is not translated. A language without `meta.json` is not built; a post missing
+    from `meta.json` or without its `.html` is not built in that language and gets no hreflang or switcher link.
+  - Every page has `<html lang>` (`dir="rtl"` for Arabic), canonical, hreflang alternates for each existing
+    translation plus `x-default` (English), a language switcher, breadcrumbs, `BlogPosting` (`Blog` on the index)
+    and `BreadcrumbList` JSON-LD, two calls to action into the app and the header's "Open the reader" button. The
+    footer is the shared English footer. Static guide links stay on the English pages.
+  - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, run the test.
 
 ## Languages
 
@@ -88,3 +139,6 @@ left), hi, ja, ko, zh (Simplified) and id. There is no i18n dependency; the code
 - **Not translated**: the static pages in `public/` (SEO), product and format names, units (kB, MB, px).
 - **Add a language**: add `{ code, name, dir }` to `LOCALES`, create `messages/<code>.ts` typed `Messages`,
   register it in `messages/index.ts`. `test/i18n.test.ts` checks every key, its placeholders and plural forms.
+  The full steps are in `CONTRIBUTING.md` (Add a language); translator notes (tone, placeholders, plurals, RTL, what
+  not to translate) in `src/i18n/messages/README.md`. `pnpm i18n:status [code]` (`scripts/i18n-status.mjs`) prints
+  per locale the keys missing, still identical to English and extra; it exits 1 on missing or extra keys.

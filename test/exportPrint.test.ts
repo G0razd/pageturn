@@ -1,0 +1,280 @@
+// @vitest-environment jsdom
+import { describe, expect, it } from "vitest";
+import type { ReflowBook } from "../src/book/types.ts";
+import { reflowExportBook, type ExportBook } from "../src/export/model.ts";
+import {
+  bookHead,
+  buildPagesDocument,
+  buildPrintDocument,
+  cssString,
+  printPageCss,
+  printSections,
+  printTocLines,
+  shortHead,
+} from "../src/export/printDocument.ts";
+import {
+  defaultPaper,
+  pageGeometry,
+  parsePrintOptions,
+  printTypography,
+  type PrintOptions,
+  type PrintSetup,
+} from "../src/export/printOptions.ts";
+import { buildPreviewDocument, previewSectionIndex, previewSize } from "../src/export/printPreview.ts";
+import { DEFAULT_SETTINGS } from "../src/reader/settings.ts";
+
+const OPTIONS: PrintOptions = { paper: "a4", margins: "normal", header: true, footer: true, toc: true };
+const SETUP: PrintSetup = { options: OPTIONS, typography: printTypography(DEFAULT_SETTINGS) };
+const LONG = "word ".repeat(120);
+
+const book: ExportBook = {
+  title: "Alice: A Tale",
+  author: "Lewis",
+  language: "en",
+  css: ".book-content .x { color: red }",
+  toc: [{ label: "Rabbit", chapter: 1, children: [] }],
+  chapters: [
+    { title: "Front", head: "Front", html: "<p>Before</p>" },
+    {
+      title: "Body",
+      head: "From toc",
+      html: `<div class="wrap"><p>${LONG}</p><div class="chapter"><h2>CHAPTER I</h2><p>${LONG}</p></div><div class="chapter"><h2>CHAPTER II</h2><p>Two</p></div></div>`,
+    },
+  ],
+};
+
+describe("cssString", () => {
+  it("escapes quotes, backslashes and markup", () => {
+    expect(cssString('Say "hi" \\ </style>')).toBe('"Say \\"hi\\" \\\\ \\3c /style\\3e "');
+  });
+
+  it("collapses whitespace and escapes control characters", () => {
+    expect(cssString("  a\n\tb\u0001c ")).toBe('"a b\\1 c"');
+  });
+});
+
+describe("heads", () => {
+  it("shortens long heads with an ellipsis", () => {
+    expect(shortHead("x".repeat(70))).toBe(`${"x".repeat(59)}…`);
+    expect(shortHead("Short")).toBe("Short");
+  });
+
+  it("drops a subtitle from the book title", () => {
+    expect(bookHead("Alice / Illustrated by Rackham")).toBe("Alice");
+    expect(bookHead("Dune: Messiah")).toBe("Dune");
+  });
+});
+
+describe("printSections", () => {
+  it("splits a unit at its chapters and keeps the wrapper", () => {
+    const sections = printSections(book);
+    expect(sections.map((section) => [section.chapter, section.head])).toEqual([
+      [0, "Front"],
+      [1, "From toc"],
+      [1, "CHAPTER I"],
+      [1, "CHAPTER II"],
+    ]);
+    expect(sections[2]!.html.startsWith('<div class="wrap"><div class="chapter"><h2>CHAPTER I</h2>')).toBe(
+      true,
+    );
+  });
+
+  it("splits only at the top heading level", () => {
+    const nested: ExportBook = {
+      ...book,
+      chapters: [{ title: "One", html: `<h1>One</h1><p>${LONG}</p><h2>Part</h2><p>${LONG}</p>` }],
+    };
+    expect(printSections(nested).map((section) => section.head)).toEqual(["One"]);
+  });
+
+  it("does not split before the first content", () => {
+    const leading: ExportBook = {
+      ...book,
+      chapters: [{ title: "T", html: '<a id="x"></a><h2>Start</h2><p>a</p>' }],
+    };
+    expect(printSections(leading)).toHaveLength(1);
+  });
+});
+
+describe("printPageCss", () => {
+  const geometry = pageGeometry(OPTIONS);
+
+  it("names a page per section with its head on right pages", () => {
+    const css = printPageCss(OPTIONS, geometry, "Book", ["One", 'Two "2"'], "serif");
+    expect(css).toContain("@page { size: 210mm 297mm; margin: 24mm 20mm 24mm 24mm; }");
+    expect(css).toContain("@page :left { margin-left: 20mm; margin-right: 24mm; }");
+    expect(css).toContain('@page :left { @top-left { content: "Book"; } }');
+    expect(css).toContain('@page pt-s1:right { @top-right { content: "Two \\"2\\""; } }');
+    expect(css).toContain("content: counter(page)");
+  });
+
+  it("leaves out the header and footer when they are off", () => {
+    const css = printPageCss(
+      { ...OPTIONS, header: false, footer: false },
+      geometry,
+      "Book",
+      ["One"],
+      "serif",
+    );
+    expect(css).not.toContain('@top-right { content: "');
+    expect(css).not.toContain("counter(page)");
+  });
+
+  it("keeps margin boxes off the cover and front pages", () => {
+    const css = printPageCss(OPTIONS, geometry, "Book", [], "serif");
+    expect(css).toContain("@page pt-cover { margin: 0; @top-left { content: none; }");
+    expect(css).toContain("@page pt-front { @top-left { content: none; }");
+  });
+});
+
+describe("printTocLines", () => {
+  const section = (chapter: number, head: string, titled = true) => ({ chapter, head, titled, html: "" });
+
+  it("lists the chapters the print splits at, without the contents itself or repeats", () => {
+    const sections = [
+      section(0, "Book", false),
+      section(1, "Contents"),
+      section(2, "CHAPTER I"),
+      section(2, "CHAPTER I"),
+      section(3, "CHAPTER II"),
+    ];
+    expect(printTocLines(book, sections, "Obsah")).toEqual([
+      { label: "CHAPTER I", href: "#pt-s2", children: [] },
+      { label: "CHAPTER II", href: "#pt-s4", children: [] },
+    ]);
+  });
+
+  it("keeps the book toc when the split finds no more entries", () => {
+    const toc = {
+      ...book,
+      toc: [
+        { label: "Table of Contents", chapter: 0, children: [] },
+        { label: "Rabbit hole", chapter: 1, children: [] },
+        { label: "Pool", chapter: 2, children: [] },
+      ],
+    };
+    const sections = [section(0, "x", false), section(1, "One"), section(2, "Two")];
+    expect(printTocLines(toc, sections, "Contents")).toEqual([
+      { label: "Rabbit hole", href: "#pt-s1", children: [] },
+      { label: "Pool", href: "#pt-s2", children: [] },
+    ]);
+  });
+});
+
+describe("flow", () => {
+  it("lets tables break across pages and drops long runs of line breaks", () => {
+    const css = buildPrintDocument(book, SETUP, { contents: "Contents" });
+    expect(css).toContain(".book-content figure { break-inside: avoid; }");
+    expect(css).not.toContain("table { break-inside: avoid");
+    expect(css).toContain(".book-content br + br + br { display: none; }");
+  });
+
+  it("fills the cover page with the image", () => {
+    const html = buildPrintDocument({ ...book, coverUrl: "blob:c" }, SETUP, { contents: "Contents" });
+    expect(html).toContain(
+      ".pt-print-cover img { display: block; width: 100%; height: 100%; object-fit: contain;",
+    );
+  });
+});
+
+describe("print options", () => {
+  it("defaults to Letter only in Letter regions", () => {
+    expect(defaultPaper(["en-US"])).toBe("letter");
+    expect(defaultPaper(["es-MX", "en"])).toBe("letter");
+    expect(defaultPaper(["en-GB"])).toBe("a4");
+    expect(defaultPaper(["cs"])).toBe("a4");
+    expect(defaultPaper([])).toBe("a4");
+  });
+
+  it("uses book margins with a wider inner side and smaller type on small paper", () => {
+    expect(pageGeometry({ paper: "a5", margins: "normal" })).toEqual({
+      width: 148,
+      height: 210,
+      top: 22,
+      inner: 22,
+      outer: 18,
+      bottom: 22,
+      fontSize: 10,
+    });
+    expect(pageGeometry({ paper: "letter", margins: "narrow" })).toMatchObject({ inner: 17, outer: 14 });
+  });
+
+  it("keeps valid stored values and drops the rest", () => {
+    expect(parsePrintOptions({ paper: "6x9", margins: "huge", header: false, toc: "yes" }, OPTIONS)).toEqual({
+      ...OPTIONS,
+      paper: "6x9",
+      header: false,
+    });
+    expect(parsePrintOptions(null, OPTIONS)).toEqual(OPTIONS);
+  });
+
+  it("clamps the reader line height for print", () => {
+    expect(printTypography({ ...DEFAULT_SETTINGS, lineHeight: 2.4 }).lineHeight).toBe(1.8);
+  });
+});
+
+describe("buildPrintDocument", () => {
+  it("adds the title page, a contents page and one named page per section", () => {
+    const html = buildPrintDocument(book, SETUP, { contents: "Contents" });
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain(
+      '<div class="pt-print-front pt-print-titlepage"><h1>Alice: A Tale</h1><p>Lewis</p></div>',
+    );
+    expect(html).toContain(
+      '<h2>Contents</h2><ol><li><a href="#pt-s2">CHAPTER I</a></li><li><a href="#pt-s3">CHAPTER II</a></li></ol>',
+    );
+    expect(html).toContain('<section class="pt-print-section" id="pt-s2" style="page: pt-s2">');
+    expect(html).toContain('@page :left { @top-left { content: "Alice"; } }');
+  });
+
+  it("puts the cover image on its own page and skips the contents when off", () => {
+    const html = buildPrintDocument(
+      { ...book, coverUrl: "blob:cover" },
+      { ...SETUP, options: { ...OPTIONS, toc: false } },
+      { contents: "Contents" },
+    );
+    expect(html).toContain('<div class="pt-print-cover"><img alt="" src="blob:cover"></div>');
+    expect(html).not.toContain("<nav");
+  });
+
+  it("prints rendered pages on the chosen paper", () => {
+    const html = buildPagesDocument(["data:a"], { ...OPTIONS, paper: "a5" });
+    expect(html).toContain("@page { size: 148mm 210mm; margin: 0; }");
+    expect(html).toContain('<img alt="" src="data:a">');
+  });
+});
+
+describe("preview", () => {
+  it("sizes three pages side by side", () => {
+    expect(previewSize(pageGeometry(OPTIONS))).toEqual({ width: 2457, height: 1153 });
+  });
+
+  it("previews the first section with enough text", () => {
+    expect(previewSectionIndex(printSections(book))).toBe(1);
+    expect(previewSectionIndex([{ chapter: 0, head: "a", titled: false, html: "<p>short</p>" }])).toBe(0);
+  });
+
+  it("shows the book title on the left page and the chapter on the right", () => {
+    const html = buildPreviewDocument(book, SETUP);
+    expect(html).toContain('<div class="pv-head right">From toc</div>');
+    expect(html).toContain('<div class="pv-head">Alice</div>');
+    expect(html).toContain('<div class="pv-foot">4</div>');
+  });
+});
+
+describe("reflowExportBook heads", () => {
+  it("carries the running head of each unit", () => {
+    const reflow = {
+      kind: "reflow",
+      title: "Book",
+      author: "",
+      css: "",
+      chapters: [
+        { title: "Section 1", html: "" },
+        { title: "Two", html: "" },
+      ],
+      toc: [{ label: "Opening", target: { unit: 0 }, children: [] }],
+    } as unknown as ReflowBook;
+    expect(reflowExportBook(reflow).chapters.map((chapter) => chapter.head)).toEqual(["Opening", "Two"]);
+  });
+});

@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-13083",
+      "source": "gutenberg",
+      "title": "R.U.R.",
+      "author": "Karel Čapek",
+      "language": "cs",
+      "url": "https://www.gutenberg.org/cache/epub/13083/pg13083-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/13083/pg13083.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-34225",
+      "source": "gutenberg",
+      "title": "Zápisky z mrtvého domu",
+      "author": "Fjodor Michajlovič Dostojevskij",
+      "language": "cs",
+      "url": "https://www.gutenberg.org/cache/epub/34225/pg34225-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/34225/pg34225.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-37525",
+      "source": "gutenberg",
+      "title": "Dvojník",
+      "author": "Fjodor Michajlovič Dostojevskij",
+      "language": "cs",
+      "url": "https://www.gutenberg.org/cache/epub/37525/pg37525-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/37525/pg37525.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-47754",
+      "source": "gutenberg",
+      "title": "Blesky nad Beskydami",
+      "author": "František Omelka",
+      "language": "cs",
+      "url": "https://www.gutenberg.org/cache/epub/47754/pg47754-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/47754/pg47754.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-29592",
+      "source": "gutenberg",
+      "title": "Pasáček Ali",
+      "author": "František Omelka",
+      "language": "cs",
+      "url": "https://www.gutenberg.org/cache/epub/29592/pg29592-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/29592/pg29592.cover.medium.jpg"
+    }
+  ]
+}

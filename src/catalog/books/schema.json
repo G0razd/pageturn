@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/G0razd/pageturn/blob/main/src/catalog/books/schema.json",
+  "title": "Pageturn free books of one language",
+  "description": "One file per UI language, src/catalog/books/<lang>.json. The shelf shows the books in file order; a language with fewer than 4 books shows the English shelf.",
+  "type": "object",
+  "required": ["books"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "books": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "title", "author", "language", "url", "cover"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Unique across every file: <source>-<the source's own id>, e.g. gutenberg-1661.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)+$"
+          },
+          "source": {
+            "description": "Where the book comes from, e.g. gutenberg.",
+            "type": "string",
+            "pattern": "^[a-z0-9]+$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "author": { "type": "string", "minLength": 1 },
+          "language": {
+            "description": "The language code of the file name (en, cs, de ...).",
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "url": {
+            "description": "A direct https link to the EPUB file.",
+            "type": "string",
+            "pattern": "^https://[^\\s]+\\.epub$"
+          },
+          "cover": {
+            "description": "A direct https link to a cover image (JPEG or PNG).",
+            "type": "string",
+            "pattern": "^https://[^\\s]+\\.(jpg|jpeg|png)$"
+          },
+          "year": { "description": "Year of first publication.", "type": "integer" },
+          "subjects": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

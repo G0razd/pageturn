@@ -85,7 +85,7 @@ describe("tabResetPatch", () => {
     pageWidth: 760,
     columnWidth: 40,
     spreadMode: "auto",
-    pageTurn: "flip",
+    pageTurn: "auto",
     performance: "auto",
     view: "scroll",
   } satisfies ReaderSettings;

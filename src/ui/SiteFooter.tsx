@@ -1,10 +1,15 @@
-import { useT } from "../i18n/I18nProvider.tsx";
+import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 
 const REPOSITORY = "https://github.com/G0razd/pageturn";
+const BLOG_LOCALES = new Set(["cs", "sk"]);
+
+export const blogHref = (locale: string) => (BLOG_LOCALES.has(locale) ? `/${locale}/blog/` : "/blog/");
+
 const FEATURE_REQUEST = `${REPOSITORY}/issues/new?labels=enhancement&title=Feature%20request%3A%20`;
 
 export function SiteFooter() {
   const t = useT();
+  const { locale } = useLocale();
   return (
     <footer className="pt-site-footer">
       <a className="pt-site-request" href={FEATURE_REQUEST} target="_blank" rel="noopener">
@@ -23,6 +28,8 @@ export function SiteFooter() {
         <a href={REPOSITORY} target="_blank" rel="noopener">
           {t("footer.source")}
         </a>
+        {" · "}
+        <a href={blogHref(locale)}>{t("footer.blog")}</a>
       </p>
     </footer>
   );

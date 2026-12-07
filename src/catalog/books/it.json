@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-1012",
+      "source": "gutenberg",
+      "title": "La Divina Commedia",
+      "author": "Dante Alighieri",
+      "language": "it",
+      "url": "https://www.gutenberg.org/cache/epub/1012/pg1012-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/1012/pg1012.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-52484",
+      "source": "gutenberg",
+      "title": "Le avventure di Pinocchio",
+      "author": "Carlo Collodi",
+      "language": "it",
+      "url": "https://www.gutenberg.org/cache/epub/52484/pg52484-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/52484/pg52484.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-45334",
+      "source": "gutenberg",
+      "title": "I promessi sposi",
+      "author": "Alessandro Manzoni",
+      "language": "it",
+      "url": "https://www.gutenberg.org/cache/epub/45334/pg45334-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/45334/pg45334.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-3747",
+      "source": "gutenberg",
+      "title": "Orlando Furioso",
+      "author": "Ludovico Ariosto",
+      "language": "it",
+      "url": "https://www.gutenberg.org/cache/epub/3747/pg3747-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/3747/pg3747.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-59047",
+      "source": "gutenberg",
+      "title": "La scienza in cucina e l'arte di mangiar bene",
+      "author": "Pellegrino Artusi",
+      "language": "it",
+      "url": "https://www.gutenberg.org/cache/epub/59047/pg59047-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/59047/pg59047.cover.medium.jpg"
+    }
+  ]
+}

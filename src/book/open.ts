@@ -4,7 +4,22 @@ import { repairC1Book } from "./c1Repair.ts";
 import { splitLargeChapters } from "./splitChapters.ts";
 
 type BookFormat =
-  "mobi" | "azw3" | "epub" | "pdf" | "djvu" | "fb2" | "fbz" | "cbz" | "zip" | "rar" | "txt" | "html";
+  | "mobi"
+  | "azw3"
+  | "epub"
+  | "pdf"
+  | "djvu"
+  | "fb2"
+  | "fbz"
+  | "cbz"
+  | "zip"
+  | "rar"
+  | "txt"
+  | "html"
+  | "docx"
+  | "odt"
+  | "rtf"
+  | "doc";
 
 export const ACCEPTED_EXTENSIONS = [
   ".epub",
@@ -27,6 +42,13 @@ export const ACCEPTED_EXTENSIONS = [
   ".html",
   ".htm",
   ".xhtml",
+  ".docx",
+  ".docm",
+  ".dotx",
+  ".dotm",
+  ".odt",
+  ".rtf",
+  ".doc",
 ];
 
 const SNIFF_BYTES = 2048;
@@ -36,7 +58,39 @@ const XML_PROLOG = String.raw`(?:<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*`;
 const FICTION_BOOK = new RegExp(String.raw`^${XML_PROLOG}<FictionBook[\s>]`);
 const HTML_DOCUMENT = new RegExp(String.raw`^${XML_PROLOG}<(?:!doctype\s+html|html[\s>])`, "i");
 const RAR_MAGIC = "Rar!\x1a\x07";
+const ODT_MIMETYPE = "mimetypeapplication/vnd.oasis.opendocument.text";
+const WORD_NAME = /\.(?:docx|docm|dotx|dotm)$/i;
+const WORD_ENTRY = "word/document.xml";
+const CFB_MAGIC = "\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1";
+const ZIP_END = 0x06054b50;
+const ZIP_END_SIZE = 22;
+const ZIP_COMMENT_MAX = 0xffff;
+const ZIP_ENTRY = 0x02014b50;
+const ZIP_ENTRY_SIZE = 46;
 const BYTE_ORDER_MARK = /^(?:\uFEFF|\u00ef\u00bb\u00bf)/;
+
+async function zipEntryNames(file: Blob): Promise<string[]> {
+  const tailSize = Math.min(file.size, ZIP_END_SIZE + ZIP_COMMENT_MAX);
+  const tail = new Uint8Array(await file.slice(file.size - tailSize).arrayBuffer());
+  const view = new DataView(tail.buffer);
+  for (let end = tail.length - ZIP_END_SIZE; end >= 0; end--) {
+    if (view.getUint32(end, true) !== ZIP_END) continue;
+    const size = view.getUint32(end + 12, true);
+    const offset = view.getUint32(end + 16, true);
+    const directory = new Uint8Array(await file.slice(offset, offset + size).arrayBuffer());
+    const entries = new DataView(directory.buffer);
+    const names: string[] = [];
+    for (let at = 0; at + ZIP_ENTRY_SIZE <= directory.length && entries.getUint32(at, true) === ZIP_ENTRY;) {
+      const nameLength = entries.getUint16(at + 28, true);
+      names.push(
+        String.fromCharCode(...directory.subarray(at + ZIP_ENTRY_SIZE, at + ZIP_ENTRY_SIZE + nameLength)),
+      );
+      at += ZIP_ENTRY_SIZE + nameLength + entries.getUint16(at + 30, true) + entries.getUint16(at + 32, true);
+    }
+    return names;
+  }
+  return [];
+}
 
 export async function detectFormat(file: Blob, name: string): Promise<BookFormat | null> {
   const head = new Uint8Array(await file.slice(0, SNIFF_BYTES).arrayBuffer());
@@ -46,14 +100,18 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
   if (ascii(60, 68) === "BOOKMOBI") return /\.azw3$/i.test(name) ? "azw3" : "mobi";
   if (ascii(0, 4) === "PK\x03\x04") {
     if (ascii(30, 58) === "mimetypeapplication/epub+zip" || /\.epub$/i.test(name)) return "epub";
+    if (ascii(30, 30 + ODT_MIMETYPE.length) === ODT_MIMETYPE || /\.odt$/i.test(name)) return "odt";
+    if (WORD_NAME.test(name)) return "docx";
     const entryName = ascii(ZIP_NAME_OFFSET, ZIP_NAME_OFFSET + (head[26]! | (head[27]! << 8)));
     if (/\.fb2$/i.test(entryName) || /\.(?:fbz|fb2\.zip)$/i.test(name)) return "fbz";
     if (IMAGE_ENTRY.test(entryName) || /\.cbz$/i.test(name)) return "cbz";
-    return "zip";
+    return (await zipEntryNames(file)).includes(WORD_ENTRY) ? "docx" : "zip";
   }
+  if (ascii(0, 8) === CFB_MAGIC) return "doc";
   if (ascii(0, 6) === RAR_MAGIC) return "rar";
   if (head.includes(0)) return null;
   const text = new TextDecoder("latin1").decode(head).replace(BYTE_ORDER_MARK, "").trimStart();
+  if (text.startsWith("{\\rtf")) return "rtf";
   if (FICTION_BOOK.test(text)) return "fb2";
   if (HTML_DOCUMENT.test(text)) return "html";
   if (/\.fb2$/i.test(name) && text.startsWith("<")) return "fb2";
@@ -80,5 +138,9 @@ async function openFormat(file: Blob, name: string): Promise<Book> {
   if (format === "rar") return (await import("./rar.ts")).openRar(file, name);
   if (format === "txt") return (await import("./txt.ts")).openText(file, name);
   if (format === "html") return (await import("./html.ts")).openHtml(file, name);
+  if (format === "docx") return (await import("./docx.ts")).openDocx(file, name);
+  if (format === "odt") return (await import("./odt.ts")).openOdt(file, name);
+  if (format === "rtf") return (await import("./rtf.ts")).openRtf(file, name);
+  if (format === "doc") return (await import("./doc.ts")).openDoc(file, name);
   throw new Error(t("error.unsupported", { name }));
 }

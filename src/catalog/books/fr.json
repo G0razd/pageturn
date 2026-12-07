@@ -1,0 +1,68 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-17989",
+      "source": "gutenberg",
+      "title": "Le comte de Monte-Cristo, tome I",
+      "author": "Alexandre Dumas",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/17989/pg17989-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/17989/pg17989.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-13951",
+      "source": "gutenberg",
+      "title": "Les trois mousquetaires",
+      "author": "Alexandre Dumas",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/13951/pg13951-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/13951/pg13951.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-17489",
+      "source": "gutenberg",
+      "title": "Les misérables, tome I : Fantine",
+      "author": "Victor Hugo",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/17489/pg17489-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/17489/pg17489.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-14155",
+      "source": "gutenberg",
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/14155/pg14155-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/14155/pg14155.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-32854",
+      "source": "gutenberg",
+      "title": "Arsène Lupin, gentleman-cambrioleur",
+      "author": "Maurice Leblanc",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/32854/pg32854-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/32854/pg32854.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-4650",
+      "source": "gutenberg",
+      "title": "Candide, ou l'optimisme",
+      "author": "Voltaire",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/4650/pg4650-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/4650/pg4650.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-2650",
+      "source": "gutenberg",
+      "title": "Du côté de chez Swann",
+      "author": "Marcel Proust",
+      "language": "fr",
+      "url": "https://www.gutenberg.org/cache/epub/2650/pg2650-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/2650/pg2650.cover.medium.jpg"
+    }
+  ]
+}

@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { ACCEPTED_EXTENSIONS, detectFormat } from "../book/open.ts";
 import { ExportStatus } from "../export/ExportStatus.tsx";
+import { PrintOptionsForm } from "../export/PrintOptionsForm.tsx";
+import { PrintPreview } from "../export/PrintPreview.tsx";
+import { buildPreviewDocument } from "../export/printPreview.ts";
+import { usePrintSetup } from "../export/usePrintSetup.ts";
 import { useExport } from "../export/useExport.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import { convertFile } from "./convertFile.ts";
+import { usePreviewBook } from "./usePreviewBook.ts";
 import { CONVERT_TARGETS, type ConvertRoute, type ConvertTarget } from "./route.ts";
 import "./convert.css";
 
@@ -28,6 +33,13 @@ export function Converter({ route }: { route: ConvertRoute }) {
   const [dragging, setDragging] = useState(false);
   const { state, start, cancel, reset } = useExport();
   const running = state.status === "running";
+  const print = usePrintSetup();
+  const printing = target === "pdf" && picked?.format !== "pdf";
+  const previewBook = usePreviewBook(picked?.file ?? null, picked?.format, printing);
+  const previewHtml = useMemo(
+    () => (previewBook ? buildPreviewDocument(previewBook, print.setup) : null),
+    [previewBook, print.setup],
+  );
 
   useEffect(() => {
     if (route.to) setTarget(route.to);
@@ -118,12 +130,23 @@ export function Converter({ route }: { route: ConvertRoute }) {
             disabled={!ready}
             onClick={() =>
               picked &&
-              start(target, (context) => convertFile(picked.file, picked.file.name, target, context))
+              start(target, (context) =>
+                convertFile(picked.file, picked.file.name, target, context, print.setup),
+              )
             }
           >
             <Icon name="convert" /> {t("convert.action")}
           </button>
         </div>
+
+        {printing && (
+          <PrintOptionsForm
+            options={print.setup.options}
+            onChange={print.update}
+            pagesOnly={picked?.format === "djvu"}
+          />
+        )}
+        {printing && previewHtml && <PrintPreview html={previewHtml} setup={print.setup} />}
 
         {unsupported && <p className="pt-error">{t("convert.unsupported")}</p>}
         <ExportStatus state={state} onCancel={cancel} />

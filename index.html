@@ -55,9 +55,94 @@
         ]
       }
     </script>
+    <style>
+      .pt-splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: #f5efe3;
+        color: #1d1915;
+        font:
+          600 1.05rem/1.2 "Literata",
+          "Iowan Old Style",
+          Georgia,
+          serif;
+        letter-spacing: 0.02em;
+        z-index: 50;
+      }
+      .pt-splash-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+        box-shadow: 0 18px 40px rgba(29, 25, 21, 0.18);
+        animation: pt-splash-pulse 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .pt-splash-page {
+        transform-box: view-box;
+        transform-origin: 32px 35px;
+        animation: pt-splash-turn 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+      }
+      .pt-splash-name {
+        opacity: 0;
+        animation: pt-splash-fade 0.4s 0.15s ease both;
+      }
+      @keyframes pt-splash-turn {
+        from {
+          transform: scaleX(1);
+        }
+        to {
+          transform: scaleX(-0.85);
+        }
+      }
+      @keyframes pt-splash-pulse {
+        50% {
+          transform: scale(0.95);
+        }
+      }
+      @keyframes pt-splash-fade {
+        to {
+          opacity: 1;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        .pt-splash {
+          background: #14120f;
+          color: #ece5d8;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pt-splash-logo,
+        .pt-splash-page,
+        .pt-splash-name {
+          animation: none;
+          opacity: 1;
+        }
+      }
+    </style>
+    <noscript
+      ><style>
+        .pt-splash {
+          display: none;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="pt-splash" role="status" aria-label="Loading Pageturn…">
+        <svg class="pt-splash-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1d1915" />
+          <path d="M10 18c7-3 14-3 22 2v30c-8-5-15-5-22-2z" fill="#f5efe3" />
+          <path d="M54 18c-7-3-14-3-22 2v30c8-5 15-5 22-2z" fill="#e8dcc4" />
+          <path class="pt-splash-page" d="M32 20c6-6 14-8 20-6-5 4-11 13-20 36z" fill="#c8642d" />
+          <path d="M15 25h11M15 30h11M15 35h9" stroke="#b9ab92" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="pt-splash-name">Pageturn</span>
+      </div>
+    </div>
     <noscript>
       <h1>Pageturn — free online MOBI, EPUB, AZW3 and PDF e-book reader</h1>
       <p>

@@ -84,9 +84,23 @@ describe("light mode policy", () => {
     expect(paginationYieldEvery(false)).toBe(4);
   });
 
-  it("replaces the flip with a slide", () => {
-    expect(effectiveTurn("flip", true)).toBe("slide");
-    expect(effectiveTurn("flip", false)).toBe("flip");
+  it("replaces the 3D turns with a slide in Light mode", () => {
+    expect(effectiveTurn("curl", true)).toBe("slide");
+    expect(effectiveTurn("book3d", true)).toBe("slide");
+    expect(effectiveTurn("curl", false)).toBe("curl");
+    expect(effectiveTurn("book3d", false)).toBe("book3d");
     expect(effectiveTurn("none", true)).toBe("none");
+  });
+
+  it("picks the turn for Auto from the device", () => {
+    expect(effectiveTurn("auto", false)).toBe("curl");
+    expect(effectiveTurn("auto", true)).toBe("slide");
+    expect(effectiveTurn("auto", true, true)).toBe("none");
+    expect(effectiveTurn("auto", false, true)).toBe("none");
+  });
+
+  it("keeps an explicit choice under reduced motion", () => {
+    expect(effectiveTurn("curl", false, true)).toBe("curl");
+    expect(effectiveTurn("slide", false, true)).toBe("slide");
   });
 });

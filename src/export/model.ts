@@ -1,3 +1,4 @@
+import { runningHeads } from "../book/runningHeads.ts";
 import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
 import { escapeHtml } from "./escape.ts";
 
@@ -12,6 +13,7 @@ export interface ExportTocItem {
 interface ExportChapter {
   title: string;
   html: string;
+  head?: string;
 }
 
 export interface ExportBook {
@@ -41,6 +43,7 @@ function pageParagraphs(text: string): string[] {
 
 export function reflowExportBook(book: ReflowBook): ExportBook {
   const count = book.chapters.length;
+  const heads = runningHeads(book);
   return {
     title: book.title,
     author: book.author,
@@ -49,6 +52,7 @@ export function reflowExportBook(book: ReflowBook): ExportBook {
     chapters: book.chapters.map((chapter, index) => ({
       title: chapter.title.trim() || String(index + 1),
       html: chapter.html,
+      head: heads[index],
     })),
     toc: mapToc(book.toc, (unit) => (unit >= 0 && unit < count ? unit : null)),
     coverUrl: book.coverUrl,
@@ -78,4 +82,9 @@ export function pagedExportBook(book: PagedBook, pages: string[]): ExportBook {
     }),
     coverUrl: book.coverUrl,
   };
+}
+
+export function tocWithFallback(book: ExportBook): ExportTocItem[] {
+  if (book.toc.length) return book.toc;
+  return book.chapters.map((chapter, index) => ({ label: chapter.title, chapter: index, children: [] }));
 }

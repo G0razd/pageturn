@@ -6,7 +6,7 @@ import { useLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
 import { Library } from "./library/Library.tsx";
-import { isLibraryRoute } from "./library/shelf.ts";
+import { isDeepLink, isReturning, rememberReturning, splashRemaining, startView } from "./library/start.ts";
 import {
   entryId,
   getEntry,
@@ -24,6 +24,7 @@ import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
 import { Reader } from "./reader/Reader.tsx";
 import { OpeningScreen } from "./ui/OpeningScreen.tsx";
+import { Splash } from "./ui/Splash.tsx";
 import { parseLaunchParams } from "./share/links.ts";
 
 const SAMPLE = { url: "/samples/alice-in-wonderland.azw3", name: "alice-in-wonderland.azw3" };
@@ -50,19 +51,32 @@ const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? nul
 
 const readConvert = () => parseConvertRoute(window.location.hash);
 
-const readView = (): "home" | "library" => (isLibraryRoute(window.location.hash) ? "library" : "home");
-
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const launch = parseLaunchParams(window.location.search, window.location.hash);
 const embedded = launch?.embed === true;
+
+const reducedMotion = () => {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+};
+
+const splashDelay = splashRemaining(
+  performance.now(),
+  reducedMotion(),
+  isDeepLink(window.location.hash, window.location.search),
+);
 
 const unsaved = new Map<string, { file: Blob; name: string; sourceUrl?: string }>();
 
 export function App() {
   useLocale();
   const [route, setRoute] = useState(readRoute);
-  const [view, setView] = useState(readView);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const [splashDone, setSplashDone] = useState(splashDelay === 0);
   const [convert, setConvert] = useState(readConvert);
   const [books, setBooks] = useState<LibraryEntry[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
@@ -81,7 +95,7 @@ export function App() {
   useEffect(() => {
     const onHash = () => {
       setRoute(readRoute());
-      setView(readView());
+      setHash(window.location.hash);
       setConvert(readConvert());
     };
     window.addEventListener("hashchange", onHash);
@@ -97,6 +111,12 @@ export function App() {
   }, []);
 
   useEffect(refresh, [refresh]);
+
+  useEffect(() => {
+    if (splashDone) return;
+    const timer = window.setTimeout(() => setSplashDone(true), splashDelay);
+    return () => window.clearTimeout(timer);
+  }, [splashDone]);
 
   const openFile = useCallback(async (file: Blob, name: string, options: OpenOptions = {}) => {
     setBusy(t("app.opening", { name }));
@@ -114,6 +134,7 @@ export function App() {
         const entry = await saveBook(file, name, book, await thumbnail(book), options.sourceUrl);
         id = entry.id;
         initial = entry.location ?? initial;
+        rememberReturning();
       } catch {
         unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       }
@@ -237,6 +258,10 @@ export function App() {
 
   if (convert) return <Converter route={convert} />;
 
+  if (!libraryLoaded || !splashDone) return <Splash />;
+
+  const view = startView(hash, books.length > 0 || isReturning());
+
   return (
     <Library
       view={view}
@@ -246,6 +271,11 @@ export function App() {
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}
       onOpenUrl={(url) => void openRemote(url)}
+      onOpenFree={(url) => {
+        const saved = books.find((entry) => entry.sourceUrl === url);
+        if (saved) window.location.hash = `#/read/${saved.id}`;
+        else void openRemote(url);
+      }}
       onOpenEntry={(entry) => {
         window.location.hash = `#/read/${entry.id}`;
       }}

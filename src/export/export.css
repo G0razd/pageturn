@@ -47,3 +47,44 @@
 .pt-export-convert {
   justify-self: start;
 }
+
+.pt-print-options {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.pt-print-options legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.pt-print-preview {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.pt-print-preview-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  animation: pt-fade 240ms var(--ease) both;
+}
+
+.pt-print-preview-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.pt-print-preview figcaption {
+  font-size: 0.85rem;
+}

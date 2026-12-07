@@ -19,13 +19,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",
-    "seo:converter": "node scripts/converter-pages.mjs"
+    "seo:converter": "node scripts/converter-pages.mjs",
+    "seo:blog": "node scripts/blog-pages.mjs",
+    "check:free-books": "node scripts/check-free-books.mjs",
+    "i18n:status": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/i18n-status.mjs"
   },
   "dependencies": {
     "dompurify": "^3.2.6",
     "fflate": "^0.8.2",
     "foliate-js": "1.0.1",
     "idb-keyval": "^6.2.2",
+    "mammoth": "1.13.0",
     "node-unrar-js": "2.0.2",
     "pdfjs-dist": "4.10.38",
     "react": "^19.1.0",

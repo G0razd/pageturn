@@ -1,5 +1,5 @@
 import { escapeHtml } from "./escape.ts";
-import type { ExportBook, ExportTocItem } from "./model.ts";
+import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { blobImageUrls, bytesToDataUrl, fetchImages, rewriteImageSources } from "./images.ts";
 
 const DEFAULT_CSS = `
@@ -24,10 +24,6 @@ function tocMarkup(items: ExportTocItem[]): string {
   return `<ol>${entries.join("")}</ol>`;
 }
 
-function fallbackToc(book: ExportBook): ExportTocItem[] {
-  return book.chapters.map((chapter, index) => ({ label: chapter.title, chapter: index, children: [] }));
-}
-
 export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal): Promise<string> {
   const urls = book.chapters.flatMap((chapter) => blobImageUrls(chapter.html));
   if (book.coverUrl) urls.push(book.coverUrl);
@@ -38,7 +34,7 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
     return image ? bytesToDataUrl(image) : null;
   };
   const cover = book.coverUrl ? images.get(book.coverUrl) : undefined;
-  const toc = book.toc.length ? book.toc : fallbackToc(book);
+  const toc = tocWithFallback(book);
   const chapters = book.chapters
     .map(
       (chapter, index) =>

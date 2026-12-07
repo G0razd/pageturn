@@ -2,7 +2,8 @@ import { openBook } from "../book/open.ts";
 import type { Book } from "../book/types.ts";
 import type { ExportContext } from "../export/exportController.ts";
 import { exportFormats, type ExportFormat } from "../export/formats.ts";
-import { PRINT_ROOT_CLASS } from "../export/print.ts";
+import { afterPrint } from "../export/print.ts";
+import type { PrintSetup } from "../export/printOptions.ts";
 import { runExport, type ExportResult } from "../export/runExport.ts";
 import type { ConvertTarget } from "./route.ts";
 
@@ -11,16 +12,12 @@ function formatForTarget(book: Book, target: ConvertTarget): ExportFormat {
   return exportFormats(book).includes("pdf-print") ? "pdf-print" : "pdf-original";
 }
 
-function destroyAfterPrint(book: Book) {
-  if (!document.querySelector(`.${PRINT_ROOT_CLASS}`)) return book.destroy();
-  window.addEventListener("afterprint", () => book.destroy(), { once: true });
-}
-
 export async function convertFile(
   file: Blob,
   name: string,
   target: ConvertTarget,
   { signal, onProgress }: ExportContext,
+  print?: PrintSetup,
 ): Promise<ExportResult> {
   const book = await openBook(file, name);
   try {
@@ -29,8 +26,9 @@ export async function convertFile(
       originalFile: file,
       signal,
       onProgress,
+      print,
     });
-    if (result.kind === "printed") destroyAfterPrint(book);
+    if (result.kind === "printed") afterPrint(() => book.destroy());
     else book.destroy();
     return result;
   } catch (error) {

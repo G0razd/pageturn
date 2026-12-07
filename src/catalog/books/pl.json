@@ -1,0 +1,59 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-31536",
+      "source": "gutenberg",
+      "title": "Pan Tadeusz",
+      "author": "Adam Mickiewicz",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/31536/pg31536-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/31536/pg31536.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-8119",
+      "source": "gutenberg",
+      "title": "Sklepy cynamonowe",
+      "author": "Bruno Schulz",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/8119/pg8119-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/8119/pg8119.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-34079",
+      "source": "gutenberg",
+      "title": "Tajemnica Baskerville'ów",
+      "author": "Arthur Conan Doyle",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/34079/pg34079-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/34079/pg34079.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-28044",
+      "source": "gutenberg",
+      "title": "Kopciuszek",
+      "author": "Jacob i Wilhelm Grimm",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/28044/pg28044-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/28044/pg28044.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-27729",
+      "source": "gutenberg",
+      "title": "Bajki",
+      "author": "Adam Mickiewicz",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/27729/pg27729-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/27729/pg27729.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-28049",
+      "source": "gutenberg",
+      "title": "Ballady i romanse",
+      "author": "Adam Mickiewicz",
+      "language": "pl",
+      "url": "https://www.gutenberg.org/cache/epub/28049/pg28049-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/28049/pg28049.cover.medium.jpg"
+    }
+  ]
+}

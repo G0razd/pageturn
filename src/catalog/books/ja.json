@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-1982",
+      "source": "gutenberg",
+      "title": "羅生門",
+      "author": "芥川龍之介",
+      "language": "ja",
+      "url": "https://www.gutenberg.org/cache/epub/1982/pg1982-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/1982/pg1982.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-31617",
+      "source": "gutenberg",
+      "title": "刺青",
+      "author": "谷崎潤一郎",
+      "language": "ja",
+      "url": "https://www.gutenberg.org/cache/epub/31617/pg31617-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/31617/pg31617.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-36459",
+      "source": "gutenberg",
+      "title": "羹",
+      "author": "谷崎潤一郎",
+      "language": "ja",
+      "url": "https://www.gutenberg.org/cache/epub/36459/pg36459-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/36459/pg36459.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-31757",
+      "source": "gutenberg",
+      "title": "お目出たき人",
+      "author": "武者小路実篤",
+      "language": "ja",
+      "url": "https://www.gutenberg.org/cache/epub/31757/pg31757-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/31757/pg31757.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-35327",
+      "source": "gutenberg",
+      "title": "あめりか物語",
+      "author": "永井荷風",
+      "language": "ja",
+      "url": "https://www.gutenberg.org/cache/epub/35327/pg35327-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/35327/pg35327.cover.medium.jpg"
+    }
+  ]
+}

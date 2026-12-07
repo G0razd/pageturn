@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_SETTINGS,
   geometryOptions,
+  migrateSettings,
   typographyKey,
   typographyStyle,
   type ReaderSettings,
@@ -20,7 +22,7 @@ const base: ReaderSettings = {
   pageWidth: 760,
   columnWidth: 40,
   spreadMode: "auto",
-  pageTurn: "flip",
+  pageTurn: "auto",
   performance: "auto",
   view: "book",
 };
@@ -92,5 +94,25 @@ describe("geometryOptions", () => {
       pageWidth: 760,
       spreadMode: "double",
     });
+  });
+});
+
+describe("migrateSettings", () => {
+  it("turns the old flip into the 3D book", () => {
+    expect(migrateSettings({ pageTurn: "flip", scale: 1.2 })).toMatchObject({
+      pageTurn: "book3d",
+      scale: 1.2,
+    });
+  });
+
+  it("keeps a known page turn", () => {
+    expect(migrateSettings({ pageTurn: "curl" }).pageTurn).toBe("curl");
+    expect(migrateSettings({ pageTurn: "slide" }).pageTurn).toBe("slide");
+  });
+
+  it("falls back to Auto for a missing or unknown page turn", () => {
+    expect(migrateSettings(null).pageTurn).toBe("auto");
+    expect(migrateSettings({ pageTurn: "wobble" }).pageTurn).toBe("auto");
+    expect(DEFAULT_SETTINGS.pageTurn).toBe("auto");
   });
 });

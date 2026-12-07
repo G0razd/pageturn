@@ -1,0 +1,59 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-22367",
+      "source": "gutenberg",
+      "title": "Die Verwandlung",
+      "author": "Franz Kafka",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/22367/pg22367-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/22367/pg22367.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-2229",
+      "source": "gutenberg",
+      "title": "Faust: Der Tragödie erster Teil",
+      "author": "Johann Wolfgang von Goethe",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/2229/pg2229-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/2229/pg2229.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-5323",
+      "source": "gutenberg",
+      "title": "Effi Briest",
+      "author": "Theodor Fontane",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/5323/pg5323-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/5323/pg5323.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-34811",
+      "source": "gutenberg",
+      "title": "Buddenbrooks",
+      "author": "Thomas Mann",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/34811/pg34811-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/34811/pg34811.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-35312",
+      "source": "gutenberg",
+      "title": "Aus dem Leben eines Taugenichts",
+      "author": "Joseph von Eichendorff",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/35312/pg35312-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/35312/pg35312.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-7205",
+      "source": "gutenberg",
+      "title": "Also sprach Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "language": "de",
+      "url": "https://www.gutenberg.org/cache/epub/7205/pg7205-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/7205/pg7205.cover.medium.jpg"
+    }
+  ]
+}

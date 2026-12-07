@@ -5,6 +5,8 @@ import { Icon } from "../ui/Icon.tsx";
 import type { ExportState } from "./exportController.ts";
 import { ExportStatus } from "./ExportStatus.tsx";
 import type { ExportFormat } from "./formats.ts";
+import { PrintOptionsForm } from "./PrintOptionsForm.tsx";
+import { usePrintSetup } from "./usePrintSetup.ts";
 import "./export.css";
 
 const LABELS: Record<ExportFormat, MessageKey> = {
@@ -30,6 +32,8 @@ export function ExportPanel({
 }) {
   const t = useT();
   const running = state.status === "running";
+  const print = usePrintSetup();
+  const printable = formats.includes("pdf-print");
   return (
     <div className="pt-export">
       <ul className="pt-export-list">
@@ -46,7 +50,8 @@ export function ExportPanel({
           </li>
         ))}
       </ul>
-      {formats.includes("pdf-print") && <p className="pt-muted pt-export-note">{t("export.pdfNote")}</p>}
+      {printable && <p className="pt-muted pt-export-note">{t("export.pdfNote")}</p>}
+      {printable && <PrintOptionsForm options={print.setup.options} onChange={print.update} />}
       <ExportStatus state={state} onCancel={onCancel} />
       <a className="pt-link-button pt-export-convert" href={CONVERT_HASH}>
         <Icon name="convert" /> {t("export.convertAnother")}

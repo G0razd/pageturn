@@ -16,7 +16,8 @@ const IMAGE_TYPES: Record<string, string> = {
 const FULL_IMAGE_CSS =
   ".book-content .pt-full-image { display: block; max-width: 100%; max-height: 100vh; margin: 0 auto; }";
 
-const imageTypeOf = (name: string) => IMAGE_TYPES[/\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ""];
+export const imageTypeOf = (name: string) =>
+  IMAGE_TYPES[/\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ""];
 
 export const isComicPage = (name: string) =>
   !!imageTypeOf(name) && !name.split("/").some((part) => part.startsWith(".") || part === "__MACOSX");

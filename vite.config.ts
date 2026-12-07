@@ -4,7 +4,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
 
 const SEO_PAGE_PATH =
-  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|convert|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
+  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|convert|blog|[a-z]{2}\/blog|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
 
 const DESCRIPTION =
   "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
@@ -45,6 +45,8 @@ export default defineConfig({
           "file-icons/**",
           "windows/**",
           "*/index.html",
+          "blog/**",
+          "*/blog/**",
           "seo.css",
         ],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

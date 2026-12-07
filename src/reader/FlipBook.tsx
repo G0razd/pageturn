@@ -30,11 +30,11 @@ export function FlipBook({
   const engine = useRef<BookEngine | null>(null);
   const onFlipRef = useRef(onFlip);
   const onClickRef = useRef(onPageClick);
-  const turnRef = useRef(effectiveTurn(turn, light));
+  const turnRef = useRef(effectiveTurn(turn, light, prefersReducedMotion()));
   const lightRef = useRef(light);
   onFlipRef.current = onFlip;
   onClickRef.current = onPageClick;
-  turnRef.current = effectiveTurn(turn, light);
+  turnRef.current = effectiveTurn(turn, light, prefersReducedMotion());
   lightRef.current = light;
 
   useImperativeHandle(

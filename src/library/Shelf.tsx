@@ -52,7 +52,9 @@ export function EmptyShelf({ onBrowse }: { onBrowse(): void }) {
       <button className="pt-button" onClick={onBrowse}>
         <Icon name="upload" /> {t("home.openBook")}
       </button>
-      <p className="pt-muted">{t("shelf.supported", { formats: ACCEPTED_EXTENSIONS.join(" ") })}</p>
+      <p className="pt-muted" title={ACCEPTED_EXTENSIONS.join(" ")}>
+        {t("shelf.supported", { formats: t("home.formatGroups") })}
+      </p>
     </div>
   );
 }

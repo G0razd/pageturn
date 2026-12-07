@@ -1,6 +1,7 @@
 export type DeviceClass = "fast" | "slow";
 export type PerformanceSetting = "auto" | "smooth" | "light";
-export type PageTurn = "flip" | "slide" | "none";
+export type PageTurn = "auto" | "curl" | "book3d" | "slide" | "none";
+export type TurnStyle = Exclude<PageTurn, "auto">;
 
 export interface DeviceSignals {
   cores?: number;
@@ -56,6 +57,7 @@ export function paginationYieldEvery(light: boolean): number {
   return light ? 1 : 4;
 }
 
-export function effectiveTurn(turn: PageTurn, light: boolean): PageTurn {
-  return light && turn === "flip" ? "slide" : turn;
+export function effectiveTurn(turn: PageTurn, light: boolean, reducedMotion = false): TurnStyle {
+  if (turn === "auto") return reducedMotion ? "none" : light ? "slide" : "curl";
+  return light && (turn === "curl" || turn === "book3d") ? "slide" : turn;
 }

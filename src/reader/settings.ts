@@ -49,15 +49,25 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   pageWidth: 760,
   columnWidth: 40,
   spreadMode: "auto",
-  pageTurn: "flip",
+  pageTurn: "auto",
   performance: "auto",
   view: "book",
 };
 
+const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
+
+export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {
+  const settings = { ...DEFAULT_SETTINGS, ...stored } as ReaderSettings;
+  const turn: unknown = stored?.pageTurn;
+  if (turn === "flip") return { ...settings, pageTurn: "book3d" };
+  if (typeof turn !== "string" || !PAGE_TURNS.includes(turn))
+    return { ...settings, pageTurn: DEFAULT_SETTINGS.pageTurn };
+  return settings;
+}
+
 function load(): ReaderSettings {
   try {
-    const stored = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<ReaderSettings> | null;
-    return { ...DEFAULT_SETTINGS, ...stored };
+    return migrateSettings(JSON.parse(localStorage.getItem(KEY) ?? "null") as Record<string, unknown> | null);
   } catch {
     return DEFAULT_SETTINGS;
   }

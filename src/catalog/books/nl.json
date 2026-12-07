@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "books": [
+    {
+      "id": "gutenberg-11024",
+      "source": "gutenberg",
+      "title": "Max Havelaar",
+      "author": "Multatuli",
+      "language": "nl",
+      "url": "https://www.gutenberg.org/cache/epub/11024/pg11024-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/11024/pg11024.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-25946",
+      "source": "gutenberg",
+      "title": "Gevoel en verstand",
+      "author": "Jane Austen",
+      "language": "nl",
+      "url": "https://www.gutenberg.org/cache/epub/25946/pg25946-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/25946/pg25946.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-22555",
+      "source": "gutenberg",
+      "title": "Sprookjes",
+      "author": "Jacob en Wilhelm Grimm",
+      "language": "nl",
+      "url": "https://www.gutenberg.org/cache/epub/22555/pg22555-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/22555/pg22555.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-28120",
+      "source": "gutenberg",
+      "title": "Eene Egyptische Koningsdochter",
+      "author": "Georg Ebers",
+      "language": "nl",
+      "url": "https://www.gutenberg.org/cache/epub/28120/pg28120-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/28120/pg28120.cover.medium.jpg"
+    },
+    {
+      "id": "gutenberg-25138",
+      "source": "gutenberg",
+      "title": "Dokter Helmond en zijn vrouw",
+      "author": "Jacobus Jan Cremer",
+      "language": "nl",
+      "url": "https://www.gutenberg.org/cache/epub/25138/pg25138-images-3.epub",
+      "cover": "https://www.gutenberg.org/cache/epub/25138/pg25138.cover.medium.jpg"
+    }
+  ]
+}

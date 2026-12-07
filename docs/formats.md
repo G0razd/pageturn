@@ -3,7 +3,7 @@
 `openBook(file, name)` (`src/book/open.ts`) sniffs the bytes first and the extension second (`detectFormat`). The
 first 2 KB decide: `%PDF-` → PDF, `AT&TFORM` with `DJVU` or `DJVM` at offset 12 → DjVu, `BOOKMOBI` at offset 60 → MOBI (`.azw3` by name → `azw3`), `Rar!` → RAR, a ZIP
 (`PK`) → EPUB (first entry `mimetype` = `application/epub+zip`, or a `.epub` name), FBZ (first entry `.fb2`, or
-a `.fbz` / `.fb2.zip` name), CBZ (first entry an image, or a `.cbz` name) or else the generic ZIP. Text content with no
+a `.fbz` / `.fb2.zip` name), CBZ (first entry an image, or a `.cbz` name), ODT (first entry `mimetype` = `application/vnd.oasis.opendocument.text`, or a `.odt` name), DOCX (a `.docx` / `.docm` / `.dotx` / `.dotm` name, or a `word/document.xml` entry in the ZIP central directory) or else the generic ZIP. `D0 CF 11 E0` (a compound file) → legacy Word `.doc`; `{\rtf` → RTF. Text content with no
 NUL bytes → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!doctype html` / `<html` root; a `.html`,
 `.htm`, `.xhtml` name with markup) or TXT (`.txt`, `.text` name only). Anything else is rejected. The format modules
 are lazy-loaded chunks (`ACCEPTED_EXTENSIONS` lists the extensions the file pickers offer).
@@ -36,6 +36,36 @@ Chapter titles: the first TOC entry pointing into a unit, else the first heading
 element whose class mentions chapter/title/heading), else the previous chapter's title. A unit with none of these is `Section <n>` in the TOC. Running heads treat that
 label as untitled and show the previous title (the book title at the start), so a book with no chapter markup at
 all, such as a whole novel in one MOBI section, shows its title instead of "Section 3".
+
+## Word documents (`docx.ts`, `odt.ts`, `rtf.ts`, `doc.ts`, shared `htmlBook.ts`)
+
+View only. Each opener makes HTML and hands it to `htmlBook.ts#documentBook`, which sanitises it, splits chapters at the
+two highest heading levels present (Title paragraphs, class `pt-doc-title`, are never split points and stay out of the
+TOC), builds a nested TOC three levels deep (headings get `pt-h<n>` ids), links `#` targets across chapters like
+`html.ts` and adds `DOCUMENT_CSS` (table borders, centred title and subtitle, notes list). Images are blob URLs revoked
+by `destroy()`.
+
+- **DOCX / DOCM / DOTX / DOTM**: mammoth 1.13.0 (BSD-2), dynamically imported so it is its own chunk. Default style map
+  plus Title → `h1.pt-doc-title`, Subtitle, heading 7-9 → `h6`, Quote → `blockquote`, underline → `u`. Footnotes and
+  endnotes come as mammoth's numbered list (`ol.pt-doc-notes`) at the end; warnings are dropped. Title, author and
+  language from `docProps/core.xml` (fflate), language falling back to `w:docDefaults` `w:lang`, title to the file name.
+- **ODT**: own parser (fflate + DOMParser) over `content.xml`, `styles.xml`, `meta.xml`: `text:h` outline level →
+  `h1`-`h6`, Title / Subtitle / Quotations styles through the parent chain, bold, italic, underline, strike and
+  super/subscript from automatic and named text styles, lists (numbered or bullet from the list style level), tables
+  with col/row spans, `Pictures/` images with `svg:title` alt, links, bookmarks, `text:s` spaces and notes. Indexes
+  (table of contents etc.), tracked changes and comments are skipped.
+- **RTF**: own tokenizer. `\'hh` bytes decode in the current font's code page (`\fcharset` / `\cpg`) or `\ansicpg`,
+  `\uN` with `\uc` skipping; bold, italic, underline, strike, super/subscript; headings from stylesheet names
+  (`heading N`, `Title`) or `\outlinelevel`; tables (`\intbl`, `\cell`, `\row`), list bullets as text (`\listtext`),
+  HYPERLINK fields, bookmarks and footnotes (as notes); title and author from `\info`, language from `\deflang`. Font
+  and colour tables, pictures, headers and footers are skipped.
+- **DOC** (Word 97-2003): text only. `CompoundFile` reads the CFB container (FAT, DIFAT, mini stream); the FIB gives the
+  table stream and the CLX piece table, each piece is UTF-16 or compressed Windows-1252. Field codes are dropped and
+  their results kept, paragraph and cell marks become paragraphs, then `txt.ts#textBook` (format `doc`) builds the
+  chapters. Title and author come from `SummaryInformation`. The book carries `notice` (`word.docNotice`: formatting is
+  lost, save as .docx) for the reader to show. Encrypted files and Word 95 or older are refused with a message.
+
+Tests: `test/word.test.ts` (synthetic DOCX, ODT, RTF and DOC built in the test).
 
 ## Repairing C1 controls (`c1Repair.ts`)
 

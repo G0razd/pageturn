@@ -1,5 +1,6 @@
 import { useRef, useState, type DragEvent } from "react";
 import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
+import { FreeShelf } from "../catalog/FreeShelf.tsx";
 import { CONVERT_HASH } from "../convert/route.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
@@ -8,8 +9,10 @@ import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
 import "./library.css";
 import { ContinueShelf } from "./ContinueShelf.tsx";
+import { HeroBook } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
 import { LIBRARY_HASH } from "./shelf.ts";
+import { HOME_HASH } from "./start.ts";
 import type { LibraryEntry } from "./store.ts";
 
 const FEATURES = ["realBook", "web", "images", "search", "chapters", "private"] as const;
@@ -32,6 +35,7 @@ export function Library({
   installable,
   onOpenFile,
   onOpenUrl,
+  onOpenFree,
   onOpenEntry,
   onRemove,
   onSample,
@@ -44,6 +48,7 @@ export function Library({
   installable: boolean;
   onOpenFile(file: File): void;
   onOpenUrl(url: string): void;
+  onOpenFree(url: string): void;
   onOpenEntry(entry: LibraryEntry): void;
   onRemove(entry: LibraryEntry): void;
   onSample(): void;
@@ -80,8 +85,8 @@ export function Library({
         </a>
         <nav>
           {view === "library" ? (
-            <a className="pt-link-button" href="#/">
-              <Icon name="back" /> <span className="pt-nav-label">{t("nav.home")}</span>
+            <a className="pt-link-button" href={HOME_HASH}>
+              <Icon name="info" /> <span className="pt-nav-label">{t("nav.about")}</span>
             </a>
           ) : (
             <a className="pt-link-button" href={LIBRARY_HASH}>
@@ -137,35 +142,18 @@ export function Library({
                   {t("home.linkOpen")}
                 </button>
               </form>
-              <p className="pt-muted pt-formats">
-                {t("home.formats", { formats: ACCEPTED_EXTENSIONS.join(" · ") })}
-              </p>
+              <p className="pt-muted pt-formats">{t("home.formats", { formats: t("home.formatGroups") })}</p>
+              <details className="pt-all-formats">
+                <summary>{t("home.allFormats")}</summary>
+                <p>{ACCEPTED_EXTENSIONS.join(" · ")}</p>
+              </details>
               {error && (
                 <p className="pt-error" role="alert">
                   {error}
                 </p>
               )}
             </div>
-            <div className="pt-hero-art" aria-hidden="true">
-              <div className="pt-art-book">
-                <div className="pt-art-page left">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="pt-art-page right">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <div className="pt-art-flip" />
-              </div>
-            </div>
+            <HeroBook label={t("home.sample")} onOpen={onSample} />
           </section>
 
           <ContinueShelf
@@ -177,15 +165,32 @@ export function Library({
         </>
       )}
 
-      {view === "library" ? (
-        <LibraryShelf
-          books={books}
-          loaded={loaded}
-          onBrowse={() => input.current?.click()}
-          onOpenEntry={onOpenEntry}
-          onRemove={onRemove}
-        />
-      ) : null}
+      {view === "library" && (
+        <>
+          {error && (
+            <p className="pt-error pt-library-error" role="alert">
+              {error}
+            </p>
+          )}
+          {loaded && books.length > 0 && (
+            <ContinueShelf
+              books={books}
+              loaded={loaded}
+              seeAll={false}
+              onBrowse={() => input.current?.click()}
+              onOpenEntry={onOpenEntry}
+            />
+          )}
+          <LibraryShelf
+            books={books}
+            loaded={loaded}
+            onBrowse={() => input.current?.click()}
+            onOpenEntry={onOpenEntry}
+            onRemove={onRemove}
+          />
+          <FreeShelf onOpen={onOpenFree} />
+        </>
+      )}
 
       {view === "home" && (
         <>
