@@ -1,3 +1,5 @@
+import type { TextFix } from "./textEncoding.ts";
+
 export interface Target {
   unit: number;
   anchor?: string;
@@ -31,6 +33,12 @@ export interface ReflowBook extends BookMeta {
   destroy(): void;
 }
 
+export interface TextFixControl {
+  fix: TextFix;
+  isEnabled(): boolean;
+  setEnabled(enabled: boolean): void;
+}
+
 export interface PagedBook extends BookMeta {
   kind: "paged";
   format: "pdf" | "djvu";
@@ -45,6 +53,13 @@ export interface PagedBook extends BookMeta {
     pixelRatio: number,
     signal?: AbortSignal,
   ): Promise<void>;
+  renderTextLayer?(
+    index: number,
+    container: HTMLElement,
+    cssWidth: number,
+    signal?: AbortSignal,
+  ): Promise<void>;
+  textFix?: TextFixControl;
   destroy(): void;
 }
 

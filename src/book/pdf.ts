@@ -1,9 +1,19 @@
-import { getDocument, GlobalWorkerOptions, type PDFDocumentProxy } from "pdfjs-dist";
+import {
+  getDocument,
+  GlobalWorkerOptions,
+  TextLayer,
+  type PDFDocumentProxy,
+  type PDFPageProxy,
+} from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-import type { PagedBook, TocItem } from "./types.ts";
+import { textLayerScale } from "../reader/textLayerScale.ts";
+import { applyTextFix, detectTextFix } from "./textEncoding.ts";
+import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
+import type { PagedBook, TextFixControl, TocItem } from "./types.ts";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
+type TextContent = Awaited<ReturnType<PDFPageProxy["getTextContent"]>>;
 type Outline = Awaited<ReturnType<PDFDocumentProxy["getOutline"]>>;
 
 async function outlineToToc(pdf: PDFDocumentProxy, outline: Outline | null): Promise<TocItem[]> {
@@ -27,13 +37,48 @@ async function outlineToToc(pdf: PDFDocumentProxy, outline: Outline | null): Pro
   return items;
 }
 
+const SAMPLE_PAGES = 8;
+
+function pageString(content: TextContent): string {
+  return content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("");
+}
+
+async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl | undefined> {
+  const pages = Array.from({ length: Math.min(pdf.numPages, SAMPLE_PAGES) }, (_, i) =>
+    Math.floor((i * pdf.numPages) / Math.min(pdf.numPages, SAMPLE_PAGES)),
+  );
+  const samples = await Promise.all(
+    pages.map((index) =>
+      pdf
+        .getPage(index + 1)
+        .then((page) => page.getTextContent())
+        .then(pageString)
+        .catch(() => ""),
+    ),
+  );
+  const fix = detectTextFix(samples.join("\n"));
+  if (!fix) return undefined;
+  const bookKey = pdf.fingerprints[0] ?? "";
+  let enabled = loadTextFixChoice(bookKey) ?? true;
+  return {
+    fix,
+    isEnabled: () => enabled,
+    setEnabled(value) {
+      enabled = value;
+      saveTextFixChoice(bookKey, value);
+    },
+  };
+}
+
 export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> {
   const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const { info } = (await pdf.getMetadata().catch(() => ({ info: {} }))) as {
     info: { Title?: string; Author?: string; Language?: string };
   };
   const toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
+  const textFix = await detectPdfTextFix(pdf);
   const texts = new Map<number, Promise<string>>();
+  const fixed = (text: string) => (textFix?.isEnabled() ? applyTextFix(text, textFix.fix) : text);
   return {
     kind: "paged",
     format: "pdf",
@@ -42,15 +87,20 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
     author: info.Author?.trim() ?? "",
     language: info.Language,
     toc,
+    textFix: textFix && {
+      ...textFix,
+      setEnabled(value) {
+        textFix.setEnabled(value);
+        texts.clear();
+      },
+    },
     pageText(index) {
       let text = texts.get(index);
       if (!text) {
         text = pdf
           .getPage(index + 1)
           .then((page) => page.getTextContent())
-          .then((content) =>
-            content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join(""),
-          );
+          .then((content) => fixed(pageString(content)));
         texts.set(index, text);
       }
       return text;
@@ -71,6 +121,29 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
       signal?.addEventListener("abort", () => task.cancel(), { once: true });
       await task.promise.catch((error: unknown) => {
         if (!(error instanceof Error && error.name === "RenderingCancelledException")) throw error;
+      });
+    },
+    async renderTextLayer(index, container, cssWidth, signal) {
+      const page = await pdf.getPage(index + 1);
+      if (signal?.aborted) return;
+      const viewport = page.getViewport({
+        scale: textLayerScale(page.getViewport({ scale: 1 }).width, cssWidth),
+      });
+      container.style.setProperty("--scale-factor", String(viewport.scale));
+      const content = await page.getTextContent();
+      if (signal?.aborted) return;
+      const textContentSource = textFix?.isEnabled()
+        ? {
+            ...content,
+            items: content.items.map((item) =>
+              "str" in item ? { ...item, str: applyTextFix(item.str, textFix.fix) } : item,
+            ),
+          }
+        : content;
+      const layer = new TextLayer({ textContentSource, container, viewport });
+      signal?.addEventListener("abort", () => layer.cancel(), { once: true });
+      await layer.render().catch((error: unknown) => {
+        if (!(error instanceof Error && error.name === "AbortException")) throw error;
       });
     },
     destroy() {

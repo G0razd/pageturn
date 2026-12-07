@@ -1,7 +1,10 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, PagedBook } from "../book/types.ts";
+import { useT } from "../i18n/I18nProvider.tsx";
 import { pdfScrollWidth } from "./layout.ts";
+import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import "./textLayer.css";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
@@ -22,6 +25,7 @@ export function PagedScrollView({
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
 }) {
+  const t = useT();
   const scroller = useRef<HTMLDivElement>(null);
   const size = useElementSize(scroller);
   const [aspect, setAspect] = useState<number | null>(null);
@@ -73,10 +77,9 @@ export function PagedScrollView({
           const page = entry.target as HTMLElement;
           const index = Number(page.dataset.index);
           if (entry.isIntersecting && !renderings.has(index)) {
-            const canvas = document.createElement("canvas");
-            canvas.className = "pt-pdf-canvas";
-            page.replaceChildren(canvas);
-            renderings.set(index, renderBookPage(book, index, canvas, width, light));
+            const { sheet, canvas, textLayer } = createPageSheet();
+            page.replaceChildren(sheet);
+            renderings.set(index, renderBookPage(book, index, canvas, width, light, textLayer));
           } else if (!entry.isIntersecting && renderings.has(index)) {
             renderings.get(index)!.cancel();
             renderings.delete(index);
@@ -125,7 +128,7 @@ export function PagedScrollView({
             className="pt-pdf-scroll-page"
             data-index={index}
             style={{ width, height, marginBottom: PAGE_GAP }}
-            aria-label={`Page ${index + 1}`}
+            aria-label={t("reader.page", { page: index + 1 })}
           />
         ))}
     </div>

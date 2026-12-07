@@ -1,10 +1,14 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, PagedBook } from "../book/types.ts";
-import { FlipBook, type FlipBookHandle, type PageSource } from "./FlipBook.tsx";
+import { useT } from "../i18n/I18nProvider.tsx";
+import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
+import type { PageSource } from "./bookEngine.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import type { PageTurn } from "../perf/policy.ts";
 import { pdfPageSize, type GeometryOptions } from "./layout.ts";
+import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
@@ -29,6 +33,7 @@ export function PagedBookView({
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
 }) {
+  const t = useT();
   const area = useRef<HTMLDivElement>(null);
   const size = useElementSize(area);
   const flip = useRef<FlipBookHandle>(null);
@@ -68,10 +73,9 @@ export function PagedBookView({
       isHard: (index) => index === 0,
       pageClass: (index) => (index === 0 ? "pt-pdf-page pt-cover-page" : "pt-pdf-page"),
       fill(index, element) {
-        const canvas = document.createElement("canvas");
-        canvas.className = "pt-pdf-canvas";
-        element.replaceChildren(canvas);
-        const rendering = renderBookPage(book, index, canvas, pageWidth, lightRef.current);
+        const { sheet, canvas, textLayer } = createPageSheet();
+        element.replaceChildren(sheet);
+        const rendering = renderBookPage(book, index, canvas, pageWidth, lightRef.current, textLayer);
         renderings.set(index, rendering);
         return rendering.done;
       },
@@ -102,7 +106,11 @@ export function PagedBookView({
   return (
     <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area}>
       {!source && (
-        <LayoutProgress done={0} total={1} label={`Opening ${book.format === "djvu" ? "DjVu" : "PDF"}`} />
+        <LayoutProgress
+          done={0}
+          total={1}
+          label={t("layout.openingFormat", { format: book.format === "djvu" ? "DjVu" : "PDF" })}
+        />
       )}
       {source && (
         <FlipBook

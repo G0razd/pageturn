@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { applyTextFix, detectTextFix } from "../src/book/textEncoding.ts";
+
+const MAC_ROMAN_CZECH =
+  "ÑProË ne?î souhlasil sta¯ec. ÑJako ryb·¯ ryb·¯e.îSedÏli na Terase a†mnoho ryb·¯˘ si dÏlalo, û uchopilöÚ˘ru, ˝";
+
+describe("applyTextFix", () => {
+  it("reads Mac Roman glyphs as the Windows-1250 bytes they stand for", () => {
+    expect(applyTextFix(MAC_ROMAN_CZECH, "macintosh")).toBe(
+      "„Proč ne?” souhlasil stařec. „Jako rybář rybáře.”Seděli na Terase a mnoho rybářů si dělalo, ž uchopilšňůru, ý",
+    );
+  });
+
+  it("keeps characters Mac Roman cannot hold", () => {
+    expect(applyTextFix("sta¯ec ř", "macintosh")).toBe("stařec ř");
+  });
+
+  it("reads Latin-1 glyphs as Windows-1250 bytes", () => {
+    expect(applyTextFix("pøíbìh", "windows-1252")).toBe("příběh");
+  });
+
+  it("joins spacing carons and acutes to the letter before them", () => {
+    expect(applyTextFix("zˇaba, cˇesky´, rˇeka", "marks")).toBe("žaba, český, řeka");
+  });
+});
+
+describe("detectTextFix", () => {
+  it("finds the Mac Roman reading in the real Czech sample", () => {
+    expect(detectTextFix(MAC_ROMAN_CZECH)).toBe("macintosh");
+  });
+
+  it("finds spacing carons that sit after their letters", () => {
+    expect(detectTextFix("zˇaba cˇesky´ rˇeka sˇkola zˇlutyˇ")).toBe("marks");
+  });
+
+  it("finds Latin-1 glyphs standing for Windows-1250 bytes", () => {
+    expect(detectTextFix("pøíbìh øeka høbitov øíjen mìsto")).toBe("windows-1252");
+  });
+
+  it("leaves correct Czech text alone", () => {
+    expect(
+      detectTextFix("Stařec seděl na terase a díval se na šňůry, které žluté slunce zalévalo."),
+    ).toBeNull();
+  });
+
+  it("needs several odd symbols before it fires", () => {
+    expect(detectTextFix("sta¯ec")).toBeNull();
+  });
+
+  it("leaves plain English text alone", () => {
+    expect(detectTextFix("The old man sat on the terrace and watched the lines in the sun.")).toBeNull();
+  });
+});
