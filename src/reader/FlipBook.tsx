@@ -1,10 +1,23 @@
 import { PageFlip } from "page-flip/dist/js/page-flip.module.js";
 import "page-flip/src/Style/stPageFlip.css";
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { effectiveTurn, flipWindow, type PageTurn } from "../perf/policy.ts";
 
-const RENDER_BEHIND = 3;
-const RENDER_AHEAD = 6;
-const KEEP_RENDERED = 14;
+interface TurnSettings {
+  flippingTime: number;
+  drawShadow: boolean;
+  showPageCorners: boolean;
+}
+
+interface FlipSettingsAccess {
+  getSettings(): TurnSettings;
+}
+
+const TURN_SETTINGS: Record<PageTurn, TurnSettings> = {
+  flip: { flippingTime: 700, drawShadow: true, showPageCorners: true },
+  slide: { flippingTime: 240, drawShadow: false, showPageCorners: false },
+  none: { flippingTime: 40, drawShadow: false, showPageCorners: false },
+};
 
 export interface PageSource {
   count: number;
@@ -30,11 +43,15 @@ export function FlipBook({
   source,
   onFlip,
   onPageClick,
+  turn,
+  light,
   ref,
 }: {
   source: PageSource;
   onFlip(index: number): void;
   onPageClick?(event: MouseEvent): void;
+  turn: PageTurn;
+  light: boolean;
   ref?: Ref<FlipBookHandle>;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -45,6 +62,11 @@ export function FlipBook({
   const onClickRef = useRef(onPageClick);
   onFlipRef.current = onFlip;
   onClickRef.current = onPageClick;
+  const turnStyle = effectiveTurn(turn, light);
+  const windowRef = useRef(flipWindow(light));
+  windowRef.current = flipWindow(light);
+  const turnStyleRef = useRef(turnStyle);
+  turnStyleRef.current = turnStyle;
 
   useImperativeHandle(
     ref,
@@ -55,7 +77,8 @@ export function FlipBook({
         const flip = book.current;
         if (!flip) return;
         const target = Math.max(0, Math.min(index, source.count - 1));
-        if (Math.abs(target - flip.getCurrentPageIndex()) <= 2) flip.flip(target);
+        if (turnStyleRef.current !== "none" && Math.abs(target - flip.getCurrentPageIndex()) <= 2)
+          flip.flip(target);
         else flip.turnToPage(target);
         fillAroundRef.current(target);
         onFlipRef.current(target);
@@ -79,14 +102,15 @@ export function FlipBook({
     pagesRef.current = pages;
 
     const fillAround = (index: number) => {
-      for (let offset = -RENDER_BEHIND; offset <= RENDER_AHEAD; offset++) {
+      const { behind, ahead, keep } = windowRef.current;
+      for (let offset = -behind; offset <= ahead; offset++) {
         const target = index + offset;
         if (target < 0 || target >= pages.length || filled.has(target)) continue;
         filled.add(target);
         void source.fill(target, pages[target]!);
       }
       for (const other of filled) {
-        if (Math.abs(other - index) <= KEEP_RENDERED) continue;
+        if (Math.abs(other - index) <= keep) continue;
         filled.delete(other);
         source.clear?.(other, pages[other]!);
         pages[other]!.replaceChildren();
@@ -105,11 +129,9 @@ export function FlipBook({
       usePortrait: true,
       autoSize: false,
       maxShadowOpacity: 0.4,
-      drawShadow: true,
-      flippingTime: 700,
       mobileScrollSupport: false,
       clickEventForward: true,
-      showPageCorners: true,
+      ...TURN_SETTINGS[turnStyleRef.current],
       swipeDistance: 24,
     });
     fillAround(source.startPage);
@@ -133,6 +155,11 @@ export function FlipBook({
       element.replaceChildren();
     };
   }, [source]);
+
+  useEffect(() => {
+    const flip = book.current as unknown as FlipSettingsAccess | null;
+    if (flip) Object.assign(flip.getSettings(), TURN_SETTINGS[turnStyle]);
+  }, [turnStyle]);
 
   return (
     <div

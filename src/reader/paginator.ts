@@ -3,6 +3,7 @@ import type { ReflowBook } from "../book/types.ts";
 import { textRange } from "./textRange.ts";
 import { PageMap, columnAt, columnCount, type PageGeometry } from "./layout.ts";
 import type { PageSource } from "./FlipBook.tsx";
+import { paginationYieldEvery } from "../perf/policy.ts";
 
 const IMAGE_TIMEOUT_MS = 4000;
 
@@ -34,9 +35,12 @@ export class Paginator {
   private readonly book: ReflowBook;
   readonly geometry: PageGeometry;
 
-  constructor(book: ReflowBook, geometry: PageGeometry, host: HTMLElement) {
+  private readonly yieldEvery: number;
+
+  constructor(book: ReflowBook, geometry: PageGeometry, host: HTMLElement, light = false) {
     this.book = book;
     this.geometry = geometry;
+    this.yieldEvery = paginationYieldEvery(light);
     this.measure = document.createElement("div");
     this.measure.className = "pt-measure";
     this.measure.setAttribute("aria-hidden", "true");
@@ -62,13 +66,17 @@ export class Paginator {
       if (isCancelled()) return false;
       await this.load(unit);
       counts.push(columnCount(this.columns.scrollWidth, this.geometry.contentWidth, this.geometry.gap));
+      const origin = this.columns.getBoundingClientRect();
+      const found = Array.from(this.columns.querySelectorAll(HEADING_SELECTOR)).map((heading) => ({
+        text: headingText(heading),
+        rect: heading.getBoundingClientRect(),
+      }));
       headings.push(
-        Array.from(this.columns.querySelectorAll(HEADING_SELECTOR)).flatMap((heading): [number, string][] => {
-          const text = headingText(heading);
-          return text ? [[this.columnOf(heading.getBoundingClientRect()), text]] : [];
-        }),
+        found.flatMap(({ text, rect }): [number, string][] =>
+          text ? [[this.columnOf(rect, origin), text]] : [],
+        ),
       );
-      if (unit % 4 === 3) {
+      if (unit % this.yieldEvery === this.yieldEvery - 1) {
         onProgress(unit + 1);
         await new Promise((resolve) => setTimeout(resolve));
       }
@@ -79,9 +87,8 @@ export class Paginator {
     return true;
   }
 
-  private columnOf(rect: DOMRect | undefined): number {
+  private columnOf(rect: DOMRect | undefined, origin = this.columns.getBoundingClientRect()): number {
     if (!rect) return 0;
-    const origin = this.columns.getBoundingClientRect();
     return columnAt(rect.left - origin.left, this.geometry.contentWidth, this.geometry.gap);
   }
 

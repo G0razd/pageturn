@@ -1,9 +1,11 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle, type PageSource } from "./FlipBook.tsx";
-import { pageGeometry } from "./layout.ts";
+import type { PageTurn } from "../perf/policy.ts";
+import { pageGeometry, type GeometryOptions } from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";
 import { highlightRanges, textRange } from "./textRange.ts";
+import { useDebounced } from "./useDebounced.ts";
 import { useElementSize } from "./useElementSize.ts";
 import { internalLink, type Highlight, type ViewHandle, type ViewPosition } from "./view.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
@@ -11,6 +13,7 @@ import { runningHeads } from "../book/runningHeads.ts";
 
 const STAGE_MARGIN_X = 24;
 const STAGE_MARGIN_Y = 24;
+const LAYOUT_SETTLE_MS = 220;
 
 type Phase =
   | { phase: "layout"; done: number }
@@ -19,6 +22,9 @@ type Phase =
 export function ReflowBookView({
   book,
   typography,
+  geometry: geometryOptions,
+  turn,
+  light,
   initial,
   highlight,
   onPosition,
@@ -26,6 +32,9 @@ export function ReflowBookView({
 }: {
   book: ReflowBook;
   typography: string;
+  geometry: GeometryOptions;
+  turn: PageTurn;
+  light: boolean;
   initial: Location;
   highlight: Highlight | null;
   onPosition(position: ViewPosition): void;
@@ -39,6 +48,11 @@ export function ReflowBookView({
   const highlightRef = useRef(highlight);
   const [state, setState] = useState<Phase>({ phase: "layout", done: 0 });
   highlightRef.current = highlight;
+  const geometryRef = useRef(geometryOptions);
+  geometryRef.current = geometryOptions;
+  const lightRef = useRef(light);
+  lightRef.current = light;
+  const settledTypography = useDebounced(typography, LAYOUT_SETTLE_MS);
 
   const compact = (size?.width ?? 1000) < 600;
 
@@ -48,8 +62,8 @@ export function ReflowBookView({
     let cancelled = false;
     const marginX = compact ? 0 : STAGE_MARGIN_X;
     const marginY = compact ? 0 : STAGE_MARGIN_Y;
-    const geometry = pageGeometry(size.width - marginX * 2, size.height - marginY * 2);
-    const paginator = new Paginator(book, geometry, host);
+    const geometry = pageGeometry(size.width - marginX * 2, size.height - marginY * 2, geometryRef.current);
+    const paginator = new Paginator(book, geometry, host, lightRef.current);
     setState({ phase: "layout", done: 0 });
     void (async () => {
       await document.fonts.ready;
@@ -71,7 +85,7 @@ export function ReflowBookView({
       cancelled = true;
       paginator.destroy();
     };
-  }, [book, size, typography, compact]);
+  }, [book, size, settledTypography, compact]);
 
   const paintHighlight = () => {
     const current = highlightRef.current;
@@ -147,6 +161,8 @@ export function ReflowBookView({
         <FlipBook
           ref={flip}
           source={state.source}
+          turn={turn}
+          light={light}
           onFlip={onFlip}
           onPageClick={(event) => {
             const link = internalLink(event);

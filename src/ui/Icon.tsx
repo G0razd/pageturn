@@ -10,6 +10,7 @@ const ICONS = {
   upload: "M12 16V4M7 9l5-5 5 5M5 20h14",
   trash: "M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3",
   install: "M12 4v11M7 10l5 5 5-5M5 20h14",
+  share: "M12 15V4M7 9l5-5 5 5M5 14v6h14v-6",
 } as const;
 
 type IconName = keyof typeof ICONS;

@@ -2,20 +2,29 @@ import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } f
 import type { Location, NavRequest, PdfBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle, type PageSource } from "./FlipBook.tsx";
 import { LayoutProgress } from "./LayoutProgress.tsx";
-import { pdfPageSize } from "./layout.ts";
+import type { PageTurn } from "../perf/policy.ts";
+import { pdfPageSize, type GeometryOptions } from "./layout.ts";
 import { pageAspect, renderPdfPage, type PdfRendering } from "./pdfRender.ts";
+import { useDebounced } from "./useDebounced.ts";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const MARGIN = 24;
+const LAYOUT_SETTLE_MS = 220;
 
 export function PdfBookView({
   book,
+  geometry,
+  turn,
+  light,
   initial,
   onPosition,
   ref,
 }: {
   book: PdfBook;
+  geometry: GeometryOptions;
+  turn: PageTurn;
+  light: boolean;
   initial: Location;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
@@ -25,6 +34,9 @@ export function PdfBookView({
   const flip = useRef<FlipBookHandle>(null);
   const location = useRef(initial);
   const [aspect, setAspect] = useState<number | null>(null);
+  const lightRef = useRef(light);
+  lightRef.current = light;
+  const settledGeometry = useDebounced(geometry, LAYOUT_SETTLE_MS);
   const compact = (size?.width ?? 1000) < 600;
 
   useEffect(() => {
@@ -44,6 +56,7 @@ export function PdfBookView({
       size.width - margin * 2,
       size.height - margin * 2,
       aspect,
+      settledGeometry,
     );
     const renderings = new Map<number, PdfRendering>();
     return {
@@ -58,7 +71,7 @@ export function PdfBookView({
         const canvas = document.createElement("canvas");
         canvas.className = "pt-pdf-canvas";
         element.replaceChildren(canvas);
-        const rendering = renderPdfPage(book.pdf, index, canvas, pageWidth);
+        const rendering = renderPdfPage(book.pdf, index, canvas, pageWidth, lightRef.current);
         renderings.set(index, rendering);
         return rendering.done;
       },
@@ -67,7 +80,7 @@ export function PdfBookView({
         renderings.delete(index);
       },
     };
-  }, [book, size, aspect, compact]);
+  }, [book, size, aspect, compact, settledGeometry]);
 
   const navigate = (request: NavRequest) => {
     const unit =
@@ -93,6 +106,8 @@ export function PdfBookView({
         <FlipBook
           ref={flip}
           source={source}
+          turn={turn}
+          light={light}
           onFlip={(index) => {
             location.current = { unit: index, progress: 0 };
             onPosition({

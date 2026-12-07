@@ -59,3 +59,9 @@ declare module "foliate-js/epub.js" {
     init(): Promise<FoliateBook>;
   }
 }
+
+declare module "foliate-js/fb2.js" {
+  import type { FoliateBook } from "foliate-js/mobi.js";
+
+  export function makeFB2(file: Blob): Promise<FoliateBook>;
+}

@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import {
+  geometryOptions,
+  typographyKey,
+  typographyStyle,
+  type ReaderSettings,
+} from "../src/reader/settings.ts";
+
+const base: ReaderSettings = {
+  theme: "light",
+  font: "serif",
+  scale: 1,
+  lineHeight: 1.6,
+  justify: true,
+  hyphenate: true,
+  paragraphSpacing: 0.7,
+  wordSpacing: 0,
+  marginX: 28,
+  marginY: 48,
+  pageWidth: 760,
+  columnWidth: 40,
+  spreadMode: "auto",
+  pageTurn: "flip",
+  performance: "auto",
+  view: "book",
+};
+
+describe("typographyKey", () => {
+  it("changes with every setting that re-paginates", () => {
+    const patches: Partial<ReaderSettings>[] = [
+      { font: "mono" },
+      { scale: 1.2 },
+      { lineHeight: 1.85 },
+      { justify: false },
+      { hyphenate: false },
+      { paragraphSpacing: 1 },
+      { wordSpacing: 0.1 },
+      { marginX: 40 },
+      { marginY: 60 },
+      { pageWidth: 1200 },
+      { spreadMode: "single" },
+    ];
+    const keys = new Set([
+      typographyKey(base),
+      ...patches.map((patch) => typographyKey({ ...base, ...patch })),
+    ]);
+    expect(keys.size).toBe(patches.length + 1);
+  });
+
+  it("ignores settings that need no new layout", () => {
+    const changed = {
+      ...base,
+      theme: "black",
+      pageTurn: "none",
+      performance: "light",
+      columnWidth: 70,
+    } as const;
+    expect(typographyKey(changed)).toBe(typographyKey(base));
+  });
+});
+
+describe("typographyStyle", () => {
+  it("maps the settings to CSS variables", () => {
+    const style = typographyStyle({ ...base, hyphenate: false, paragraphSpacing: 1.2, wordSpacing: 0.15 });
+    expect(style["--pt-hyphens"]).toBe("manual");
+    expect(style["--pt-para"]).toBe("1.2em");
+    expect(style["--pt-word"]).toBe("0.15em");
+    expect(style["--pt-margin-x"]).toBe("28px");
+    expect(style["--pt-column"]).toBe("40rem");
+  });
+
+  it("uses the dyslexia stack", () => {
+    expect(typographyStyle({ ...base, font: "dyslexia" })["--pt-font"]).toBe(
+      '"OpenDyslexic", "Comic Sans MS", sans-serif',
+    );
+  });
+
+  it("leaves the font to the book for Publisher", () => {
+    expect(typographyStyle({ ...base, font: "publisher" })["--pt-font"]).toBe("inherit");
+  });
+
+  it("lifts the column cap at full width", () => {
+    expect(typographyStyle({ ...base, columnWidth: 70 })["--pt-column"]).toBe("none");
+  });
+});
+
+describe("geometryOptions", () => {
+  it("picks the page settings", () => {
+    expect(geometryOptions({ ...base, spreadMode: "double" })).toEqual({
+      marginX: 28,
+      marginY: 48,
+      pageWidth: 760,
+      spreadMode: "double",
+    });
+  });
+});

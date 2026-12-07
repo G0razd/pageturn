@@ -1,14 +1,7 @@
-import { unzip, type Unzipped } from "fflate";
 import { EPUB } from "foliate-js/epub.js";
 import { reflowBook } from "./foliate.ts";
 import type { ReflowBook } from "./types.ts";
-
-const unzipFile = async (file: Blob) => {
-  const data = new Uint8Array(await file.arrayBuffer());
-  return new Promise<Unzipped>((resolve, reject) =>
-    unzip(data, (error, entries) => (error ? reject(error) : resolve(entries))),
-  );
-};
+import { unzipFile } from "./zip.ts";
 
 export async function openEpub(file: Blob): Promise<ReflowBook> {
   const entries = await unzipFile(file);

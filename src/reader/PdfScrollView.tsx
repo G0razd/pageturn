@@ -1,19 +1,23 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, PdfBook } from "../book/types.ts";
+import { pdfScrollWidth } from "./layout.ts";
 import { pageAspect, renderPdfPage, type PdfRendering } from "./pdfRender.ts";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
-const MAX_WIDTH = 920;
 const PAGE_GAP = 16;
 
 export function PdfScrollView({
   book,
+  columnWidth,
+  light,
   initial,
   onPosition,
   ref,
 }: {
   book: PdfBook;
+  columnWidth: number;
+  light: boolean;
   initial: Location;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
@@ -35,7 +39,7 @@ export function PdfScrollView({
     };
   }, [book]);
 
-  const width = size ? Math.min(MAX_WIDTH, size.width - (size.width < 600 ? 16 : 48)) : 0;
+  const width = size ? pdfScrollWidth(size.width - (size.width < 600 ? 16 : 48), columnWidth) : 0;
   const height = aspect ? width / aspect : 0;
   const stride = height + PAGE_GAP;
 
@@ -72,7 +76,7 @@ export function PdfScrollView({
             const canvas = document.createElement("canvas");
             canvas.className = "pt-pdf-canvas";
             page.replaceChildren(canvas);
-            renderings.set(index, renderPdfPage(book.pdf, index, canvas, width));
+            renderings.set(index, renderPdfPage(book.pdf, index, canvas, width, light));
           } else if (!entry.isIntersecting && renderings.has(index)) {
             renderings.get(index)!.cancel();
             renderings.delete(index);
@@ -110,7 +114,7 @@ export function PdfScrollView({
       cancelAnimationFrame(frame);
       for (const rendering of renderings.values()) rendering.cancel();
     };
-  }, [book, stride, width]);
+  }, [book, stride, width, light]);
 
   return (
     <div className="pt-scroll pt-pdf-scroll" ref={scroller}>

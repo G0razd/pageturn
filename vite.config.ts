@@ -38,6 +38,15 @@ export default defineConfig({
               "application/vnd.amazon.ebook": [".azw3"],
               "application/epub+zip": [".epub"],
               "application/pdf": [".pdf"],
+              "application/x-fictionbook+xml": [".fb2"],
+              "application/vnd.comicbook+zip": [".cbz"],
+              "application/vnd.comicbook-rar": [".cbr"],
+              "application/vnd.rar": [".rar"],
+              "application/x-rar-compressed": [".rar"],
+              "application/zip": [".zip", ".fbz"],
+              "text/plain": [".txt", ".text"],
+              "text/html": [".html", ".htm"],
+              "application/xhtml+xml": [".xhtml"],
             },
           },
         ],
@@ -45,8 +54,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,ico,woff2}"],
+        globIgnores: ["**/unrar*.wasm", "vendor/**"],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//, /^\/vendor\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,
@@ -55,6 +66,11 @@ export default defineConfig({
               cacheName: "fonts",
               expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
+          },
+          {
+            urlPattern: /(?:\.wasm$|\/vendor\/)/,
+            handler: "CacheFirst",
+            options: { cacheName: "wasm" },
           },
           {
             urlPattern: /\/samples\//,

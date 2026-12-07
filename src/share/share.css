@@ -1,0 +1,66 @@
+.pt-share {
+  position: relative;
+}
+
+.pt-share-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  width: min(360px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.pt-share-panel p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.pt-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pt-share-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pt-share-code {
+  box-sizing: border-box;
+  width: 100%;
+  resize: none;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  color: var(--ink);
+  font:
+    0.75rem/1.4 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+}
+
+.pt-reader.embed .pt-topbar {
+  padding: 4px 8px;
+}
+
+.pt-reader.embed .pt-topbar > .pt-icon-button:first-child {
+  display: none;
+}
+
+.pt-open-full {
+  white-space: nowrap;
+  margin-right: 4px;
+}

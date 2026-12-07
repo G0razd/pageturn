@@ -29,6 +29,10 @@ export function ReflowScrollView({
   const scrollToTop = (top: number, smooth: boolean) =>
     scroller.current?.scrollTo({ top: Math.max(0, top - TOP_OFFSET), behavior: smooth ? "smooth" : "auto" });
 
+  const revealSection = (element: HTMLElement) => {
+    if (scroller.current) scroller.current.scrollTop = Math.max(0, element.offsetTop - TOP_OFFSET);
+  };
+
   const offsetIn = (element: { getBoundingClientRect(): DOMRect }) =>
     element.getBoundingClientRect().top -
     scroller.current!.getBoundingClientRect().top +
@@ -40,9 +44,12 @@ export function ReflowScrollView({
       if (element) scrollToTop(element.offsetTop + element.offsetHeight * request.location.progress, smooth);
     } else if (request.kind === "text") {
       const element = section(request.unit);
+      if (element) revealSection(element);
       const range = element ? textRange(element, request.start, request.end) : null;
       if (range) scrollToTop(offsetIn(range) - window.innerHeight * 0.25, smooth);
     } else {
+      const sectionElement = section(request.target.unit);
+      if (sectionElement) revealSection(sectionElement);
       const anchor = request.target.anchor
         ? article.current?.querySelector(`#${CSS.escape(request.target.anchor)}`)
         : null;

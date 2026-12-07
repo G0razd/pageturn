@@ -1,6 +1,5 @@
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
-
-const MAX_PIXEL_RATIO = 2.5;
+import { pdfPixelRatio } from "../perf/policy.ts";
 
 export interface PdfRendering {
   cancel(): void;
@@ -12,12 +11,13 @@ export function renderPdfPage(
   index: number,
   canvas: HTMLCanvasElement,
   cssWidth: number,
+  light = false,
 ): PdfRendering {
   let task: RenderTask | null = null;
   let cancelled = false;
   const done = pdf.getPage(index + 1).then(async (page) => {
     if (cancelled) return;
-    const ratio = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio * 1.5);
+    const ratio = pdfPixelRatio(window.devicePixelRatio, light);
     const viewport = page.getViewport({ scale: (cssWidth / page.getViewport({ scale: 1 }).width) * ratio });
     canvas.width = Math.round(viewport.width);
     canvas.height = Math.round(viewport.height);

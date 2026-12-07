@@ -3,3 +3,4 @@ dev-dist
 .temp
 pnpm-lock.yaml
 public/samples
+public/vendor

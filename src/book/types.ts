@@ -26,7 +26,7 @@ export interface Chapter {
 
 export interface ReflowBook extends BookMeta {
   kind: "reflow";
-  format: "mobi" | "azw3" | "epub";
+  format: "mobi" | "azw3" | "epub" | "fb2" | "cbz" | "txt" | "html";
   css: string;
   chapters: Chapter[];
   toc: TocItem[];
@@ -44,6 +44,8 @@ export interface PdfBook extends BookMeta {
 }
 
 export type Book = ReflowBook | PdfBook;
+
+export type ArchiveEntries = Map<string, Uint8Array>;
 
 export interface Location {
   unit: number;

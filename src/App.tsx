@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { openBook } from "./book/open.ts";
 import type { Book, Location } from "./book/types.ts";
 import { Library } from "./library/Library.tsx";
@@ -14,8 +14,12 @@ import {
 } from "./library/store.ts";
 import { thumbnail } from "./library/thumbnail.ts";
 import { onLaunchFiles } from "./pwa.ts";
+import { EmbedStatus } from "./remote/EmbedStatus.tsx";
+import { fetchBook } from "./remote/fetchBook.ts";
+import { describeProgress } from "./remote/progress.ts";
 import { Reader } from "./reader/Reader.tsx";
 import { LayoutProgress } from "./reader/LayoutProgress.tsx";
+import { parseLaunchParams } from "./share/links.ts";
 
 const SAMPLE = { url: "/samples/alice-in-wonderland.azw3", name: "alice-in-wonderland.azw3" };
 
@@ -23,6 +27,13 @@ interface Reading {
   id: string;
   book: Book;
   initial: Location;
+  sourceUrl?: string;
+}
+
+interface OpenOptions {
+  sourceUrl?: string;
+  at?: Location | null;
+  embed?: boolean;
 }
 
 interface InstallPrompt extends Event {
@@ -33,7 +44,10 @@ const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? nul
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
-const unsaved = new Map<string, { file: Blob; name: string }>();
+const launch = parseLaunchParams(window.location.search, window.location.hash);
+const embedded = launch?.embed === true;
+
+const unsaved = new Map<string, { file: Blob; name: string; sourceUrl?: string }>();
 
 export function App() {
   const [route, setRoute] = useState(readRoute);
@@ -54,7 +68,7 @@ export function App() {
       event.preventDefault();
       setInstall(event as InstallPrompt);
     };
-    window.addEventListener("beforeinstallprompt", onPrompt);
+    if (!embedded) window.addEventListener("beforeinstallprompt", onPrompt);
     return () => {
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("beforeinstallprompt", onPrompt);
@@ -63,21 +77,30 @@ export function App() {
 
   useEffect(refresh, [refresh]);
 
-  const openFile = useCallback(async (file: Blob, name: string) => {
+  const openFile = useCallback(async (file: Blob, name: string, options: OpenOptions = {}) => {
     setBusy(`Opening “${name}”…`);
     setError(null);
     try {
       const book = await openBook(file, name);
       let id = entryId(name, file.size);
       let initial: Location = { unit: 0, progress: 0 };
+      if (options.embed) {
+        setReading({ id, book, initial: options.at ?? initial, sourceUrl: options.sourceUrl });
+        return;
+      }
       try {
-        const entry = await saveBook(file, name, book, await thumbnail(book));
+        const entry = await saveBook(file, name, book, await thumbnail(book), options.sourceUrl);
         id = entry.id;
         initial = entry.location ?? initial;
       } catch {
-        unsaved.set(id, { file, name });
+        unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       }
-      setReading({ id, book, initial });
+      setReading({
+        id,
+        book,
+        initial: options.at ?? initial,
+        sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
+      });
       setRoute(id);
       window.location.hash = `#/read/${id}`;
     } catch (failure) {
@@ -87,9 +110,36 @@ export function App() {
     }
   }, []);
 
+  const openRemote = useCallback(
+    async (url: string, at?: Location | null, embed?: boolean) => {
+      setBusy("Downloading…");
+      setError(null);
+      try {
+        const { blob, name } = await fetchBook(url, (loaded, total) =>
+          setBusy(describeProgress(loaded, total)),
+        );
+        await openFile(blob, name, { sourceUrl: url, at, embed });
+        if (!embed && window.location.search)
+          window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
+      } catch (failure) {
+        setBusy(null);
+        setError(message(failure));
+      }
+    },
+    [openFile],
+  );
+
+  const launched = useRef(false);
+  useEffect(() => {
+    if (!launch || launched.current) return;
+    launched.current = true;
+    void openRemote(launch.url, launch.at, launch.embed);
+  }, [openRemote]);
+
   useEffect(() => onLaunchFiles((file) => void openFile(file, file.name)), [openFile]);
 
   useEffect(() => {
+    if (embedded) return;
     if (!route) {
       if (reading) {
         reading.book.destroy();
@@ -108,7 +158,12 @@ export function App() {
         if (!stored) throw new Error("This book is no longer in your library. Open the file again.");
         const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book");
         if (cancelled) return book.destroy();
-        setReading({ id: route, book, initial: entry?.location ?? { unit: 0, progress: 0 } });
+        setReading({
+          id: route,
+          book,
+          initial: entry?.location ?? { unit: 0, progress: 0 },
+          sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
+        });
       } catch (failure) {
         if (cancelled) return;
         setError(message(failure));
@@ -119,6 +174,20 @@ export function App() {
       cancelled = true;
     };
   }, [route, reading, refresh]);
+
+  if (embedded) {
+    if (!reading) return <EmbedStatus busy={busy} error={error} />;
+    return (
+      <Reader
+        book={reading.book}
+        initial={reading.initial}
+        onBack={() => undefined}
+        onProgress={() => undefined}
+        source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
+        embed
+      />
+    );
+  }
 
   if (route) {
     if (!reading || reading.id !== route)
@@ -138,6 +207,7 @@ export function App() {
         onProgress={(location, fraction) =>
           void saveProgress(reading.id, location, fraction).catch(() => undefined)
         }
+        source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
       />
     );
   }
@@ -149,6 +219,7 @@ export function App() {
       error={error}
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}
+      onOpenUrl={(url) => void openRemote(url)}
       onOpenEntry={(entry) => {
         window.location.hash = `#/read/${entry.id}`;
       }}

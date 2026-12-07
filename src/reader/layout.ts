@@ -13,28 +13,60 @@ export interface PageGeometry {
 }
 
 const MIN_SPREAD_WIDTH = 900;
+const MIN_DOUBLE_WIDTH = 640;
+const COMPACT_WIDTH = 600;
 const PAGE_RATIO = 0.7;
+const MAX_PAGE_HEIGHT = 1100;
+const PDF_PX_PER_EM = 23;
+export const PAGE_WIDTH_FILL = 1200;
+export const COLUMN_WIDTH_FULL = 70;
 
-export function pageGeometry(availableWidth: number, availableHeight: number): PageGeometry {
-  const compact = availableWidth < 600;
-  const spread = availableWidth >= MIN_SPREAD_WIDTH && availableWidth > availableHeight * 1.15;
+export type SpreadMode = "auto" | "single" | "double";
+
+export interface GeometryOptions {
+  marginX?: number;
+  marginY?: number;
+  pageWidth?: number;
+  spreadMode?: SpreadMode;
+}
+
+export function isSpread(
+  availableWidth: number,
+  availableHeight: number,
+  mode: SpreadMode = "auto",
+): boolean {
+  if (availableWidth < COMPACT_WIDTH || mode === "single") return false;
+  if (mode === "double") return availableWidth >= MIN_DOUBLE_WIDTH;
+  return availableWidth >= MIN_SPREAD_WIDTH && availableWidth > availableHeight * 1.15;
+}
+
+export function pageGeometry(
+  availableWidth: number,
+  availableHeight: number,
+  options: GeometryOptions = {},
+): PageGeometry {
+  const compact = availableWidth < COMPACT_WIDTH;
+  const spread = isSpread(availableWidth, availableHeight, options.spreadMode);
+  const fill = options.pageWidth !== undefined && options.pageWidth >= PAGE_WIDTH_FILL;
+  const widthLimit = options.pageWidth !== undefined && !fill ? options.pageWidth : Infinity;
+  const slot = spread ? availableWidth / 2 : availableWidth;
   let pageHeight: number;
   let pageWidth: number;
   if (compact) {
-    pageWidth = availableWidth;
+    pageWidth = Math.min(availableWidth, widthLimit);
     pageHeight = availableHeight;
-  } else if (spread) {
-    pageHeight = Math.min(availableHeight, 1100);
-    pageWidth = Math.min(pageHeight * PAGE_RATIO, availableWidth / 2);
+  } else if (fill) {
+    pageHeight = availableHeight;
+    pageWidth = slot;
   } else {
-    pageHeight = Math.min(availableHeight, 1100);
-    pageWidth = Math.min(pageHeight * PAGE_RATIO, availableWidth);
+    pageHeight = Math.min(availableHeight, MAX_PAGE_HEIGHT);
+    pageWidth = Math.min(pageHeight * PAGE_RATIO, widthLimit, slot);
   }
   pageWidth = Math.floor(pageWidth);
   pageHeight = Math.floor(pageHeight);
-  const padX = compact ? 22 : Math.round(Math.max(32, pageWidth * 0.09));
-  const padTop = compact ? 40 : 52;
-  const padBottom = compact ? 40 : 52;
+  const padX = options.marginX ?? (compact ? 22 : Math.round(Math.max(32, pageWidth * 0.09)));
+  const padTop = options.marginY ?? (compact ? 40 : 52);
+  const padBottom = options.marginY ?? (compact ? 40 : 52);
   return {
     pageWidth,
     pageHeight,
@@ -46,6 +78,14 @@ export function pageGeometry(availableWidth: number, availableHeight: number): P
     contentHeight: pageHeight - padTop - padBottom,
     gap: padX * 2,
   };
+}
+
+export function scrollColumnWidth(em: number): string {
+  return em >= COLUMN_WIDTH_FULL ? "none" : `${em}rem`;
+}
+
+export function pdfScrollWidth(availableWidth: number, em: number): number {
+  return em >= COLUMN_WIDTH_FULL ? availableWidth : Math.min(availableWidth, em * PDF_PX_PER_EM);
 }
 
 export function columnCount(scrollWidth: number, columnWidth: number, gap: number): number {
@@ -108,11 +148,18 @@ export class PageMap {
   }
 }
 
-export function pdfPageSize(width: number, height: number, aspect: number) {
-  const spread = width >= 900 && width > height * 1.15;
+export function pdfPageSize(
+  width: number,
+  height: number,
+  aspect: number,
+  options: Pick<GeometryOptions, "pageWidth" | "spreadMode"> = {},
+) {
+  const spread = isSpread(width, height, options.spreadMode);
+  const fill = options.pageWidth !== undefined && options.pageWidth >= PAGE_WIDTH_FILL;
+  const limit = options.pageWidth !== undefined && !fill ? options.pageWidth : Infinity;
   let pageHeight = height;
   let pageWidth = pageHeight * aspect;
-  const maxWidth = spread ? width / 2 : width;
+  const maxWidth = Math.min(spread ? width / 2 : width, limit);
   if (pageWidth > maxWidth) {
     pageWidth = maxWidth;
     pageHeight = pageWidth / aspect;

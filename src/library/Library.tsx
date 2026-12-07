@@ -1,5 +1,7 @@
 import { useRef, useState, type DragEvent } from "react";
 import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
+import { formatSize } from "../remote/progress.ts";
+import "../remote/remote.css";
 import { Icon } from "../ui/Icon.tsx";
 import type { LibraryEntry } from "./store.ts";
 
@@ -61,15 +63,13 @@ const finePointer = () => {
   }
 };
 
-const formatSize = (bytes: number) =>
-  bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.round(bytes / 1024)} kB`;
-
 export function Library({
   books,
   busy,
   error,
   installable,
   onOpenFile,
+  onOpenUrl,
   onOpenEntry,
   onRemove,
   onSample,
@@ -80,6 +80,7 @@ export function Library({
   error: string | null;
   installable: boolean;
   onOpenFile(file: File): void;
+  onOpenUrl(url: string): void;
   onOpenEntry(entry: LibraryEntry): void;
   onRemove(entry: LibraryEntry): void;
   onSample(): void;
@@ -87,6 +88,7 @@ export function Library({
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [link, setLink] = useState("");
 
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
@@ -147,6 +149,25 @@ export function Library({
               Try Alice in Wonderland
             </button>
           </div>
+          <form
+            className="pt-open-link"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (link.trim()) onOpenUrl(link.trim());
+            }}
+          >
+            <input
+              type="url"
+              value={link}
+              onChange={(event) => setLink(event.target.value)}
+              placeholder="Paste a link to an e-book"
+              aria-label="Paste a link to an e-book"
+              disabled={busy !== null}
+            />
+            <button className="pt-button secondary" type="submit" disabled={busy !== null || !link.trim()}>
+              Open
+            </button>
+          </form>
           <p className="pt-muted pt-formats">{ACCEPTED_EXTENSIONS.join(" · ")} — or drop a file anywhere</p>
           {busy && (
             <p className="pt-status" role="status">

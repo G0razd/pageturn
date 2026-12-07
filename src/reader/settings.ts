@@ -1,8 +1,10 @@
 import { useCallback, useState } from "react";
+import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
+import { scrollColumnWidth, type GeometryOptions, type SpreadMode } from "./layout.ts";
 
-export type Theme = "light" | "sepia" | "dark";
+export type Theme = "light" | "sepia" | "dark" | "black" | "contrast";
 type ViewMode = "book" | "scroll";
-type FontFamily = "serif" | "sans";
+export type FontFamily = "serif" | "sans" | "book" | "dyslexia" | "mono" | "publisher";
 
 export interface ReaderSettings {
   theme: Theme;
@@ -10,6 +12,16 @@ export interface ReaderSettings {
   scale: number;
   lineHeight: number;
   justify: boolean;
+  hyphenate: boolean;
+  paragraphSpacing: number;
+  wordSpacing: number;
+  marginX: number;
+  marginY: number;
+  pageWidth: number;
+  columnWidth: number;
+  spreadMode: SpreadMode;
+  pageTurn: PageTurn;
+  performance: PerformanceSetting;
   view: ViewMode;
 }
 
@@ -29,6 +41,16 @@ const DEFAULT_SETTINGS: ReaderSettings = {
   scale: 1,
   lineHeight: 1.6,
   justify: true,
+  hyphenate: true,
+  paragraphSpacing: 0.7,
+  wordSpacing: 0,
+  marginX: 28,
+  marginY: 48,
+  pageWidth: 760,
+  columnWidth: 40,
+  spreadMode: "auto",
+  pageTurn: "flip",
+  performance: "auto",
   view: "book",
 };
 
@@ -58,11 +80,34 @@ export function useSettings() {
 }
 
 export const typographyKey = (settings: ReaderSettings) =>
-  `${settings.font}|${settings.scale}|${settings.lineHeight}|${settings.justify}`;
+  [
+    settings.font,
+    settings.scale,
+    settings.lineHeight,
+    settings.justify,
+    settings.hyphenate,
+    settings.paragraphSpacing,
+    settings.wordSpacing,
+    settings.marginX,
+    settings.marginY,
+    settings.pageWidth,
+    settings.spreadMode,
+  ].join("|");
+
+export const geometryOptions = (settings: ReaderSettings): GeometryOptions => ({
+  marginX: settings.marginX,
+  marginY: settings.marginY,
+  pageWidth: settings.pageWidth,
+  spreadMode: settings.spreadMode,
+});
 
 const FONT_STACKS: Record<FontFamily, string> = {
   serif: '"Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif',
   sans: '"Inter", "Segoe UI", system-ui, -apple-system, sans-serif',
+  book: '"Literata", serif',
+  dyslexia: '"OpenDyslexic", "Comic Sans MS", sans-serif',
+  mono: 'ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace',
+  publisher: "inherit",
 };
 
 export function typographyStyle(settings: ReaderSettings): Record<string, string> {
@@ -71,5 +116,11 @@ export function typographyStyle(settings: ReaderSettings): Record<string, string
     "--pt-font-size": `${(1.06 * settings.scale).toFixed(3)}rem`,
     "--pt-line": String(settings.lineHeight),
     "--pt-align": settings.justify ? "justify" : "start",
+    "--pt-hyphens": settings.hyphenate ? "auto" : "manual",
+    "--pt-para": `${settings.paragraphSpacing}em`,
+    "--pt-word": `${settings.wordSpacing}em`,
+    "--pt-margin-x": `${settings.marginX}px`,
+    "--pt-margin-y": `${settings.marginY}px`,
+    "--pt-column": scrollColumnWidth(settings.columnWidth),
   };
 }

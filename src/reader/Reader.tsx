@@ -2,16 +2,21 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { runningHeads } from "../book/runningHeads.ts";
 import { unitCount, type Book, type Location, type Target } from "../book/types.ts";
 import type { SearchHit } from "../search/search.ts";
+import { ShareMenu } from "../share/ShareMenu.tsx";
+import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
+import { ChromeIcon } from "./ChromeIcons.tsx";
 import { Drawer } from "./Drawer.tsx";
+import { isMiddleThird, revealOnPointer } from "./immersive.ts";
 import { PdfBookView } from "./PdfBookView.tsx";
 import { PdfScrollView } from "./PdfScrollView.tsx";
 import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
 import { SearchPanel } from "./SearchPanel.tsx";
 import { SettingsPanel } from "./SettingsPanel.tsx";
-import { typographyKey, typographyStyle, useSettings } from "./settings.ts";
+import { geometryOptions, typographyKey, typographyStyle, useSettings } from "./settings.ts";
 import { TocPanel } from "./TocPanel.tsx";
+import { useFullscreen } from "./useFullscreen.ts";
 import type { Highlight, ViewHandle, ViewPosition } from "./view.ts";
 
 type Panel = "toc" | "search" | "settings" | null;
@@ -23,11 +28,15 @@ export function Reader({
   initial,
   onBack,
   onProgress,
+  source,
+  embed,
 }: {
   book: Book;
   initial: Location;
   onBack(): void;
   onProgress(location: Location, fraction: number): void;
+  source?: { url: string };
+  embed?: boolean;
 }) {
   const [settings, updateSettings] = useSettings();
   const [panel, setPanel] = useState<Panel>(null);
@@ -35,6 +44,10 @@ export function Reader({
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const [query, setQuery] = useState("");
   const [scrub, setScrub] = useState<number | null>(null);
+  const [focus, setFocus] = useState(false);
+  const [peek, setPeek] = useState(false);
+  const light = usePerformance(settings.performance);
+  const fullscreen = useFullscreen();
   const view = useRef<ViewHandle>(null);
   const latest = useRef(initial);
   const onProgressRef = useRef(onProgress);
@@ -78,6 +91,19 @@ export function Reader({
     closeOnSmall();
   };
 
+  const toggleFocus = useCallback(() => {
+    setFocus((previous) => !previous);
+    setPeek(false);
+  }, []);
+
+  useEffect(() => {
+    if (!focus) return;
+    const onMove = (event: MouseEvent) =>
+      setPeek((shown) => revealOnPointer(event.clientY, window.innerHeight, shown));
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [focus]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target;
@@ -87,7 +113,14 @@ export function Reader({
         setPanel("search");
         return;
       }
-      if (event.key === "Escape") setPanel(null);
+      if (event.key.toLowerCase() === "f" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        toggleFocus();
+        return;
+      }
+      if (event.key === "Escape") {
+        if (panel) setPanel(null);
+        else if (focus) setPeek(true);
+      }
       if (settings.view !== "book" || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
         event.preventDefault();
@@ -100,10 +133,12 @@ export function Reader({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [settings.view]);
+  }, [settings.view, focus, panel, toggleFocus]);
 
   const viewProps = { initial: latest.current, onPosition, ref: view };
   const typography = typographyKey(settings);
+  const geometry = useMemo(() => geometryOptions(settings), [typography]);
+  const barsHidden = focus && !peek && panel !== "settings";
   const style = typographyStyle(settings) as CSSProperties;
   const units = unitCount(book);
   const percent = Math.round((scrub ?? position.fraction) * 100);
@@ -116,7 +151,10 @@ export function Reader({
         : `${percent}%`;
 
   return (
-    <div className={`pt-reader theme-${settings.theme} view-${settings.view}`} style={style}>
+    <div
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}`}
+      style={style}
+    >
       {book.kind === "reflow" && <style>{book.css}</style>}
       <header className="pt-topbar">
         <button className="pt-icon-button" onClick={onBack} aria-label="Back to library">
@@ -143,6 +181,26 @@ export function Reader({
           >
             <Icon name="search" />
           </button>
+          <button
+            className={`pt-icon-button${focus ? " active" : ""}`}
+            onClick={toggleFocus}
+            aria-label="Focus mode"
+            aria-pressed={focus}
+            title="Focus mode (F)"
+          >
+            <ChromeIcon name="focus" />
+          </button>
+          {fullscreen.supported && (
+            <button
+              className={`pt-icon-button${fullscreen.active ? " active" : ""}`}
+              onClick={fullscreen.toggle}
+              aria-label="Fullscreen"
+              aria-pressed={fullscreen.active}
+              title="Fullscreen"
+            >
+              <ChromeIcon name={fullscreen.active ? "exitFullscreen" : "fullscreen"} />
+            </button>
+          )}
           <div className="pt-view-switch" role="group" aria-label="View">
             <button
               className={settings.view === "book" ? "active" : ""}
@@ -163,6 +221,7 @@ export function Reader({
               <span>Scroll</span>
             </button>
           </div>
+          <ShareMenu title={book.title} sourceUrl={source?.url} location={position.location} embed={embed} />
           <button
             className={`pt-icon-button${panel === "settings" ? " active" : ""}`}
             onClick={() => setPanel(panel === "settings" ? null : "settings")}
@@ -177,15 +236,40 @@ export function Reader({
         )}
       </header>
 
-      <main className="pt-stage" key={settings.view}>
+      <main
+        className="pt-stage"
+        key={settings.view}
+        onClick={(event) => {
+          if (!focus || (event.target instanceof Element && event.target.closest("a"))) return;
+          if (isMiddleThird(event.clientX, window.innerWidth)) setPeek((shown) => !shown);
+        }}
+      >
         {book.kind === "reflow" && settings.view === "book" && (
-          <ReflowBookView book={book} typography={typography} highlight={highlight} {...viewProps} />
+          <ReflowBookView
+            book={book}
+            typography={typography}
+            geometry={geometry}
+            turn={settings.pageTurn}
+            light={light}
+            highlight={highlight}
+            {...viewProps}
+          />
         )}
         {book.kind === "reflow" && settings.view === "scroll" && (
           <ReflowScrollView book={book} highlight={highlight} {...viewProps} />
         )}
-        {book.kind === "pdf" && settings.view === "book" && <PdfBookView book={book} {...viewProps} />}
-        {book.kind === "pdf" && settings.view === "scroll" && <PdfScrollView book={book} {...viewProps} />}
+        {book.kind === "pdf" && settings.view === "book" && (
+          <PdfBookView
+            book={book}
+            geometry={geometry}
+            turn={settings.pageTurn}
+            light={light}
+            {...viewProps}
+          />
+        )}
+        {book.kind === "pdf" && settings.view === "scroll" && (
+          <PdfScrollView book={book} columnWidth={settings.columnWidth} light={light} {...viewProps} />
+        )}
       </main>
 
       <footer className="pt-bottombar">

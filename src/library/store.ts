@@ -13,6 +13,7 @@ export interface LibraryEntry {
   cover?: string;
   location?: Location;
   fraction?: number;
+  sourceUrl?: string;
 }
 
 const entries = createStore("pageturn-library", "entries");
@@ -33,7 +34,13 @@ export const getEntry = (id: string) => get<LibraryEntry>(id, entries);
 
 export const loadFile = (id: string) => get<Blob>(id, files);
 
-export async function saveBook(file: Blob, name: string, book: Book, cover?: string): Promise<LibraryEntry> {
+export async function saveBook(
+  file: Blob,
+  name: string,
+  book: Book,
+  cover?: string,
+  sourceUrl?: string,
+): Promise<LibraryEntry> {
   const id = entryId(name, file.size);
   const existing = await getEntry(id);
   const now = Date.now();
@@ -49,6 +56,7 @@ export async function saveBook(file: Blob, name: string, book: Book, cover?: str
     cover: cover ?? existing?.cover,
     location: existing?.location,
     fraction: existing?.fraction,
+    sourceUrl: sourceUrl ?? existing?.sourceUrl,
   };
   await set(id, file, files);
   await set(id, entry, entries);
