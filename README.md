@@ -25,6 +25,19 @@ Gates (CI runs the same): `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm 
 
 How the code fits together: [docs/README.md](docs/README.md).
 
+## Contributing
+
+Contributions are welcome: code, translations and free books.
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): setup, the gate every pull request passes, code rules, and how to add a
+  language, a free book, a file format or a static page.
+- [AGENTS.md](AGENTS.md): instructions for AI coding agents (`CLAUDE.md` and `.github/copilot-instructions.md` point
+  to it).
+- Translators: [src/i18n/messages/README.md](src/i18n/messages/README.md) and `pnpm i18n:status`.
+- Free books: one JSON file per language in [src/catalog/books/](src/catalog/books/), checked with
+  `pnpm check:free-books`.
+- Issues and pull requests use the templates in [.github/](.github/).
+
 ## Credits
 
 MOBI/KF8 and EPUB parsing: [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). PDF rendering:

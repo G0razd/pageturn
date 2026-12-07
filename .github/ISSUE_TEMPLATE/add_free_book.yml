@@ -1,0 +1,41 @@
+name: Add a free book
+description: Suggest a public-domain e-book for the free books shelf.
+title: "Free book: "
+labels: ["free-book"]
+body:
+  - type: markdown
+    attributes:
+      value: Only public-domain or openly licensed books. The data format is in CONTRIBUTING.md (Add a free book); `corepack pnpm check:free-books <lang>` checks the links.
+  - type: input
+    id: title
+    attributes:
+      label: Title and author
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The UI language whose shelf should show it (en, cs, de …).
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Book page
+      description: The book's page at Project Gutenberg or another free source.
+      placeholder: https://www.gutenberg.org/ebooks/1661
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this book
+      description: Why readers of this language would like it on their shelf.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: The book is in the public domain or under an open licence that allows sharing.
+          required: true

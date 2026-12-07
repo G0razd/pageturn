@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How the code fits together
+    url: https://github.com/G0razd/pageturn/blob/main/docs/README.md
+    about: Read the docs map before opening an issue about the code.
+  - name: Contributing guide
+    url: https://github.com/G0razd/pageturn/blob/main/CONTRIBUTING.md
+    about: Setup, the gate and how to add a language, a free book or a file format.

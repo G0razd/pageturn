@@ -1,0 +1,43 @@
+name: New language or translation fix
+description: Translate the Pageturn interface into a new language, or fix a translation.
+title: "Translation: "
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: The steps are in CONTRIBUTING.md (Add a language) and the translator notes in src/i18n/messages/README.md. `corepack pnpm i18n:status` shows what is left.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: Its name and code, e.g. Magyar (hu).
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - A new language
+        - A fix to an existing translation
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Writing direction
+      options:
+        - Left to right
+        - Right to left
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a fix, the wrong text, where it appears and the right text.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I can open the pull request myself.
+        - label: I am a fluent or native speaker.

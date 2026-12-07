@@ -1,0 +1,57 @@
+name: Bug report
+description: Something does not open, look or behave as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please never attach a copyrighted book; describe the file or link a public-domain one instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Book format and source
+      description: The format (MOBI, EPUB, PDF …) and, if it is free to share, a link to the file.
+  - type: dropdown
+    id: view
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Book view (page turns)
+        - Scroll view
+        - Library
+        - Converter or export
+        - Installed app (PWA)
+        - Other
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Windows 11, Safari on iPhone 15 …
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: UI language
+      placeholder: English
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors
