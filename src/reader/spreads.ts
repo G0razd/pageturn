@@ -1,0 +1,75 @@
+export interface Spread {
+  left: number | null;
+  right: number | null;
+}
+
+export type Placement = "left" | "right";
+
+export interface FlipRoles {
+  direction: 1 | -1;
+  stay: number | null;
+  under: number | null;
+  front: number | null;
+  back: number | null;
+}
+
+export function spreadCount(count: number, spread: boolean): number {
+  if (count <= 0) return 0;
+  return spread ? Math.floor(count / 2) + 1 : count;
+}
+
+export function spreadOfPage(index: number, spread: boolean): number {
+  return spread ? Math.floor((index + 1) / 2) : index;
+}
+
+export function pagesOf(spreadIndex: number, count: number, spread: boolean): Spread {
+  if (!spread) return { left: null, right: spreadIndex };
+  if (spreadIndex === 0) return { left: null, right: 0 };
+  const right = spreadIndex * 2;
+  return { left: right - 1, right: right < count ? right : null };
+}
+
+export function anchorPage(spreadIndex: number, count: number, spread: boolean): number {
+  const pages = pagesOf(spreadIndex, count, spread);
+  return pages.left ?? pages.right ?? 0;
+}
+
+export function placementOf(index: number, spread: boolean): Placement {
+  return spread && index % 2 === 1 ? "left" : "right";
+}
+
+export function flipRoles(from: number, to: number, count: number, spread: boolean): FlipRoles {
+  const start = pagesOf(from, count, spread);
+  const end = pagesOf(to, count, spread);
+  if (!spread) {
+    return to > from
+      ? { direction: 1, stay: null, under: end.right, front: start.right, back: null }
+      : { direction: -1, stay: start.right, under: null, front: null, back: end.right };
+  }
+  return to > from
+    ? { direction: 1, stay: start.left, under: end.right, front: start.right, back: end.left }
+    : { direction: -1, stay: start.right, under: end.left, front: start.left, back: end.right };
+}
+
+export function stackDepth(pages: number): number {
+  if (pages <= 0) return 0;
+  return Math.round(Math.min(16, 1.5 + pages * 0.04) * 10) / 10;
+}
+
+export function dragProgress(deltaX: number, direction: 1 | -1, travel: number): number {
+  if (travel <= 0) return 0;
+  return Math.max(0, Math.min(1, (-deltaX * direction) / travel));
+}
+
+export function shouldCompleteDrag(progress: number, velocity: number, direction: 1 | -1): boolean {
+  return progress > 0.35 || (progress > 0.05 && -velocity * direction > 0.4);
+}
+
+export function prefetchOrder(anchor: number, behind: number, ahead: number, count: number): number[] {
+  const order: number[] = [];
+  for (let step = 1; step <= Math.max(behind, ahead); step++) {
+    if (step <= ahead && anchor + step < count) order.push(anchor + step);
+    if (step <= behind && anchor - step >= 0) order.push(anchor - step);
+  }
+  return order;
+}

@@ -1,0 +1,172 @@
+.book3d {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --board: #4f3522;
+  --edge-paper: color-mix(in srgb, var(--paper) 84%, #8a7658);
+  position: relative;
+  perspective: 2200px;
+}
+
+.book3d-floor {
+  position: absolute;
+  inset: 8% 2% -8%;
+  background: radial-gradient(closest-side, rgba(20, 14, 6, 0.34), rgba(20, 14, 6, 0.12) 60%, transparent);
+  transform: translate3d(calc(var(--tilt-x) * -18px), calc(var(--tilt-y) * -10px + 16px), 0);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.book3d-enter {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: book3d-in 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes book3d-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotateX(24deg) rotateY(-20deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.book3d-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--tilt-y) * -5deg)) rotateY(calc(var(--tilt-x) * 8deg));
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.book3d-board {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  box-sizing: content-box;
+  margin-left: -6px;
+  padding-right: 12px;
+  border-radius: 3px 7px 7px 3px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--board) 85%, #fff), var(--board) 55%);
+  transform: translateZ(calc(var(--edge-max) * -1 - 1px));
+  pointer-events: none;
+}
+
+.book3d-edge {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--edge-paper) 0 1px,
+    color-mix(in srgb, var(--edge-paper) 78%, #000) 1px 2px
+  );
+  pointer-events: none;
+}
+
+.book3d-edge-left {
+  left: var(--edge-left-x, 0);
+  width: var(--edge-left, 0);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+.book3d-edge-right {
+  right: 0;
+  width: var(--edge-right, 0);
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+
+.book3d-pages {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.book3d-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--page-w);
+  height: 100%;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  contain: strict;
+}
+
+.book3d-left {
+  transform-origin: right center;
+}
+
+.book3d-page > .flip-page {
+  position: absolute;
+  inset: 0;
+}
+
+.book3d-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.32));
+  pointer-events: none;
+}
+
+.book3d-left .book3d-shade {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0.32));
+}
+
+.book3d.turning .book3d-page {
+  will-change: transform;
+}
+
+.book3d.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.book3d-spread .book3d-left > .flip-page {
+  background-image: linear-gradient(to left, var(--spine), transparent 6%);
+}
+
+.book3d-spread .book3d-right > .flip-page {
+  background-image: linear-gradient(to right, var(--spine), transparent 6%);
+}
+
+.book3d-spread .book3d-hard > .flip-page {
+  background-image: none;
+}
+
+.pt-book-area.compact .book3d-floor,
+.pt-book-area.compact .book3d-board,
+.pt-book-area.compact .book3d-edge,
+.pt-reader.perf-light .book3d-floor,
+.pt-reader.perf-light .book3d-board,
+.pt-reader.perf-light .book3d-edge {
+  display: none;
+}
+
+.pt-reader.perf-light .book3d-enter {
+  animation: none;
+}
+
+.pt-reader.perf-light .book3d-tilt,
+.pt-reader.perf-light .book3d-floor {
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book3d-enter {
+    animation: none;
+  }
+
+  .book3d-tilt,
+  .book3d-floor {
+    transition: none;
+  }
+}

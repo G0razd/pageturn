@@ -72,7 +72,9 @@ describe("light mode policy", () => {
   });
 
   it("caps the PDF pixel ratio at 1", () => {
-    expect(pdfPixelRatio(3, true)).toBe(1);
+    expect(pdfPixelRatio(3, true)).toBe(2);
+    expect(pdfPixelRatio(1, true)).toBe(1.5);
+    expect(pdfPixelRatio(1.75, true)).toBe(1.75);
     expect(pdfPixelRatio(1, false)).toBe(1.5);
     expect(pdfPixelRatio(3, false)).toBe(2.5);
   });

@@ -23,9 +23,6 @@ importers:
       node-unrar-js:
         specifier: 2.0.2
         version: 2.0.2
-      page-flip:
-        specifier: 2.0.7
-        version: 2.0.7
       pdfjs-dist:
         specifier: 4.10.38
         version: 4.10.38
@@ -2313,9 +2310,6 @@ packages:
 
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
-
-  page-flip@2.0.7:
-    resolution: {integrity: sha512-96lQFUUz7r/LZzEUZJ3yBIMEKU9+m8HMFDzTvTdD6P7Ag/wXINjp9n0W7b4wanwnDbQETo4uNUoL3zMqpFxwGA==}
 
   parse-standard-args@0.3.0:
     resolution: {integrity: sha512-SH663jox6V7vxSZgroZJw9DgvSbcNHWOnjHjgvsPyj0/+OIbFraNJyDQbA+ATaAUIi0OGAmV27bIGUgcAEM41g==}
@@ -5310,8 +5304,6 @@ snapshots:
   package-json-from-dist@1.0.1: {}
 
   package-manager-detector@1.10.0: {}
-
-  page-flip@2.0.7: {}
 
   parse-standard-args@0.3.0:
     dependencies:

@@ -22,6 +22,7 @@ const DROPPED_FRAME_MS = 34;
 const DROPPED_SHARE = 0.3;
 const MIN_FRAMES = 6;
 const MAX_PIXEL_RATIO = 2.5;
+const LIGHT_PIXEL_RATIO = { min: 1.5, max: 2 };
 
 export function classifyDevice(signals: DeviceSignals): DeviceClass {
   if (signals.saveData || signals.reducedMotion) return "slow";
@@ -47,7 +48,8 @@ export function flipWindow(light: boolean): FlipWindow {
 }
 
 export function pdfPixelRatio(devicePixelRatio: number, light: boolean): number {
-  return light ? 1 : Math.min(MAX_PIXEL_RATIO, devicePixelRatio * 1.5);
+  if (light) return Math.min(LIGHT_PIXEL_RATIO.max, Math.max(LIGHT_PIXEL_RATIO.min, devicePixelRatio));
+  return Math.min(MAX_PIXEL_RATIO, devicePixelRatio * 1.5);
 }
 
 export function paginationYieldEvery(light: boolean): number {
