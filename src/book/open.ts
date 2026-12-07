@@ -1,4 +1,7 @@
+import { t } from "../i18n/translate.ts";
 import type { Book } from "./types.ts";
+import { repairC1Book } from "./c1Repair.ts";
+import { splitLargeChapters } from "./splitChapters.ts";
 
 type BookFormat =
   "mobi" | "azw3" | "epub" | "pdf" | "djvu" | "fb2" | "fbz" | "cbz" | "zip" | "rar" | "txt" | "html";
@@ -60,6 +63,11 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
 }
 
 export async function openBook(file: Blob, name: string): Promise<Book> {
+  const book = await openFormat(file, name);
+  return book.kind === "reflow" ? splitLargeChapters(repairC1Book(book)) : book;
+}
+
+async function openFormat(file: Blob, name: string): Promise<Book> {
   const format = await detectFormat(file, name);
   if (format === "pdf") return (await import("./pdf.ts")).openPdf(file, name);
   if (format === "djvu") return (await import("./djvu.ts")).openDjvu(file, name);
@@ -72,7 +80,5 @@ export async function openBook(file: Blob, name: string): Promise<Book> {
   if (format === "rar") return (await import("./rar.ts")).openRar(file, name);
   if (format === "txt") return (await import("./txt.ts")).openText(file, name);
   if (format === "html") return (await import("./html.ts")).openHtml(file, name);
-  throw new Error(
-    `“${name}” is not a supported book file (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT or HTML).`,
-  );
+  throw new Error(t("error.unsupported", { name }));
 }
