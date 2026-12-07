@@ -42,12 +42,12 @@ export const cs: Messages = {
   "lookup.cardExplanation": "Vysvětlení: {text}",
 
   "home.eyebrow": "Online čtečka e-knih zdarma",
-  "home.titleStart": "Čtěte ",
+  "home.titleStart": "Přečtěte si ",
   "home.titleEnd": ", EPUB, PDF a DjVu jako opravdovou knihu.",
   "home.lead":
     "Otevřete soubor z Kindlu, PDF nebo DjVu a listujte v něm plně animovaným překlápěním stránek – nebo si ho přečtěte jako jednu souvislou webovou stránku. Obrázky, kapitoly, odkazy i fulltextové vyhledávání jsou samozřejmostí. Nic se nenahrává.",
   "home.openBook": "Otevřít knihu",
-  "home.sample": "Vyzkoušet Alenku v říši divů",
+  "home.sample": "Vyzkoušet Alenku v říši divů (anglicky)",
   "home.linkPlaceholder": "Vložte odkaz na e-knihu",
   "home.linkOpen": "Otevřít",
   "home.formats": "{formats} – nebo soubor přetáhněte kamkoli",
@@ -72,7 +72,7 @@ export const cs: Messages = {
   "feature.chapters.text": "Obsah, poznámky pod čarou i křížové odkazy fungují v obou zobrazeních.",
   "feature.private.title": "Soukromě a offline",
   "feature.private.text":
-    "Knihy nikdy neopustí vaše zařízení. Nainstalujte si Pageturn jako aplikaci a čtěte bez připojení.",
+    "Knihy nikdy neopustí vaše zařízení. Nainstalujte si Pageturn jako aplikaci a přečtěte si knihy i bez připojení.",
 
   "faq.open.q": "Jak otevřu soubor MOBI online?",
   "faq.open.a":
@@ -263,4 +263,37 @@ export const cs: Messages = {
 
   "download.progress": "Stahuji… {loaded}",
   "download.progressOf": "Stahuji… {loaded} z {total} ({percent})",
+
+  "nav.convert": "Převést",
+  "export.button": "Exportovat",
+  "export.dialog": "Exportovat tuto knihu",
+  "export.close": "Zavřít export",
+  "export.copy": "Kopírovat veškerý text",
+  "export.txt": "Textový soubor (TXT)",
+  "export.md": "Markdown (MD)",
+  "export.html": "Webová stránka (HTML)",
+  "export.epub": "E-kniha (EPUB)",
+  "export.pdfPrint": "PDF (tisk)",
+  "export.pdfOriginal": "Původní soubor PDF",
+  "export.pdfNote": "Tiskové okno prohlížeče nabízí „Uložit jako PDF“.",
+  "export.pages": "{done} z {total} stran",
+  "export.working": "Pracuji…",
+  "export.cancel": "Zrušit",
+  "export.copied": "Veškerý text je zkopírován do schránky.",
+  "export.saved": "Uloženo: {name}",
+  "export.printed": "Tiskové okno je otevřené.",
+  "export.cancelled": "Zrušeno.",
+  "export.failed": "Export se nezdařil: {message}",
+  "export.convertAnother": "Převést další soubor",
+  "convert.title": "Převod e-knih",
+  "convert.intro":
+    "Převeďte e-knihu do jiného formátu přímo v prohlížeči. Soubor nikdy neopustí vaše zařízení.",
+  "convert.choose": "Vybrat soubor",
+  "convert.dropHere": "nebo sem soubor přetáhněte",
+  "convert.dropToConvert": "Pusťte pro převod",
+  "convert.expected": "Očekává se soubor .{from}.",
+  "convert.detected": "Zjištěný formát: {format}",
+  "convert.unsupported": "Tento typ souboru není podporován.",
+  "convert.target": "Převést na",
+  "convert.action": "Převést",
 };

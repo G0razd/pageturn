@@ -1,0 +1,61 @@
+.pt-convert-main {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+.pt-convert-main h1 {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.pt-convert-main p {
+  margin: 0;
+}
+
+.pt-convert-drop {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+  text-align: center;
+  transition: border-color 200ms var(--ease);
+}
+
+.pt-convert.dragging .pt-convert-drop {
+  border-color: var(--accent);
+}
+
+.pt-convert-file {
+  overflow-wrap: anywhere;
+}
+
+.pt-convert-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pt-convert-controls label {
+  font-weight: 600;
+}
+
+.pt-convert-controls select {
+  font: inherit;
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.pt-convert-controls .pt-button {
+  margin-inline-start: auto;
+}

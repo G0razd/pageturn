@@ -1,0 +1,66 @@
+import type { Book } from "../book/types.ts";
+import { copyAllText, downloadBlob } from "./download.ts";
+import { buildEpub } from "./epub.ts";
+import { exportFileName, exportFileType, exportFormats } from "./formats.ts";
+import type { ExportFormat } from "./formats.ts";
+import { buildHtmlDocument } from "./html.ts";
+import { bookToMarkdown } from "./markdown.ts";
+import { pagedExportBook, reflowExportBook } from "./model.ts";
+import type { ExportBook } from "./model.ts";
+import { printBook, printRenderedPages } from "./print.ts";
+import { bookToText, extractPageTexts } from "./text.ts";
+import type { ProgressOptions } from "./text.ts";
+
+export interface ExportOptions extends ProgressOptions {
+  originalFile?: Blob;
+}
+
+export type ExportResult =
+  | { kind: "copied"; characters: number }
+  | { kind: "downloaded"; fileName: string; bytes: number }
+  | { kind: "printed" };
+
+async function toExportBook(book: Book, options: ProgressOptions): Promise<ExportBook> {
+  if (book.kind === "reflow") return reflowExportBook(book);
+  return pagedExportBook(book, await extractPageTexts(book, options));
+}
+
+async function download(book: Book, format: ExportFormat, blob: Blob): Promise<ExportResult> {
+  const fileName = exportFileName(book.title, exportFileType(format)?.extension ?? "txt");
+  downloadBlob(blob, fileName);
+  return { kind: "downloaded", fileName, bytes: blob.size };
+}
+
+export async function runExport(
+  book: Book,
+  format: ExportFormat,
+  { originalFile, ...progress }: ExportOptions = {},
+): Promise<ExportResult> {
+  if (!exportFormats(book).includes(format)) throw new Error(`Cannot export this book as ${format}`);
+  const mime = exportFileType(format)?.mime ?? "application/octet-stream";
+  if (format === "pdf-original") {
+    if (!originalFile) throw new Error("The original file is not available");
+    return download(book, format, new Blob([originalFile], { type: mime }));
+  }
+  if (format === "pdf-print") {
+    if (book.kind === "paged") await printRenderedPages(book, progress);
+    else printBook(reflowExportBook(book));
+    return { kind: "printed" };
+  }
+  const exportBook = await toExportBook(book, progress);
+  if (format === "copy") {
+    const text = bookToText(exportBook);
+    await copyAllText(text);
+    return { kind: "copied", characters: text.length };
+  }
+  if (format === "txt") return download(book, format, new Blob([bookToText(exportBook)], { type: mime }));
+  if (format === "md") return download(book, format, new Blob([bookToMarkdown(exportBook)], { type: mime }));
+  if (format === "html") {
+    return download(
+      book,
+      format,
+      new Blob([await buildHtmlDocument(exportBook, progress.signal)], { type: mime }),
+    );
+  }
+  return download(book, format, new Blob([await buildEpub(exportBook, progress.signal)], { type: mime }));
+}

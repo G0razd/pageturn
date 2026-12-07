@@ -1,6 +1,6 @@
 # Library, PWA, SEO
 
-- **Routing**: the hash, `#/` for the library and `#/read/<id>` for a book. `openFile` sets the route state
+- **Routing**: the hash, `#/` for the library, `#/read/<id>` for a book and `#/convert[?from=<ext>&to=<format>]` for the converter (`src/convert/`, see reader.md). `openFile` sets the route state
   together with the opened book, so the route effect never destroys a book that was just opened.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
@@ -65,6 +65,7 @@
   `globIgnores` keeps the pages and `seo.css` out of the precache.
 - A new page needs its folder, a `sitemap.xml` entry, a footer link in every page and its slug in `SEO_PAGE_PATH`.
   Tests: `test/seoPages.test.ts`.
+- Converter landing pages: the hub `convert` and 29 pair pages `<from>-to-<to>` (`mobi-to-epub`, `pdf-to-txt`, ...) are generated, not hand-edited. Content is `scripts/converter-pages.json`; `pnpm seo:converter` (`scripts/converter-pages.mjs`) writes the pages, the `sitemap.xml` entries and the "E-book converter" footer link of the older pages, formatted with prettier so a rerun changes nothing. `SEO_PAGE_PATH` matches `convert` and any `-to-` slug. Each pair's call to action is `/#/convert?from=<from>&to=<to>`. Tests: `test/converterPages.test.ts`.
 
 ## Languages
 

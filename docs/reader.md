@@ -127,6 +127,45 @@ Copying a selection anywhere in the reader puts only plain text on the clipboard
 non-breaking and other odd spaces into one space, trims each line and keeps at most one blank line between
 paragraphs. Inputs and text areas keep the browser's own copy. It also covers PDF text-layer selections. Tests: `test/copyText.test.ts`.
 
+## Export and convert (`src/export/`)
+
+`runExport(book, format, { onProgress, signal, originalFile? })` is the one entry. `exportFormats(book)` lists the formats
+per book kind (reflow: copy, txt, md, html, epub, pdf-print; PDF: the same with the original file instead of print;
+DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode letters and strips `\/:*?"<>|`.
+
+- **One model** (`model.ts`): a reflow book or a paged book plus its extracted page texts becomes an `ExportBook`
+  (chapters as sanitized html, toc as chapter indexes). Paged books get one chapter per 20 pages of `<p>` blocks;
+  the toc page maps to its chapter. Every format is built from that model, so a format never reads the book kind.
+- **Text** (`text.ts`): blocks come from the DOM (block elements, `br` as space), titles are headings, a blank line
+  separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
+  `onProgress(done, total)` and throws on `signal` abort. **Markdown** (`markdown.ts`): headings, emphasis, links
+  (only http, mailto, tel), nested lists, blockquotes, code; images are dropped unless `imageName` names them.
+- **HTML** (`html.ts`): one file, default css then the book css, title, toc, chapters; `blob:` images are fetched
+  and inlined as data URLs, failed ones removed. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first
+  and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, invalid XML characters
+  stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
+- **PDF** (`print.ts`): a `.pt-print-root` is appended to the body with an injected `@media print` style that hides
+  the rest of the page, and removed on `afterprint`. DjVu pages are drawn to canvases and printed as images.
+- `download.ts`: `downloadBlob`, `copyAllText` (clipboard API, textarea fallback).
+
+**Where the UI lives.** `exportController.ts` is a framework-free state machine (`idle`, `running` with optional
+`{done, total}` progress, `done` with the `ExportResult`, `cancelled`, `failed`); `start(key, job)` runs one job at a
+time, `cancel()` aborts its `AbortSignal` and ignores any late result or progress, `reset()` clears a finished state.
+`useExport()` wraps it with `useSyncExternalStore` and cancels on unmount. `ExportStatus` renders the state (meter,
+pages done of total, Cancel, success or error line) and `ExportPanel` lists the formats.
+
+- **Reader**: the download button in the top bar opens a right `Drawer` with `ExportPanel`. `Reader` holds `useExport`, so
+  a running export survives closing the drawer. Formats come from `exportFormats(book)`; `pdf-original` is dropped
+  unless `App` passed `originalFile` (the stored or just opened file). The panel links "Convert another file" to
+  `#/convert`. Hidden in embeds.
+- **Converter** (`src/convert/`): `#/convert?from=<ext>&to=<epub|pdf|txt|md|html>` (`route.ts`, `parseConvertRoute`;
+  unknown values are dropped). `Converter.tsx` takes a file (button or drop), shows the detected format
+  (`detectFormat`), a target picker preselected from `to`, and runs `convertFile`: `openBook`, `runExport`, then
+  `book.destroy()` (after `afterprint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
+  is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
+
+Tests: `test/export{Formats,Text,Containers,Controller}.test.ts`, `test/convertRoute.test.ts`.
+
 ## Performance (`src/perf/`)
 
 Setting: Auto / Smooth / Light. `isLight(setting, device)` is true for Light, or for Auto on a slow device.

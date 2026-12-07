@@ -1,5 +1,6 @@
 import { useRef, useState, type DragEvent } from "react";
 import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
+import { CONVERT_HASH } from "../convert/route.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
 import "../remote/remote.css";
@@ -80,27 +81,22 @@ export function Library({
         <nav>
           {view === "library" ? (
             <a className="pt-link-button" href="#/">
-              <Icon name="back" /> {t("nav.home")}
+              <Icon name="back" /> <span className="pt-nav-label">{t("nav.home")}</span>
             </a>
           ) : (
             <a className="pt-link-button" href={LIBRARY_HASH}>
-              <Icon name="book" /> {t("nav.library")}
+              <Icon name="book" /> <span className="pt-nav-label">{t("nav.library")}</span>
             </a>
           )}
+          <a className="pt-link-button" href={CONVERT_HASH}>
+            <Icon name="convert" /> <span className="pt-nav-label">{t("nav.convert")}</span>
+          </a>
           {installable && (
             <button className="pt-link-button" onClick={onInstall}>
-              <Icon name="install" /> {t("nav.install")}
+              <Icon name="install" /> <span className="pt-nav-label">{t("nav.install")}</span>
             </button>
           )}
           <LanguageSwitcher />
-          <a
-            className="pt-link-button"
-            href="https://github.com/G0razd/pageturn"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
         </nav>
       </header>
 

@@ -4,6 +4,10 @@ import { unitCount, type Book, type Location, type Target } from "../book/types.
 import { useT } from "../i18n/I18nProvider.tsx";
 import { formatPercent } from "../i18n/translate.ts";
 import type { SearchHit } from "../search/search.ts";
+import { ExportPanel } from "../export/ExportPanel.tsx";
+import { exportFormats } from "../export/formats.ts";
+import { runExport } from "../export/runExport.ts";
+import { useExport } from "../export/useExport.ts";
 import { ShareMenu } from "../share/ShareMenu.tsx";
 import { SelectionBar } from "../lookup/SelectionBar.tsx";
 import { usePerformance } from "../perf/usePerformance.ts";
@@ -24,7 +28,7 @@ import { TocPanel } from "./TocPanel.tsx";
 import { useFullscreen } from "./useFullscreen.ts";
 import type { Highlight, ViewHandle, ViewPosition } from "./view.ts";
 
-type Panel = "toc" | "search" | "settings" | null;
+type Panel = "toc" | "search" | "export" | "settings" | null;
 
 const SAVE_DELAY_MS = 600;
 
@@ -34,6 +38,7 @@ export function Reader({
   onBack,
   onProgress,
   source,
+  originalFile,
   embed,
 }: {
   book: Book;
@@ -41,6 +46,7 @@ export function Reader({
   onBack(): void;
   onProgress(location: Location, fraction: number): void;
   source?: { url: string };
+  originalFile?: Blob;
   embed?: boolean;
 }) {
   const t = useT();
@@ -56,6 +62,11 @@ export function Reader({
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
+  const exporter = useExport();
+  const formats = useMemo(
+    () => exportFormats(book).filter((format) => format !== "pdf-original" || originalFile),
+    [book, originalFile],
+  );
   const view = useRef<ViewHandle>(null);
   const latest = useRef(initial);
   const onProgressRef = useRef(onProgress);
@@ -235,6 +246,16 @@ export function Reader({
               <span>{t("reader.viewScroll")}</span>
             </button>
           </div>
+          {!embed && (
+            <button
+              className={`pt-icon-button${panel === "export" ? " active" : ""}`}
+              onClick={() => setPanel(panel === "export" ? null : "export")}
+              aria-label={t("export.button")}
+              title={t("export.button")}
+            >
+              <Icon name="download" />
+            </button>
+          )}
           <ShareMenu title={book.title} sourceUrl={source?.url} location={position.location} embed={embed} />
           <button
             className={`pt-icon-button${panel === "settings" ? " active" : ""}`}
@@ -359,6 +380,22 @@ export function Reader({
             if (!value) setHighlight(null);
           }}
           onSelect={goToHit}
+        />
+      </Drawer>
+      <Drawer
+        open={panel === "export"}
+        side="right"
+        title={t("export.dialog")}
+        closeLabel={t("export.close")}
+        onClose={() => setPanel(null)}
+      >
+        <ExportPanel
+          formats={formats}
+          state={exporter.state}
+          onRun={(format) =>
+            exporter.start(format, (context) => runExport(book, format, { originalFile, ...context }))
+          }
+          onCancel={exporter.cancel}
         />
       </Drawer>
       <SelectionBar language={book.language} />

@@ -1,0 +1,49 @@
+.pt-export {
+  display: grid;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.pt-export-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-export-list .pt-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.pt-export-list .pt-button[aria-busy="true"] {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.pt-export-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.pt-export-status {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  animation: pt-fade 240ms var(--ease) both;
+}
+
+.pt-export-status p,
+.pt-export-done {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.pt-export-done {
+  animation: pt-rise 300ms var(--ease-out) both;
+}
+
+.pt-export-convert {
+  justify-self: start;
+}

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { openBook } from "./book/open.ts";
+import { Converter } from "./convert/Converter.tsx";
+import { parseConvertRoute } from "./convert/route.ts";
 import { useLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
@@ -30,6 +32,7 @@ interface Reading {
   id: string;
   book: Book;
   initial: Location;
+  file: Blob;
   sourceUrl?: string;
 }
 
@@ -45,6 +48,8 @@ interface InstallPrompt extends Event {
 
 const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? null;
 
+const readConvert = () => parseConvertRoute(window.location.hash);
+
 const readView = (): "home" | "library" => (isLibraryRoute(window.location.hash) ? "library" : "home");
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
@@ -58,6 +63,7 @@ export function App() {
   useLocale();
   const [route, setRoute] = useState(readRoute);
   const [view, setView] = useState(readView);
+  const [convert, setConvert] = useState(readConvert);
   const [books, setBooks] = useState<LibraryEntry[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
@@ -76,6 +82,7 @@ export function App() {
     const onHash = () => {
       setRoute(readRoute());
       setView(readView());
+      setConvert(readConvert());
     };
     window.addEventListener("hashchange", onHash);
     const onPrompt = (event: Event) => {
@@ -100,7 +107,7 @@ export function App() {
       let id = entryId(name, file.size);
       let initial: Location = { unit: 0, progress: 0 };
       if (options.embed) {
-        setReading({ id, book, initial: options.at ?? initial, sourceUrl: options.sourceUrl });
+        setReading({ id, book, file, initial: options.at ?? initial, sourceUrl: options.sourceUrl });
         return;
       }
       try {
@@ -113,6 +120,7 @@ export function App() {
       setReading({
         id,
         book,
+        file,
         initial: options.at ?? initial,
         sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
       });
@@ -177,6 +185,7 @@ export function App() {
         setReading({
           id: route,
           book,
+          file: stored,
           initial: entry?.location ?? { unit: 0, progress: 0 },
           sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
         });
@@ -215,15 +224,18 @@ export function App() {
         book={reading.book}
         initial={reading.initial}
         onBack={() => {
-          window.location.hash = "#/";
+          window.location.hash = "#/library";
         }}
         onProgress={(location, fraction) =>
           void saveProgress(reading.id, location, fraction).catch(() => undefined)
         }
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
+        originalFile={reading.file}
       />
     );
   }
+
+  if (convert) return <Converter route={convert} />;
 
   return (
     <Library

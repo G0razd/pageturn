@@ -2,10 +2,10 @@ import { Icon } from "../ui/Icon.tsx";
 import { useLocale, useT } from "./I18nProvider.tsx";
 import { LOCALES, type Locale } from "./locales.ts";
 
-export function LanguageSelect() {
+export function LanguageSelect({ label }: { label?: string }) {
   const { locale, setLocale } = useLocale();
   return (
-    <select value={locale} onChange={(event) => setLocale(event.target.value as Locale)}>
+    <select value={locale} aria-label={label} onChange={(event) => setLocale(event.target.value as Locale)}>
       {LOCALES.map((item) => (
         <option key={item.code} value={item.code} lang={item.code}>
           {item.name}
@@ -17,11 +17,14 @@ export function LanguageSelect() {
 
 export function LanguageSwitcher() {
   const t = useT();
+  const { locale } = useLocale();
   return (
-    <label className="pt-language">
+    <span className="pt-language" title={t("nav.language")}>
       <Icon name="globe" />
-      <span className="pt-visually-hidden">{t("nav.language")}</span>
-      <LanguageSelect />
-    </label>
+      <span className="pt-language-code" aria-hidden="true">
+        {locale.toUpperCase()}
+      </span>
+      <LanguageSelect label={t("nav.language")} />
+    </span>
   );
 }

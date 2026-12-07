@@ -1,0 +1,81 @@
+import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
+import { escapeHtml } from "./escape.ts";
+
+const PAGES_PER_CHAPTER = 20;
+
+export interface ExportTocItem {
+  label: string;
+  chapter: number | null;
+  children: ExportTocItem[];
+}
+
+interface ExportChapter {
+  title: string;
+  html: string;
+}
+
+export interface ExportBook {
+  title: string;
+  author: string;
+  language?: string;
+  css: string;
+  chapters: ExportChapter[];
+  toc: ExportTocItem[];
+  coverUrl?: string;
+}
+
+function mapToc(items: TocItem[], chapterOf: (unit: number) => number | null): ExportTocItem[] {
+  return items.map((item) => ({
+    label: item.label,
+    chapter: item.target ? chapterOf(item.target.unit) : null,
+    children: mapToc(item.children, chapterOf),
+  }));
+}
+
+function pageParagraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+export function reflowExportBook(book: ReflowBook): ExportBook {
+  const count = book.chapters.length;
+  return {
+    title: book.title,
+    author: book.author,
+    language: book.language,
+    css: book.css,
+    chapters: book.chapters.map((chapter, index) => ({
+      title: chapter.title.trim() || String(index + 1),
+      html: chapter.html,
+    })),
+    toc: mapToc(book.toc, (unit) => (unit >= 0 && unit < count ? unit : null)),
+    coverUrl: book.coverUrl,
+  };
+}
+
+export function pagedExportBook(book: PagedBook, pages: string[]): ExportBook {
+  const chapters: ExportChapter[] = [];
+  for (let start = 0; start < pages.length; start += PAGES_PER_CHAPTER) {
+    const end = Math.min(start + PAGES_PER_CHAPTER, pages.length);
+    const html = pages
+      .slice(start, end)
+      .flatMap(pageParagraphs)
+      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+      .join("\n");
+    chapters.push({ title: `${start + 1}-${end}`, html });
+  }
+  return {
+    title: book.title,
+    author: book.author,
+    language: book.language,
+    css: "",
+    chapters,
+    toc: mapToc(book.toc, (unit) => {
+      const chapter = Math.floor(unit / PAGES_PER_CHAPTER);
+      return unit >= 0 && chapter < chapters.length ? chapter : null;
+    }),
+    coverUrl: book.coverUrl,
+  };
+}
