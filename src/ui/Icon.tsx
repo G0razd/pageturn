@@ -1,0 +1,23 @@
+const ICONS = {
+  close: "M6 6l12 12M18 6L6 18",
+  back: "M15 5l-7 7 7 7",
+  next: "M9 5l7 7-7 7",
+  toc: "M4 6h16M4 12h10M4 18h13",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+  book: "M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1zM12 6.5V20",
+  scroll: "M7 3h10v18H7zM10 7h4M10 11h4M10 15h4",
+  type: "M4 18L9 6l5 12M5.8 14h6.4M15 18l3-7.5 3 7.5M15.8 16h4.4",
+  upload: "M12 16V4M7 9l5-5 5 5M5 20h14",
+  trash: "M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3",
+  install: "M12 4v11M7 10l5 5 5-5M5 20h14",
+} as const;
+
+type IconName = keyof typeof ICONS;
+
+export function Icon({ name }: { name: IconName }) {
+  return (
+    <svg className="pt-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}

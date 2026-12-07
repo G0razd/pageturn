@@ -1,0 +1,87 @@
+import { useEffect, useRef, useState } from "react";
+import { searchUnits, type SearchHit } from "../search/search.ts";
+
+const DEBOUNCE_MS = 250;
+const MIN_QUERY = 2;
+
+export function SearchPanel({
+  count,
+  textOf,
+  unitLabel,
+  query,
+  onQuery,
+  onSelect,
+}: {
+  count: number;
+  textOf(unit: number): string | Promise<string>;
+  unitLabel(unit: number): string;
+  query: string;
+  onQuery(query: string): void;
+  onSelect(hit: SearchHit): void;
+}) {
+  const [hits, setHits] = useState<SearchHit[] | null>(null);
+  const [searching, setSearching] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => input.current?.focus(), []);
+
+  useEffect(() => {
+    if (query.trim().length < MIN_QUERY) {
+      setHits(null);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      setSearching(true);
+      void searchUnits(count, textOf, query).then((result) => {
+        if (cancelled) return;
+        setHits(result);
+        setSearching(false);
+      });
+    }, DEBOUNCE_MS);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [count, textOf, query]);
+
+  return (
+    <div className="pt-search">
+      <label className="pt-search-field">
+        <span className="pt-visually-hidden">Search in book</span>
+        <input
+          ref={input}
+          type="search"
+          placeholder="Search the whole book…"
+          value={query}
+          onChange={(event) => onQuery(event.target.value)}
+        />
+      </label>
+      <p className="pt-muted pt-search-status" aria-live="polite">
+        {searching
+          ? "Searching…"
+          : hits === null
+            ? "Type at least two letters. Case and accents are ignored."
+            : hits.length === 0
+              ? "No matches."
+              : `${hits.length}${hits.length >= 300 ? "+" : ""} matches`}
+      </p>
+      {hits && hits.length > 0 && (
+        <ol className={`pt-hits${searching ? " stale" : ""}`}>
+          {hits.map((hit, index) => (
+            <li key={`${hit.unit}-${hit.start}`} style={{ animationDelay: `${Math.min(index, 12) * 18}ms` }}>
+              <button className="pt-hit" onClick={() => onSelect(hit)}>
+                <span className="pt-hit-where">{unitLabel(hit.unit)}</span>
+                <span className="pt-hit-text">
+                  {hit.before}
+                  <mark>{hit.match}</mark>
+                  {hit.after}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}

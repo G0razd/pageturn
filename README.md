@@ -1,0 +1,37 @@
+# Pageturn — free online MOBI, AZW3 & PDF e-book reader
+
+**[pageturn-ebook-reader.vercel.app](https://pageturn-ebook-reader.vercel.app/)**
+
+Open a Kindle (`.mobi`, `.azw3`, `.azw`, `.prc`) or PDF file in your browser and read it like a real book:
+
+- **Animated page-flip book**: two-page spreads on wide screens, one page with swipe turns on phones.
+- **Website-like view**: one continuous, uninterrupted column you just scroll.
+- **Images**: covers, illustrations and inline figures from MOBI/KF8 files are shown where they belong.
+- **Full-text search**: case- and accent-insensitive, with the match highlighted on the page.
+- **Chapters and links**: table of contents, footnotes and cross-references work in both views.
+- **Private and offline**: nothing is uploaded. It's an installable PWA, keeps your books in the browser, and
+  remembers where you stopped. Installed on desktop Chrome/Edge, it opens `.mobi`/`.azw3`/`.pdf` files from the OS.
+
+EPUB and FB2 are next.
+
+## Develop
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:5180
+```
+
+Gates (CI runs the same): `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm test`, `pnpm knip`.
+
+How the code fits together: [docs/README.md](docs/README.md).
+
+## Credits
+
+MOBI/KF8 parsing: [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT). PDF rendering:
+[pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0). Page turns: [StPageFlip](https://github.com/Nodlik/StPageFlip)
+(MIT). Sample book: _Alice's Adventures in Wonderland_, illustrated by Arthur Rackham, from
+[Project Gutenberg](https://www.gutenberg.org/ebooks/28885) (public domain in the USA).
+
+## License
+
+MIT
