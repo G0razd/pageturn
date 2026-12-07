@@ -27,7 +27,6 @@ export function Library({
   view,
   books,
   loaded,
-  busy,
   error,
   installable,
   onOpenFile,
@@ -40,7 +39,6 @@ export function Library({
   view: "home" | "library";
   books: LibraryEntry[];
   loaded: boolean;
-  busy: string | null;
   error: string | null;
   installable: boolean;
   onOpenFile(file: File): void;
@@ -118,10 +116,10 @@ export function Library({
               </h1>
               <p className="pt-lead">{t("home.lead")}</p>
               <div className="pt-hero-actions">
-                <button className="pt-button" onClick={() => input.current?.click()} disabled={busy !== null}>
+                <button className="pt-button" onClick={() => input.current?.click()}>
                   <Icon name="upload" /> {t("home.openBook")}
                 </button>
-                <button className="pt-button secondary" onClick={onSample} disabled={busy !== null}>
+                <button className="pt-button secondary" onClick={onSample}>
                   {t("home.sample")}
                 </button>
               </div>
@@ -138,24 +136,14 @@ export function Library({
                   onChange={(event) => setLink(event.target.value)}
                   placeholder={t("home.linkPlaceholder")}
                   aria-label={t("home.linkPlaceholder")}
-                  disabled={busy !== null}
                 />
-                <button
-                  className="pt-button secondary"
-                  type="submit"
-                  disabled={busy !== null || !link.trim()}
-                >
+                <button className="pt-button secondary" type="submit" disabled={!link.trim()}>
                   {t("home.linkOpen")}
                 </button>
               </form>
               <p className="pt-muted pt-formats">
                 {t("home.formats", { formats: ACCEPTED_EXTENSIONS.join(" · ") })}
               </p>
-              {busy && (
-                <p className="pt-status" role="status">
-                  <span className="pt-spinner" aria-hidden="true" /> {busy}
-                </p>
-              )}
               {error && (
                 <p className="pt-error" role="alert">
                   {error}
@@ -187,7 +175,6 @@ export function Library({
           <ContinueShelf
             books={books}
             loaded={loaded}
-            busy={busy !== null}
             onBrowse={() => input.current?.click()}
             onOpenEntry={onOpenEntry}
           />
@@ -198,7 +185,6 @@ export function Library({
         <LibraryShelf
           books={books}
           loaded={loaded}
-          busy={busy !== null}
           onBrowse={() => input.current?.click()}
           onOpenEntry={onOpenEntry}
           onRemove={onRemove}

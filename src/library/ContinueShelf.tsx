@@ -10,13 +10,11 @@ const CONTINUE_LIMIT = 3;
 export function ContinueShelf({
   books,
   loaded,
-  busy,
   onBrowse,
   onOpenEntry,
 }: {
   books: LibraryEntry[];
   loaded: boolean;
-  busy: boolean;
   onBrowse(): void;
   onOpenEntry(entry: LibraryEntry): void;
 }) {
@@ -27,7 +25,7 @@ export function ContinueShelf({
     return (
       <section className="pt-bookshelf" aria-labelledby="continue-title">
         <h2 id="continue-title">{t("shelf.yourLibrary")}</h2>
-        <EmptyShelf busy={busy} onBrowse={onBrowse} />
+        <EmptyShelf onBrowse={onBrowse} />
       </section>
     );
   }

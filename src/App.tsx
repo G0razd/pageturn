@@ -21,7 +21,7 @@ import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
 import { Reader } from "./reader/Reader.tsx";
-import { LayoutProgress } from "./reader/LayoutProgress.tsx";
+import { OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { parseLaunchParams } from "./share/links.ts";
 
 const SAMPLE = { url: "/samples/alice-in-wonderland.azw3", name: "alice-in-wonderland.azw3" };
@@ -61,7 +61,8 @@ export function App() {
   const [books, setBooks] = useState<LibraryEntry[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(() => (launch && !embedded ? t("app.downloading") : null));
+  const [downloaded, setDownloaded] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [install, setInstall] = useState<InstallPrompt | null>(null);
 
@@ -92,6 +93,7 @@ export function App() {
 
   const openFile = useCallback(async (file: Blob, name: string, options: OpenOptions = {}) => {
     setBusy(t("app.opening", { name }));
+    setDownloaded(null);
     setError(null);
     try {
       const book = await openBook(file, name);
@@ -128,9 +130,10 @@ export function App() {
       setBusy(t("app.downloading"));
       setError(null);
       try {
-        const { blob, name } = await fetchBook(url, (loaded, total) =>
-          setBusy(describeProgress(loaded, total)),
-        );
+        const { blob, name } = await fetchBook(url, (loaded, total) => {
+          setBusy(describeProgress(loaded, total));
+          setDownloaded(total ? Math.min(1, loaded / total) : null);
+        });
         await openFile(blob, name, { sourceUrl: url, at, embed });
         if (!embed && window.location.search)
           window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
@@ -202,13 +205,10 @@ export function App() {
     );
   }
 
+  if (busy !== null) return <OpeningScreen text={busy} fraction={downloaded} />;
+
   if (route) {
-    if (!reading || reading.id !== route)
-      return (
-        <div className="pt-opening">
-          <LayoutProgress done={0} total={1} label={t("app.openingBook")} />
-        </div>
-      );
+    if (!reading || reading.id !== route) return <OpeningScreen text={`${t("app.openingBook")}…`} />;
     return (
       <Reader
         key={reading.id}
@@ -230,7 +230,6 @@ export function App() {
       view={view}
       books={books}
       loaded={libraryLoaded}
-      busy={busy}
       error={error}
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}

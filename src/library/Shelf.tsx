@@ -37,7 +37,7 @@ export function Skeletons() {
   );
 }
 
-export function EmptyShelf({ busy, onBrowse }: { busy: boolean; onBrowse(): void }) {
+export function EmptyShelf({ onBrowse }: { onBrowse(): void }) {
   const t = useT();
   return (
     <div className="pt-shelf-empty">
@@ -49,7 +49,7 @@ export function EmptyShelf({ busy, onBrowse }: { busy: boolean; onBrowse(): void
         <li>{t("shelf.emptyPress")}</li>
         <li>{t("shelf.emptyPaste")}</li>
       </ul>
-      <button className="pt-button" onClick={onBrowse} disabled={busy}>
+      <button className="pt-button" onClick={onBrowse}>
         <Icon name="upload" /> {t("home.openBook")}
       </button>
       <p className="pt-muted">{t("shelf.supported", { formats: ACCEPTED_EXTENSIONS.join(" ") })}</p>

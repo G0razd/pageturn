@@ -34,14 +34,12 @@ const LAYOUT_LABELS: Record<Layout, MessageKey> = { grid: "layout.grid", list: "
 export function LibraryShelf({
   books,
   loaded,
-  busy,
   onBrowse,
   onOpenEntry,
   onRemove,
 }: {
   books: LibraryEntry[];
   loaded: boolean;
-  busy: boolean;
   onBrowse(): void;
   onOpenEntry(entry: LibraryEntry): void;
   onRemove(entry: LibraryEntry): void;
@@ -72,7 +70,7 @@ export function LibraryShelf({
       </div>
 
       {loaded && books.length === 0 ? (
-        <EmptyShelf busy={busy} onBrowse={onBrowse} />
+        <EmptyShelf onBrowse={onBrowse} />
       ) : (
         <>
           <div className="pt-shelf-tools">

@@ -1492,3 +1492,25 @@ html[dir="rtl"] .pt-text-fix-notice {
     transition-duration: 1ms !important;
   }
 }
+
+.pt-meter-busy span {
+  width: 40%;
+  animation: pt-meter-busy 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pt-meter-busy {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-meter-busy span {
+    width: 100%;
+    opacity: 0.45;
+    animation: none;
+  }
+}
