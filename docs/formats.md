@@ -37,6 +37,19 @@ element whose class mentions chapter/title/heading), else the previous chapter's
 label as untitled and show the previous title (the book title at the start), so a book with no chapter markup at
 all, such as a whole novel in one MOBI section, shows its title instead of "Section 3".
 
+## Repairing C1 controls (`c1Repair.ts`)
+
+Some MOBI files say UTF-8 but carry a few Windows code page bytes that were read as Latin-1, so letters such as ž, š, ť, Š and Ž arrive as the C1 controls U+0080–U+009F (the Czech "Komu zvoní hrana" MOBI is one). C1 controls never appear in real text, so `openBook` repairs every reflow book before splitting, with no prompt: each control is decoded as the byte it was in Windows-1250 when the book language is Central European (cs, sk, pl, hu, hr, sl, bs, ro, sq) or the text holds a 1250-only byte (0x8D, 0x8F, 0x9D), else in Windows-1252. Chapter html, text and titles, TOC labels, title and author are repaired; a book with no C1 controls is returned as is.
+
+## Splitting big chapters (`splitChapters.ts`)
+
+`openBook` passes every reflow book through `splitLargeChapters`: a chapter over 32 000 characters of HTML is cut
+into parts of about 16 000 at block boundaries, descending into wrapper `div`/`section`s (the wrapper is cloned
+around each part, its id kept on the first only). Parts keep the chapter's title. TOC targets and `data-unit` links
+move to the part that holds their anchor, later units shift. Every book page lays out its whole unit as columns,
+so a MOBI that is one 1.3 MB section made every page lay out the entire book; parts keep a page turn to one small
+layout. Tests: `test/splitChapters.test.ts`.
+
 ## FB2 / FBZ (`fb2.ts`)
 
 foliate-js `makeFB2` builds one section per top-level `<section>` of the first body and converts images (base64
@@ -97,6 +110,23 @@ resolved to page indexes. `pageText(i)` extracts and caches page text for search
 Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `pageText(i)`, `pageAspect(i)` and
 `renderPage(i, canvas, cssWidth, pixelRatio, signal)`. The views and the library thumbnail call it through
 `reader/pageRender.ts#renderBookPage`, which applies the performance pixel ratio and aborts on `cancel()`.
+
+PDF pages also have a selectable, transparent text layer: the optional `PagedBook.renderTextLayer(i, container,
+cssWidth, signal)` runs pdf.js `TextLayer` into a `.textLayer` div next to the canvas (`pageSheet.ts#createPageSheet`
+builds the canvas + layer wrapper for both views, rules in `reader/textLayer.css`). `--scale-factor` is
+`textLayerScale(pageWidth, cssWidth)`, so glyphs line up with the canvas. `cancel()` aborts it and empties the layer.
+DjVu has none (its `getText()` carries no positions). Scanned PDFs have no text at all (needs OCR).
+
+Broken text encodings (`textEncoding.ts`, pure): some PDFs have fonts whose codes map to the wrong characters. The
+real case is a Czech PDF whose text comes out as Windows-1250 bytes shown as Mac Roman glyphs (`sta¯ec` for `stařec`,
+`ryb·¯` for `rybář`). `detectTextFix(sample)` fires when a sample (8 pages spread over the book) has at least 5 odd
+symbols and one of three fixes scores better (valid Czech/Slovak/Polish/German letters minus 2 per odd symbol):
+`macintosh` and `windows-1252` re-read each glyph as that charset's byte and decode it as Windows-1250 (tables come
+from `TextDecoder`), `marks` joins spacing carons/acutes after a letter and NFC-normalises. `openPdf` detects at open and
+exposes `PagedBook.textFix` (`fix`, `isEnabled`, `setEnabled`); when enabled, `pageText` and the text layer spans are
+fixed. The choice is kept per PDF fingerprint in `localStorage` (`pageturn-text-fix`, `textFixChoice.ts`), default on.
+`TextFixNotice` (top of the stage) says so and toggles Keep original / Fix text; toggling remounts the views.
+Tests: `test/textEncoding.test.ts`, `test/textLayerScale.test.ts`.
 
 ## DjVu (`src/book/djvu.ts`)
 

@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { sanitizeHtml } from "./sanitize.ts";
 import { decodeText } from "./text.ts";
@@ -65,7 +66,7 @@ export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
   const body = document.createElement("div");
   body.innerHTML = sanitizeHtml(doc.body.innerHTML);
   const pieces = splitAtHeadings(body);
-  if (!pieces.length) throw new Error("This HTML file is empty.");
+  if (!pieces.length) throw new Error(t("error.emptyHtml"));
   linkChapters(pieces);
 
   const chapters: Chapter[] = pieces.map((piece, index) => {

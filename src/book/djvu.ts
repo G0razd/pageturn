@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import type { PagedBook, TocItem } from "./types.ts";
 
 const SCRIPT_URL = "/vendor/djvu/djvu.js";
@@ -14,7 +15,7 @@ function loadDjvuScript(): Promise<void> {
     script.onerror = () => {
       scriptLoaded = null;
       script.remove();
-      reject(new Error("The DjVu decoder could not be loaded."));
+      reject(new Error(t("error.djvuDecoder")));
     };
     document.head.append(script);
   });

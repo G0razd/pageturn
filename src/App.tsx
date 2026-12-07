@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { openBook } from "./book/open.ts";
+import { useLocale } from "./i18n/I18nProvider.tsx";
+import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
 import { Library } from "./library/Library.tsx";
+import { isLibraryRoute } from "./library/shelf.ts";
 import {
   entryId,
   getEntry,
@@ -42,6 +45,8 @@ interface InstallPrompt extends Event {
 
 const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? null;
 
+const readView = (): "home" | "library" => (isLibraryRoute(window.location.hash) ? "library" : "home");
+
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const launch = parseLaunchParams(window.location.search, window.location.hash);
@@ -50,19 +55,27 @@ const embedded = launch?.embed === true;
 const unsaved = new Map<string, { file: Blob; name: string; sourceUrl?: string }>();
 
 export function App() {
+  useLocale();
   const [route, setRoute] = useState(readRoute);
+  const [view, setView] = useState(readView);
   const [books, setBooks] = useState<LibraryEntry[]>([]);
+  const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [install, setInstall] = useState<InstallPrompt | null>(null);
 
   const refresh = useCallback(() => {
-    listBooks().then(setBooks, () => setBooks([]));
+    listBooks()
+      .then(setBooks, () => setBooks([]))
+      .finally(() => setLibraryLoaded(true));
   }, []);
 
   useEffect(() => {
-    const onHash = () => setRoute(readRoute());
+    const onHash = () => {
+      setRoute(readRoute());
+      setView(readView());
+    };
     window.addEventListener("hashchange", onHash);
     const onPrompt = (event: Event) => {
       event.preventDefault();
@@ -78,7 +91,7 @@ export function App() {
   useEffect(refresh, [refresh]);
 
   const openFile = useCallback(async (file: Blob, name: string, options: OpenOptions = {}) => {
-    setBusy(`Opening “${name}”…`);
+    setBusy(t("app.opening", { name }));
     setError(null);
     try {
       const book = await openBook(file, name);
@@ -112,7 +125,7 @@ export function App() {
 
   const openRemote = useCallback(
     async (url: string, at?: Location | null, embed?: boolean) => {
-      setBusy("Downloading…");
+      setBusy(t("app.downloading"));
       setError(null);
       try {
         const { blob, name } = await fetchBook(url, (loaded, total) =>
@@ -155,7 +168,7 @@ export function App() {
       try {
         const entry = await getEntry(route).catch(() => undefined);
         const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
-        if (!stored) throw new Error("This book is no longer in your library. Open the file again.");
+        if (!stored) throw new Error(t("app.bookMissing"));
         const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book");
         if (cancelled) return book.destroy();
         setReading({
@@ -193,7 +206,7 @@ export function App() {
     if (!reading || reading.id !== route)
       return (
         <div className="pt-opening">
-          <LayoutProgress done={0} total={1} label="Opening book" />
+          <LayoutProgress done={0} total={1} label={t("app.openingBook")} />
         </div>
       );
     return (
@@ -214,7 +227,9 @@ export function App() {
 
   return (
     <Library
+      view={view}
       books={books}
+      loaded={libraryLoaded}
       busy={busy}
       error={error}
       installable={install !== null}
@@ -225,11 +240,10 @@ export function App() {
       }}
       onRemove={(entry) => void removeBook(entry.id).then(refresh)}
       onSample={() => {
-        setBusy("Downloading the sample book…");
+        setBusy(t("app.downloadingSample"));
         fetch(SAMPLE.url)
           .then((response) => {
-            if (!response.ok)
-              throw new Error(`The sample could not be downloaded (HTTP ${response.status}).`);
+            if (!response.ok) throw new Error(t("app.sampleFailed", { status: response.status }));
             return response.blob();
           })
           .then((blob) => openFile(blob, SAMPLE.name))

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Location } from "../book/types.ts";
+import { useT } from "../i18n/I18nProvider.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { buildEmbedCode, buildShareUrl } from "./links.ts";
 import "./share.css";
@@ -17,6 +18,7 @@ export function ShareMenu({
   location: Location;
   embed?: boolean;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<Copied>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -52,7 +54,7 @@ export function ShareMenu({
         target="_blank"
         rel="noreferrer"
       >
-        Open in Pageturn
+        {t("share.openInPageturn")}
       </a>
     );
 
@@ -71,32 +73,32 @@ export function ShareMenu({
       <button
         className={`pt-icon-button${open ? " active" : ""}`}
         onClick={() => setOpen(!open)}
-        aria-label="Share"
+        aria-label={t("share.button")}
         aria-expanded={open}
-        title="Share"
+        title={t("share.button")}
       >
         <Icon name="share" />
       </button>
       {open && (
-        <div className="pt-share-panel" role="dialog" aria-label="Share this book">
+        <div className="pt-share-panel" role="dialog" aria-label={t("share.dialog")}>
           {sourceUrl ? (
             <>
               <div className="pt-share-row">
                 <button className="pt-button secondary" onClick={() => copy("link", link)}>
-                  {copied === "link" ? "Copied" : "Copy link"}
+                  {copied === "link" ? t("share.copied") : t("share.copyLink")}
                 </button>
                 {typeof navigator.share === "function" && (
                   <button
                     className="pt-button secondary"
                     onClick={() => void navigator.share({ title, url: link }).catch(() => undefined)}
                   >
-                    Share…
+                    {t("share.share")}
                   </button>
                 )}
               </div>
-              <p className="pt-muted">The link opens the book at this page.</p>
+              <p className="pt-muted">{t("share.linkNote")}</p>
               <label className="pt-share-label" htmlFor="pt-embed-code">
-                Embed code
+                {t("share.embedCode")}
               </label>
               <textarea
                 id="pt-embed-code"
@@ -107,13 +109,11 @@ export function ShareMenu({
                 onFocus={(event) => event.currentTarget.select()}
               />
               <button className="pt-button secondary" onClick={() => copy("embed", code)}>
-                {copied === "embed" ? "Copied" : "Copy"}
+                {copied === "embed" ? t("share.copied") : t("share.copy")}
               </button>
             </>
           ) : (
-            <p className="pt-muted">
-              Local files can’t be shared. Open the book from a link to make it shareable.
-            </p>
+            <p className="pt-muted">{t("share.local")}</p>
           )}
         </div>
       )}

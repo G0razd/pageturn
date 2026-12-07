@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
-import { FlipBook, type FlipBookHandle, type PageSource } from "./FlipBook.tsx";
+import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
+import type { PageSource } from "./bookEngine.ts";
 import type { PageTurn } from "../perf/policy.ts";
 import { pageGeometry, type GeometryOptions } from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";

@@ -1,4 +1,5 @@
 import type { Target, TocItem } from "../book/types.ts";
+import { useT } from "../i18n/I18nProvider.tsx";
 
 export function TocPanel({
   toc,
@@ -9,7 +10,8 @@ export function TocPanel({
   currentUnit: number;
   onSelect(target: Target): void;
 }) {
-  if (toc.length === 0) return <p className="pt-muted pt-empty">This book has no table of contents.</p>;
+  const t = useT();
+  if (toc.length === 0) return <p className="pt-muted pt-empty">{t("toc.empty")}</p>;
   return (
     <nav className="pt-toc">
       <TocList items={toc} currentUnit={currentUnit} onSelect={onSelect} depth={0} />

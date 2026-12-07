@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import { decodeText, sectionHtml, splitText } from "./text.ts";
 import type { Chapter, ReflowBook } from "./types.ts";
 
@@ -9,7 +10,7 @@ const textOf = (html: string) => {
 
 export function textBook(text: string, title: string): ReflowBook {
   const sections = splitText(text);
-  if (!sections.length) throw new Error("This text file is empty.");
+  if (!sections.length) throw new Error(t("error.emptyText"));
   const chapters: Chapter[] = sections.map((section, index) => {
     const html = sectionHtml(section);
     return {

@@ -1,8 +1,9 @@
+import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
 import type { ReflowBook } from "../book/types.ts";
 import { textRange } from "./textRange.ts";
 import { PageMap, columnAt, columnCount, type PageGeometry } from "./layout.ts";
-import type { PageSource } from "./FlipBook.tsx";
+import type { PageSource } from "./bookEngine.ts";
 import { paginationYieldEvery } from "../perf/policy.ts";
 
 const IMAGE_TIMEOUT_MS = 4000;
@@ -190,7 +191,7 @@ function coverPage(book: ReflowBook): HTMLElement {
   if (book.coverUrl) {
     const image = document.createElement("img");
     image.src = book.coverUrl;
-    image.alt = `Cover of ${book.title}`;
+    image.alt = t("reader.coverAlt", { title: book.title });
     cover.append(image);
   } else {
     const title = document.createElement("h1");

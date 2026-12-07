@@ -11,6 +11,8 @@ const ICONS = {
   trash: "M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3",
   install: "M12 4v11M7 10l5 5 5-5M5 20h14",
   share: "M12 15V4M7 9l5-5 5 5M5 14v6h14v-6",
+  globe:
+    "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z",
 } as const;
 
 type IconName = keyof typeof ICONS;

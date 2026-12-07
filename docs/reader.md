@@ -11,16 +11,33 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
 keeps it.
 
-## FlipBook (`FlipBook.tsx`)
+## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `book3d.css`)
 
-The same StPageFlip viewer as vymenne-listy's `FlipBook`, generalised to a `PageSource`: page count, fixed page
-size, `fill(index, element)` / `clear`. Pages are filled lazily (3 behind, 6 ahead) and emptied once more than
-14 pages away (1 / 2 / 6 in Light mode, see Performance). Spread versus single page: the stage is two pages wide in a spread and one page wide otherwise,
-and page-flip switches to portrait when the stage is narrower than two pages.
+Our own engine, not a library (StPageFlip ran a `requestAnimationFrame` loop forever that rewrote the style of every
+page each frame, and `destroy()` never stopped it, so every re-layout added another loop). `FlipBook` is a thin React
+wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, `fill(index, element)` / `clear`).
 
-Page turn style (`PageTurn`): Flip (700 ms with shadows and corner curls), Slide (240 ms, no shadow, no corners)
-and None (40 ms). They are page-flip options changed on the live instance (`getSettings()`), so FlipBook stays the
-one shared viewer and switching style keeps the page. Slide is a fast flip, not a CSS translate.
+- **Spreads** (`spreads.ts`, pure, `test/spreads.test.ts`): the cover is alone on the right, then pairs `[odd, even]`;
+  in single-page mode every page is its own spread. `flipRoles(from, to)` names the four pages of a turn: `stay`
+  (keeps its place), `under` (uncovered), `front` (the leaf) and `back` (the leaf's other side). Jumps use the same
+  roles, so a TOC jump is one turn.
+- **Turn**: Web Animations on `transform` / `opacity` only, so they run on the compositor. The leaf turns
+  `rotateY` around the spine with `backface-visibility: hidden`; its back face turns from ±180° to 0 at the same time.
+  Shades fade on the leaf, the uncovered page and the page being covered. Slide is a short translate+fade, None
+  swaps at once. A new turn while one runs finishes it at once and runs the next at half length (fast flipping).
+- **Click and drag**: a click on the right half turns forward, the left half back (on a single page the middle third
+  is left for the focus-mode bars, and the click is `preventDefault`ed so the stage does not also toggle them).
+  Links, a text selection and a drag never turn on click. Touch drags anywhere; a mouse drags from the outer 18 %
+  of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
+  else plays back.
+- **3D**: the book sits on a leather board with page-stack edges whose depth follows the pages read and left
+  (`stackDepth`), a floor shadow, and tilts toward the mouse (`--tilt-x` / `--tilt-y`, updated once per frame only
+  while the mouse moves; no idle loop). It enters with a short 3D swing. Light mode, reduced motion and phones
+  (compact) drop the board, edges, floor and tilt.
+- **Pages in the DOM**: only the current spread is mounted at once; neighbours are prefetched one by one after a turn
+  lands (`prefetchOrder`, nearest ahead first, 3 behind / 6 ahead, 1 / 2 in Light mode) and evicted beyond 14
+  (6). Inactive pages are `visibility: hidden` in a `contain: strict` box, never `display: none`, so showing one costs
+  a repaint, not a new column layout.
 
 ## Pagination (`paginator.ts`, `layout.ts`)
 
@@ -46,18 +63,22 @@ Without options it keeps the old automatic values (a phone screen, under 600 px,
 `search.ts` folds text (lowercase, strips diacritics, collapses whitespace) and keeps a map back to source
 offsets. Hits carry the source `start`/`end`. The match is highlighted with the CSS Custom Highlight API
 (`::highlight(pt-search)`); browsers without it still navigate to the match.
-**Open:** PDF hits jump to the page but are not highlighted (no text layer yet).
+**Open:** PDF hits jump to the page but are not highlighted (the text layer exists, see `formats.md`, but hits are not drawn on it).
 
 ## Settings (`settings.ts`)
 
-Saved in `localStorage` (`pageturn-settings`), grouped in `SettingsPanel` (scrolls on phones):
+Saved in `localStorage` (`pageturn-settings`). `SettingsPanel` is a tabbed popover (bottom sheet under 640 px) with
+WAI-ARIA tabs (arrow keys, Home/End); the last tab is remembered in `pageturn-settings-tab`. Tab grouping and which
+tabs show for reflow vs paged books and book vs scroll view live in the pure `settingsTabs.ts`
+(`test/settingsTabs.test.ts`); each tab has a "Reset to defaults" button (`DEFAULT_SETTINGS`). Styles: `settings.css`.
 
-| Group  | Settings                                                                                                                                       |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Theme  | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white)                                                       |
-| Text   | font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), size, line height, paragraph spacing, word spacing, justify, hyphenation |
-| Page   | side margins 8-80 px, top/bottom margins 8-96 px, page width (book view), pages shown auto/one/two, column width 30 em-full (scroll view)      |
-| Motion | page turn flip/slide/none (book view), performance auto/smooth/light                                                                           |
+| Tab     | Settings                                                                                                                         |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white)                                         |
+| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation |
+| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                  |
+| Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                            |
+| Motion  | page turn flip/slide/none (book view), performance auto/smooth/light                                                             |
 
 Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page falls back to the display font).
 `typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
@@ -73,12 +94,38 @@ the whole viewport, so both book views re-measure. The bars return on a tap in t
 `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
 uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari).
 
+## Define and explain (`src/lookup/`)
+
+Selecting text in the book view (`.flip-page`), the scroll view (`.pt-scroll-article`) or the PDF text layer (`.textLayer`)
+shows `SelectionBar` (mounted once in `Reader.tsx`) after the selection settles (220 ms, and after the pointer is
+released): Define, Explain, Copy. It sits above the selection, below when there is no room, and below on touch so it
+stays clear of the native menu (`placeFloating`). It hides on collapse, scroll, resize, a new press and `Esc`;
+`D` / `E` run Define / Explain while it shows. Define needs at most 3 words (48 characters), Explain at most 8 (120).
+
+- **Language** (`language.ts`, pure): the book language (BCP-47 or ISO 639-2) is checked against the text. Script decides
+  non-Latin text (kana means Japanese, han alone is Chinese unless the book is Japanese, `іїєґ` Ukrainian, `ыэъё`
+  Russian); distinctive letters decide Latin text, but the book language wins when it explains them. No signal: the book
+  language if Latin-script, else English. The card has a select to override it.
+- **Define** (`dictionary.ts`, `lookup.ts`): English single words try the Free Dictionary API first, then Wiktionary
+  (`en.wiktionary.org/api/rest_v1/page/definition`, group of the language, else the English group; the lowercase form
+  is tried on 404). Wiktionary HTML is reduced to plain text by `htmlToText` (tags stripped, nested lists dropped,
+  entities decoded) and rendered as React text, never as HTML.
+- **Explain** (`wikipedia.ts`): the Wikipedia REST summary in the detected language, then the title search and the
+  summary of the top hit, then the same on English Wikipedia. Extract, thumbnail and a "Read on Wikipedia" link.
+- **Card** (`LookupCard.tsx`, `useLookup.ts`, `lookup.css`): popover, bottom sheet under 640 px. Skeleton while loading,
+  "No definition found", retry on error, "Needs a connection" when `navigator.onLine` is false. Results are cached in
+  memory per session; a new lookup aborts the one in flight. All text is in `strings.ts`.
+- **Privacy**: nothing is sent until the user taps Define or Explain; then the selected word or phrase goes to
+  Wiktionary, Wikipedia or the Free Dictionary API.
+
+Tests: `test/{lookupLanguage,lookupText,lookupParsers}.test.ts` (fixtures shaped like the real API responses).
+
 ## Copy (`copyText.ts`)
 
 Copying a selection anywhere in the reader puts only plain text on the clipboard (`copyAsPlainText` on the root
 `onCopy`): no theme colours, fonts or HTML. `plainCopyText` drops soft hyphens and zero-width characters, turns
 non-breaking and other odd spaces into one space, trims each line and keeps at most one blank line between
-paragraphs. Inputs and text areas keep the browser's own copy. Tests: `test/copyText.test.ts`.
+paragraphs. Inputs and text areas keep the browser's own copy. It also covers PDF text-layer selections. Tests: `test/copyText.test.ts`.
 
 ## Performance (`src/perf/`)
 

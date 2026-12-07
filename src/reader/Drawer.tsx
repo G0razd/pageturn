@@ -5,12 +5,14 @@ export function Drawer({
   open,
   side,
   title,
+  closeLabel,
   onClose,
   children,
 }: {
   open: boolean;
   side: "left" | "right";
   title: string;
+  closeLabel: string;
   onClose(): void;
   children: ReactNode;
 }) {
@@ -33,7 +35,7 @@ export function Drawer({
       >
         <div className="pt-drawer-head">
           <h2>{title}</h2>
-          <button className="pt-icon-button" onClick={onClose} aria-label={`Close ${title.toLowerCase()}`}>
+          <button className="pt-icon-button" onClick={onClose} aria-label={closeLabel}>
             <Icon name="close" />
           </button>
         </div>

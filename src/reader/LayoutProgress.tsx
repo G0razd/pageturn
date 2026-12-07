@@ -1,12 +1,8 @@
-export function LayoutProgress({
-  done,
-  total,
-  label = "Typesetting pages",
-}: {
-  done: number;
-  total: number;
-  label?: string;
-}) {
+import { useT } from "../i18n/I18nProvider.tsx";
+import { formatPercent } from "../i18n/translate.ts";
+
+export function LayoutProgress({ done, total, label }: { done: number; total: number; label?: string }) {
+  const t = useT();
   const percent = total > 0 ? Math.round((done / total) * 100) : 0;
   return (
     <div className="pt-layout-progress" role="status">
@@ -16,7 +12,7 @@ export function LayoutProgress({
         ))}
       </div>
       <p>
-        {label}… <span className="pt-muted">{percent}%</span>
+        {label ?? t("layout.typesetting")}… <span className="pt-muted">{formatPercent(percent / 100)}</span>
       </p>
       <div className="pt-meter">
         <span style={{ transform: `scaleX(${percent / 100})` }} />

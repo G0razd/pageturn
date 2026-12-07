@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { runningHeads } from "../book/runningHeads.ts";
 import { unitCount, type Book, type Location, type Target } from "../book/types.ts";
+import { useT } from "../i18n/I18nProvider.tsx";
+import { formatPercent } from "../i18n/translate.ts";
 import type { SearchHit } from "../search/search.ts";
 import { ShareMenu } from "../share/ShareMenu.tsx";
+import { SelectionBar } from "../lookup/SelectionBar.tsx";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { ChromeIcon } from "./ChromeIcons.tsx";
@@ -15,6 +18,7 @@ import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
 import { SearchPanel } from "./SearchPanel.tsx";
 import { SettingsPanel } from "./SettingsPanel.tsx";
+import { TextFixNotice } from "./TextFixNotice.tsx";
 import { geometryOptions, typographyKey, typographyStyle, useSettings } from "./settings.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useFullscreen } from "./useFullscreen.ts";
@@ -39,6 +43,7 @@ export function Reader({
   source?: { url: string };
   embed?: boolean;
 }) {
+  const t = useT();
   const [settings, updateSettings] = useSettings();
   const [panel, setPanel] = useState<Panel>(null);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
@@ -46,6 +51,8 @@ export function Reader({
   const [query, setQuery] = useState("");
   const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
+  const textFix = book.kind === "paged" ? book.textFix : undefined;
+  const [textFixOn, setTextFixOn] = useState(textFix?.isEnabled() ?? false);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
@@ -56,8 +63,11 @@ export function Reader({
 
   const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book]);
   const unitLabel = useCallback(
-    (unit: number) => (book.kind === "paged" ? `Page ${unit + 1}` : (heads[unit] ?? `Section ${unit + 1}`)),
-    [book, heads],
+    (unit: number) =>
+      book.kind === "paged"
+        ? t("reader.page", { page: unit + 1 })
+        : (heads[unit] ?? t("reader.section", { section: unit + 1 })),
+    [book, heads, t],
   );
   const textOf = useCallback(
     (unit: number) => (book.kind === "paged" ? book.pageText(unit) : book.chapters[unit]!.text),
@@ -142,14 +152,16 @@ export function Reader({
   const barsHidden = focus && !peek && panel !== "settings";
   const style = typographyStyle(settings) as CSSProperties;
   const units = unitCount(book);
-  const percent = Math.round((scrub ?? position.fraction) * 100);
+  const percent = formatPercent(scrub ?? position.fraction);
   const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
     book.kind === "paged" && position.page !== undefined
-      ? `Page ${position.page + 1} of ${book.pageCount}`
+      ? t("reader.pageOf", { page: position.page + 1, total: book.pageCount })
       : settings.view === "book" && position.pages
-        ? `${position.page === 0 ? "Cover" : `Page ${position.page}`} of ${position.pages - 2}`
-        : `${percent}%`;
+        ? position.page === 0
+          ? t("reader.coverOf", { total: position.pages - 2 })
+          : t("reader.pageOf", { page: position.page ?? 0, total: position.pages - 2 })
+        : percent;
 
   return (
     <div
@@ -159,7 +171,7 @@ export function Reader({
     >
       {book.kind === "reflow" && <style>{book.css}</style>}
       <header className="pt-topbar">
-        <button className="pt-icon-button" onClick={onBack} aria-label="Back to library">
+        <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
           <Icon name="back" />
         </button>
         <div className="pt-title">
@@ -170,25 +182,25 @@ export function Reader({
           <button
             className={`pt-icon-button${panel === "toc" ? " active" : ""}`}
             onClick={() => setPanel(panel === "toc" ? null : "toc")}
-            aria-label="Contents"
-            title="Contents"
+            aria-label={t("reader.contents")}
+            title={t("reader.contents")}
           >
             <Icon name="toc" />
           </button>
           <button
             className={`pt-icon-button${panel === "search" ? " active" : ""}`}
             onClick={() => setPanel(panel === "search" ? null : "search")}
-            aria-label="Search"
-            title="Search (Ctrl+F)"
+            aria-label={t("reader.search")}
+            title={t("reader.searchTitle")}
           >
             <Icon name="search" />
           </button>
           <button
             className={`pt-icon-button${focus ? " active" : ""}`}
             onClick={toggleFocus}
-            aria-label="Focus mode"
+            aria-label={t("reader.focus")}
             aria-pressed={focus}
-            title="Focus mode (F)"
+            title={t("reader.focusTitle")}
           >
             <ChromeIcon name="focus" />
           </button>
@@ -196,56 +208,71 @@ export function Reader({
             <button
               className={`pt-icon-button${fullscreen.active ? " active" : ""}`}
               onClick={fullscreen.toggle}
-              aria-label="Fullscreen"
+              aria-label={t("reader.fullscreen")}
               aria-pressed={fullscreen.active}
-              title="Fullscreen"
+              title={t("reader.fullscreen")}
             >
               <ChromeIcon name={fullscreen.active ? "exitFullscreen" : "fullscreen"} />
             </button>
           )}
-          <div className="pt-view-switch" role="group" aria-label="View">
+          <div className="pt-view-switch" role="group" aria-label={t("reader.view")}>
             <button
               className={settings.view === "book" ? "active" : ""}
               onClick={() => updateSettings({ view: "book" })}
               aria-pressed={settings.view === "book"}
-              title="Book with page turns"
+              title={t("reader.viewBookTitle")}
             >
               <Icon name="book" />
-              <span>Book</span>
+              <span>{t("reader.viewBook")}</span>
             </button>
             <button
               className={settings.view === "scroll" ? "active" : ""}
               onClick={() => updateSettings({ view: "scroll" })}
               aria-pressed={settings.view === "scroll"}
-              title="Continuous web view"
+              title={t("reader.viewScrollTitle")}
             >
               <Icon name="scroll" />
-              <span>Scroll</span>
+              <span>{t("reader.viewScroll")}</span>
             </button>
           </div>
           <ShareMenu title={book.title} sourceUrl={source?.url} location={position.location} embed={embed} />
           <button
             className={`pt-icon-button${panel === "settings" ? " active" : ""}`}
             onClick={() => setPanel(panel === "settings" ? null : "settings")}
-            aria-label="Reading settings"
-            title="Reading settings"
+            aria-label={t("reader.settings")}
+            title={t("reader.settings")}
           >
             <Icon name="type" />
           </button>
         </div>
-        {panel === "settings" && (
-          <SettingsPanel settings={settings} reflow={book.kind === "reflow"} onChange={updateSettings} />
-        )}
       </header>
+
+      {panel === "settings" && (
+        <SettingsPanel settings={settings} reflow={book.kind === "reflow"} onChange={updateSettings} />
+      )}
 
       <main
         className="pt-stage"
-        key={settings.view}
+        key={`${settings.view}-${textFixOn}`}
         onClick={(event) => {
-          if (!focus || (event.target instanceof Element && event.target.closest("a"))) return;
+          if (
+            !focus ||
+            event.defaultPrevented ||
+            (event.target instanceof Element && event.target.closest("a"))
+          )
+            return;
           if (isMiddleThird(event.clientX, window.innerWidth)) setPeek((shown) => !shown);
         }}
       >
+        {textFix && (
+          <TextFixNotice
+            enabled={textFixOn}
+            onChange={(enabled) => {
+              textFix.setEnabled(enabled);
+              setTextFixOn(enabled);
+            }}
+          />
+        )}
         {book.kind === "reflow" && settings.view === "book" && (
           <ReflowBookView
             book={book}
@@ -275,7 +302,11 @@ export function Reader({
       </main>
 
       <footer className="pt-bottombar">
-        <button className="pt-icon-button" onClick={() => view.current?.prev()} aria-label="Previous page">
+        <button
+          className="pt-icon-button"
+          onClick={() => view.current?.prev()}
+          aria-label={t("reader.previous")}
+        >
           <Icon name="back" />
         </button>
         <input
@@ -284,7 +315,7 @@ export function Reader({
           min={0}
           max={1000}
           value={Math.round((scrub ?? position.fraction) * 1000)}
-          aria-label="Position in book"
+          aria-label={t("reader.position")}
           style={{ "--pt-fill": `${(scrub ?? position.fraction) * 100}%` } as CSSProperties}
           onChange={(event) => setScrub(Number(event.target.value) / 1000)}
           onPointerUp={() => {
@@ -297,15 +328,27 @@ export function Reader({
           }}
         />
         <span className="pt-where">{where}</span>
-        <button className="pt-icon-button" onClick={() => view.current?.next()} aria-label="Next page">
+        <button className="pt-icon-button" onClick={() => view.current?.next()} aria-label={t("reader.next")}>
           <Icon name="next" />
         </button>
       </footer>
 
-      <Drawer open={panel === "toc"} side="left" title="Contents" onClose={() => setPanel(null)}>
+      <Drawer
+        open={panel === "toc"}
+        side="left"
+        title={t("reader.contents")}
+        closeLabel={t("reader.closeContents")}
+        onClose={() => setPanel(null)}
+      >
         <TocPanel toc={book.toc} currentUnit={position.location.unit} onSelect={goToTarget} />
       </Drawer>
-      <Drawer open={panel === "search"} side="right" title="Search" onClose={() => setPanel(null)}>
+      <Drawer
+        open={panel === "search"}
+        side="right"
+        title={t("reader.search")}
+        closeLabel={t("reader.closeSearch")}
+        onClose={() => setPanel(null)}
+      >
         <SearchPanel
           count={units}
           textOf={textOf}
@@ -318,6 +361,7 @@ export function Reader({
           onSelect={goToHit}
         />
       </Drawer>
+      <SelectionBar language={book.language} />
     </div>
   );
 }

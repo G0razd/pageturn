@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import { makeFB2 } from "foliate-js/fb2.js";
 import { reflowBook } from "./foliate.ts";
 import type { ReflowBook } from "./types.ts";
@@ -20,6 +21,6 @@ export async function openFb2(file: Blob): Promise<ReflowBook> {
 export async function openFbz(file: Blob): Promise<ReflowBook> {
   const entries = await unzipFile(file);
   const name = Object.keys(entries).find((entry) => /\.fb2$/i.test(entry));
-  if (!name) throw new Error("This archive contains no FB2 file.");
+  if (!name) throw new Error(t("error.noFb2"));
   return openFb2(new Blob([entries[name]!]));
 }

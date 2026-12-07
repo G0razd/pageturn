@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import { MAX_REMOTE_BYTES, parseHttpUrl } from "./allowedUrl.ts";
 import { deriveFileName } from "./fileName.ts";
 
@@ -6,14 +7,13 @@ export interface FetchedBook {
   name: string;
 }
 
-const tooLarge = () => new Error("This file is larger than 100 MB, which is the limit for links.");
+const tooLarge = () => new Error(t("error.tooLarge"));
 
 function httpErrorMessage(status: number) {
-  if (status === 404 || status === 410) return "The link was not found (HTTP 404).";
+  if (status === 404 || status === 410) return t("error.notFound");
   if (status === 413) return tooLarge().message;
-  if (status === 400 || status === 403 || status === 401)
-    return `The host refused the download (HTTP ${status}).`;
-  return `The download failed (HTTP ${status}).`;
+  if (status === 400 || status === 403 || status === 401) return t("error.refused", { status });
+  return t("error.downloadFailed", { status });
 }
 
 async function readBody(response: Response, onProgress: (loaded: number, total: number | null) => void) {
@@ -51,25 +51,22 @@ export async function fetchBook(
   onProgress: (loaded: number, total: number | null) => void,
 ): Promise<FetchedBook> {
   const url = parseHttpUrl(rawUrl);
-  if (!url) throw new Error("Enter a link that starts with http:// or https://.");
+  if (!url) throw new Error(t("error.invalidLink"));
   let response: Response;
   try {
     response = await request(url.href);
   } catch (failure) {
-    throw new Error("The link could not be reached. Check the address and your connection.", {
-      cause: failure,
-    });
+    throw new Error(t("error.unreachable"), { cause: failure });
   }
   if (!response.ok) throw new Error(httpErrorMessage(response.status));
   const contentType = response.headers.get("content-type");
-  if (/^text\/html/i.test(contentType ?? ""))
-    throw new Error("That link is a web page, not an e-book file (EPUB, MOBI, AZW3 or PDF).");
+  if (/^text\/html/i.test(contentType ?? "")) throw new Error(t("error.webPage"));
   let blob: Blob;
   try {
     blob = await readBody(response, onProgress);
   } catch (failure) {
     if (failure instanceof Error && failure.message === tooLarge().message) throw failure;
-    throw new Error("The download was interrupted. Try again.", { cause: failure });
+    throw new Error(t("error.interrupted"), { cause: failure });
   }
   const name = deriveFileName(url.href, response.headers.get("content-disposition"), contentType);
   return { blob, name };

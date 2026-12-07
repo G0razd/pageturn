@@ -1,3 +1,4 @@
+import { t } from "../i18n/translate.ts";
 import { isComicPage, openComic } from "./comic.ts";
 import { decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
 import { textBook } from "./txt.ts";
@@ -45,6 +46,6 @@ export async function openArchive(entries: ArchiveEntries, name: string): Promis
   }
 
   throw new Error(
-    `“${name}” holds no book I can open (${describeContents(names) || "empty"}). Expected an e-book, images or text pages.`,
+    t("error.archiveNoBook", { name, contents: describeContents(names) || t("error.archiveEmpty") }),
   );
 }

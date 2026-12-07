@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "../i18n/I18nProvider.tsx";
 import { searchUnits, type SearchHit } from "../search/search.ts";
 
 const DEBOUNCE_MS = 250;
@@ -19,6 +20,7 @@ export function SearchPanel({
   onQuery(query: string): void;
   onSelect(hit: SearchHit): void;
 }) {
+  const t = useT();
   const [hits, setHits] = useState<SearchHit[] | null>(null);
   const [searching, setSearching] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -48,23 +50,23 @@ export function SearchPanel({
   return (
     <div className="pt-search">
       <label className="pt-search-field">
-        <span className="pt-visually-hidden">Search in book</span>
+        <span className="pt-visually-hidden">{t("search.label")}</span>
         <input
           ref={input}
           type="search"
-          placeholder="Search the whole book…"
+          placeholder={t("search.placeholder")}
           value={query}
           onChange={(event) => onQuery(event.target.value)}
         />
       </label>
       <p className="pt-muted pt-search-status" aria-live="polite">
         {searching
-          ? "Searching…"
+          ? t("search.searching")
           : hits === null
-            ? "Type at least two letters. Case and accents are ignored."
+            ? t("search.hint")
             : hits.length === 0
-              ? "No matches."
-              : `${hits.length}${hits.length >= 300 ? "+" : ""} matches`}
+              ? t("search.none")
+              : t(hits.length >= 300 ? "search.matchesMore" : "search.matches", { count: hits.length })}
       </p>
       {hits && hits.length > 0 && (
         <ol className={`pt-hits${searching ? " stale" : ""}`}>
