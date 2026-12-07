@@ -133,6 +133,7 @@ export const en = {
   "reader.focus": "Focus mode",
   "reader.focusTitle": "Focus mode (F)",
   "reader.fullscreen": "Fullscreen",
+  "reader.more": "More actions",
   "reader.view": "View",
   "reader.viewBook": "Book",
   "reader.viewBookTitle": "Book with page turns",

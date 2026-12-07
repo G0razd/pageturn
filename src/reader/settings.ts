@@ -62,6 +62,13 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
 
 const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
 
+const SCALE_STEP = 0.1;
+const MIN_SCALE = 0.7;
+const MAX_SCALE = 2;
+
+export const stepScale = (scale: number, direction: 1 | -1) =>
+  Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(scale + SCALE_STEP * direction).toFixed(2)));
+
 const BOOK_TOGGLES = ["parallax", "bookCase", "cleanTitles"] as const;
 
 export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {

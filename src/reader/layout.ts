@@ -15,6 +15,13 @@ export interface PageGeometry {
 const MIN_SPREAD_WIDTH = 900;
 const MIN_DOUBLE_WIDTH = 640;
 const COMPACT_WIDTH = 600;
+const SHORT_HEIGHT = 480;
+const PHONE_MARGIN_Y = 32;
+const PHONE_MARGIN_RATIO = 0.045;
+const PHONE_MIN_MARGIN_X = 12;
+const PHONE_MAX_MARGIN_X = 20;
+const STAGE_INSET = 24;
+const SHORT_STAGE_INSET = 6;
 const PAGE_RATIO = 0.7;
 const MAX_PAGE_HEIGHT = 1100;
 const PDF_PX_PER_EM = 23;
@@ -30,13 +37,31 @@ export interface GeometryOptions {
   spreadMode?: SpreadMode;
 }
 
+export const isPhoneStage = (width: number, height: number) =>
+  width < COMPACT_WIDTH || height < SHORT_HEIGHT;
+
+export function phoneMargins(options: GeometryOptions, width: number, height: number): GeometryOptions {
+  if (!isPhoneStage(width, height)) return options;
+  const side = Math.round(Math.min(PHONE_MAX_MARGIN_X, Math.max(PHONE_MIN_MARGIN_X, width * PHONE_MARGIN_RATIO)));
+  return {
+    ...options,
+    marginX: Math.min(options.marginX ?? side, side),
+    marginY: Math.min(options.marginY ?? PHONE_MARGIN_Y, PHONE_MARGIN_Y),
+  };
+}
+
+export function stageInset(width: number, height: number): number {
+  if (width < COMPACT_WIDTH) return 0;
+  return height < SHORT_HEIGHT ? SHORT_STAGE_INSET : STAGE_INSET;
+}
+
 export function isSpread(
   availableWidth: number,
   availableHeight: number,
   mode: SpreadMode = "auto",
 ): boolean {
   if (availableWidth < COMPACT_WIDTH || mode === "single") return false;
-  if (mode === "double") return availableWidth >= MIN_DOUBLE_WIDTH;
+  if (mode === "double" || availableHeight < SHORT_HEIGHT) return availableWidth >= MIN_DOUBLE_WIDTH;
   return availableWidth >= MIN_SPREAD_WIDTH && availableWidth > availableHeight * 1.15;
 }
 
@@ -47,8 +72,9 @@ export function pageGeometry(
 ): PageGeometry {
   const compact = availableWidth < COMPACT_WIDTH;
   const spread = isSpread(availableWidth, availableHeight, options.spreadMode);
-  const fill = options.pageWidth !== undefined && options.pageWidth >= PAGE_WIDTH_FILL;
-  const widthLimit = options.pageWidth !== undefined && !fill ? options.pageWidth : Infinity;
+  const fillSetting = options.pageWidth !== undefined && options.pageWidth >= PAGE_WIDTH_FILL;
+  const fill = fillSetting || availableHeight < SHORT_HEIGHT;
+  const widthLimit = options.pageWidth !== undefined && !fillSetting ? options.pageWidth : Infinity;
   const slot = spread ? availableWidth / 2 : availableWidth;
   let pageHeight: number;
   let pageWidth: number;
@@ -57,7 +83,7 @@ export function pageGeometry(
     pageHeight = availableHeight;
   } else if (fill) {
     pageHeight = availableHeight;
-    pageWidth = slot;
+    pageWidth = Math.min(slot, widthLimit);
   } else {
     pageHeight = Math.min(availableHeight, MAX_PAGE_HEIGHT);
     pageWidth = Math.min(pageHeight * PAGE_RATIO, widthLimit, slot);
@@ -165,4 +191,18 @@ export function pdfPageSize(
     pageHeight = pageWidth / aspect;
   }
   return { pageWidth: Math.floor(pageWidth), pageHeight: Math.floor(pageHeight), spread };
+}
+
+const URL_BAR_JITTER = 120;
+
+export function relayoutNeeded(laidOut: { width: number; height: number }, next: { width: number; height: number }) {
+  return laidOut.width !== next.width || Math.abs(laidOut.height - next.height) > URL_BAR_JITTER;
+}
+
+export function fitScale(laidOut: { width: number; height: number }, next: { width: number; height: number }) {
+  return Math.min(1, next.width / laidOut.width, next.height / laidOut.height);
+}
+
+export function trackLocation(map: PageMap, anchor: Location, index: number): Location {
+  return map.indexOf(anchor) === index ? anchor : map.location(index);
 }

@@ -112,7 +112,40 @@
   }
 }
 
+@media (pointer: coarse), (max-width: 640px) {
+  .pt-tab {
+    min-height: 44px;
+  }
+
+  .pt-sheet .pt-stepper button,
+  .pt-sheet .pt-segmented button {
+    min-height: 44px;
+  }
+
+  .pt-sheet .pt-toggle {
+    min-height: 44px;
+  }
+
+  .pt-sheet .pt-toggle input {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pt-sheet input[type="range"] {
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 640px) {
+  .pt-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pt-tab {
+    flex: 1 0 64px;
+  }
+
   .pt-sheet {
     top: auto;
     left: 0;
@@ -120,6 +153,8 @@
     bottom: 0;
     width: auto;
     max-height: 70dvh;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
     padding-bottom: max(14px, env(safe-area-inset-bottom));
     border-radius: 16px 16px 0 0;
     animation-name: pt-sheet-up;

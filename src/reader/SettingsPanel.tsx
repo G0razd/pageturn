@@ -6,9 +6,10 @@ import { formatPercent } from "../i18n/translate.ts";
 import type { PageTurn } from "../perf/policy.ts";
 import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL } from "./layout.ts";
 import { Segmented, Slider, Toggle } from "./SettingControls.tsx";
-import { DEFAULT_SETTINGS, type FontFamily, type ReaderSettings, type Theme } from "./settings.ts";
+import { DEFAULT_SETTINGS, stepScale, type FontFamily, type ReaderSettings, type Theme } from "./settings.ts";
 import { SettingsTabIcon } from "./SettingsTabIcons.tsx";
 import {
+  pinnedSettings,
   resolveTab,
   stepTab,
   tabResetPatch,
@@ -51,7 +52,6 @@ const TURNS: { value: PageTurn; label: MessageKey }[] = [
   { value: "none", label: "turn.none" },
 ];
 
-const SCALE_STEP = 0.1;
 
 function storedTab(): string | null {
   try {
@@ -106,14 +106,14 @@ function SettingControl({
           <span className="pt-setting-label">{t("setting.textSize")}</span>
           <div className="pt-stepper">
             <button
-              onClick={() => onChange({ scale: Math.max(0.7, +(settings.scale - SCALE_STEP).toFixed(2)) })}
+              onClick={() => onChange({ scale: stepScale(settings.scale, -1) })}
               aria-label={t("setting.smaller")}
             >
               A−
             </button>
             <span>{formatPercent(settings.scale)}</span>
             <button
-              onClick={() => onChange({ scale: Math.min(2, +(settings.scale + SCALE_STEP).toFixed(2)) })}
+              onClick={() => onChange({ scale: stepScale(settings.scale, 1) })}
               aria-label={t("setting.larger")}
             >
               A+
@@ -332,6 +332,9 @@ export function SettingsPanel({
 
   return (
     <div className="pt-sheet" role="dialog" aria-label={t("reader.settings")}>
+      {pinnedSettings(context).map((name) => (
+        <SettingControl key={name} name={name} settings={settings} onChange={onChange} />
+      ))}
       <div className="pt-tabs" role="tablist" aria-label={t("settings.groups")} onKeyDown={onKeyDown}>
         {tabs.map((tab) => (
           <button

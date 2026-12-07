@@ -835,7 +835,7 @@
   }
 
   .pt-hero-stage {
-    width: min(280px, 72vw);
+    width: min(420px, calc(100vw - 32px));
     aspect-ratio: 592 / 820;
   }
 

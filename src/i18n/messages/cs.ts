@@ -142,6 +142,7 @@ export const cs: Messages = {
   "reader.focus": "Režim soustředění",
   "reader.focusTitle": "Režim soustředění (F)",
   "reader.fullscreen": "Celá obrazovka",
+  "reader.more": "Další akce",
   "reader.view": "Zobrazení",
   "reader.viewBook": "Kniha",
   "reader.viewBookTitle": "Kniha s otáčením stránek",

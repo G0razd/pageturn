@@ -133,6 +133,7 @@ export const de: Messages = {
   "reader.focus": "Fokusmodus",
   "reader.focusTitle": "Fokusmodus (F)",
   "reader.fullscreen": "Vollbild",
+  "reader.more": "Weitere Aktionen",
   "reader.view": "Ansicht",
   "reader.viewBook": "Buch",
   "reader.viewBookTitle": "Buch mit Seitenwechsel",

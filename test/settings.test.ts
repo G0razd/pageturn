@@ -3,6 +3,7 @@ import {
   DEFAULT_SETTINGS,
   geometryOptions,
   migrateSettings,
+  stepScale,
   typographyKey,
   typographyStyle,
   type ReaderSettings,
@@ -137,5 +138,17 @@ describe("migrateSettings", () => {
     expect(migrateSettings(null).pageTurn).toBe("auto");
     expect(migrateSettings({ pageTurn: "wobble" }).pageTurn).toBe("auto");
     expect(DEFAULT_SETTINGS.pageTurn).toBe("auto");
+  });
+});
+
+describe("stepScale", () => {
+  it("steps the text size by a tenth", () => {
+    expect(stepScale(1, 1)).toBe(1.1);
+    expect(stepScale(1.3, -1)).toBe(1.2);
+  });
+
+  it("stays between 70 % and 200 %", () => {
+    expect(stepScale(0.7, -1)).toBe(0.7);
+    expect(stepScale(2, 1)).toBe(2);
   });
 });

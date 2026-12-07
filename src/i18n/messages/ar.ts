@@ -144,6 +144,7 @@ export const ar: Messages = {
   "reader.focus": "وضع التركيز",
   "reader.focusTitle": "وضع التركيز (F)",
   "reader.fullscreen": "ملء الشاشة",
+  "reader.more": "إجراءات أخرى",
   "reader.view": "العرض",
   "reader.viewBook": "كتاب",
   "reader.viewBookTitle": "كتاب بتقليب الصفحات",

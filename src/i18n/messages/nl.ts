@@ -132,6 +132,7 @@ export const nl: Messages = {
   "reader.focus": "Focusmodus",
   "reader.focusTitle": "Focusmodus (F)",
   "reader.fullscreen": "Volledig scherm",
+  "reader.more": "Meer acties",
   "reader.view": "Weergave",
   "reader.viewBook": "Boek",
   "reader.viewBookTitle": "Boek met paginaomslag",

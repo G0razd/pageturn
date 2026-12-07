@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ReaderSettings } from "../src/reader/settings.ts";
 import {
+  pinnedSettings,
   resolveTab,
   stepTab,
   tabResetPatch,
@@ -27,7 +28,7 @@ describe("visibleTabs", () => {
 
 describe("tabSettings", () => {
   it("groups text settings", () => {
-    expect(tabSettings("text", reflowBook)).toEqual(["scale", "font", "lineHeight", "justify", "hyphenate"]);
+    expect(tabSettings("text", reflowBook)).toEqual(["font", "lineHeight", "justify", "hyphenate"]);
   });
 
   it("groups spacing settings", () => {
@@ -104,5 +105,16 @@ describe("tabResetPatch", () => {
       spreadMode: "auto",
       bookCase: true,
     });
+  });
+});
+
+describe("pinnedSettings", () => {
+  it("pins text size above the tabs for reflowable books", () => {
+    expect(pinnedSettings(reflowBook)).toEqual(["scale"]);
+    expect(pinnedSettings(reflowScroll)).toEqual(["scale"]);
+  });
+
+  it("pins nothing for fixed-layout books", () => {
+    expect(pinnedSettings(pagedBook)).toEqual([]);
   });
 });

@@ -132,6 +132,7 @@ export const it: Messages = {
   "reader.focus": "Modalità concentrazione",
   "reader.focusTitle": "Modalità concentrazione (F)",
   "reader.fullscreen": "Schermo intero",
+  "reader.more": "Altre azioni",
   "reader.view": "Vista",
   "reader.viewBook": "Libro",
   "reader.viewBookTitle": "Libro con pagine da sfogliare",

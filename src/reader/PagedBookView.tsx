@@ -5,15 +5,14 @@ import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
 import type { PageSource } from "./bookEngine.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import type { PageTurn } from "../perf/policy.ts";
-import { pdfPageSize, type GeometryOptions } from "./layout.ts";
+import { isPhoneStage, pdfPageSize, stageInset, type GeometryOptions } from "./layout.ts";
 import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
 import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
-import { useElementSize } from "./useElementSize.ts";
+import { useLayoutSize } from "./useLayoutSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
-const MARGIN = 24;
 const LAYOUT_SETTLE_MS = 220;
 
 export function PagedBookView({
@@ -37,14 +36,14 @@ export function PagedBookView({
 }) {
   const t = useT();
   const area = useRef<HTMLDivElement>(null);
-  const size = useElementSize(area);
+  const { layout: size, fit } = useLayoutSize(area);
   const flip = useRef<FlipBookHandle>(null);
   const location = useRef(initial);
   const [aspect, setAspect] = useState<number | null>(null);
   const lightRef = useRef(light);
   lightRef.current = light;
   const settledGeometry = useDebounced(geometry, LAYOUT_SETTLE_MS);
-  const compact = (size?.width ?? 1000) < 600;
+  const compact = size ? isPhoneStage(size.width, size.height) : false;
 
   useEffect(() => {
     let cancelled = false;
@@ -58,7 +57,7 @@ export function PagedBookView({
 
   const source = useMemo<PageSource | null>(() => {
     if (!size || !aspect) return null;
-    const margin = compact ? 0 : MARGIN;
+    const margin = stageInset(size.width, size.height);
     const { pageWidth, pageHeight, spread } = pdfPageSize(
       size.width - margin * 2,
       size.height - margin * 2,
@@ -106,7 +105,7 @@ export function PagedBookView({
   }));
 
   return (
-    <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area}>
+    <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area} style={fit}>
       {!source && (
         <LayoutProgress
           done={0}

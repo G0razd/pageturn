@@ -132,6 +132,7 @@ export const pt: Messages = {
   "reader.focus": "Modo foco",
   "reader.focusTitle": "Modo foco (F)",
   "reader.fullscreen": "Tela cheia",
+  "reader.more": "Mais ações",
   "reader.view": "Visualização",
   "reader.viewBook": "Livro",
   "reader.viewBookTitle": "Livro com virada de página",

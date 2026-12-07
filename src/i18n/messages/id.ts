@@ -133,6 +133,7 @@ export const id: Messages = {
   "reader.focus": "Mode fokus",
   "reader.focusTitle": "Mode fokus (F)",
   "reader.fullscreen": "Layar penuh",
+  "reader.more": "Tindakan lain",
   "reader.view": "Tampilan",
   "reader.viewBook": "Buku",
   "reader.viewBookTitle": "Buku dengan balik halaman",
