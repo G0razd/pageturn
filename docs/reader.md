@@ -73,6 +73,13 @@ the whole viewport, so both book views re-measure. The bars return on a tap in t
 `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
 uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari).
 
+## Copy (`copyText.ts`)
+
+Copying a selection anywhere in the reader puts only plain text on the clipboard (`copyAsPlainText` on the root
+`onCopy`): no theme colours, fonts or HTML. `plainCopyText` drops soft hyphens and zero-width characters, turns
+non-breaking and other odd spaces into one space, trims each line and keeps at most one blank line between
+paragraphs. Inputs and text areas keep the browser's own copy. Tests: `test/copyText.test.ts`.
+
 ## Performance (`src/perf/`)
 
 Setting: Auto / Smooth / Light. `isLight(setting, device)` is true for Light, or for Auto on a slow device.

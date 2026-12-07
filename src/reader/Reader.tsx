@@ -6,6 +6,7 @@ import { ShareMenu } from "../share/ShareMenu.tsx";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { ChromeIcon } from "./ChromeIcons.tsx";
+import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
@@ -153,6 +154,7 @@ export function Reader({
   return (
     <div
       className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}`}
+      onCopy={copyAsPlainText}
       style={style}
     >
       {book.kind === "reflow" && <style>{book.css}</style>}
