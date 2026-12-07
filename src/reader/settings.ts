@@ -35,7 +35,7 @@ const prefersDark = () => {
   }
 };
 
-const DEFAULT_SETTINGS: ReaderSettings = {
+export const DEFAULT_SETTINGS: ReaderSettings = {
   theme: prefersDark() ? "dark" : "light",
   font: "serif",
   scale: 1,

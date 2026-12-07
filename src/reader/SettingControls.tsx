@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 
 export function Segmented<T extends string | number>({
   label,
@@ -80,14 +80,5 @@ export function Toggle({
       <span className="pt-setting-label">{label}</span>
       <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
     </label>
-  );
-}
-
-export function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="pt-settings-section">
-      <h3>{title}</h3>
-      {children}
-    </section>
   );
 }

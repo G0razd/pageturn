@@ -1,0 +1,54 @@
+import type { MessageKey } from "../i18n/messages/en.ts";
+import type { ReaderSettings } from "./settings.ts";
+
+export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion";
+
+export type SettingKey = Exclude<keyof ReaderSettings, "view">;
+
+export interface TabContext {
+  reflow: boolean;
+  view: ReaderSettings["view"];
+}
+
+export const TAB_LABELS: Record<SettingsTab, MessageKey> = {
+  theme: "tab.theme",
+  text: "tab.text",
+  spacing: "tab.spacing",
+  page: "tab.page",
+  motion: "tab.motion",
+};
+
+const TAB_ORDER: SettingsTab[] = ["theme", "text", "spacing", "page", "motion"];
+
+export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): SettingKey[] {
+  const book = view === "book";
+  switch (tab) {
+    case "theme":
+      return ["theme"];
+    case "text":
+      return reflow ? ["scale", "font", "lineHeight", "justify", "hyphenate"] : [];
+    case "spacing":
+      return reflow ? ["paragraphSpacing", "wordSpacing", "marginX", "marginY"] : [];
+    case "page":
+      return book ? ["pageWidth", "spreadMode"] : ["columnWidth"];
+    case "motion":
+      return book ? ["pageTurn", "performance"] : ["performance"];
+  }
+}
+
+export const visibleTabs = (context: TabContext): SettingsTab[] =>
+  TAB_ORDER.filter((tab) => tabSettings(tab, context).length > 0);
+
+export const resolveTab = (stored: unknown, visible: SettingsTab[]): SettingsTab =>
+  visible.find((tab) => tab === stored) ?? visible[0] ?? "theme";
+
+export function tabResetPatch(
+  tab: SettingsTab,
+  context: TabContext,
+  defaults: ReaderSettings,
+): Partial<ReaderSettings> {
+  return Object.fromEntries(tabSettings(tab, context).map((key) => [key, defaults[key]]));
+}
+
+export const stepTab = (visible: SettingsTab[], current: SettingsTab, step: number): SettingsTab =>
+  visible[(visible.indexOf(current) + step + visible.length) % visible.length] ?? current;

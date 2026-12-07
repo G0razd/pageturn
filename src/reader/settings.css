@@ -1,0 +1,128 @@
+.pt-sheet {
+  position: absolute;
+  z-index: 30;
+  top: calc(env(safe-area-inset-top) + 56px);
+  right: 12px;
+  width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 16px 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+  display: grid;
+  gap: 12px;
+  transform-origin: top right;
+  animation: pt-pop 220ms var(--ease-out) both;
+}
+
+.pt-reader.perf-light .pt-sheet {
+  animation: none;
+  box-shadow: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+.pt-tabs {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.pt-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.pt-tab:hover {
+  color: var(--ink);
+}
+
+.pt-tab.active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.pt-tabpanel {
+  display: grid;
+  gap: 14px;
+  animation: pt-tab-in 200ms var(--ease) both;
+}
+
+.pt-reader.perf-light .pt-tabpanel {
+  animation: none;
+}
+
+.pt-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.pt-swatches .pt-swatch {
+  min-width: 0;
+  padding: 18px 2px 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  border-radius: 10px;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.pt-reset {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pt-reset:hover {
+  color: var(--ink);
+}
+
+@keyframes pt-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pt-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 640px) {
+  .pt-sheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 70dvh;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+    animation-name: pt-sheet-up;
+    animation-timing-function: var(--ease);
+  }
+}
