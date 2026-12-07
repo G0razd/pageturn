@@ -1,0 +1,231 @@
+.pt-selection-bar {
+  position: fixed;
+  z-index: 40;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  animation: pt-pop 160ms var(--ease-out) both;
+}
+
+.pt-selection-bar button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pt-selection-bar button:hover:not(:disabled),
+.pt-selection-bar button:focus-visible {
+  background: color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+.pt-selection-bar button:focus-visible,
+.pt-lookup-card button:focus-visible,
+.pt-lookup-card select:focus-visible,
+.pt-lookup-card a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.pt-selection-bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pt-lookup-card {
+  position: fixed;
+  z-index: 41;
+  width: min(360px, calc(100vw - 16px));
+  max-height: min(60dvh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 16px 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  animation: pt-pop 200ms var(--ease-out) both;
+  outline: none;
+}
+
+.pt-lookup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pt-lookup-language {
+  max-width: 60%;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.pt-lookup-close,
+.pt-lookup-retry {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pt-lookup-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.pt-lookup-retry {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.pt-lookup-word {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.pt-lookup-phonetic {
+  margin: 2px 0 0;
+  opacity: 0.7;
+}
+
+.pt-lookup-pos {
+  margin: 12px 0 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pt-lookup-defs {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.pt-lookup-example {
+  display: block;
+  margin-top: 2px;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.pt-lookup-summary {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.pt-lookup-summary p {
+  margin: 0;
+}
+
+.pt-lookup-summary img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pt-lookup-source {
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.pt-lookup-source a {
+  color: inherit;
+}
+
+.pt-lookup-note {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 8px 0;
+}
+
+.pt-lookup-note p {
+  margin: 0;
+}
+
+.pt-lookup-skeleton {
+  display: grid;
+  gap: 10px;
+  padding: 6px 0 10px;
+}
+
+.pt-lookup-skeleton span {
+  height: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  animation: pt-lookup-pulse 1.2s ease-in-out infinite;
+}
+
+.pt-lookup-skeleton span:nth-child(2) {
+  width: 80%;
+}
+
+.pt-lookup-skeleton span:nth-child(3) {
+  width: 55%;
+}
+
+@keyframes pt-lookup-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 639px) {
+  .pt-lookup-card {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 70dvh;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-selection-bar,
+  .pt-lookup-card,
+  .pt-lookup-skeleton span {
+    animation: none;
+  }
+}
+
+.pt-reader.perf-light ~ .pt-selection-bar,
+.pt-reader.perf-light ~ .pt-lookup-card {
+  animation: none;
+}
