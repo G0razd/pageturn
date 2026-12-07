@@ -7,18 +7,14 @@ import type { PageSource } from "../reader/bookEngine.ts";
 import { Paginator, reflowSource } from "../reader/paginator.ts";
 import { DEFAULT_SETTINGS, typographyStyle } from "../reader/settings.ts";
 import { useElementSize } from "../reader/useElementSize.ts";
-import { heroGeometry, heroLocation, SAMPLE } from "./hero.ts";
+import { heroFrame, heroGeometry, heroLocation, heroScale, SAMPLE } from "./hero.ts";
 
 export interface HeroLiveBookHandle {
   next(): void;
   prev(): void;
 }
 
-const HERO_TYPOGRAPHY = typographyStyle({
-  ...DEFAULT_SETTINGS,
-  scale: 0.7,
-  lineHeight: 1.5,
-}) as CSSProperties;
+const HERO_TYPOGRAPHY = typographyStyle(DEFAULT_SETTINGS) as CSSProperties;
 
 interface Ready {
   source: PageSource;
@@ -51,6 +47,7 @@ export function HeroLiveBook({
   const [book, setBook] = useState<ReflowBook | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
   const [closed, setClosed] = useState(true);
+  const spread = size ? size.width > size.height : null;
 
   useImperativeHandle(
     ref,
@@ -80,9 +77,9 @@ export function HeroLiveBook({
 
   useEffect(() => {
     const host = stage.current;
-    if (!book || !size || !host || size.width === 0 || size.height === 0) return;
+    if (!book || spread === null || !host) return;
     let cancelled = false;
-    const paginator = new Paginator(book, heroGeometry(size.width, size.height), host);
+    const paginator = new Paginator(book, heroGeometry(spread), host);
     void (async () => {
       await document.fonts.ready;
       const finished = await paginator.paginate(
@@ -103,7 +100,7 @@ export function HeroLiveBook({
       cancelled = true;
       paginator.destroy();
     };
-  }, [book, size]);
+  }, [book, spread]);
 
   useEffect(() => {
     if (ready) onReadyRef.current();
@@ -116,6 +113,9 @@ export function HeroLiveBook({
     onLocationRef.current(location.current);
   };
 
+  const frame = ready ? heroFrame(ready.paginator.geometry) : null;
+  const scale = frame && size ? heroScale(size, frame) : 0;
+
   return (
     <div
       className={`pt-hero-live${closed ? " closed" : ""}${ready?.source.spread ? " spread" : ""}`}
@@ -125,7 +125,16 @@ export function HeroLiveBook({
       {book && <style>{book.css}</style>}
       {ready && (
         <div className="pt-hero-live-float">
-          <FlipBook ref={flip} source={ready.source} turn="auto" light={false} onFlip={onFlip} />
+          <div
+            className="pt-hero-live-scale"
+            style={{
+              width: frame?.width,
+              height: frame?.height,
+              transform: `translate(-50%, -50%) scale(${scale})`,
+            }}
+          >
+            <FlipBook ref={flip} source={ready.source} turn="auto" light={false} onFlip={onFlip} />
+          </div>
         </div>
       )}
     </div>

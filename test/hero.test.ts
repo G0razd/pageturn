@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heroGeometry, heroGoesLive, heroLocation } from "../src/library/hero.ts";
+import { heroFrame, heroGeometry, heroGoesLive, heroLocation, heroScale } from "../src/library/hero.ts";
 import { PageMap } from "../src/reader/layout.ts";
 
 describe("heroGoesLive", () => {
@@ -20,30 +20,45 @@ describe("heroGoesLive", () => {
 });
 
 describe("heroGeometry", () => {
-  it("shows a spread in a landscape stage", () => {
-    expect(heroGeometry(500, 357)).toEqual({
-      pageWidth: 250,
-      pageHeight: 357,
+  it("lays out a desktop spread at full reader size", () => {
+    expect(heroGeometry(true)).toEqual({
+      pageWidth: 532,
+      pageHeight: 760,
       spread: true,
-      padX: 20,
-      padTop: 42,
-      padBottom: 38,
-      contentWidth: 210,
-      contentHeight: 277,
-      gap: 40,
+      padX: 48,
+      padTop: 52,
+      padBottom: 52,
+      contentWidth: 436,
+      contentHeight: 656,
+      gap: 96,
     });
   });
 
-  it("shows a single page in a portrait stage", () => {
-    const geometry = heroGeometry(230, 329);
+  it("lays out one full-size page for a phone", () => {
+    const geometry = heroGeometry(false);
     expect(geometry.spread).toBe(false);
-    expect(geometry.pageWidth).toBe(230);
-    expect(geometry.padX).toBe(18);
-    expect(geometry.contentWidth).toBe(194);
+    expect(geometry.pageWidth).toBe(532);
+    expect(geometry.pageHeight).toBe(760);
+  });
+});
+
+describe("heroFrame", () => {
+  it("frames the book with room for its case", () => {
+    expect(heroFrame(heroGeometry(true))).toEqual({ width: 1124, height: 820 });
+    expect(heroFrame(heroGeometry(false))).toEqual({ width: 592, height: 820 });
+  });
+});
+
+describe("heroScale", () => {
+  const frame = { width: 1124, height: 820 };
+
+  it("shrinks the book to fit the stage", () => {
+    expect(heroScale({ width: 562, height: 410 }, frame)).toBe(0.5);
   });
 
-  it("keeps a minimum side margin on a tiny page", () => {
-    expect(heroGeometry(120, 170).padX).toBe(14);
+  it("fits the tighter side", () => {
+    expect(heroScale({ width: 562, height: 820 }, frame)).toBe(0.5);
+    expect(heroScale({ width: 1124, height: 205 }, frame)).toBe(0.25);
   });
 });
 

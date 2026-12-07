@@ -19,7 +19,14 @@
   idle (paused on hover, off under reduced motion). A spread in the desktop hero column, one page in a portrait
   stage under 820 px. The page first paints the static CSS 3D cover (`public/samples/alice-in-wonderland-cover.jpg`,
   280x400) in the same box; after `requestIdleCallback` it fetches the sample and dynamically imports
-  `HeroLiveBook`, which opens and paginates the book (`heroGeometry`) and fades in over the cover, so nothing moves.
+  `HeroLiveBook`, which opens and paginates the book and fades in over the cover, so nothing moves. The book is a
+  miniature of the real one: it is laid out at a fixed full reader page (`heroGeometry`, the reader's `pageGeometry`
+  at 1100x760 for a spread or 620x760 for one page, default typography, running heads, case, edges and floor
+  shadow), framed with a 30 px margin (`heroFrame`), and scaled down to the stage with a CSS transform (`heroScale`,
+  refit by `useElementSize`'s ResizeObserver). The paginator measures in the unscaled stage, because its heading
+  positions come from `getBoundingClientRect`; the engine maps pointers through bounding rects, so drag and curl work
+  under the scale. The stage's aspect ratio (1124/820, 592/820 under 820 px) and the static cover's box match the
+  frame and the closed cover.
   `heroGoesLive` keeps the static cover on a slow device or Save-Data (`classifyDevice`, reduced motion does not
   count) and when the download or parse fails. "Open in reader" (`home.openInReader`) opens the sample in the full
   reader through `onSample`: with the downloaded blob (no second download) at `heroLocation` (the middle of the page

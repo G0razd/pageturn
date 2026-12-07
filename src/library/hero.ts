@@ -1,34 +1,33 @@
 import type { Location } from "../book/types.ts";
 import { classifyDevice, type DeviceSignals } from "../perf/policy.ts";
-import type { PageGeometry, PageMap } from "../reader/layout.ts";
+import { pageGeometry, type PageGeometry, type PageMap } from "../reader/layout.ts";
+import type { Size } from "../reader/useElementSize.ts";
 
 export const SAMPLE = { url: "/samples/alice-in-wonderland.azw3", name: "alice-in-wonderland.azw3" };
 
-const HERO_PAD_TOP = 42;
-const HERO_PAD_BOTTOM = 38;
-const HERO_MIN_PAD_X = 14;
-const HERO_PAD_RATIO = 0.08;
+const HERO_PAGE_HEIGHT = 760;
+const HERO_SPREAD_WIDTH = 1100;
+const HERO_SINGLE_WIDTH = 620;
+const HERO_FRAME_MARGIN = 30;
 
 export function heroGoesLive(signals: DeviceSignals): boolean {
   return classifyDevice({ ...signals, reducedMotion: false }) === "fast";
 }
 
-export function heroGeometry(width: number, height: number): PageGeometry {
-  const spread = width > height;
-  const pageWidth = Math.floor(spread ? width / 2 : width);
-  const pageHeight = Math.floor(height);
-  const padX = Math.round(Math.max(HERO_MIN_PAD_X, pageWidth * HERO_PAD_RATIO));
+export function heroGeometry(spread: boolean): PageGeometry {
+  return pageGeometry(spread ? HERO_SPREAD_WIDTH : HERO_SINGLE_WIDTH, HERO_PAGE_HEIGHT);
+}
+
+export function heroFrame(geometry: PageGeometry): Size {
+  const pages = geometry.spread ? 2 : 1;
   return {
-    pageWidth,
-    pageHeight,
-    spread,
-    padX,
-    padTop: HERO_PAD_TOP,
-    padBottom: HERO_PAD_BOTTOM,
-    contentWidth: pageWidth - padX * 2,
-    contentHeight: pageHeight - HERO_PAD_TOP - HERO_PAD_BOTTOM,
-    gap: padX * 2,
+    width: geometry.pageWidth * pages + HERO_FRAME_MARGIN * 2,
+    height: geometry.pageHeight + HERO_FRAME_MARGIN * 2,
   };
+}
+
+export function heroScale(stage: Size, frame: Size): number {
+  return Math.min(stage.width / frame.width, stage.height / frame.height);
 }
 
 export function heroLocation(index: number, map: PageMap): Location {
