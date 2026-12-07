@@ -132,6 +132,7 @@ export const tr: Messages = {
   "reader.focus": "Odak modu",
   "reader.focusTitle": "Odak modu (F)",
   "reader.fullscreen": "Tam ekran",
+  "reader.more": "Diğer işlemler",
   "reader.view": "Görünüm",
   "reader.viewBook": "Kitap",
   "reader.viewBookTitle": "Sayfa çevirmeli kitap",

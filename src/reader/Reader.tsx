@@ -13,7 +13,10 @@ import { ShareMenu } from "../share/ShareMenu.tsx";
 import { SelectionBar } from "../lookup/SelectionBar.tsx";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
+import { useViewportWidth } from "../ui/useViewportWidth.ts";
 import { ChromeIcon } from "./ChromeIcons.tsx";
+import { ActionButton, MoreMenu } from "./MoreMenu.tsx";
+import { topbarActions, TOPBAR_ACTIONS, type TopbarAction } from "./topbar.ts";
 import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
@@ -64,6 +67,7 @@ export function Reader({
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
+  const viewportWidth = useViewportWidth();
   const exporter = useExport();
   const formats = useMemo(
     () => exportFormats(book).filter((format) => format !== "pdf-original" || originalFile),
@@ -177,59 +181,67 @@ export function Reader({
           : t("reader.pageOf", { page: position.page ?? 0, total: position.pages - 2 })
         : percent;
 
-  return (
-    <div
-      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}`}
-      onCopy={copyAsPlainText}
-      style={style}
-    >
-      {book.kind === "reflow" && <style>{book.css}</style>}
-      <header className="pt-topbar">
-        <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
-          <Icon name="back" />
-        </button>
-        <div className="pt-title">
-          <strong>{title}</strong>
-          {subtitle !== book.title && subtitle !== title && <span>{subtitle}</span>}
-        </div>
-        <div className="pt-actions">
-          <button
-            className={`pt-icon-button${panel === "toc" ? " active" : ""}`}
-            onClick={() => setPanel(panel === "toc" ? null : "toc")}
-            aria-label={t("reader.contents")}
+  const available = TOPBAR_ACTIONS.filter(
+    (action) => (action !== "fullscreen" || fullscreen.supported) && (action !== "export" || !embed),
+  );
+  const topbar = topbarActions(viewportWidth, available);
+  const togglePanel = (name: NonNullable<Panel>) => setPanel(panel === name ? null : name);
+
+  const renderAction = (action: TopbarAction, labelled: boolean) => {
+    switch (action) {
+      case "toc":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={panel === "toc"}
+            label={t("reader.contents")}
             title={t("reader.contents")}
-          >
-            <Icon name="toc" />
-          </button>
-          <button
-            className={`pt-icon-button${panel === "search" ? " active" : ""}`}
-            onClick={() => setPanel(panel === "search" ? null : "search")}
-            aria-label={t("reader.search")}
+            icon={<Icon name="toc" />}
+            onClick={() => togglePanel("toc")}
+          />
+        );
+      case "search":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={panel === "search"}
+            label={t("reader.search")}
             title={t("reader.searchTitle")}
-          >
-            <Icon name="search" />
-          </button>
-          <button
-            className={`pt-icon-button${focus ? " active" : ""}`}
-            onClick={toggleFocus}
-            aria-label={t("reader.focus")}
-            aria-pressed={focus}
+            icon={<Icon name="search" />}
+            onClick={() => togglePanel("search")}
+          />
+        );
+      case "focus":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={focus}
+            pressed={focus}
+            label={t("reader.focus")}
             title={t("reader.focusTitle")}
-          >
-            <ChromeIcon name="focus" />
-          </button>
-          {fullscreen.supported && (
-            <button
-              className={`pt-icon-button${fullscreen.active ? " active" : ""}`}
-              onClick={fullscreen.toggle}
-              aria-label={t("reader.fullscreen")}
-              aria-pressed={fullscreen.active}
-              title={t("reader.fullscreen")}
-            >
-              <ChromeIcon name={fullscreen.active ? "exitFullscreen" : "fullscreen"} />
-            </button>
-          )}
-          <div className="pt-view-switch" role="group" aria-label={t("reader.view")}>
+            icon={<ChromeIcon name="focus" />}
+            onClick={toggleFocus}
+          />
+        );
+      case "fullscreen":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={fullscreen.active}
+            pressed={fullscreen.active}
+            label={t("reader.fullscreen")}
+            title={t("reader.fullscreen")}
+            icon={<ChromeIcon name={fullscreen.active ? "exitFullscreen" : "fullscreen"} />}
+            onClick={fullscreen.toggle}
+          />
+        );
+      case "view":
+        return (
+          <div key={action} className="pt-view-switch" role="group" aria-label={t("reader.view")}>
             <button
               className={settings.view === "book" ? "active" : ""}
               onClick={() => updateSettings({ view: "book" })}
@@ -249,25 +261,65 @@ export function Reader({
               <span>{t("reader.viewScroll")}</span>
             </button>
           </div>
-          {!embed && (
-            <button
-              className={`pt-icon-button${panel === "export" ? " active" : ""}`}
-              onClick={() => setPanel(panel === "export" ? null : "export")}
-              aria-label={t("export.button")}
-              title={t("export.button")}
-            >
-              <Icon name="download" />
-            </button>
-          )}
-          <ShareMenu title={book.title} sourceUrl={source?.url} location={position.location} embed={embed} />
-          <button
-            className={`pt-icon-button${panel === "settings" ? " active" : ""}`}
-            onClick={() => setPanel(panel === "settings" ? null : "settings")}
-            aria-label={t("reader.settings")}
+        );
+      case "export":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={panel === "export"}
+            label={t("export.button")}
+            title={t("export.button")}
+            icon={<Icon name="download" />}
+            onClick={() => togglePanel("export")}
+          />
+        );
+      case "share":
+        return (
+          <ShareMenu
+            key={action}
+            title={book.title}
+            sourceUrl={source?.url}
+            location={position.location}
+            embed={embed}
+            labelled={labelled}
+          />
+        );
+      case "settings":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={panel === "settings"}
+            label={t("reader.settings")}
             title={t("reader.settings")}
-          >
-            <Icon name="type" />
-          </button>
+            icon={<Icon name="type" />}
+            onClick={() => togglePanel("settings")}
+          />
+        );
+    }
+  };
+
+  return (
+    <div
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}`}
+      onCopy={copyAsPlainText}
+      style={style}
+    >
+      {book.kind === "reflow" && <style>{book.css}</style>}
+      <header className="pt-topbar">
+        <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
+          <Icon name="back" />
+        </button>
+        <div className="pt-title">
+          <strong>{title}</strong>
+          {subtitle !== book.title && subtitle !== title && <span>{subtitle}</span>}
+        </div>
+        <div className="pt-actions">
+          {topbar.inline.map((action) => renderAction(action, false))}
+          {topbar.menu.length > 0 && (
+            <MoreMenu>{topbar.menu.map((action) => renderAction(action, true))}</MoreMenu>
+          )}
         </div>
       </header>
 

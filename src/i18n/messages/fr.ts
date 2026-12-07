@@ -134,6 +134,7 @@ export const fr: Messages = {
   "reader.focus": "Mode concentration",
   "reader.focusTitle": "Mode concentration (F)",
   "reader.fullscreen": "Plein écran",
+  "reader.more": "Plus d'actions",
   "reader.view": "Affichage",
   "reader.viewBook": "Livre",
   "reader.viewBookTitle": "Livre avec pages qui se tournent",

@@ -142,6 +142,7 @@ export const uk: Messages = {
   "reader.focus": "Режим зосередження",
   "reader.focusTitle": "Режим зосередження (F)",
   "reader.fullscreen": "На весь екран",
+  "reader.more": "Інші дії",
   "reader.view": "Режим перегляду",
   "reader.viewBook": "Книга",
   "reader.viewBookTitle": "Книга з гортанням сторінок",

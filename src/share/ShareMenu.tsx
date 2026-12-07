@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Location } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { Icon } from "../ui/Icon.tsx";
+import { useDismiss } from "../ui/useDismiss.ts";
 import { buildEmbedCode, buildShareUrl } from "./links.ts";
 import "./share.css";
 
@@ -12,11 +13,13 @@ export function ShareMenu({
   sourceUrl,
   location,
   embed,
+  labelled,
 }: {
   title: string;
   sourceUrl?: string;
   location: Location;
   embed?: boolean;
+  labelled?: boolean;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -24,21 +27,11 @@ export function ShareMenu({
   const root = useRef<HTMLDivElement>(null);
   const origin = window.location.origin;
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  useDismiss(
+    root,
+    open,
+    useCallback(() => setOpen(false), []),
+  );
 
   useEffect(() => {
     if (!copied) return;
@@ -71,13 +64,16 @@ export function ShareMenu({
   return (
     <div className="pt-share" ref={root}>
       <button
-        className={`pt-icon-button${open ? " active" : ""}`}
+        className={
+          labelled ? `pt-menu-item${open ? " active" : ""}` : `pt-icon-button${open ? " active" : ""}`
+        }
         onClick={() => setOpen(!open)}
-        aria-label={t("share.button")}
+        aria-label={labelled ? undefined : t("share.button")}
         aria-expanded={open}
         title={t("share.button")}
       >
         <Icon name="share" />
+        {labelled && <span>{t("share.button")}</span>}
       </button>
       {open && (
         <div className="pt-share-panel" role="dialog" aria-label={t("share.dialog")}>

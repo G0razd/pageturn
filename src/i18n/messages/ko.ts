@@ -129,6 +129,7 @@ export const ko: Messages = {
   "reader.focus": "집중 모드",
   "reader.focusTitle": "집중 모드(F)",
   "reader.fullscreen": "전체 화면",
+  "reader.more": "더 보기",
   "reader.view": "보기",
   "reader.viewBook": "책",
   "reader.viewBookTitle": "페이지를 넘기는 책 보기",

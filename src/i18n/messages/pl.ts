@@ -141,6 +141,7 @@ export const pl: Messages = {
   "reader.focus": "Tryb skupienia",
   "reader.focusTitle": "Tryb skupienia (F)",
   "reader.fullscreen": "Pełny ekran",
+  "reader.more": "Więcej działań",
   "reader.view": "Widok",
   "reader.viewBook": "Książka",
   "reader.viewBookTitle": "Książka z przewracaniem stron",

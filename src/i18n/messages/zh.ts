@@ -127,6 +127,7 @@ export const zh: Messages = {
   "reader.focus": "专注模式",
   "reader.focusTitle": "专注模式（F）",
   "reader.fullscreen": "全屏",
+  "reader.more": "更多操作",
   "reader.view": "视图",
   "reader.viewBook": "书本",
   "reader.viewBookTitle": "带翻页效果的书本视图",

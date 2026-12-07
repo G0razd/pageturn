@@ -130,6 +130,7 @@ export const ja: Messages = {
   "reader.focus": "集中モード",
   "reader.focusTitle": "集中モード（F）",
   "reader.fullscreen": "全画面表示",
+  "reader.more": "その他の操作",
   "reader.view": "表示",
   "reader.viewBook": "ブック",
   "reader.viewBookTitle": "ページをめくる本の表示",

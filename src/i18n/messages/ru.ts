@@ -142,6 +142,7 @@ export const ru: Messages = {
   "reader.focus": "Режим концентрации",
   "reader.focusTitle": "Режим концентрации (F)",
   "reader.fullscreen": "Во весь экран",
+  "reader.more": "Другие действия",
   "reader.view": "Режим просмотра",
   "reader.viewBook": "Книга",
   "reader.viewBookTitle": "Книга с листанием страниц",

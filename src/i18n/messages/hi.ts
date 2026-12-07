@@ -130,6 +130,7 @@ export const hi: Messages = {
   "reader.focus": "फ़ोकस मोड",
   "reader.focusTitle": "फ़ोकस मोड (F)",
   "reader.fullscreen": "पूर्ण स्क्रीन",
+  "reader.more": "और क्रियाएँ",
   "reader.view": "दृश्य",
   "reader.viewBook": "किताब",
   "reader.viewBookTitle": "पन्ने पलटने वाली किताब",
