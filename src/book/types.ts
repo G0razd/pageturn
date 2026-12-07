@@ -26,7 +26,7 @@ export interface Chapter {
 
 export interface ReflowBook extends BookMeta {
   kind: "reflow";
-  format: "mobi" | "azw3";
+  format: "mobi" | "azw3" | "epub";
   css: string;
   chapters: Chapter[];
   toc: TocItem[];

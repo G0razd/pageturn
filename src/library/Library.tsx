@@ -14,7 +14,7 @@ const FEATURES = [
   },
   {
     title: "Images included",
-    text: "Illustrations, covers and figures from MOBI and AZW3 files are shown where the author put them.",
+    text: "Illustrations, covers and figures from MOBI, AZW3 and EPUB files are shown where the author put them.",
   },
   {
     title: "Full-text search",
@@ -33,7 +33,7 @@ const FEATURES = [
 const FAQ = [
   {
     q: "How do I open a MOBI file online?",
-    a: "Drop the .mobi, .azw3 or .pdf file on this page or press “Open a book”. It opens instantly in your browser — nothing is uploaded.",
+    a: "Drop the .mobi, .epub, .azw3 or .pdf file on this page or press “Open a book”. It opens instantly in your browser — nothing is uploaded.",
   },
   {
     q: "Does it work on my phone?",
@@ -45,7 +45,7 @@ const FAQ = [
   },
   {
     q: "Which formats are supported?",
-    a: "MOBI, AZW3 (KF8), AZW and PRC Kindle books without DRM, and PDF. EPUB and FB2 are coming next.",
+    a: "MOBI, AZW3 (KF8), AZW and PRC Kindle books without DRM, EPUB and PDF. FB2 is coming next.",
   },
   {
     q: "Is it free?",
@@ -133,7 +133,7 @@ export function Library({
         <div className="pt-hero-copy">
           <p className="pt-eyebrow">Free online e-book reader</p>
           <h1>
-            Read <em>MOBI</em>, AZW3 and PDF books like a real book.
+            Read <em>MOBI</em>, EPUB and PDF books like a real book.
           </h1>
           <p className="pt-lead">
             Open a Kindle or PDF file and turn its pages with a fully animated flip — or read it as one
@@ -164,7 +164,12 @@ export function Library({
             hidden
             accept={
               finePointer()
-                ? [...ACCEPTED_EXTENSIONS, "application/x-mobipocket-ebook", "application/pdf"].join(",")
+                ? [
+                    ...ACCEPTED_EXTENSIONS,
+                    "application/x-mobipocket-ebook",
+                    "application/epub+zip",
+                    "application/pdf",
+                  ].join(",")
                 : undefined
             }
             onChange={(event) => {

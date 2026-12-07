@@ -107,6 +107,7 @@ export function Reader({
   const style = typographyStyle(settings) as CSSProperties;
   const units = unitCount(book);
   const percent = Math.round((scrub ?? position.fraction) * 100);
+  const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
     book.kind === "pdf" && position.page !== undefined
       ? `Page ${position.page + 1} of ${book.pageCount}`
@@ -123,7 +124,7 @@ export function Reader({
         </button>
         <div className="pt-title">
           <strong>{book.title}</strong>
-          <span>{position.label ?? unitLabel(position.location.unit)}</span>
+          {subtitle !== book.title && <span>{subtitle}</span>}
         </div>
         <div className="pt-actions">
           <button

@@ -17,4 +17,16 @@ describe("runningHeads", () => {
   it("falls back to the chapter heading", () => {
     expect(runningHeads({ title: "B", chapters: [{ title: "Preface" }], toc: [] })).toEqual(["Preface"]);
   });
+
+  it("ignores generated section labels in the table of contents", () => {
+    const heads = runningHeads({
+      title: "Komu zvoní hrana",
+      chapters: [{ title: "Section 1" }, { title: "Section 2" }],
+      toc: [
+        { label: "Section 1", target: { unit: 0 }, children: [] },
+        { label: "Section 2", target: { unit: 1 }, children: [] },
+      ],
+    });
+    expect(heads).toEqual(["Komu zvoní hrana", "Komu zvoní hrana"]);
+  });
 });

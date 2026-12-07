@@ -7,3 +7,9 @@ export function headingText(element: Element): string | null {
   const text = element.textContent?.replace(/\s+/g, " ").trim() ?? "";
   return text.length > 0 && text.length <= MAX_HEADING ? text : null;
 }
+
+const UNTITLED = /^Section \d+$/;
+
+export const untitledSection = (number: number) => `Section ${number}`;
+
+export const isUntitled = (label: string) => UNTITLED.test(label);

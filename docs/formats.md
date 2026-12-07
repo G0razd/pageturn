@@ -1,16 +1,20 @@
 # Opening books
 
 `openBook(file, name)` (`src/book/open.ts`) sniffs the bytes, not the extension: `%PDF-` → PDF, `BOOKMOBI` at
-offset 60 → MOBI (`.azw3` by name → `azw3`). The format modules are lazy-loaded chunks.
+offset 60 → MOBI (`.azw3` by name → `azw3`), a ZIP whose first entry is `mimetype` = `application/epub+zip` (or a
+`.epub` name) → EPUB. The format modules are lazy-loaded chunks.
 
-## MOBI / AZW3 (`src/book/mobi.ts`)
+## MOBI / AZW3 / EPUB (`mobi.ts`, `epub.ts`, shared `foliate.ts`)
 
-foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). Each section's `load()` gives a blob URL
-of an HTML document with images already rewritten to blob URLs. We then:
+foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). foliate-js `EPUB` reads EPUB 2/3 through a
+loader over the ZIP entries (fflate `unzip`). Both give the same book shape, and `foliate.ts#reflowBook` turns it
+into a `ReflowBook`. Each section's `load()` gives a blob URL of an HTML document with images and stylesheets
+already rewritten to blob URLs. We then:
 
 1. Parse each section (XHTML first, HTML on a parser error). Sections with `linear: "no"` are skipped. Every kept
    section becomes one **unit** (a chapter).
-2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8) and every TOC entry to a target element.
+2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8, a path relative to the section in EPUB,
+   made absolute with `section.resolveHref`) and every TOC entry to a target element.
    Targets without an id get `pt<n>`.
 3. Prefix every id with `c<unit>-`, so ids stay unique when all chapters share one DOM (scroll view). Internal
    links become `href="#<id>" data-unit data-anchor`. External links open in a new tab.
@@ -25,7 +29,9 @@ A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets in
 maps them back to a DOM `Range` over the same HTML.
 
 Chapter titles: the first TOC entry pointing into a unit, else the first heading (`headings.ts`: `h1`–`h4` or a short
-element whose class mentions chapter/title/heading), else the previous chapter's title.
+element whose class mentions chapter/title/heading), else the previous chapter's title. A unit with none of these is `Section <n>` in the TOC. Running heads treat that
+label as untitled and show the previous title (the book title at the start), so a book with no chapter markup at
+all, such as a whole novel in one MOBI section, shows its title instead of "Section 3".
 
 ## PDF (`src/book/pdf.ts`)
 

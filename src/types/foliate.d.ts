@@ -1,4 +1,8 @@
 declare module "foliate-js/mobi.js" {
+  export type FoliateText = string | Record<string, string>;
+
+  export type FoliateContributor = string | { name?: FoliateText };
+
   export interface FoliateTocItem {
     label: string;
     href?: string;
@@ -6,21 +10,22 @@ declare module "foliate-js/mobi.js" {
   }
 
   export interface FoliateSection {
-    id?: number;
+    id?: number | string;
     linear?: string;
     load?: () => Promise<string>;
+    resolveHref?: (href: string) => string;
   }
 
   export interface FoliateResolved {
     index: number;
-    anchor: (doc: Document) => Element | null;
+    anchor: (doc: Document) => Element | number | null;
   }
 
   export interface FoliateMetadata {
-    title?: string;
-    author?: string[];
-    language?: string;
-    publisher?: string;
+    title?: FoliateText;
+    author?: FoliateContributor | FoliateContributor[];
+    language?: string | string[];
+    publisher?: unknown;
     description?: string;
   }
 
@@ -28,16 +33,29 @@ declare module "foliate-js/mobi.js" {
     sections: FoliateSection[];
     toc?: FoliateTocItem[];
     metadata: FoliateMetadata;
-    getCover(): Promise<Blob | undefined>;
-    resolveHref(href: string): FoliateResolved | undefined | Promise<FoliateResolved | undefined>;
+    getCover(): Promise<Blob | null | undefined>;
+    resolveHref(
+      href: string,
+    ): FoliateResolved | null | undefined | Promise<FoliateResolved | null | undefined>;
     isExternal(uri: string): boolean;
     destroy(): void;
   }
 
-  export function isMOBI(file: Blob): Promise<boolean>;
-
   export class MOBI {
     constructor(options: { unzlib: (data: Uint8Array) => Uint8Array });
     open(file: Blob): Promise<FoliateBook>;
+  }
+}
+
+declare module "foliate-js/epub.js" {
+  import type { FoliateBook } from "foliate-js/mobi.js";
+
+  export class EPUB {
+    constructor(loader: {
+      loadText(name: string): string | null | Promise<string | null>;
+      loadBlob(name: string): Blob | null | Promise<Blob | null>;
+      getSize(name: string): number;
+    });
+    init(): Promise<FoliateBook>;
   }
 }
