@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "Otevřít čtečku",
+    "home": "Pageturn",
+    "blog": "Blog",
+    "breadcrumb": "Drobečková navigace",
+    "byline": "Pageturn",
+    "minRead": "{n} min čtení",
+    "guides": "Návody k tématu",
+    "related": "Související články",
+    "allPosts": "Všechny články",
+    "languages": "Číst v jazyce"
+  },
+  "blog": {
+    "name": "Blog Pageturn",
+    "title": "Blog Pageturn – formáty e-knih, čtení a převody",
+    "heading": "Blog Pageturn",
+    "description": "Praktické návody k formátům e-knih, souborům pro Kindle, DjVu, FB2 a komiksům, k volným dílům zdarma, čtení offline a převodům.",
+    "lead": "Jasné odpovědi na otázky, které lidé o e-knihách kladou: který formát je který, jak otevřít ty neobvyklé, kde legálně najít knihy zdarma a jak číst i bez připojení.",
+    "closing": "Pageturn je bezplatná čtečka e-knih, která běží ve vašem prohlížeči. Vaše soubory zůstávají ve vašem zařízení."
+  },
+  "guides": {
+    "/about/": "O Pageturnu",
+    "/azw3-reader/": "Čtečka AZW3",
+    "/azw3-to-epub/": "Převod AZW3 do EPUB",
+    "/cbr-to-pdf/": "Převod CBR do PDF",
+    "/cbz-cbr-comic-reader/": "Čtečka komiksů CBZ/CBR",
+    "/cbz-to-pdf/": "Převod CBZ do PDF",
+    "/convert/": "Všechny převodníky e-knih",
+    "/djvu-reader/": "Čtečka DjVu",
+    "/djvu-to-pdf/": "Převod DjVu do PDF",
+    "/djvu-to-txt/": "Převod DjVu do TXT",
+    "/embed-ebook-reader/": "Otevření knihy z odkazu",
+    "/epub-reader/": "Čtečka EPUB",
+    "/epub-to-pdf/": "Převod EPUB do PDF",
+    "/fb2-reader/": "Čtečka FB2",
+    "/fb2-to-epub/": "Převod FB2 do EPUB",
+    "/fbz-to-epub/": "Převod FBZ do EPUB",
+    "/how-to-open-mobi-files/": "Jak otevřít soubory MOBI",
+    "/install-ebook-app/": "Instalace a Otevřít v programu",
+    "/mobi-reader/": "Čtečka MOBI",
+    "/mobi-to-epub/": "Převod MOBI do EPUB",
+    "/mobi-to-pdf/": "Převod MOBI do PDF",
+    "/pdf-to-txt/": "Převod PDF do TXT"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "oprava-rozbite-diakritiky-v-e-knihach",
+      "title": "Jak opravit rozbitou češtinu a polštinu v e-knihách",
+      "description": "Proč se ž, š, ť nebo ś ve starých MOBI a PDF zobrazují jako čtverečky či nesmysly, jak je Pageturn sám opraví a jak uložit opravený EPUB.",
+      "summary": "Čtverečky, otazníky nebo podivné symboly místo středoevropských písmen způsobuje záměna kódových stránek, ne poškozený soubor. Co za tím je, co Pageturn opraví sám a jak uložit čistou kopii.",
+      "ctaLabel": "Otevřít převodník",
+      "ctaText": "Otevřete knihu v Pageturnu a písmena se opraví; převeďte ji do EPUB a budete mít čistou kopii."
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "jak-cist-knihy-z-kindlu-bez-kindlu",
+      "title": "Jak číst knihy z Kindlu bez Kindlu",
+      "description": "Otevřete e-knihy pro Kindle ve formátu MOBI, AZW a AZW3 na notebooku, telefonu či tabletu bez Kindlu a zjistěte, které z nich otevře prohlížeč.",
+      "summary": "Soubory MOBI, AZW a AZW3 se bez Kindlu otevřou bez potíží. Které přečtete kdekoli, které zůstávají zamčené u Amazonu a jak se k nim dostat nejrychleji.",
+      "ctaLabel": "Otevřít soubor pro Kindle",
+      "ctaText": "Máte po ruce soubor MOBI nebo AZW3? Přetáhněte ho do Pageturnu a za pár sekund čtete."
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-nebo-azw3",
+      "title": "EPUB, MOBI, nebo AZW3? Formáty e-knih vysvětlené",
+      "description": "Co jsou EPUB, MOBI a AZW3, odkud se vzaly, která zařízení je čtou a ve kterém formátu dnes e-knihy uchovávat.",
+      "summary": "Většinu e-knih, na které narazíte, pokrývají tři formáty. Stručná historie každého z nich, v čem vynikají a který zvolit, když máte na výběr.",
+      "ctaLabel": "Otevřít e-knihu",
+      "ctaText": "Pageturn čte EPUB, MOBI i AZW3 v jedné čtečce, takže na formátu záleží méně, než si myslíte."
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "prevod-mobi-do-epub-zdarma",
+      "title": "Jak převést MOBI do EPUB zdarma",
+      "description": "Převeďte e-knihu MOBI nebo AZW3 do EPUB zdarma, v prohlížeči a bez nahrávání. Krok za krokem, včetně toho, co se zachová a co ne.",
+      "summary": "Postup krok za krokem, jak v prohlížeči převést knihy MOBI a AZW3 do EPUB, co převod přežije a co dělat, když se soubor převést nedá.",
+      "ctaLabel": "Převést MOBI do EPUB",
+      "ctaText": "Převodník se otevře s předvoleným převodem MOBI do EPUB. Vyberte soubor a výsledek uložte."
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "jak-cist-djvu-na-telefonu",
+      "title": "Jak číst soubory DjVu na telefonu",
+      "description": "Otevřete skeny DjVu na Androidu nebo iPhonu v prohlížeči, bez instalace aplikace. Co je DjVu, proč s ním telefony bojují a jak ho pohodlně číst.",
+      "summary": "DjVu je skvělé na naskenované knihy, ale na telefonech je s ním potíž. Jak ho otevřít v mobilním prohlížeči, pohodlně číst na malé obrazovce a převést do PDF či textu.",
+      "ctaLabel": "Otevřít soubor DjVu",
+      "ctaText": "Otevřete Pageturn v prohlížeči telefonu a vyberte soubor DjVu. Žádný obchod s aplikacemi, žádný doplněk."
+    },
+    "what-is-an-fb2-file": {
+      "slug": "co-je-soubor-fb2",
+      "title": "Co je soubor FB2 a jak ho otevřít?",
+      "description": "FB2 (FictionBook) vysvětlený: odkud formát pochází, čím se liší od EPUB, co je FBZ a jak knihy FB2 zdarma otevřít nebo převést.",
+      "summary": "FB2 je formát e-knih v XML, běžný ve východní Evropě a jinde vzácný. Co je uvnitř souboru FB2 a jak ho přečíst nebo převést.",
+      "ctaLabel": "Otevřít soubor FB2",
+      "ctaText": "Pageturn otevře soubory .fb2 a .fbz přímo, i s obrázky a poznámkami pod čarou."
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "komiksy-cbz-a-cbr-v-prohlizeci",
+      "title": "Jak číst komiksy CBZ a CBR v prohlížeči",
+      "description": "Čtěte komiksové archivy CBZ a CBR v prohlížeči na jakémkoli zařízení. Co jsou tyto formáty, jak se řadí stránky a jak z komiksu udělat PDF.",
+      "summary": "CBZ a CBR jsou jen archivy obrázků stránek. Jak je číst v prohlížeči bez instalace aplikace na komiksy a co zkontrolovat, když stránky vycházejí ve špatném pořadí.",
+      "ctaLabel": "Otevřít komiks",
+      "ctaText": "Přetáhněte soubor .cbz nebo .cbr do Pageturnu a otevře se jako kniha, kterou můžete listovat."
+    },
+    "free-public-domain-ebooks": {
+      "slug": "legalni-e-knihy-zdarma",
+      "title": "Kde legálně najít e-knihy zdarma ve volném díle",
+      "description": "Kde stáhnout legální e-knihy zdarma ve volném díle: Project Gutenberg, Standard Ebooks a Wikisource, jaké nabízejí formáty a jak je číst.",
+      "summary": "Tisíce klasických děl si můžete zdarma stáhnout a ponechat. Tři nejlepší místa, kde je najít, čím se liší a jak otevřít, co si stáhnete.",
+      "ctaLabel": "Číst Alenku v říši divů",
+      "ctaText": "Pageturn má v sobě klasiku ve volném díle. Otevřete Alenku v říši divů (v angličtině) a vyzkoušejte si čtečku."
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "ctecka-e-knih-jako-aplikace",
+      "title": "Čtečka e-knih jako aplikace a Otevřít v programu",
+      "description": "Nainstalujte si webovou čtečku e-knih jako aplikaci ve Windows, macOS, Linuxu, Androidu či iPhonu a otevírejte knihy ze správce souborů.",
+      "summary": "Webová aplikace může mít místo v nabídce Start nebo v Docku a otevírat e-knihy ze správce souborů. Jak instalace funguje v jednotlivých systémech a kde Otevřít v programu funguje a kde ne.",
+      "ctaLabel": "Otevřít Pageturn a nainstalovat",
+      "ctaText": "Otevřete Pageturn v Chromu, Edgi nebo Brave a stiskněte ikonu instalace v adresním řádku."
+    },
+    "read-ebooks-offline": {
+      "slug": "cteni-e-knih-offline",
+      "title": "Jak číst e-knihy offline v prohlížeči",
+      "description": "Čtěte e-knihy i v letadle nebo bez signálu. Jak čtečka v prohlížeči funguje offline, co zůstává ve vašem zařízení a co potřebuje připojení.",
+      "summary": "Čtečka v prohlížeči může fungovat úplně bez připojení. Co udělat, než se odpojíte, kde jsou vaše knihy uložené a které funkce pořád potřebují internet.",
+      "ctaLabel": "Otevřít čtečku",
+      "ctaText": "Otevřete Pageturn jednou online, přidejte knihy a na cestu jsou připravené."
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "tisk-e-knihy-do-pdf",
+      "title": "Jak vytisknout e-knihu nebo ji uložit jako PDF",
+      "description": "Vytiskněte e-knihu EPUB, MOBI, AZW3 nebo FB2, nebo ji uložte jako čisté PDF pomocí tiskového okna prohlížeče. Zdarma, bez nahrávání, krok za krokem.",
+      "summary": "Soubory e-knih nejsou dělané pro papír, ale prohlížeč je umí rozvrhnout do úhledných stránek. Jak knihu vytisknout nebo uložit jako PDF a jak dosáhnout pěkného výsledku.",
+      "ctaLabel": "Vytvořit PDF z e-knihy",
+      "ctaText": "Převodník se otevře s předvoleným převodem EPUB do PDF. Funguje i jakýkoli jiný formát e-knih."
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "defaultLanguage": "en",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "dir": "ltr"
+    },
+    {
+      "code": "cs",
+      "name": "Čeština",
+      "dir": "ltr"
+    },
+    {
+      "code": "sk",
+      "name": "Slovenčina",
+      "dir": "ltr"
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "dir": "ltr"
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "dir": "ltr"
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "dir": "ltr"
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "dir": "ltr"
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "dir": "ltr"
+    },
+    {
+      "code": "pl",
+      "name": "Polski",
+      "dir": "ltr"
+    },
+    {
+      "code": "nl",
+      "name": "Nederlands",
+      "dir": "ltr"
+    },
+    {
+      "code": "uk",
+      "name": "Українська",
+      "dir": "ltr"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "dir": "ltr"
+    },
+    {
+      "code": "tr",
+      "name": "Türkçe",
+      "dir": "ltr"
+    },
+    {
+      "code": "ar",
+      "name": "العربية",
+      "dir": "rtl"
+    },
+    {
+      "code": "hi",
+      "name": "हिन्दी",
+      "dir": "ltr"
+    },
+    {
+      "code": "ja",
+      "name": "日本語",
+      "dir": "ltr"
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "dir": "ltr"
+    },
+    {
+      "code": "zh",
+      "name": "简体中文",
+      "dir": "ltr"
+    },
+    {
+      "code": "id",
+      "name": "Bahasa Indonesia",
+      "dir": "ltr"
+    }
+  ],
+  "posts": [
+    {
+      "id": "fix-broken-characters-in-ebooks",
+      "date": "2026-12-07",
+      "related": ["convert-mobi-to-epub-free", "epub-vs-mobi-vs-azw3", "what-is-an-fb2-file"],
+      "guides": ["/mobi-to-epub/", "/pdf-to-txt/", "/mobi-reader/"],
+      "cta": "/#/convert?from=mobi&to=epub"
+    },
+    {
+      "id": "read-kindle-books-without-a-kindle",
+      "date": "2026-12-07",
+      "related": ["epub-vs-mobi-vs-azw3", "convert-mobi-to-epub-free", "free-public-domain-ebooks"],
+      "guides": ["/mobi-reader/", "/azw3-reader/", "/how-to-open-mobi-files/"],
+      "cta": "/"
+    },
+    {
+      "id": "epub-vs-mobi-vs-azw3",
+      "date": "2026-12-07",
+      "related": ["convert-mobi-to-epub-free", "read-kindle-books-without-a-kindle", "what-is-an-fb2-file"],
+      "guides": ["/epub-reader/", "/mobi-reader/", "/azw3-reader/", "/convert/"],
+      "cta": "/"
+    },
+    {
+      "id": "convert-mobi-to-epub-free",
+      "date": "2026-12-07",
+      "related": ["epub-vs-mobi-vs-azw3", "read-kindle-books-without-a-kindle", "print-an-ebook-as-pdf"],
+      "guides": ["/mobi-to-epub/", "/azw3-to-epub/", "/convert/"],
+      "cta": "/#/convert?from=mobi&to=epub"
+    },
+    {
+      "id": "read-djvu-files-on-a-phone",
+      "date": "2026-12-07",
+      "related": ["free-public-domain-ebooks", "read-ebooks-offline", "print-an-ebook-as-pdf"],
+      "guides": ["/djvu-reader/", "/djvu-to-pdf/", "/djvu-to-txt/"],
+      "cta": "/"
+    },
+    {
+      "id": "what-is-an-fb2-file",
+      "date": "2026-12-07",
+      "related": ["epub-vs-mobi-vs-azw3", "free-public-domain-ebooks", "convert-mobi-to-epub-free"],
+      "guides": ["/fb2-reader/", "/fb2-to-epub/", "/fbz-to-epub/"],
+      "cta": "/"
+    },
+    {
+      "id": "read-comics-cbz-cbr-in-the-browser",
+      "date": "2026-12-07",
+      "related": ["read-ebooks-offline", "install-an-ebook-reader-app", "print-an-ebook-as-pdf"],
+      "guides": ["/cbz-cbr-comic-reader/", "/cbz-to-pdf/", "/cbr-to-pdf/"],
+      "cta": "/"
+    },
+    {
+      "id": "free-public-domain-ebooks",
+      "date": "2026-12-07",
+      "related": ["read-kindle-books-without-a-kindle", "read-ebooks-offline", "epub-vs-mobi-vs-azw3"],
+      "guides": ["/epub-reader/", "/embed-ebook-reader/", "/djvu-reader/"],
+      "cta": "/?url=https%3A%2F%2Fpageturn-ebook-reader.vercel.app%2Fsamples%2Falice-in-wonderland.azw3"
+    },
+    {
+      "id": "install-an-ebook-reader-app",
+      "date": "2026-12-07",
+      "related": [
+        "read-ebooks-offline",
+        "read-kindle-books-without-a-kindle",
+        "read-comics-cbz-cbr-in-the-browser"
+      ],
+      "guides": ["/install-ebook-app/", "/about/"],
+      "cta": "/"
+    },
+    {
+      "id": "read-ebooks-offline",
+      "date": "2026-12-07",
+      "related": ["install-an-ebook-reader-app", "free-public-domain-ebooks", "read-djvu-files-on-a-phone"],
+      "guides": ["/install-ebook-app/", "/about/"],
+      "cta": "/"
+    },
+    {
+      "id": "print-an-ebook-as-pdf",
+      "date": "2026-12-07",
+      "related": [
+        "convert-mobi-to-epub-free",
+        "read-comics-cbz-cbr-in-the-browser",
+        "read-djvu-files-on-a-phone"
+      ],
+      "guides": ["/epub-to-pdf/", "/mobi-to-pdf/", "/convert/"],
+      "cta": "/#/convert?from=epub&to=pdf"
+    }
+  ]
+}

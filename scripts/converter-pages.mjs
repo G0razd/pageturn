@@ -243,13 +243,15 @@ const updateSitemap = () => {
     return slug === HUB || pairSlugs.has(slug);
   };
   const blocks = text.match(/ {2}<url>[\s\S]*?<\/url>\n/g) ?? [];
+  const firstConverter = blocks.findIndex(isConverterUrl);
   const kept = blocks.filter((block) => !isConverterUrl(block));
   const lastmod = /<lastmod>(.*?)<\/lastmod>/.exec(text)?.[1] ?? new Date().toISOString().slice(0, 10);
   const entry = (slug, priority) =>
     `  <url>\n    <loc>${SITE}/${slug}/</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
   const added = [entry(HUB, "0.9"), ...data.pairs.map((pair) => entry(slugOf(pair), "0.7"))];
   const head = text.slice(0, text.indexOf(blocks[0]));
-  const output = `${head}${[...kept, ...added].join("")}</urlset>\n`;
+  kept.splice(firstConverter < 0 ? kept.length : firstConverter, 0, ...added);
+  const output = `${head}${kept.join("")}</urlset>\n`;
   writeFileSync(path, output.replaceAll("\n", eol));
 };
 

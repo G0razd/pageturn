@@ -1,0 +1,151 @@
+<h2>Príznaky</h2>
+<p>
+  Otvoríte slovenskú, českú, poľskú alebo maďarskú e-knihu a väčšina textu je v poriadku, no niektoré písmená
+  nie. Namiesto ž, š, ť alebo ś vidíte prázdny štvorček, otáznik, nič alebo nesprávny symbol, napríklad ¯ či
+  ·. V PDF môžu strany vyzerať bezchybne, a predsa text, ktorý z nich skopírujete, alebo slová, ktoré hľadáte,
+  vyjdú skomolené: „sta¯ec“ namiesto českého „stařec“ či „ryb·r“ namiesto „rybár“.
+</p>
+<p>
+  Súbor nie je poškodený. Písmená v ňom sú, len boli zapísané podľa jednej tabuľky znakov a prečítané podľa
+  inej. Keď viete, k akej zámene došlo, dá sa presne vrátiť späť.
+</p>
+
+<h2>Prečo sa to stáva: kódové stránky</h2>
+<p>
+  Kým sa Unicode nerozšíril všade, počítače ukladali text po jednom bajte na písmeno a každý región mal
+  vlastnú tabuľku, ktorá určovala, čo ktorý bajt znamená. Windows používal pre západoeurópske jazyky
+  Windows-1252 a pre stredoeurópske Windows-1250. Ten istý bajt môže v každej z nich znamenať iné písmeno:
+  0xE8 je vo Windows-1250 č, no vo Windows-1252 è, 0xF8 je v jednej ř a v druhej ø a 0x8D je vo Windows-1250
+  Ť, kým Windows-1252 ho necháva prázdny.
+</p>
+<p>
+  Problémy nastanú, keď text súboru vznikol v jednej tabuľke a súbor tvrdí, že je v inej, alebo ho prevedie
+  nástroj, ktorý zle odhadne. V e-knihách sú bežné dva prípady.
+</p>
+
+<h2>Prípad 1: staré súbory MOBI a iné e-knihy s riadiacimi znakmi</h2>
+<p>
+  Niektoré súbory MOBI, najmä staršie, prevedené z českých či poľských zdrojov, uvádzajú, že ich text je v
+  UTF-8 alebo Latin-1, no obsahujú pár bajtov, ktoré boli v skutočnosti vo Windows-1250. Keď sa taký bajt
+  prečíta ako Latin-1, zmení sa na neviditeľný riadiaci znak z rozsahu U+0080 až U+009F, takzvané riadiace
+  znaky C1. Čítačky ich zobrazia ako štvorčeky, otázniky alebo vôbec, takže zo slova „žena“ zostane „ena“ s
+  medzerou a „Šťastný“ príde o dve písmená.
+</p>
+<p>
+  Skrýva sa v tom užitočná vec: riadiace znaky C1 sa v skutočnom texte nikdy nevyskytujú. Ak ich kniha
+  obsahuje, je isté, že sa niečo pokazilo, a dá sa zistiť, čo mal ktorý z nich pôvodne znamenať.
+</p>
+<h3>Čo urobí Pageturn</h3>
+<p>
+  Vždy, keď sa otvorí kniha s prispôsobivým textom (MOBI, AZW, AZW3, EPUB, FB2, obyčajný text alebo HTML),
+  Pageturn skontroluje text, názov a autora, či neobsahujú riadiace znaky C1. Ak žiadne nenájde, kniha zostane
+  presne taká, aká je. Ak nejaké nájde, každý z nich vráti na bajt, ktorým pôvodne bol, a dekóduje ho podľa
+  správnej kódovej stránky:
+</p>
+<ul>
+  <li>
+    Windows-1250, ak je kniha v češtine, slovenčine, poľštine, maďarčine, chorvátčine, slovinčine,
+    bosniančine, rumunčine, albánčine alebo srbčine v latinke;
+  </li>
+  <li>
+    Windows-1250 aj vtedy, keď text obsahuje bajt, ktorý existuje len v tejto tabuľke (bajty pre Ť, Ź a ť), čo
+    prezradí odpoveď, aj keď kniha jazyk neuvádza;
+  </li>
+  <li>
+    inak Windows-1252, čím sa rovnaká chyba opraví v západoeurópskych knihách (typografické úvodzovky,
+    pomlčky, €).
+  </li>
+</ul>
+<p>
+  Opravia sa kapitoly, obsah, názov aj autor, takže správne písmená uvidíte aj vo vyhľadávaní a v knižnici.
+  Nič sa nepýta a nič netreba zapínať; oprava prebehne skôr, než sa zobrazí prvá strana.
+</p>
+<p>
+  Obyčajné textové súbory prejdú ešte jednou kontrolou. Súbor .txt kódovanie vôbec neuvádza, preto Pageturn
+  najprv skúsi UTF-8 a ak bajty nie sú platné UTF-8, vyberie medzi Windows-1250 a Windows-1252 podľa toho,
+  ktoré z nich dá viac skutočných písmen s diakritikou.
+</p>
+
+<h2>Prípad 2: PDF s pokazenou textovou vrstvou</h2>
+<p>
+  PDF ukladá kresbu každého znaku oddelene od informácie o tom, o aký znak ide. Kresba je to, čo vidíte, preto
+  strana vyzerá správne. Informáciu o znakoch, tabuľku vo vnútri písma nazývanú mapa ToUnicode, používa
+  kopírovanie, vyhľadávanie a export textu. Ak program, ktorý PDF vytvoril, zapísal túto tabuľku chybne,
+  strana vyzerá dobre, no text za ňou je nesprávny.
+</p>
+<p>
+  Typickým prípadom je české PDF, ktorého text vychádza ako bajty Windows-1250 interpretované ako znaky Mac
+  Roman, a tak sa z „ř“ stane „¯“ a z „á“ „·“. Iným prípadom sú diakritické znamienka uložené ako samostatné
+  znaky za písmenom, takže „č“ príde ako „c“, za ktorým stojí osamotený mäkčeň.
+</p>
+<h3>Čo urobí Pageturn</h3>
+<p>
+  Keď sa PDF otvorí, Pageturn si vezme vzorku textu z niekoľkých strán rozložených po celom dokumente. Ak je
+  vzorka plná symbolov, ktoré sa v skutočnom texte vyskytujú zriedka, vyskúša tri opravy: prečíta každý znak
+  znova ako bajt Mac Roman a dekóduje ho ako Windows-1250, urobí to isté z Windows-1252 a pripojí osamotené
+  diakritické znamienka k písmenu pred nimi. Oprava sa použije, len ak dá zreteľne lepší český, slovenský,
+  poľský alebo nemecký text než originál.
+</p>
+<p>
+  Vtedy sa navrchu strany objaví upozornenie, že text bol opravený, s tlačidlom „Ponechať pôvodný“. Stlačením
+  uvidíte znova vlastný text PDF; to isté upozornenie potom ponúkne „Opraviť text“, ktorým opravu znova
+  zapnete. Vaša voľba sa pre dané PDF zapamätá. Oprava platí pre vyhľadávanie, pre text, ktorý označíte a
+  skopírujete, aj pre exporty, napríklad do TXT, Markdownu a EPUB. Samotné obrázky strán sa nikdy nemenia,
+  pretože tie boli správne už predtým.
+</p>
+
+<h2>Ako opraviť knihu krok za krokom</h2>
+<ol>
+  <li>Otvorte Pageturn a vyberte knihu tlačidlom „Otvoriť knihu“ alebo súbor presuňte na stránku.</li>
+  <li>
+    Čítajte. Pri súboroch MOBI, EPUB, FB2, TXT a podobných sa písmená opravia automaticky. Pri PDF
+    skontrolujte, či upozornenie hovorí, že text bol opravený, a opravu nechajte zapnutú.
+  </li>
+  <li>
+    Ak chcete opravený súbor, ktorý si necháte alebo budete čítať inde, stlačte v hornej lište čítačky
+    „Exportovať“ a vyberte EPUB, alebo použite prevod. Nový súbor obsahuje opravené písmená, takže ich správne
+    zobrazí akákoľvek aplikácia na čítanie.
+  </li>
+</ol>
+<p>
+  Prevod, ktorý otvoríte tlačidlom na tejto stránke, sa spustí s predvoleným prevodom z MOBI na EPUB, čo je
+  najčastejší prípad. Vybrať tam môžete aj súbor v ktoromkoľvek inom formáte.
+</p>
+
+<h2>Čo sa tým neopraví</h2>
+<p>Presne vedieť, kde sú hranice, ušetrí čas:</p>
+<ul>
+  <li>
+    <strong>Text, ktorý bol dvakrát uložený v nesprávnom kódovaní.</strong> Keď sa text v UTF-8 prečíta ako
+    Windows-1252 a znova uloží, z ž sa stane „Å¾“ a z é „Ã©“. To sú bežné tlačiteľné znaky, nie riadiace,
+    takže ich oprava znakov C1 nechá tak. Takéto súbory treba opraviť pri zdroji.
+  </li>
+  <li>
+    <strong>Písmená, ktoré sa zmenili na iné písmená.</strong> Na riadiace znaky sa menia len bajty 0x80 až
+    0x9F. Zvyšok stredoeurópskej tabuľky, napríklad č, ř, ě alebo ő, pri čítaní podľa nesprávnej tabuľky padne
+    na bežné západné písmená ako è, ø, ì alebo õ. Tie vyzerajú ako skutočné písmená, takže sa nedajú odlíšiť
+    od správneho textu a nemenia sa.
+  </li>
+  <li>
+    <strong>Písmená, ktoré sa stratili.</strong> Ak prevodník nahradil neznáme písmená otáznikmi, pôvodné
+    písmená zo súboru zmizli a žiadna čítačka ich nevráti.
+  </li>
+  <li>
+    <strong>Naskenované PDF bez textu.</strong> Sken obsahuje len obrázky; nie je v ňom textová vrstva, ktorú
+    by bolo možné opraviť. Najprv potrebuje OCR.
+  </li>
+  <li>
+    <strong>Chýbajúce písma.</strong> Ak sa písmeno zobrazuje ako štvorček len v zobrazení knihy, skúste na
+    karte „Text“ v nastaveniach iné písmo. Zriedka sa stáva, že písmu, ktoré si kniha vyžaduje, chýbajú
+    stredoeurópske písmená.
+  </li>
+</ul>
+
+<h2>Zhrnutie</h2>
+<p>
+  Štvorčeky a nesprávne symboly v slovenských, českých, poľských či maďarských e-knihách zvyčajne spôsobuje
+  zámena kódových stránok, nie poškodený súbor. Pageturn v knihách s prispôsobivým textom automaticky opraví
+  prípad s riadiacimi znakmi a pri PDF s pokazenou textovou vrstvou ponúkne opravu, ktorú môžete vrátiť. Potom
+  knihu exportujte ako EPUB a máte čistú kópiu, ktorá sa všade číta správne. Viac o prevode nájdete v článku
+  <a href="post:convert-mobi-to-epub-free">prevod MOBI na EPUB</a>.
+</p>

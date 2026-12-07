@@ -1,0 +1,150 @@
+<h2>The symptom</h2>
+<p>
+  You open a Czech, Slovak, Polish or Hungarian e-book and most of the text is fine, but some letters are not.
+  Instead of ž, š, ť or ś you see an empty box, a question mark, nothing at all, or a wrong symbol such as ¯
+  or ·. In a PDF the pages may look perfect, yet text you copy out of them, or the words you search for, come
+  out garbled: "sta¯ec" instead of "stařec", "ryb·¯" instead of "rybář".
+</p>
+<p>
+  The file is not damaged. The letters are there, but they were written down with one character table and read
+  back with another. Once you know which mix-up happened, it can be undone exactly.
+</p>
+
+<h2>Why it happens: code pages</h2>
+<p>
+  Before Unicode became universal, computers stored text one byte per letter, and each region had its own
+  table of what those bytes meant. Windows used Windows-1252 for Western European languages and Windows-1250
+  for Central European ones. The same byte can mean different letters in each: 0xE8 is č in Windows-1250 but è
+  in Windows-1252, 0xF8 is ř in one and ø in the other, and 0x8D is Ť in Windows-1250 while Windows-1252
+  leaves it empty.
+</p>
+<p>
+  Problems start when a file's text was produced in one table and the file claims another, or is converted by
+  a tool that guesses wrong. Two cases are common in e-books.
+</p>
+
+<h2>Case 1: old MOBI files and other e-books with control characters</h2>
+<p>
+  Some MOBI files, especially older ones converted from Czech or Polish sources, declare their text as UTF-8
+  or Latin-1 but contain a few bytes that were really Windows-1250. When such a byte is read as Latin-1, it
+  turns into an invisible control character from the range U+0080 to U+009F, known as the C1 controls. Readers
+  show these as boxes, question marks or nothing, so "žena" becomes "ena" with a gap, and "Šťastný" loses two
+  of its letters.
+</p>
+<p>
+  There is a useful fact hidden here: C1 control characters never appear in real text. If a book contains
+  them, it is certain that something went wrong, and it is possible to work out what each one was meant to be.
+</p>
+<h3>What Pageturn does</h3>
+<p>
+  Every time a reflowable book opens (MOBI, AZW, AZW3, EPUB, FB2, plain text or HTML), Pageturn checks the
+  text, title and author for C1 control characters. If there are none, the book is left exactly as it is. If
+  there are some, each one is turned back into the byte it originally was and decoded with the right code
+  page:
+</p>
+<ul>
+  <li>
+    Windows-1250 when the book's language is Czech, Slovak, Polish, Hungarian, Croatian, Slovene, Bosnian,
+    Romanian, Albanian or Serbian in Latin script;
+  </li>
+  <li>
+    Windows-1250 also when the text contains a byte that only exists in that table (the ones for Ť, Ź and ť),
+    which gives the answer away even when the book declares no language;
+  </li>
+  <li>
+    Windows-1252 otherwise, which repairs the same fault in Western European books (curly quotes, dashes, €).
+  </li>
+</ul>
+<p>
+  The chapters, the table of contents, the title and the author are all repaired, so search and the library
+  show the right letters too. There is no prompt and nothing to switch on; the repair happens before the first
+  page is shown.
+</p>
+<p>
+  Plain text files get one more check. A .txt file has no declared encoding at all, so Pageturn first tries
+  UTF-8 and, if the bytes are not valid UTF-8, picks between Windows-1250 and Windows-1252 by which one
+  produces more real accented letters.
+</p>
+
+<h2>Case 2: PDFs with a broken text layer</h2>
+<p>
+  A PDF stores the drawing of each glyph separately from the information about which character it is. The
+  drawing is what you see, so the page looks right. The character information, a table inside the font called
+  the ToUnicode map, is what copying, searching and text export use. If the program that made the PDF wrote
+  that table wrongly, the page looks fine and the text behind it is wrong.
+</p>
+<p>
+  A typical case is a Czech PDF whose text comes out as Windows-1250 bytes interpreted as Mac Roman
+  characters, which is how "ř" turns into "¯" and "á" into "·". Another is accents stored as separate spacing
+  marks after the letter, so "č" arrives as "c" followed by a loose caron.
+</p>
+<h3>What Pageturn does</h3>
+<p>
+  When a PDF opens, Pageturn samples the text of a handful of pages spread through the document. If the sample
+  is full of symbols that rarely appear in real text, it tries three repairs: re-reading each character as a
+  Mac Roman byte and decoding it as Windows-1250, doing the same from Windows-1252, and joining loose accent
+  marks to the letter before them. A repair is used only if it produces clearly better Czech, Slovak, Polish
+  or German text than the original.
+</p>
+<p>
+  When that happens, a notice appears at the top of the page saying the text was repaired, with a Keep
+  original button. Press it to see the PDF's own text again; the same notice then offers Fix text to turn the
+  repair back on. Your choice is remembered for that PDF. The repair applies to search, to text you select and
+  copy, and to exports such as TXT, Markdown and EPUB. The page images themselves are never changed, because
+  they were already right.
+</p>
+
+<h2>How to fix a book, step by step</h2>
+<ol>
+  <li>Open Pageturn and choose the book with Open a book, or drag the file onto the page.</li>
+  <li>
+    Read it. For MOBI, EPUB, FB2, TXT and similar files the letters are repaired automatically. For a PDF,
+    check that the notice says the text was repaired, and leave it on.
+  </li>
+  <li>
+    If you want a corrected file to keep or to read elsewhere, press Export in the reader's top bar and choose
+    EPUB, or use the converter. The new file contains the repaired letters, so any reading app shows them
+    correctly.
+  </li>
+</ol>
+<p>
+  The converter opened with the button on this page starts with MOBI to EPUB selected, which is the most
+  common case. You can choose a file in any other format there too.
+</p>
+
+<h2>What this does not fix</h2>
+<p>Being precise about the limits saves time:</p>
+<ul>
+  <li>
+    <strong>Text that was saved twice in the wrong encoding.</strong> When UTF-8 text is read as Windows-1252
+    and saved again, ž becomes "Å¾" and é becomes "Ã©". Those are ordinary printable characters, not control
+    characters, so the C1 repair leaves them alone. Such files need a fix at the source.
+  </li>
+  <li>
+    <strong>Letters that turned into other letters.</strong> Only the bytes 0x80 to 0x9F become control
+    characters. The rest of a Central European table, for example č, ř, ě or ő, lands on ordinary Western
+    letters such as è, ø, ì or õ when read with the wrong table. Those look like real letters, so they cannot
+    be told apart from correct text and are not changed.
+  </li>
+  <li>
+    <strong>Letters that were lost.</strong> If a converter replaced unknown letters with question marks, the
+    original letters are gone from the file and no reader can bring them back.
+  </li>
+  <li>
+    <strong>Scanned PDFs without text.</strong> A scan has only images; there is no text layer to repair. It
+    needs OCR first.
+  </li>
+  <li>
+    <strong>Missing fonts.</strong> If a letter shows as a box only in the book view, try another font in the
+    Text settings. Rarely, the font a book asks for lacks Central European letters.
+  </li>
+</ul>
+
+<h2>Summary</h2>
+<p>
+  Boxes and wrong symbols in Czech, Slovak, Polish or Hungarian e-books usually come from a code page mix-up,
+  not a damaged file. Pageturn repairs the control-character case in reflowable books automatically and offers
+  a reversible fix for PDFs with a broken text layer. Export the book as EPUB afterwards and you have a clean
+  copy that reads correctly everywhere. For more on converting, see
+  <a href="post:convert-mobi-to-epub-free">converting MOBI to EPUB</a>.
+</p>

@@ -1,0 +1,105 @@
+<h2>What CBZ and CBR files are</h2>
+<p>
+  A digital comic is a sequence of page images, and CBZ and CBR are the simplest possible way to package them.
+  A CBZ file is an ordinary ZIP archive of images with the extension changed to .cbz; a CBR file is the same
+  thing packed as a RAR archive. The "CB" stands for comic book. There is no special structure inside: the
+  reader opens the archive, sorts the images by name and shows them as pages.
+</p>
+<p>
+  That simplicity is why the formats are everywhere. Scanned comics, manga volumes, webcomic collections, art
+  books and photo zines are all shared as CBZ or CBR, and you can make your own by zipping a folder of images.
+  Two rarer cousins exist, CB7 (7-Zip) and CBT (tar); Pageturn does not open those two, but they can be
+  repacked as CBZ with any archive tool.
+</p>
+
+<h2>Reading a comic in the browser</h2>
+<p>
+  You do not need a comic app for a quick read, or even for a long one. Pageturn opens both formats in the
+  browser on a computer, tablet or phone:
+</p>
+<ol>
+  <li>Open Pageturn.</li>
+  <li>Press Open a book and choose the .cbz or .cbr file, or drag it onto the page.</li>
+  <li>Flip through the pages, or switch to the scroll view to read one long strip.</li>
+</ol>
+<p>
+  The archive is unpacked on your device; nothing is uploaded. The first image becomes the cover in your
+  library, and your position is saved, so a long series can be read over many evenings.
+</p>
+<p>
+  CBR files need a RAR decoder, which Pageturn loads the first time you open one and then keeps, so later CBR
+  files open offline too. Encrypted archives and archives split into several volumes cannot be opened.
+</p>
+
+<h2>Book view or scroll view?</h2>
+<h3>Book view</h3>
+<p>
+  Each image fills a page, and pages turn with an animated page flip (or a quick slide, if you prefer less
+  motion). Click or tap the right half to go forward and the left half to go back, or drag the page from its
+  edge. On a wide screen you get a two-page spread, which suits comics drawn as facing pages.
+</p>
+<h3>Scroll view</h3>
+<p>
+  Pages are stacked one under another, like a web page. This is the natural way to read vertical webcomics and
+  works well on phones, where a single scrolling column is easier than tapping through pages.
+</p>
+<p>
+  In both views, focus mode hides the toolbars so the art gets the whole screen, and on most desktop browsers
+  the full-screen button removes the browser chrome as well.
+</p>
+
+<h2>Getting the page order right</h2>
+<p>
+  Since a comic archive has no table of contents of its own, the order comes from the file names. Pageturn
+  sorts them naturally, so page2.jpg comes before page10.jpg even without leading zeros, and images in
+  subfolders (one folder per chapter, say) are kept together in folder order. Hidden files and the __MACOSX
+  folder that macOS adds to archives are ignored.
+</p>
+<p>
+  The table of contents lists the image names, which makes it easy to jump to a page or a chapter folder. If
+  pages still come out in the wrong order, the names inside the archive are inconsistent (for example
+  "cover.jpg", "001.jpg", "credits.jpg"). Renaming the files and zipping them again fixes it for every reader.
+</p>
+
+<h2>Plain ZIP and RAR files work too</h2>
+<p>
+  Not every comic has the right extension. If you open a .zip or .rar file and more than half of what is
+  inside is images, Pageturn treats it as a comic. If the archive holds an e-book instead (an EPUB, MOBI, PDF
+  or another comic), that book is opened. So a download that arrives as a ZIP does not need to be unpacked
+  first.
+</p>
+
+<h2>Turning a comic into a PDF</h2>
+<p>
+  A PDF is handy for printing a few pages, sending a comic to someone who has no comic reader, or reading it
+  in a PDF app on a tablet. In Pageturn, use the converter (<a href="/cbz-to-pdf/">CBZ to PDF</a> or
+  <a href="/cbr-to-pdf/">CBR to PDF</a>) or press Export in the reader and choose PDF. Each page image is
+  placed on its own sheet and the browser's print dialog opens; set the destination to Save as PDF.
+</p>
+<p>
+  You can also export a comic as EPUB, which packs the images into an e-book with one page per chapter, for
+  readers that accept EPUB but not CBZ.
+</p>
+
+<h2>What does not apply to comics</h2>
+<p>
+  A comic is pictures, not text, so a few reader features have nothing to work with. Search finds nothing,
+  because there is no text to search, and the text settings (font, size, spacing) do not change the images.
+  Themes still change the background around the page, which matters more than you might expect: a black
+  surround makes the art stand out at night.
+</p>
+
+<h2>Comics offline and as an app</h2>
+<p>
+  If you read comics on a tablet on the go, install Pageturn as an app and add your comics to the library
+  while you are online. They are stored on the device and open with no connection; see
+  <a href="post:read-ebooks-offline">reading e-books offline</a>. On a Windows, macOS, Linux or ChromeOS
+  computer, the installed app also appears under Open with for .cbz and .cbr files; see
+  <a href="post:install-an-ebook-reader-app">installing an e-book reader as an app</a>.
+</p>
+
+<h2>Summary</h2>
+<p>
+  CBZ and CBR are just ZIP and RAR archives of images. A browser reader opens them in seconds, sorts the pages
+  sensibly, remembers your place and can turn a comic into a PDF or EPUB, all without uploading a single page.
+</p>

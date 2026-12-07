@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fix Broken Czech and Polish Letters in E-books</title>
+    <meta
+      name="description"
+      content="Why ž, š, ť or ś show as boxes or wrong symbols in old MOBI files and PDFs, how Pageturn repairs them automatically, and how to save a fixed EPUB."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:title" content="Fix Broken Czech and Polish Letters in E-books" />
+    <meta
+      property="og:description"
+      content="Why ž, š, ť or ś show as boxes or wrong symbols in old MOBI files and PDFs, how Pageturn repairs them automatically, and how to save a fixed EPUB."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fix Broken Czech and Polish Letters in E-books" />
+    <meta
+      name="twitter:description"
+      content="Why ž, š, ť or ś show as boxes or wrong symbols in old MOBI files and PDFs, how Pageturn repairs them automatically, and how to save a fixed EPUB."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Fix Broken Czech and Polish Letters in E-books",
+          "description": "Why ž, š, ť or ś show as boxes or wrong symbols in old MOBI files and PDFs, how Pageturn repairs them automatically, and how to save a fixed EPUB.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
+          "url": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
+          "wordCount": 1271,
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn blog",
+            "url": "https://pageturn-ebook-reader.vercel.app/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Fix Broken Czech and Polish Letters in E-books",
+              "item": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/blog/">Blog</a> ›
+        <span aria-current="page">Fix Broken Czech and Polish Letters in E-books</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li>
+            <a href="/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" hreflang="cs" lang="cs">Čeština</a>
+          </li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Fix Broken Czech and Polish Letters in E-books</h1>
+        <p class="post-meta">By Pageturn · <time datetime="2026-12-07">7 December 2026</time> · 6 min read</p>
+        <p class="lead">
+          Boxes, question marks or stray symbols instead of Central European letters come from a code page
+          mix-up, not a damaged file. What causes it, what Pageturn repairs automatically, and how to save a
+          clean copy.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Open the book in Pageturn and the letters are repaired; convert it to EPUB to keep a clean copy.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Open the converter</a></p>
+        </aside>
+        <h2>The symptom</h2>
+        <p>
+          You open a Czech, Slovak, Polish or Hungarian e-book and most of the text is fine, but some letters
+          are not. Instead of ž, š, ť or ś you see an empty box, a question mark, nothing at all, or a wrong
+          symbol such as ¯ or ·. In a PDF the pages may look perfect, yet text you copy out of them, or the
+          words you search for, come out garbled: "sta¯ec" instead of "stařec", "ryb·¯" instead of "rybář".
+        </p>
+        <p>
+          The file is not damaged. The letters are there, but they were written down with one character table
+          and read back with another. Once you know which mix-up happened, it can be undone exactly.
+        </p>
+
+        <h2>Why it happens: code pages</h2>
+        <p>
+          Before Unicode became universal, computers stored text one byte per letter, and each region had its
+          own table of what those bytes meant. Windows used Windows-1252 for Western European languages and
+          Windows-1250 for Central European ones. The same byte can mean different letters in each: 0xE8 is č
+          in Windows-1250 but è in Windows-1252, 0xF8 is ř in one and ø in the other, and 0x8D is Ť in
+          Windows-1250 while Windows-1252 leaves it empty.
+        </p>
+        <p>
+          Problems start when a file's text was produced in one table and the file claims another, or is
+          converted by a tool that guesses wrong. Two cases are common in e-books.
+        </p>
+
+        <h2>Case 1: old MOBI files and other e-books with control characters</h2>
+        <p>
+          Some MOBI files, especially older ones converted from Czech or Polish sources, declare their text as
+          UTF-8 or Latin-1 but contain a few bytes that were really Windows-1250. When such a byte is read as
+          Latin-1, it turns into an invisible control character from the range U+0080 to U+009F, known as the
+          C1 controls. Readers show these as boxes, question marks or nothing, so "žena" becomes "ena" with a
+          gap, and "Šťastný" loses two of its letters.
+        </p>
+        <p>
+          There is a useful fact hidden here: C1 control characters never appear in real text. If a book
+          contains them, it is certain that something went wrong, and it is possible to work out what each one
+          was meant to be.
+        </p>
+        <h3>What Pageturn does</h3>
+        <p>
+          Every time a reflowable book opens (MOBI, AZW, AZW3, EPUB, FB2, plain text or HTML), Pageturn checks
+          the text, title and author for C1 control characters. If there are none, the book is left exactly as
+          it is. If there are some, each one is turned back into the byte it originally was and decoded with
+          the right code page:
+        </p>
+        <ul>
+          <li>
+            Windows-1250 when the book's language is Czech, Slovak, Polish, Hungarian, Croatian, Slovene,
+            Bosnian, Romanian, Albanian or Serbian in Latin script;
+          </li>
+          <li>
+            Windows-1250 also when the text contains a byte that only exists in that table (the ones for Ť, Ź
+            and ť), which gives the answer away even when the book declares no language;
+          </li>
+          <li>
+            Windows-1252 otherwise, which repairs the same fault in Western European books (curly quotes,
+            dashes, €).
+          </li>
+        </ul>
+        <p>
+          The chapters, the table of contents, the title and the author are all repaired, so search and the
+          library show the right letters too. There is no prompt and nothing to switch on; the repair happens
+          before the first page is shown.
+        </p>
+        <p>
+          Plain text files get one more check. A .txt file has no declared encoding at all, so Pageturn first
+          tries UTF-8 and, if the bytes are not valid UTF-8, picks between Windows-1250 and Windows-1252 by
+          which one produces more real accented letters.
+        </p>
+
+        <h2>Case 2: PDFs with a broken text layer</h2>
+        <p>
+          A PDF stores the drawing of each glyph separately from the information about which character it is.
+          The drawing is what you see, so the page looks right. The character information, a table inside the
+          font called the ToUnicode map, is what copying, searching and text export use. If the program that
+          made the PDF wrote that table wrongly, the page looks fine and the text behind it is wrong.
+        </p>
+        <p>
+          A typical case is a Czech PDF whose text comes out as Windows-1250 bytes interpreted as Mac Roman
+          characters, which is how "ř" turns into "¯" and "á" into "·". Another is accents stored as separate
+          spacing marks after the letter, so "č" arrives as "c" followed by a loose caron.
+        </p>
+        <h3>What Pageturn does</h3>
+        <p>
+          When a PDF opens, Pageturn samples the text of a handful of pages spread through the document. If
+          the sample is full of symbols that rarely appear in real text, it tries three repairs: re-reading
+          each character as a Mac Roman byte and decoding it as Windows-1250, doing the same from
+          Windows-1252, and joining loose accent marks to the letter before them. A repair is used only if it
+          produces clearly better Czech, Slovak, Polish or German text than the original.
+        </p>
+        <p>
+          When that happens, a notice appears at the top of the page saying the text was repaired, with a Keep
+          original button. Press it to see the PDF's own text again; the same notice then offers Fix text to
+          turn the repair back on. Your choice is remembered for that PDF. The repair applies to search, to
+          text you select and copy, and to exports such as TXT, Markdown and EPUB. The page images themselves
+          are never changed, because they were already right.
+        </p>
+
+        <h2>How to fix a book, step by step</h2>
+        <ol>
+          <li>Open Pageturn and choose the book with Open a book, or drag the file onto the page.</li>
+          <li>
+            Read it. For MOBI, EPUB, FB2, TXT and similar files the letters are repaired automatically. For a
+            PDF, check that the notice says the text was repaired, and leave it on.
+          </li>
+          <li>
+            If you want a corrected file to keep or to read elsewhere, press Export in the reader's top bar
+            and choose EPUB, or use the converter. The new file contains the repaired letters, so any reading
+            app shows them correctly.
+          </li>
+        </ol>
+        <p>
+          The converter opened with the button on this page starts with MOBI to EPUB selected, which is the
+          most common case. You can choose a file in any other format there too.
+        </p>
+
+        <h2>What this does not fix</h2>
+        <p>Being precise about the limits saves time:</p>
+        <ul>
+          <li>
+            <strong>Text that was saved twice in the wrong encoding.</strong> When UTF-8 text is read as
+            Windows-1252 and saved again, ž becomes "Å¾" and é becomes "Ã©". Those are ordinary printable
+            characters, not control characters, so the C1 repair leaves them alone. Such files need a fix at
+            the source.
+          </li>
+          <li>
+            <strong>Letters that turned into other letters.</strong> Only the bytes 0x80 to 0x9F become
+            control characters. The rest of a Central European table, for example č, ř, ě or ő, lands on
+            ordinary Western letters such as è, ø, ì or õ when read with the wrong table. Those look like real
+            letters, so they cannot be told apart from correct text and are not changed.
+          </li>
+          <li>
+            <strong>Letters that were lost.</strong> If a converter replaced unknown letters with question
+            marks, the original letters are gone from the file and no reader can bring them back.
+          </li>
+          <li>
+            <strong>Scanned PDFs without text.</strong> A scan has only images; there is no text layer to
+            repair. It needs OCR first.
+          </li>
+          <li>
+            <strong>Missing fonts.</strong> If a letter shows as a box only in the book view, try another font
+            in the Text settings. Rarely, the font a book asks for lacks Central European letters.
+          </li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>
+          Boxes and wrong symbols in Czech, Slovak, Polish or Hungarian e-books usually come from a code page
+          mix-up, not a damaged file. Pageturn repairs the control-character case in reflowable books
+          automatically and offers a reversible fix for PDFs with a broken text layer. Export the book as EPUB
+          afterwards and you have a clean copy that reads correctly everywhere. For more on converting, see
+          <a href="/blog/convert-mobi-to-epub-free/">converting MOBI to EPUB</a>.
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn is a free e-book reader that runs in your browser. Your files stay on your device.</p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Open the converter</a></p>
+        </aside>
+      </article>
+      <h2>Guides for this topic</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">Convert MOBI to EPUB</a></li>
+        <li><a href="/pdf-to-txt/">Convert PDF to TXT</a></li>
+        <li><a href="/mobi-reader/">MOBI reader</a></li>
+      </ul>
+      <h2>Related posts</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/blog/convert-mobi-to-epub-free/">How to Convert MOBI to EPUB for Free</a>
+          <p>
+            A step-by-step way to turn MOBI and AZW3 books into EPUB in your browser, what survives the trip,
+            and what to do when a file will not convert.
+          </p>
+        </li>
+        <li>
+          <a href="/blog/epub-vs-mobi-vs-azw3/">EPUB vs MOBI vs AZW3: E-book Formats Explained</a>
+          <p>
+            Three formats cover most e-books you will meet. A short history of each, what they are good at,
+            and which one to choose when you have a choice.
+          </p>
+        </li>
+        <li>
+          <a href="/blog/what-is-an-fb2-file/">What Is an FB2 File and How Do You Open It?</a>
+          <p>
+            FB2 is an XML e-book format that is common in Eastern Europe and rare everywhere else. What is
+            inside an FB2 file, and how to read or convert one.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/blog/">All posts</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

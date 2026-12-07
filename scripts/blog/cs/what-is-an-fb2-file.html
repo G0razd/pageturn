@@ -1,0 +1,132 @@
+<h2>FB2 v jednom odstavci</h2>
+<p>
+  FB2 znamená FictionBook 2, formát e-knih, který vznikl v Rusku na počátku tisíciletí. Soubor FB2 je jediný
+  dokument XML, který popisuje strukturu knihy (titulní stranu, kapitoly, básně, epigrafy, citace a poznámky
+  pod čarou) a vzhled nechává na čtecí aplikaci. Stal se běžným formátem e-knih pro rusky a ukrajinsky mluvící
+  čtenáře a ve východní Evropě je dodnes rozšířený, zatímco na Západě ho skoro nikdo nezná.
+</p>
+
+<h2>Co je uvnitř souboru FB2</h2>
+<p>Když soubor FB2 otevřete v textovém editoru, uvidíte čitelné XML. Má tři hlavní části:</p>
+<ul>
+  <li>
+    <strong>Popis</strong> s metadaty: název, autoři, žánr, jazyk, anotace (text na obálku) a často i údaje o
+    překladu, zdroji a o tom, kdo soubor vytvořil.
+  </li>
+  <li>
+    <strong>Jedno nebo více těl</strong> se samotným textem. Hlavní tělo obsahuje vnořené oddíly s nadpisy,
+    odstavci, básněmi se slokami, epigrafy a citacemi. Druhé tělo, obvykle nazvané notes, obsahuje poznámky
+    pod čarou a hlavní text na ně odkazuje.
+  </li>
+  <li>
+    <strong>Binární části</strong> s obálkou a ilustracemi, uložené uvnitř souboru jako text v base64, takže
+    celá kniha je opravdu jediný soubor.
+  </li>
+</ul>
+<p>
+  Protože FB2 říká jen „tohle je nadpis oddílu“ nebo „tohle je báseň“, a ne „použij toto písmo v této
+  velikosti“, vypadá tentýž soubor správně v telefonu, ve čtečce s e-inkoustem i na počítači, v jakémkoli
+  písmu, které čtečka preferuje. Byla to záměrná volba, a proto bývají soubory FB2 převedené ze skenů nebo z
+  prostého textu obvykle dobře strukturované.
+</p>
+
+<h2>FB2, nebo EPUB</h2>
+<p>
+  Oba formáty přizpůsobují text obrazovce, nesou obálku, obsah i obrázky a podporují poznámky pod čarou. Liší
+  se tím, jak jsou postavené:
+</p>
+<ul>
+  <li>
+    EPUB je archiv ZIP se stránkami HTML, styly a obrázky; FB2 je jeden soubor XML s vlastní sadou prvků pro
+    knihy.
+  </li>
+  <li>
+    EPUB dovoluje vydavateli knihu stylovat pomocí CSS; FB2 nemá skoro žádné stylování a spoléhá na čtečku.
+  </li>
+  <li>
+    EPUB je mezinárodní standard spravovaný W3C, který podporuje každá velká platforma; FB2 je komunitní
+    formát podporovaný hlavně aplikacemi oblíbenými ve východní Evropě.
+  </li>
+</ul>
+<p>
+  U románu nemá pro čtenáře ani jeden skutečnou výhodu. Praktický rozdíl je v podpoře zařízení: Kindle, Kobo
+  ani Apple Books FB2 neotevřou.
+</p>
+
+<h2>Co je soubor FBZ?</h2>
+<p>
+  Soubory FB2 s obrázky mohou být velké, protože base64 zvětšuje binární data zhruba o třetinu. FBZ je prostě
+  soubor FB2 zabalený do archivu ZIP. Můžete se setkat i se stejnou věcí pod názvem .fb2.zip. Obsah je
+  totožný; soubor je jen menší ke stažení.
+</p>
+
+<h2>Jak otevřít soubor FB2</h2>
+<p>
+  Na počítači nebo telefonu bez specializované aplikace je nejrychlejší cestou prohlížeč. Pageturn otevře FB2
+  i FBZ přímo:
+</p>
+<ol>
+  <li>Otevřete Pageturn v prohlížeči.</li>
+  <li>Stiskněte Otevřít knihu a vyberte soubor .fb2 nebo .fbz (funguje i .fb2.zip).</li>
+  <li>Čtěte ji jako knihu s otáčením stránek, nebo v zobrazení Rolování.</li>
+</ol>
+<p>Části souboru se zobrazí takto:</p>
+<ul>
+  <li>Každý oddíl nejvyšší úrovně v hlavním těle se stane kapitolou v obsahu.</li>
+  <li>Obálka a ilustrace se zobrazí na svém místě.</li>
+  <li>
+    Odkazy na poznámky fungují: klepnutím na číslo poznámky na ni skočíte a poznámky zůstanou pohromadě jako
+    poslední kapitola.
+  </li>
+  <li>Název a autor se převezmou z popisu a kniha se uloží do knihovny i s vaší pozicí.</li>
+</ul>
+<p>
+  Všechno probíhá ve vašem zařízení; soubor se nenahrává. Vyhledávání, motivy, velikost textu i písma fungují
+  úplně stejně jako u EPUB.
+</p>
+<p>
+  Pokud dáváte přednost nativní aplikaci, FB2 podporují FBReader, KOReader i čtečky PocketBook a na počítači
+  ho otevře a převede Calibre.
+</p>
+
+<h2>Převod FB2 do EPUB, PDF nebo textu</h2>
+<p>
+  Chcete-li mít knihu FB2 v Kobu, v Apple Books nebo v Kindlu (přes Send to Kindle), převeďte ji nejdřív do
+  EPUB. Převodník Pageturnu to zvládne v prohlížeči:
+</p>
+<ul>
+  <li><a href="/fb2-to-epub/">FB2 do EPUB</a> zachová kapitoly, obálku, obrázky i obsah.</li>
+  <li><a href="/fbz-to-epub/">FBZ do EPUB</a> rozbalí archiv a udělá totéž.</li>
+  <li><a href="/fb2-to-pdf/">FB2 do PDF</a> rozvrhne knihu do stránek k tisku nebo sdílení.</li>
+  <li><a href="/fb2-to-txt/">FB2 do TXT</a> vám dá prostý text.</li>
+</ul>
+<p>
+  Obvyklý směr je z FB2 do EPUB. Pageturn FB2 nezapisuje, ale důvod k tomu bývá jen zřídka: EPUB se otevře v
+  každé aplikaci, která čte FB2, a v mnoha dalších.
+</p>
+
+<h2>Časté otázky</h2>
+<h3>Používá se FB2 ještě?</h3>
+<p>
+  Ano. Velké rusko- a ukrajinskojazyčné knihovny dodnes šíří knihy ve FB2 a mnoho čteček prodávaných ve
+  východní Evropě, například PocketBook, ho podporuje hned po vybalení.
+</p>
+<h3>Moje FB2 zobrazuje divné znaky</h3>
+<p>
+  Hlavička XML souboru FB2 deklaruje jeho kódování. Většina souborů je v UTF-8, ale starší mohou pro azbuku
+  používat Windows-1251. Soubor, jehož hlavička uvádí špatné kódování, zobrazí zkomolený text v jakékoli
+  čtečce; řešením je uložit ho znovu se správnou deklarací, nebo najít lepší kopii.
+</p>
+<h3>Mohou soubory FB2 obsahovat viry?</h3>
+<p>
+  Soubor FB2 je text a obrázky; sám od sebe kód spustit nemůže. Pageturn navíc obsah před zobrazením vyčistí a
+  odstraní skripty a další aktivní prvky, stejně jako u každého formátu.
+</p>
+
+<h2>Závěrem</h2>
+<p>
+  FB2 je úhledný formát e-knih postavený na struktuře, s věrnými příznivci ve východní Evropě. Ke čtení
+  nepotřebujete žádné zvláštní zařízení: otevřete ho v prohlížeči a do EPUB ho převeďte, až bude muset putovat
+  do Kindlu, Koba nebo Apple Books. Pokud formát teprve vybíráte, hlavní alternativy vysvětluje naše
+  <a href="post:epub-vs-mobi-vs-azw3">srovnání formátů</a>.
+</p>

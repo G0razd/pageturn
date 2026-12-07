@@ -1,0 +1,127 @@
+<h2>Co je soubor DjVu</h2>
+<p>
+  DjVu (čte se jako „déjà vu“) vznikl ve druhé polovině 90. let v AT&amp;T Labs jako formát pro naskenované
+  dokumenty. Jeho trik spočívá v tom, že každou naskenovanou stránku rozdělí do vrstev: ostrou černobílou
+  vrstvu pro text a perokresbu a měkčí vrstvy pro barvu papíru a obrázky. Každá vrstva se komprimuje metodou,
+  která jí vyhovuje, takže naskenovaná stránka zůstane ostrá a soubor malý, často mnohem menší než stejný sken
+  jako obrázkové PDF.
+</p>
+<p>
+  Díky tomu si DjVu oblíbily digitální knihovny, archivy, univerzity i lidé, kteří si skenují vlastní knihy. V
+  DjVu najdete staré učebnice, časopisy, slovníky, mapy i rozebrané knihy, mnohé z nich volná díla. Soubor
+  DjVu může obsahovat i skrytou textovou vrstvu z OCR, díky které jde v naskenovaném textu vyhledávat, a
+  záložky pro kapitoly.
+</p>
+
+<h2>Proč si s DjVu telefony nerozumějí</h2>
+<p>
+  Android ani iOS DjVu samy od sebe neotevřou a prohlížeče se starých zásuvných modulů pro DjVu zbavily už
+  dávno. Obvyklá rada zní: nainstalujte si z obchodu specializovaný prohlížeč. Funguje to, jenže je to další
+  aplikace kvůli formátu, který otevřete možná dvakrát do roka, a některé z těch aplikací obsahují reklamy
+  nebo chtějí široký přístup k úložišti.
+</p>
+<p>
+  Alternativou je čtečka, která běží v prohlížeči, jaký už máte. Pageturn dekóduje stránky DjVu přímo ve vašem
+  telefonu pomocí DjVu.js, open-source dekodéru napsaného v JavaScriptu. Nic se neinstaluje a nic se
+  nenahrává.
+</p>
+
+<h2>Jak otevřít soubor DjVu na Androidu nebo iPhonu</h2>
+<ol>
+  <li>Otevřete Pageturn v Chromu, Safari, Firefoxu nebo jiném moderním mobilním prohlížeči.</li>
+  <li>
+    Klepněte na Otevřít knihu a vyberte soubor .djvu nebo .djv ze stažených souborů nebo z aplikace Soubory.
+  </li>
+  <li>
+    Napoprvé chvilku počkejte: dekodér DjVu se načte při prvním souboru DjVu a pak zůstane uložený na později,
+    i pro použití offline.
+  </li>
+  <li>Čtěte. Stránky otáčíte přejetím prstu nebo klepnutím na okraj, případně přepněte na Rolování.</li>
+</ol>
+<p>
+  Kniha se přidá do knihovny v telefonu i s uloženou pozicí, takže můžete prohlížeč zavřít a později se vrátit
+  na stejnou stránku.
+</p>
+
+<h2>Pohodlné čtení na malé obrazovce</h2>
+<p>
+  Naskenované stránky vznikly pro papír, takže displeji telefonu je potřeba trochu pomoct. Pár nastavení udělá
+  velký rozdíl:
+</p>
+<ul>
+  <li>
+    <strong>U hustých stránek použijte Rolování.</strong> V zobrazení Rolování jdou stránky pod sebou jako na
+    webu, což je u drobného písma často pohodlnější než listování po stránkách. Na kartě Stránka si zvětšete
+    šířku sloupce, aby každá stránka měla víc místa.
+  </li>
+  <li>
+    <strong>Skryjte panely nástrojů.</strong> Režim soustředění skryje horní i dolní lištu a dá skenu každý
+    pixel. Lišty vrátíte klepnutím doprostřed stránky.
+  </li>
+  <li>
+    <strong>Zvolte kolem stránky tmavý motiv.</strong> Sken si sice ponechá barvu papíru, ale tmavé okolí je v
+    noci šetrnější k očím.
+  </li>
+  <li>
+    <strong>Skákejte pomocí obsahu.</strong> Pokud má DjVu záložky, najdete je v Obsahu a klepnutím skočíte na
+    danou stránku.
+  </li>
+</ul>
+<p>
+  Na pomalejším telefonu přepne Pageturn automaticky do úspornějšího režimu: jednodušší otáčení stránek a méně
+  stránek připravených dopředu, takže i velká naskenovaná kniha zůstane svižná.
+</p>
+
+<h2>Vyhledávání v DjVu</h2>
+<p>
+  Vyhledávání funguje, pokud DjVu obsahuje textovou vrstvu, což má většina knihovních skenů zpracovaných OCR.
+  Otevřete Hledat a napište slovo; ve výsledcích uvidíte stránky, na kterých se vyskytuje. DjVu složené jen z
+  obrázků žádný text nemá, takže vyhledávání nic nenajde; to je vlastnost souboru, ne čtečky.
+</p>
+
+<h2>Jak z DjVu udělat něco jiného</h2>
+<p>
+  Někdy se s DjVu nejsnáz žije tak, že ho jako DjVu neponecháte. Pageturn ho umí exportovat několika způsoby,
+  v telefonu i na počítači:
+</p>
+<ul>
+  <li>
+    <a href="/djvu-to-pdf/">DjVu do PDF</a>: každá stránka se vykreslí jako obrázek a pošle do tiskového okna
+    prohlížeče, kde soubor zapíše volba Uložit jako PDF. Výsledek se otevře v jakékoli aplikaci pro PDF a
+    vypadá jako sken.
+  </li>
+  <li>
+    <a href="/djvu-to-txt/">DjVu do TXT</a> a <a href="/djvu-to-epub/">DjVu do EPUB</a>: tyto převody
+    využívají skrytou textovou vrstvu, takže fungují jen u skenů, které ji mají. EPUB se na malých obrazovkách
+    přizpůsobí, což je u dlouhého čtení skutečný přínos, nese ale jen text, ne obrázky stránek.
+  </li>
+</ul>
+<p>
+  Velká naskenovaná kniha má stovky stránek, takže export do PDF chvíli trvá. Ukazatel průběhu ukazuje, kam se
+  export dostal, a kdykoli ho můžete zrušit.
+</p>
+
+<h2>Kde najít knihy v DjVu</h2>
+<p>
+  DjVu nejvíc vynikne u skenů starých knih, které jsou volným dílem. Wikisource používá skeny v DjVu a PDF
+  jako předlohu pro mnoho svých přepisů a starší digitalizační projekty knihoven a univerzit často publikovaly
+  v DjVu. Dobrá místa, kde začít, uvádí náš průvodce
+  <a href="post:free-public-domain-ebooks">e-knihami zdarma ve volném díle</a>.
+</p>
+
+<h2>Rychlé odpovědi</h2>
+<h3>Je nějaký limit velikosti?</h3>
+<p>
+  Pevný ne; limitem je paměť telefonu. Stránky se dekódují po jedné a uchovává se jen posledních pár, takže i
+  dlouhé naskenované knihy se otevřou na běžných telefonech.
+</p>
+<h3>Potřebuje to připojení?</h3>
+<p>
+  Jen k načtení Pageturnu a napoprvé k načtení dekodéru DjVu. Potom se knihy z knihovny otevřou offline.
+  Podrobnosti najdete v článku <a href="post:read-ebooks-offline">jak číst e-knihy offline</a>.
+</p>
+<h3>Jde DjVu otevřít z odkazu?</h3>
+<p>
+  Ano. Vložte adresu souboru .djvu do pole pro odkaz na úvodní stránce Pageturnu a soubor se otevře bez
+  samostatného stahování.
+</p>

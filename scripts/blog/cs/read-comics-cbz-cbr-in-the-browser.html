@@ -1,0 +1,105 @@
+<h2>Co jsou soubory CBZ a CBR</h2>
+<p>
+  Digitální komiks je řada obrázků stránek a CBZ a CBR jsou ten nejjednodušší možný způsob, jak je zabalit.
+  Soubor CBZ je obyčejný archiv ZIP s obrázky, jen s koncovkou změněnou na .cbz; soubor CBR je totéž zabalené
+  jako archiv RAR. „CB“ znamená comic book. Uvnitř není žádná zvláštní struktura: čtečka archiv otevře, seřadí
+  obrázky podle názvu a zobrazí je jako stránky.
+</p>
+<p>
+  Právě díky té jednoduchosti jsou tyto formáty všude. Naskenované komiksy, svazky mang, sbírky webových
+  komiksů, artbooky i fotozinová vydání se sdílejí jako CBZ nebo CBR a vlastní si vytvoříte tak, že složku s
+  obrázky zabalíte do ZIP. Existují i dva vzácnější příbuzní, CB7 (7-Zip) a CBT (tar); ty Pageturn neotevře,
+  ale v jakémkoli archivačním nástroji je přebalíte na CBZ.
+</p>
+
+<h2>Čtení komiksu v prohlížeči</h2>
+<p>
+  Na rychlé čtení, a dokonce ani na dlouhé, nepotřebujete aplikaci na komiksy. Pageturn otevře oba formáty v
+  prohlížeči na počítači, tabletu i telefonu:
+</p>
+<ol>
+  <li>Otevřete Pageturn.</li>
+  <li>Stiskněte Otevřít knihu a vyberte soubor .cbz nebo .cbr, nebo ho přetáhněte na stránku.</li>
+  <li>Listujte stránkami, nebo přepněte na Rolování a čtěte jeden dlouhý pás.</li>
+</ol>
+<p>
+  Archiv se rozbalí ve vašem zařízení; nic se nenahrává. První obrázek se stane obálkou v knihovně a vaše
+  pozice se ukládá, takže dlouhou sérii můžete číst po mnoho večerů.
+</p>
+<p>
+  Soubory CBR potřebují dekodér RAR, který Pageturn načte při prvním otevření takového souboru a pak si ho
+  ponechá, takže další soubory CBR se otevřou i offline. Šifrované archivy a archivy rozdělené do několika
+  svazků otevřít nejde.
+</p>
+
+<h2>Zobrazení Kniha, nebo Rolování?</h2>
+<h3>Kniha</h3>
+<p>
+  Každý obrázek vyplní stránku a stránky se otáčejí animovaným ohybem (nebo rychlým posunem, pokud chcete méně
+  pohybu). Klepnutím nebo kliknutím na pravou polovinu jdete dopředu, na levou zpět, nebo stránku potáhněte za
+  okraj. Na široké obrazovce uvidíte dvoustranu, která sedí komiksům kresleným na protilehlé stránky.
+</p>
+<h3>Rolování</h3>
+<p>
+  Stránky jsou naskládané pod sebou jako na webu. Tak se přirozeně čtou svislé webové komiksy a dobře to
+  funguje na telefonech, kde je jeden posouvaný sloupec pohodlnější než proklikávání stránek.
+</p>
+<p>
+  V obou zobrazeních skryje režim soustředění panely nástrojů, aby kresba dostala celou obrazovku, a ve
+  většině desktopových prohlížečů tlačítko Celá obrazovka odstraní i ovládací prvky prohlížeče.
+</p>
+
+<h2>Správné pořadí stránek</h2>
+<p>
+  Archiv s komiksem nemá vlastní obsah, takže pořadí se odvozuje z názvů souborů. Pageturn je řadí přirozeně,
+  takže page2.jpg je před page10.jpg i bez úvodních nul, a obrázky v podsložkách (třeba jedna složka na
+  kapitolu) zůstanou pohromadě v pořadí složek. Skryté soubory a složka __MACOSX, kterou do archivů přidává
+  macOS, se ignorují.
+</p>
+<p>
+  Obsah uvádí názvy obrázků, takže se snadno přeskočí na stránku nebo na složku s kapitolou. Pokud stránky i
+  tak vycházejí ve špatném pořadí, jsou názvy uvnitř archivu nejednotné (například „cover.jpg“, „001.jpg“,
+  „credits.jpg“). Přejmenování souborů a nové zabalení to spraví pro každou čtečku.
+</p>
+
+<h2>Fungují i obyčejné soubory ZIP a RAR</h2>
+<p>
+  Ne každý komiks má správnou koncovku. Pokud otevřete soubor .zip nebo .rar a víc než polovinu obsahu tvoří
+  obrázky, Pageturn ho považuje za komiks. Pokud archiv místo toho obsahuje e-knihu (EPUB, MOBI, PDF nebo jiný
+  komiks), otevře se ta. Stažený soubor, který přijde jako ZIP, tedy není potřeba nejdřív rozbalovat.
+</p>
+
+<h2>Jak z komiksu udělat PDF</h2>
+<p>
+  PDF se hodí k vytištění několika stránek, k poslání komiksu někomu, kdo nemá čtečku komiksů, nebo ke čtení v
+  aplikaci pro PDF na tabletu. V Pageturnu použijte převodník (<a href="/cbz-to-pdf/">CBZ do PDF</a> nebo
+  <a href="/cbr-to-pdf/">CBR do PDF</a>), nebo ve čtečce stiskněte Exportovat a zvolte PDF. Každý obrázek
+  stránky se umístí na vlastní list a otevře se tiskové okno prohlížeče; jako cíl nastavte Uložit jako PDF.
+</p>
+<p>
+  Komiks můžete exportovat i jako EPUB, který zabalí obrázky do e-knihy s jednou stránkou na kapitolu, pro
+  čtečky, které přijímají EPUB, ale ne CBZ.
+</p>
+
+<h2>Co se na komiksy nevztahuje</h2>
+<p>
+  Komiks tvoří obrázky, ne text, takže několik funkcí čtečky nemá s čím pracovat. Vyhledávání nic nenajde,
+  protože není v čem hledat, a nastavení textu (písmo, velikost, mezery) obrázky nezmění. Motivy ale dál mění
+  pozadí kolem stránky, a to je důležitější, než by se mohlo zdát: černé okolí v noci kresbu krásně vyzdvihne.
+</p>
+
+<h2>Komiksy offline a jako aplikace</h2>
+<p>
+  Pokud čtete komiksy na tabletu na cestách, nainstalujte si Pageturn jako aplikaci a přidejte komiksy do
+  knihovny, dokud jste online. Uloží se v zařízení a otevřou se i bez připojení; viz
+  <a href="post:read-ebooks-offline">čtení e-knih offline</a>. Na počítači s Windows, macOS, Linuxem nebo
+  ChromeOS se nainstalovaná aplikace navíc objeví v nabídce Otevřít v programu pro soubory .cbz a .cbr; viz
+  <a href="post:install-an-ebook-reader-app">instalace čtečky e-knih jako aplikace</a>.
+</p>
+
+<h2>Shrnutí</h2>
+<p>
+  CBZ a CBR jsou jen archivy ZIP a RAR s obrázky. Čtečka v prohlížeči je otevře během pár sekund, rozumně
+  seřadí stránky, zapamatuje si, kde jste skončili, a umí z komiksu udělat PDF nebo EPUB, a to vše bez nahrání
+  jediné stránky.
+</p>

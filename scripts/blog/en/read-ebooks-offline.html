@@ -1,0 +1,131 @@
+<h2>Can a website work offline?</h2>
+<p>
+  A normal website needs the internet every time you open it. A progressive web app is different: the first
+  time you visit, the browser stores the app's code on your device with a service worker, a small piece of the
+  site that keeps working when the connection is gone. The next time you open it, the app loads from the
+  device, not from the network.
+</p>
+<p>
+  Pageturn works this way. Combined with the fact that it reads your books on the device in the first place,
+  that makes it a reader you can use on a plane, on a train through tunnels or in a cabin with no signal.
+</p>
+
+<h2>Where your books are kept</h2>
+<p>
+  When you open a book, Pageturn saves a copy of the file in your browser's own storage (IndexedDB), together
+  with the title, author, a small cover picture and your reading position. Nothing goes to a server. That
+  library is what you see under Continue reading and in the Library view.
+</p>
+<p>
+  Because the file itself is stored, a book you have opened once can be opened again with no connection, and
+  it opens at the place where you stopped. Your position is saved automatically a moment after each page turn.
+</p>
+
+<h2>Getting ready before you go offline</h2>
+<ol>
+  <li>
+    <strong>Open Pageturn while you are online.</strong> The first visit stores the app. Installing it as an
+    app is optional but recommended: it gives you an icon to start from and makes the storage more durable on
+    some systems.
+  </li>
+  <li>
+    <strong>Open every book you want to take with you.</strong> Each one is added to the library on that
+    device. A book you only have as a link has to be opened once online so its file is saved.
+  </li>
+  <li>
+    <strong>Open one DjVu and one CBR file if you read those formats.</strong> Their decoders are loaded the
+    first time they are needed and kept from then on, so it is worth getting that done before the trip.
+  </li>
+  <li>
+    <strong>Check it.</strong> Switch on airplane mode and open a book from the library. If it opens, you are
+    set.
+  </li>
+</ol>
+<p>
+  The guide to <a href="post:install-an-ebook-reader-app">installing Pageturn as an app</a> walks through the
+  install step on each system.
+</p>
+
+<h2>What works offline</h2>
+<ul>
+  <li>
+    The whole reader: book view with page turns, scroll view, contents, search, themes and text settings
+  </li>
+  <li>The library, with covers, progress, sorting and search</li>
+  <li>Opening a new file from your device (DjVu and CBR once their decoders have been loaded)</li>
+  <li>
+    The converter and every export: EPUB, PDF via the print dialog, TXT, Markdown, HTML and copying all text
+  </li>
+  <li>The built-in sample book, once it has been opened online</li>
+</ul>
+
+<h2>What needs a connection</h2>
+<ul>
+  <li>
+    <strong>Opening a book from a link.</strong> The file has to be downloaded, so this needs the internet.
+    Once opened, the book stays in the library.
+  </li>
+  <li>
+    <strong>Define and Explain.</strong> These look up the selected word on Wiktionary, Wikipedia or the Free
+    Dictionary API, so they need the network. Offline, the card says it needs a connection; the rest of the
+    reader is unaffected.
+  </li>
+  <li>
+    <strong>Sharing links.</strong> You can copy a link offline, but whoever opens it needs to be online to
+    fetch the book.
+  </li>
+</ul>
+
+<h2>Keeping your library safe</h2>
+<p>Browser storage is reliable, but it belongs to the browser, so a few things can empty it:</p>
+<ul>
+  <li>
+    <strong>Clearing browsing data.</strong> Clearing cookies and site data for Pageturn removes the library.
+    Clearing only the history or the cache does not.
+  </li>
+  <li>
+    <strong>Private or incognito windows.</strong> Books still open, but nothing is kept after the window
+    closes. Use a normal window for books you want to keep.
+  </li>
+  <li>
+    <strong>Low disk space.</strong> When a device runs out of space, the browser may remove stored data of
+    sites you rarely use.
+  </li>
+  <li>
+    <strong>Safari's storage limit for websites.</strong> Safari can delete a website's stored data when the
+    site has not been used for a while. A site added to the Home Screen is treated as an app and is not
+    affected, which is one more reason to install Pageturn on an iPhone or iPad.
+  </li>
+</ul>
+<p>
+  The library is per browser and per device. Books opened in Chrome on your laptop are not in Safari on your
+  phone. Keep the original files somewhere you control, such as a folder synced with your cloud storage, and
+  treat the library as a reading copy.
+</p>
+
+<h2>Saving battery while reading offline</h2>
+<p>Long trips are as much about battery as about signal. A few settings help:</p>
+<ul>
+  <li>Use the Night or Black theme; on phones with OLED screens, black pixels use almost no power.</li>
+  <li>
+    Set Performance to Light in the Motion settings. Page turns become a simple slide, shadows and blur are
+    dropped, and fewer pages are prepared in advance. Pageturn picks this automatically on slower devices or
+    when data saver or reduced motion is on.
+  </li>
+  <li>Turn on focus mode so the toolbars stay out of the way.</li>
+</ul>
+
+<h2>Finding books to take with you</h2>
+<p>
+  If you are packing reading material for a trip, the classics are free. Our guide to
+  <a href="post:free-public-domain-ebooks">free public-domain e-books</a> lists the best legal sources. Open a
+  few books from there while you are still online, and they will be waiting in your library when the
+  connection is gone.
+</p>
+
+<h2>Summary</h2>
+<p>
+  Open Pageturn once online, ideally install it, and open the books you want to take. From then on the reader,
+  your library and the converter all work with no connection. Only dictionary lookups and opening new books
+  from links need the internet.
+</p>

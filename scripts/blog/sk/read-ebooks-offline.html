@@ -1,0 +1,133 @@
+<h2>Môže web fungovať offline?</h2>
+<p>
+  Bežná webová stránka potrebuje internet zakaždým, keď ju otvoríte. Progresívna webová aplikácia je iná: pri
+  prvej návšteve prehliadač uloží kód aplikácie do vášho zariadenia pomocou service workera, malej časti
+  stránky, ktorá funguje ďalej, aj keď pripojenie zmizne. Keď ju nabudúce otvoríte, aplikácia sa načíta zo
+  zariadenia, nie zo siete.
+</p>
+<p>
+  Pageturn funguje práve takto. Spolu s tým, že vaše knihy číta priamo v zariadení, z neho to robí čítačku,
+  ktorú môžete používať v lietadle, vo vlaku cez tunely alebo na chate bez signálu.
+</p>
+
+<h2>Kde sú vaše knihy uložené</h2>
+<p>
+  Keď otvoríte knihu, Pageturn uloží kópiu súboru do vlastného úložiska prehliadača (IndexedDB) spolu s
+  názvom, autorom, malým obrázkom obálky a miestom, kde ste v čítaní skončili. Nič nejde na server. Táto
+  knižnica je to, čo vidíte v časti „Pokračovať v čítaní“ a v zobrazení „Knižnica“.
+</p>
+<p>
+  Keďže sa ukladá samotný súbor, knihu, ktorú ste raz otvorili, otvoríte znova aj bez pripojenia a otvorí sa
+  tam, kde ste skončili. Vaša pozícia sa uloží automaticky chvíľu po každom otočení strany.
+</p>
+
+<h2>Príprava pred odchodom offline</h2>
+<ol>
+  <li>
+    <strong>Otvorte Pageturn, kým ste online.</strong> Pri prvej návšteve sa aplikácia uloží. Inštalácia ako
+    aplikácie je voliteľná, no odporúčaná: dostanete ikonu na spúšťanie a v niektorých systémoch je úložisko
+    odolnejšie.
+  </li>
+  <li>
+    <strong>Otvorte každú knihu, ktorú si chcete vziať so sebou.</strong> Každá sa pridá do knižnice v danom
+    zariadení. Knihu, ktorú máte len ako odkaz, treba raz otvoriť online, aby sa jej súbor uložil.
+  </li>
+  <li>
+    <strong>Ak čítate DjVu a CBR, otvorte jeden súbor DjVu a jeden CBR.</strong> Ich dekodéry sa načítajú, keď
+    sú prvýkrát potrebné, a odvtedy sa uchovávajú, takže sa oplatí mať to za sebou ešte pred cestou.
+  </li>
+  <li>
+    <strong>Vyskúšajte to.</strong> Zapnite režim v lietadle a otvorte knihu z knižnice. Ak sa otvorí, ste
+    pripravení.
+  </li>
+</ol>
+<p>
+  Návod na <a href="post:install-an-ebook-reader-app">inštaláciu Pageturnu ako aplikácie</a> vás prevedie
+  krokom inštalácie v každom systéme.
+</p>
+
+<h2>Čo funguje offline</h2>
+<ul>
+  <li>
+    Celá čítačka: zobrazenie knihy s otáčaním strán, rolovanie, obsah, vyhľadávanie, motívy a nastavenia textu
+  </li>
+  <li>Knižnica s obálkami, pokrokom v čítaní, zoraďovaním a vyhľadávaním</li>
+  <li>Otvorenie nového súboru z vášho zariadenia (DjVu a CBR, keď sa ich dekodéry už načítali)</li>
+  <li>
+    Prevodník a všetky exporty: EPUB, PDF cez tlačové okno, TXT, Markdown, HTML a kopírovanie všetkého textu
+  </li>
+  <li>Vstavaná ukážková kniha, keď ste ju raz otvorili online</li>
+</ul>
+
+<h2>Čo potrebuje pripojenie</h2>
+<ul>
+  <li>
+    <strong>Otvorenie knihy z odkazu.</strong> Súbor sa musí stiahnuť, takže to vyžaduje internet. Po otvorení
+    kniha zostane v knižnici.
+  </li>
+  <li>
+    <strong>„Definícia“ a „Vysvetliť“.</strong> Tieto funkcie vyhľadávajú vybrané slovo vo Wikislovníku, na
+    Wikipédii alebo vo Free Dictionary API, takže potrebujú sieť. Offline karta oznámi, že vyžaduje
+    pripojenie; zvyšok čítačky to neovplyvní.
+  </li>
+  <li>
+    <strong>Zdieľanie odkazov.</strong> Odkaz môžete skopírovať aj offline, no ten, kto ho otvorí, musí byť
+    online, aby si knihu stiahol.
+  </li>
+</ul>
+
+<h2>Ako ochrániť knižnicu</h2>
+<p>Úložisko prehliadača je spoľahlivé, no patrí prehliadaču, takže ho môže vyprázdniť niekoľko vecí:</p>
+<ul>
+  <li>
+    <strong>Vymazanie údajov prehliadania.</strong> Vymazanie súborov cookie a údajov stránky Pageturn
+    odstráni knižnicu. Vymazanie len histórie alebo vyrovnávacej pamäte nie.
+  </li>
+  <li>
+    <strong>Súkromné okná a okná inkognito.</strong> Knihy sa stále otvoria, no po zatvorení okna sa nič
+    neuchová. Na knihy, ktoré si chcete ponechať, používajte bežné okno.
+  </li>
+  <li>
+    <strong>Málo miesta na disku.</strong> Keď zariadeniu dochádza miesto, prehliadač môže odstrániť uložené
+    údaje stránok, ktoré používate zriedka.
+  </li>
+  <li>
+    <strong>Obmedzenie úložiska webov v Safari.</strong> Safari môže vymazať uložené údaje webovej stránky,
+    ktorú ste istý čas nepoužívali. Stránka pridaná na plochu sa považuje za aplikáciu a toto sa jej netýka,
+    čo je ďalší dôvod nainštalovať si Pageturn v iPhone alebo iPade.
+  </li>
+</ul>
+<p>
+  Knižnica je samostatná pre každý prehliadač a každé zariadenie. Knihy otvorené v Chrome na notebooku
+  nenájdete v Safari v telefóne. Pôvodné súbory si uchovávajte na mieste, ktoré máte pod kontrolou, napríklad
+  v priečinku synchronizovanom s cloudovým úložiskom, a knižnicu berte ako kópiu na čítanie.
+</p>
+
+<h2>Ako šetriť batériu pri čítaní offline</h2>
+<p>Na dlhých cestách ide o batériu rovnako ako o signál. Pomôže niekoľko nastavení:</p>
+<ul>
+  <li>
+    Použite motív „Noc“ alebo „Čierna“; v telefónoch s displejom OLED čierne pixely nespotrebúvajú takmer
+    žiadnu energiu.
+  </li>
+  <li>
+    Na karte „Pohyb“ nastavte „Výkon“ na „Úsporný“. Strany sa budú otáčať jednoduchým posunom, tiene a
+    rozmazanie zmiznú a vopred sa pripraví menej strán. Pageturn túto voľbu nastaví automaticky na pomalších
+    zariadeniach alebo keď je zapnutý šetrič dát či obmedzenie pohybu.
+  </li>
+  <li>Zapnite režim sústredenia, aby vám panely s nástrojmi nezavadzali.</li>
+</ul>
+
+<h2>Kde nájsť knihy na cestu</h2>
+<p>
+  Ak si na cestu balíte čítanie, klasika je zadarmo. Náš návod
+  <a href="post:free-public-domain-ebooks">e-knihy vo voľnom diele zadarmo</a> uvádza najlepšie legálne
+  zdroje. Otvorte z nich pár kníh, kým ste ešte online, a budú vás čakať v knižnici, aj keď pripojenie zmizne.
+</p>
+
+<h2>Zhrnutie</h2>
+<p>
+  Otvorte Pageturn raz online, ideálne si ho nainštalujte a otvorte knihy, ktoré si chcete vziať so sebou.
+  Odvtedy čítačka, knižnica aj prevodník fungujú bez pripojenia. Internet potrebujú len vyhľadávanie v
+  slovníkoch a otváranie nových kníh z odkazov.
+</p>

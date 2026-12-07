@@ -135,3 +135,84 @@ h3 {
   padding: 0;
   list-style: none;
 }
+
+.breadcrumb {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.language-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.language-switcher ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.language-switcher [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.post-meta {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cta-box {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.cta-box p {
+  margin: 0 0 0.75rem;
+}
+
+.cta-box p:last-child {
+  margin-bottom: 0;
+}
+
+.post-list {
+  padding: 0;
+  list-style: none;
+}
+
+.post-list > li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-list h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.post-list h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-list h2 a:hover {
+  color: var(--accent);
+}
+
+.post-list.related > li p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}

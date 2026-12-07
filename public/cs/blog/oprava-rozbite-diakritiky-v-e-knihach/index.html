@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jak opravit rozbitou češtinu a polštinu v e-knihách</title>
+    <meta
+      name="description"
+      content="Proč se ž, š, ť nebo ś ve starých MOBI a PDF zobrazují jako čtverečky či nesmysly, jak je Pageturn sám opraví a jak uložit opravený EPUB."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="cs" />
+    <meta property="og:title" content="Jak opravit rozbitou češtinu a polštinu v e-knihách" />
+    <meta
+      property="og:description"
+      content="Proč se ž, š, ť nebo ś ve starých MOBI a PDF zobrazují jako čtverečky či nesmysly, jak je Pageturn sám opraví a jak uložit opravený EPUB."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jak opravit rozbitou češtinu a polštinu v e-knihách" />
+    <meta
+      name="twitter:description"
+      content="Proč se ž, š, ť nebo ś ve starých MOBI a PDF zobrazují jako čtverečky či nesmysly, jak je Pageturn sám opraví a jak uložit opravený EPUB."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Jak opravit rozbitou češtinu a polštinu v e-knihách",
+          "description": "Proč se ž, š, ť nebo ś ve starých MOBI a PDF zobrazují jako čtverečky či nesmysly, jak je Pageturn sám opraví a jak uložit opravený EPUB.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/",
+          "url": "https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/",
+          "wordCount": 1142,
+          "inLanguage": "cs",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Blog Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/cs/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/cs/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Jak opravit rozbitou češtinu a polštinu v e-knihách",
+              "item": "https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Otevřít čtečku</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Drobečková navigace">
+        <a href="/">Pageturn</a> › <a href="/cs/blog/">Blog</a> ›
+        <span aria-current="page">Jak opravit rozbitou češtinu a polštinu v e-knihách</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Číst v jazyce">
+        <span>Číst v jazyce:</span>
+        <ul>
+          <li><a href="/blog/fix-broken-characters-in-ebooks/" hreflang="en" lang="en">English</a></li>
+          <li><span aria-current="true">Čeština</span></li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Jak opravit rozbitou češtinu a polštinu v e-knihách</h1>
+        <p class="post-meta">Pageturn · <time datetime="2026-12-07">7. prosince 2026</time> · 5 min čtení</p>
+        <p class="lead">
+          Čtverečky, otazníky nebo podivné symboly místo středoevropských písmen způsobuje záměna kódových
+          stránek, ne poškozený soubor. Co za tím je, co Pageturn opraví sám a jak uložit čistou kopii.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Otevřete knihu v Pageturnu a písmena se opraví; převeďte ji do EPUB a budete mít čistou kopii.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Otevřít převodník</a></p>
+        </aside>
+        <h2>Jak se problém projevuje</h2>
+        <p>
+          Otevřete českou, slovenskou, polskou nebo maďarskou e-knihu a většina textu je v pořádku, jen
+          některá písmena ne. Místo ž, š, ť nebo ś vidíte prázdný čtvereček, otazník, vůbec nic, nebo
+          nesmyslný symbol jako ¯ či ·. U PDF mohou stránky vypadat bezvadně, a přesto text, který z nich
+          zkopírujete, nebo slova, která v nich hledáte, vycházejí zkomolená: „sta¯ec“ místo „stařec“, „ryb·¯“
+          místo „rybář“.
+        </p>
+        <p>
+          Soubor přitom poškozený není. Písmena v něm jsou, jen byla zapsána podle jedné znakové tabulky a
+          přečtena podle jiné. Jakmile víte, k jaké záměně došlo, dá se přesně vrátit zpět.
+        </p>
+
+        <h2>Proč se to děje: kódové stránky</h2>
+        <p>
+          Než se všude prosadil Unicode, ukládaly počítače text po jednom bajtu na písmeno a každý region měl
+          vlastní tabulku, co který bajt znamená. Windows používaly pro západoevropské jazyky Windows-1252 a
+          pro středoevropské Windows-1250. Tentýž bajt může v každé z nich znamenat jiné písmeno: 0xE8 je ve
+          Windows-1250 č, ale ve Windows-1252 è, 0xF8 je v jedné ř a v druhé ø a 0x8D je ve Windows-1250 Ť,
+          zatímco Windows-1252 ho nechává prázdný.
+        </p>
+        <p>
+          Potíže začínají, když text souboru vznikl v jedné tabulce a soubor tvrdí, že je v jiné, nebo když ho
+          převede nástroj, který kódování odhadne špatně. U e-knih jsou běžné dva případy.
+        </p>
+
+        <h2>Případ 1: staré soubory MOBI a jiné e-knihy s řídicími znaky</h2>
+        <p>
+          Některé soubory MOBI, hlavně starší převody z českých nebo polských předloh, deklarují text jako
+          UTF-8 nebo Latin-1, ale obsahují pár bajtů, které jsou ve skutečnosti ve Windows-1250. Když se
+          takový bajt přečte jako Latin-1, změní se na neviditelný řídicí znak z rozsahu U+0080 až U+009F,
+          takzvaný řídicí znak C1. Čtečky je zobrazují jako čtverečky, otazníky nebo vůbec, takže ze „žena“
+          zbude „ena“ s mezerou a „Šťastný“ přijde o dvě písmena.
+        </p>
+        <p>
+          Skrývá se v tom užitečná věc: řídicí znaky C1 se ve skutečném textu nikdy nevyskytují. Pokud je
+          kniha obsahuje, je jisté, že se něco pokazilo, a dá se dopočítat, čím měl každý z nich původně být.
+        </p>
+        <h3>Co udělá Pageturn</h3>
+        <p>
+          Pokaždé když se otevírá kniha s přizpůsobivým textem (MOBI, AZW, AZW3, EPUB, FB2, prostý text nebo
+          HTML), zkontroluje Pageturn text, název i autora, zda neobsahují řídicí znaky C1. Pokud žádné
+          nenajde, nechá knihu přesně tak, jak je. Pokud ano, vrátí každý z nich na bajt, kterým původně byl,
+          a dekóduje ho podle správné kódové stránky:
+        </p>
+        <ul>
+          <li>
+            Windows-1250, když je jazykem knihy čeština, slovenština, polština, maďarština, chorvatština,
+            slovinština, bosenština, rumunština, albánština nebo srbština v latince;
+          </li>
+          <li>
+            Windows-1250 také tehdy, když text obsahuje bajt, který existuje jen v této tabulce (ty pro Ť, Ź a
+            ť), což prozradí odpověď, i když kniha žádný jazyk neuvádí;
+          </li>
+          <li>
+            jinak Windows-1252, které opravuje stejnou chybu v západoevropských knihách (typografické
+            uvozovky, pomlčky, €).
+          </li>
+        </ul>
+        <p>
+          Opraví se kapitoly, obsah, název i autor, takže správná písmena uvidíte i ve vyhledávání a v
+          knihovně. Nic se neptá a nic se nezapíná; oprava proběhne ještě před zobrazením první stránky.
+        </p>
+        <p>
+          Prosté textové soubory projdou ještě jednou kontrolou. Soubor .txt nemá kódování deklarované vůbec,
+          a tak ho Pageturn nejprve zkusí přečíst jako UTF-8 a pokud bajty platné UTF-8 nejsou, vybere mezi
+          Windows-1250 a Windows-1252 podle toho, které z nich dá víc skutečných písmen s diakritikou.
+        </p>
+
+        <h2>Případ 2: PDF s poškozenou textovou vrstvou</h2>
+        <p>
+          PDF ukládá kresbu každého znaku odděleně od informace o tom, o jaký znak jde. Kresba je to, co
+          vidíte, a proto stránka vypadá správně. Informace o znacích, tabulka uvnitř písma zvaná mapa
+          ToUnicode, je to, z čeho vychází kopírování, vyhledávání a export textu. Pokud ji program, který PDF
+          vytvořil, zapsal špatně, stránka vypadá dobře, ale text za ní je chybný.
+        </p>
+        <p>
+          Typickým případem je české PDF, jehož text vychází jako bajty Windows-1250 vyložené jako znaky Mac
+          Roman. Právě tak se z „ř“ stane „¯“ a z „á“ „·“. Jiným případem jsou diakritická znaménka uložená
+          jako samostatné znaky za písmenem, takže „č“ dorazí jako „c“ a za ním osamocený háček.
+        </p>
+        <h3>Co udělá Pageturn</h3>
+        <p>
+          Při otevření PDF si Pageturn vezme vzorek textu z několika stránek rozprostřených po celém
+          dokumentu. Pokud je vzorek plný symbolů, které se ve skutečném textu objevují jen zřídka, vyzkouší
+          tři opravy: přečte každý znak znovu jako bajt Mac Roman a dekóduje ho jako Windows-1250, totéž udělá
+          z Windows-1252 a osamocená diakritická znaménka připojí k písmenu před nimi. Oprava se použije, jen
+          pokud dá zřetelně lepší český, slovenský, polský nebo německý text než originál.
+        </p>
+        <p>
+          V takovém případě se nahoře na stránce objeví upozornění, že text byl opraven, s tlačítkem Ponechat
+          původní. Po jeho stisknutí uvidíte zase vlastní text PDF; totéž upozornění pak nabídne Opravit text,
+          kterým opravu znovu zapnete. Vaše volba se pro dané PDF zapamatuje. Oprava platí pro vyhledávání,
+          pro označený a zkopírovaný text i pro exporty jako TXT, Markdown a EPUB. Samotné obrázky stránek se
+          nikdy nemění, protože ty byly v pořádku od začátku.
+        </p>
+
+        <h2>Jak knihu opravit krok za krokem</h2>
+        <ol>
+          <li>
+            Otevřete Pageturn a vyberte knihu tlačítkem Otevřít knihu, nebo soubor přetáhněte na stránku.
+          </li>
+          <li>
+            Čtěte. U souborů MOBI, EPUB, FB2, TXT a podobných se písmena opraví automaticky. U PDF
+            zkontrolujte, že upozornění hlásí opravený text, a opravu nechte zapnutou.
+          </li>
+          <li>
+            Pokud chcete opravený soubor uložit nebo číst jinde, stiskněte v horní liště čtečky Exportovat a
+            zvolte EPUB, nebo použijte převodník. Nový soubor obsahuje opravená písmena, takže je správně
+            zobrazí jakákoli čtecí aplikace.
+          </li>
+        </ol>
+        <p>
+          Převodník, který otevře tlačítko na této stránce, má předvolený převod MOBI do EPUB, což je
+          nejčastější případ. Vybrat v něm můžete i soubor v jakémkoli jiném formátu.
+        </p>
+
+        <h2>Co tímto opravit nejde</h2>
+        <p>Když znáte přesné hranice, ušetříte si čas:</p>
+        <ul>
+          <li>
+            <strong>Text, který byl dvakrát uložen ve špatném kódování.</strong> Když se text v UTF-8 přečte
+            jako Windows-1252 a znovu uloží, změní se ž na „Å¾“ a é na „Ã©“. To jsou běžné tisknutelné znaky,
+            ne řídicí, takže je oprava znaků C1 nechá být. Takové soubory je potřeba opravit u zdroje.
+          </li>
+          <li>
+            <strong>Písmena, která se změnila v jiná písmena.</strong> Na řídicí znaky se mění jen bajty 0x80
+            až 0x9F. Zbytek středoevropské tabulky, například č, ř, ě nebo ő, se při čtení podle špatné
+            tabulky promění v běžná západní písmena jako è, ø, ì nebo õ. Ta vypadají jako skutečná písmena,
+            nedají se proto odlišit od správného textu a nemění se.
+          </li>
+          <li>
+            <strong>Písmena, která se ztratila.</strong> Pokud převodník nahradil neznámá písmena otazníky,
+            původní písmena v souboru už nejsou a žádná čtečka je nevrátí.
+          </li>
+          <li>
+            <strong>Naskenovaná PDF bez textu.</strong> Sken obsahuje jen obrázky; není tam žádná textová
+            vrstva, kterou by šlo opravit. Nejprve je potřeba OCR.
+          </li>
+          <li>
+            <strong>Chybějící písma.</strong> Pokud se písmeno zobrazuje jako čtvereček jen při zobrazení
+            knihy, zkuste jiné písmo v nastavení na kartě Text. Výjimečně se stane, že písmu, které si kniha
+            vyžaduje, středoevropská písmena chybí.
+          </li>
+        </ul>
+
+        <h2>Shrnutí</h2>
+        <p>
+          Čtverečky a nesmyslné symboly v českých, slovenských, polských nebo maďarských e-knihách obvykle
+          způsobuje záměna kódových stránek, ne poškozený soubor. Pageturn u knih s přizpůsobivým textem
+          automaticky opraví případ s řídicími znaky a u PDF s poškozenou textovou vrstvou nabídne opravu,
+          kterou lze vrátit. Knihu pak exportujte jako EPUB a máte čistou kopii, která se všude zobrazí
+          správně. Více o převodech najdete v článku
+          <a href="/cs/blog/prevod-mobi-do-epub-zdarma/">převod MOBI do EPUB</a>.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn je bezplatná čtečka e-knih, která běží ve vašem prohlížeči. Vaše soubory zůstávají ve
+            vašem zařízení.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Otevřít převodník</a></p>
+        </aside>
+      </article>
+      <h2>Návody k tématu</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">Převod MOBI do EPUB</a></li>
+        <li><a href="/pdf-to-txt/">Převod PDF do TXT</a></li>
+        <li><a href="/mobi-reader/">Čtečka MOBI</a></li>
+      </ul>
+      <h2>Související články</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/cs/blog/prevod-mobi-do-epub-zdarma/">Jak převést MOBI do EPUB zdarma</a>
+          <p>
+            Postup krok za krokem, jak v prohlížeči převést knihy MOBI a AZW3 do EPUB, co převod přežije a co
+            dělat, když se soubor převést nedá.
+          </p>
+        </li>
+        <li>
+          <a href="/cs/blog/epub-mobi-nebo-azw3/">EPUB, MOBI, nebo AZW3? Formáty e-knih vysvětlené</a>
+          <p>
+            Většinu e-knih, na které narazíte, pokrývají tři formáty. Stručná historie každého z nich, v čem
+            vynikají a který zvolit, když máte na výběr.
+          </p>
+        </li>
+        <li>
+          <a href="/cs/blog/co-je-soubor-fb2/">Co je soubor FB2 a jak ho otevřít?</a>
+          <p>
+            FB2 je formát e-knih v XML, běžný ve východní Evropě a jinde vzácný. Co je uvnitř souboru FB2 a
+            jak ho přečíst nebo převést.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/cs/blog/">Všechny články</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

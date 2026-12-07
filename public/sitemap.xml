@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/</loc>
     <lastmod>2026-12-07</lastmod>
@@ -251,5 +251,365 @@
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/prevod-mobi-do-epub-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/prevod-mobi-na-epub-zadarmo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-djvu-na-telefonu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-djvu-v-telefone/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/co-je-soubor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/co-je-subor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/legalni-e-knihy-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/e-knihy-zadarmo-volne-diela/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/prevod-mobi-do-epub-zdarma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/prevod-mobi-do-epub-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/prevod-mobi-na-epub-zadarmo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-djvu-na-telefonu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-djvu-na-telefonu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-djvu-v-telefone/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/co-je-soubor-fb2/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/co-je-soubor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/co-je-subor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/legalni-e-knihy-zdarma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/legalni-e-knihy-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/e-knihy-zadarmo-volne-diela/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/prevod-mobi-na-epub-zadarmo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/prevod-mobi-do-epub-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/prevod-mobi-na-epub-zadarmo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-djvu-v-telefone/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-djvu-na-telefonu/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-djvu-v-telefone/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/co-je-subor-fb2/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/co-je-soubor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/co-je-subor-fb2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/e-knihy-zadarmo-volne-diela/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/legalni-e-knihy-zdarma/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/e-knihy-zadarmo-volne-diela/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
