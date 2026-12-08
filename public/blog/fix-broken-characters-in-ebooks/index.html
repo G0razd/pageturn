@@ -79,7 +79,7 @@
           "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
           "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
           "url": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
-          "wordCount": 1637,
+          "wordCount": 1766,
           "inLanguage": "en",
           "isPartOf": {
             "@type": "Blog",
@@ -135,7 +135,7 @@
       </nav>
       <article>
         <h1>Fix Broken Czech and Polish Letters in E-books</h1>
-        <p class="post-meta">By Pageturn · <time datetime="2026-12-07">7 December 2026</time> · 7 min read</p>
+        <p class="post-meta">By Pageturn · <time datetime="2026-12-07">7 December 2026</time> · 8 min read</p>
         <p class="lead">
           Boxes, question marks or stray symbols instead of Central European letters come from a code page
           mix-up, not a damaged file. What causes it, what Pageturn repairs automatically, and how to save a
@@ -288,6 +288,17 @@
         <p>
           As with the other repairs, the chapters, table of contents, title and author are fixed, so search,
           copying and exports see the right letters.
+        </p>
+
+        <h2>Your own fix rules</h2>
+        <p>
+          When a book has a mix-up none of these repairs know, press Fix text in the reader's top bar and
+          write your own rules: find "è", replace with "č", or a regular expression for whole patterns. The
+          panel shows the matches in the current chapter before and after, applies the rules to the whole
+          book, and keeps them on your device, so they run again whenever that book (or, if you choose, every
+          book in its language) opens. You can export them as a JSON file, and Submit to Pageturn sends them
+          to us as a GitHub issue, so a fix that works for one book can become a built-in suggestion for
+          everyone. No book text is sent unless you add a short snippet yourself.
         </p>
 
         <h2>How to fix a book, step by step</h2>
