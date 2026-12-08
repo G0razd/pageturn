@@ -242,6 +242,7 @@ export function App() {
       <Reader
         key={reading.id}
         book={reading.book}
+        bookId={reading.id}
         initial={reading.initial}
         onBack={() => {
           window.location.hash = "#/library";

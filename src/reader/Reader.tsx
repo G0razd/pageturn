@@ -10,6 +10,8 @@ import { exportFormats } from "../export/formats.ts";
 import { runExport } from "../export/runExport.ts";
 import { useExport } from "../export/useExport.ts";
 import { ShareMenu } from "../share/ShareMenu.tsx";
+import { TextRulesPanel } from "../textRules/TextRulesPanel.tsx";
+import { useTextRules } from "../textRules/useTextRules.ts";
 import { SelectionBar } from "../lookup/SelectionBar.tsx";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
@@ -33,12 +35,13 @@ import { TocPanel } from "./TocPanel.tsx";
 import { useFullscreen } from "./useFullscreen.ts";
 import type { Highlight, ViewHandle, ViewPosition } from "./view.ts";
 
-type Panel = "toc" | "search" | "export" | "settings" | null;
+type Panel = "toc" | "search" | "export" | "fixText" | "settings" | null;
 
 const SAVE_DELAY_MS = 600;
 
 export function Reader({
   book,
+  bookId,
   initial,
   onBack,
   onProgress,
@@ -47,6 +50,7 @@ export function Reader({
   embed,
 }: {
   book: Book;
+  bookId?: string;
   initial: Location;
   onBack(): void;
   onProgress(location: Location, fraction: number): void;
@@ -64,6 +68,7 @@ export function Reader({
   const [focus, setFocus] = useState(false);
   const textFix = book.textFix;
   const [textFixOn, setTextFixOn] = useState(textFix?.isEnabled() ?? false);
+  const textRules = useTextRules(book, bookId);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
@@ -78,7 +83,10 @@ export function Reader({
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
 
-  const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book, textFixOn]);
+  const heads = useMemo(
+    () => (book.kind === "reflow" ? runningHeads(book) : []),
+    [book, textFixOn, textRules.version],
+  );
   const unitLabel = useCallback(
     (unit: number) =>
       book.kind === "paged"
@@ -182,7 +190,10 @@ export function Reader({
         : percent;
 
   const available = TOPBAR_ACTIONS.filter(
-    (action) => (action !== "fullscreen" || fullscreen.supported) && (action !== "export" || !embed),
+    (action) =>
+      (action !== "fullscreen" || fullscreen.supported) &&
+      (action !== "export" || !embed) &&
+      (action !== "fixText" || (!embed && book.kind === "reflow")),
   );
   const topbar = topbarActions(viewportWidth, available);
   const togglePanel = (name: NonNullable<Panel>) => setPanel(panel === name ? null : name);
@@ -274,6 +285,18 @@ export function Reader({
             onClick={() => togglePanel("export")}
           />
         );
+      case "fixText":
+        return (
+          <ActionButton
+            key={action}
+            labelled={labelled}
+            active={panel === "fixText"}
+            label={t("rules.button")}
+            title={t("rules.buttonTitle")}
+            icon={<Icon name="fix" />}
+            onClick={() => togglePanel("fixText")}
+          />
+        );
       case "share":
         return (
           <ShareMenu
@@ -329,7 +352,7 @@ export function Reader({
 
       <main
         className="pt-stage"
-        key={`${settings.view}-${textFixOn}`}
+        key={`${settings.view}-${textFixOn}-${textRules.version}`}
         onClick={(event) => {
           if (
             !focus ||
@@ -351,6 +374,7 @@ export function Reader({
             enabled={textFixOn}
             onChange={(enabled) => {
               textFix.setEnabled(enabled);
+              textRules.rebase();
               setTextFixOn(enabled);
             }}
           />
@@ -461,6 +485,28 @@ export function Reader({
           onCancel={exporter.cancel}
         />
       </Drawer>
+      {textRules.base && (
+        <Drawer
+          open={panel === "fixText"}
+          side="right"
+          title={t("rules.dialog")}
+          closeLabel={t("rules.close")}
+          onClose={() => setPanel(null)}
+        >
+          <TextRulesPanel
+            key={textRules.loaded ? "ready" : "loading"}
+            base={textRules.base}
+            unit={position.location.unit}
+            sets={textRules.sets}
+            bookId={bookId}
+            language={book.language}
+            format={book.format}
+            encoding={textFix ? `${String(textFix.fix)} (${textFixOn ? "on" : "off"})` : "none detected"}
+            onSave={textRules.save}
+            onRemove={textRules.remove}
+          />
+        </Drawer>
+      )}
       <SelectionBar language={book.language} />
     </div>
   );

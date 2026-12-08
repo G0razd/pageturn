@@ -1,6 +1,6 @@
 import type { TextRule, TextRuleSet } from "./rules.ts";
 
-export const RULE_SET_FORMAT = "pageturn-text-rules";
+const RULE_SET_FORMAT = "pageturn-text-rules";
 const VERSION = 1;
 
 export interface RuleSetData {
@@ -11,7 +11,7 @@ export interface RuleSetData {
 
 export class RuleSetJsonError extends Error {}
 
-export function ruleSetData(set: Pick<TextRuleSet, "name" | "language" | "rules">): RuleSetData {
+function ruleSetData(set: Pick<TextRuleSet, "name" | "language" | "rules">): RuleSetData {
   return {
     name: set.name,
     language: set.language,

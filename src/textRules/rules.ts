@@ -5,7 +5,7 @@ export interface TextRule {
   caseSensitive: boolean;
 }
 
-export type RuleScope = "book" | "all";
+type RuleScope = "book" | "all";
 
 export interface TextRuleSet {
   id: string;
@@ -41,7 +41,7 @@ export function ruleError(rule: TextRule): string | null {
   }
 }
 
-export function compileRule(rule: TextRule): CompiledRule {
+function compileRule(rule: TextRule): CompiledRule {
   if (!rule.find || ruleError(rule)) return null;
   const source = rule.regex ? rule.find : rule.find.replace(SPECIAL, "\\$&");
   const flags = `gu${rule.caseSensitive ? "" : "i"}`;

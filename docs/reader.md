@@ -87,6 +87,39 @@ offsets. Hits carry the source `start`/`end`. The match is highlighted with the 
 (`::highlight(pt-search)`); browsers without it still navigate to the match.
 **Open:** PDF hits jump to the page but are not highlighted (the text layer exists, see `formats.md`, but hits are not drawn on it).
 
+## Fix text (`src/textRules/`)
+
+The "Fix text" drawer (top bar action `fixText`, reflow books only, hidden in embeds) lets a reader write their own
+find → replace rules for letters the automatic encoding repair (`book/encodingRepair.ts`) did not catch.
+
+- **Rules** (`rules.ts`): `{ find, replace, regex, caseSensitive }`. Plain rules match literally and insert the
+  replacement literally (`$` is not special); regex rules use JavaScript syntax with the `u` flag and `$1` groups. An
+  empty find or an invalid regex is skipped and the row shows the error.
+- **Rule sets** have a name, a language and a scope: this book (`bookId`, the library id) or all books. A global set
+  with a language runs only on books of that primary language (or of unknown language). Global sets run before
+  book sets, each in rule order.
+- **Applying** (`applyToBook.ts`): rules run on the book's shown text after the encoding repair, on chapter HTML text
+  nodes only (a `<template>` walk, never tags or attributes), then chapter `text` is the new HTML `textContent`, so
+  search offsets stay right. Titles, the author and TOC labels are fixed too. `useTextRules` keeps an unruled copy
+  of the book, assigns the ruled text onto the book object and bumps a version that re-keys the stage, like the
+  encoding fix does. Toggling the encoding fix calls `rebase()`, which takes the new text as the base and reapplies.
+- **Preview**: before/after snippets of the first matches in the current chapter and a per-rule count for the whole
+  book, computed on the unruled base text.
+- **Saving** (`store.ts`): IndexedDB store `pageturn-text-rules`; a set is saved when the reader presses Apply (on)
+  or Undo (off), and enabled sets run again when the book opens. Export and import use the JSON in
+  `ruleSetJson.ts` (`format: "pageturn-text-rules"`, `version: 1`).
+- **Submit to Pageturn** (`submit.ts`, `SubmitRules.tsx`): opens the `text-fix-rule.yml` issue form on
+  `G0razd/pageturn` (label `text-fix`) prefilled with the rule set JSON, the book language, the format and the
+  encoding guess. Book text is sent only when the reader ticks "Add a short snippet" and sees the editable snippet.
+  A link over 8,000 characters falls back to the empty form and copies the JSON to the clipboard. Nothing leaves
+  the device before the button is pressed.
+- **Built-in fixes** (`builtins.ts`): every `src/book/fixes/<lang>.json` (`all.json` for any language) is a rule set
+  in the export format. They are never applied by themselves; a fix that matches the open book is offered under
+  "Suggested fixes" and loads into the editor. How a submitted rule becomes one is in CONTRIBUTING.md.
+
+Tests: `test/textRules.test.ts` (rules, HTML text nodes, book layer, JSON, issue link, built-ins) and
+`test/textRulesDraft.test.ts`.
+
 ## Settings (`settings.ts`)
 
 Saved in `localStorage` (`pageturn-settings`). `SettingsPanel` is a tabbed popover (bottom sheet under 640 px) with

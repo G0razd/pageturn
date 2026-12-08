@@ -9,7 +9,7 @@ describe("topbarActions", () => {
   it("keeps contents, search and text settings in a phone's bar and moves the rest to the menu", () => {
     expect(topbarActions(719, TOPBAR_ACTIONS)).toEqual({
       inline: ["toc", "search", "settings"],
-      menu: ["focus", "fullscreen", "view", "export", "share"],
+      menu: ["focus", "fullscreen", "view", "export", "fixText", "share"],
     });
   });
 

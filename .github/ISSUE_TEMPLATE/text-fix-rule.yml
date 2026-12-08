@@ -1,0 +1,41 @@
+name: Text fix rule
+description: Share find → replace rules that repair garbled letters or words, so Pageturn can fix such books for everyone.
+title: "Text fix: "
+labels: ["text-fix"]
+body:
+  - type: markdown
+    attributes:
+      value: Usually filled in by the reader's Fix text panel (Submit to Pageturn). Never paste a whole copyrighted book; one short snippet is enough.
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rule set (JSON)
+      description: The exported rule set. If the panel copied it for you, paste it here.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Book language
+      description: The language code of the book (cs, en, ru …), if known.
+  - type: input
+    id: format
+    attributes:
+      label: File format
+      placeholder: mobi
+  - type: input
+    id: encoding
+    attributes:
+      label: Detected encoding problem
+      description: What Pageturn's automatic repair guessed (utf8, windows-1250, windows-1251, koi8-r or none detected).
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Snippet (optional)
+      description: A sentence or two of the garbled text, only if you chose to add one.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Where the book came from, which letters were wrong, anything else that helps.

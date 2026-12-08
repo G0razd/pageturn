@@ -127,6 +127,21 @@ corepack pnpm test test/freeBooks.test.ts
 (`https://pageturn-ebook-reader.vercel.app/api/fetch?url=`), as the app does; it prints `DEAD` with the reason and
 exits 1 when anything fails. `--no-proxy` skips the proxy.
 
+## Turn a submitted text fix into a built-in
+
+Readers send rule sets from the reader's Fix text panel as issues labelled `text-fix` (form
+`.github/ISSUE_TEMPLATE/text-fix-rule.yml`). To ship one:
+
+1. Check the rules against the snippet or a public-domain book with the same problem; drop rules that would also
+   change correct text in other books (a built-in is offered for every book of its language).
+2. Add the rule set to `src/book/fixes/<lang>.json` (`all.json` when it fits every language). The file is the
+   exported JSON: `{ "format": "pageturn-text-rules", "version": 1, "name", "language", "rules": [...] }`; give it a
+   clear English `name`, it is shown as is. One file holds one set.
+3. Add a case to `test/textRules.test.ts` (`built-in fixes`) with a short generated sample it must fix, then run the
+   gate. If the problem is a whole wrong encoding, prefer a detector in `src/book/encodingRepair.ts` instead.
+
+Built-ins are never applied by themselves: the panel lists those that match the open book under "Suggested fixes".
+
 ## Add a file format
 
 1. Teach `detectFormat` in `src/book/open.ts` to recognise it (bytes first, the extension second) and add its

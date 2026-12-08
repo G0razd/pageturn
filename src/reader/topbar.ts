@@ -1,5 +1,5 @@
 export type TopbarAction =
-  "toc" | "search" | "focus" | "fullscreen" | "view" | "export" | "share" | "settings";
+  "toc" | "search" | "focus" | "fullscreen" | "view" | "export" | "fixText" | "share" | "settings";
 
 export const TOPBAR_ACTIONS: readonly TopbarAction[] = [
   "toc",
@@ -8,6 +8,7 @@ export const TOPBAR_ACTIONS: readonly TopbarAction[] = [
   "fullscreen",
   "view",
   "export",
+  "fixText",
   "share",
   "settings",
 ];

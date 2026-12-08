@@ -2,9 +2,9 @@ import { ruleSetToJson } from "./ruleSetJson.ts";
 import type { TextRuleSet } from "./rules.ts";
 
 export const ISSUE_URL_LIMIT = 8000;
-export const ISSUE_FORM = "https://github.com/G0razd/pageturn/issues/new";
-export const ISSUE_TEMPLATE = "text-fix-rule.yml";
-export const ISSUE_LABEL = "text-fix";
+const ISSUE_FORM = "https://github.com/G0razd/pageturn/issues/new";
+const ISSUE_TEMPLATE = "text-fix-rule.yml";
+const ISSUE_LABEL = "text-fix";
 
 export interface Submission {
   set: Pick<TextRuleSet, "name" | "language" | "rules">;
@@ -24,7 +24,7 @@ function formUrl(fields: Record<string, string>): string {
   return `${ISSUE_FORM}?${params.toString()}`;
 }
 
-export function issueTitle(set: Submission["set"]): string {
+function issueTitle(set: Submission["set"]): string {
   return `Text fix: ${set.name || set.language || "rule set"}`;
 }
 
