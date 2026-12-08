@@ -1,0 +1,137 @@
+<h2>FB2 tek paragrafta</h2>
+<p>
+  FB2, FictionBook 2 anlamına gelir ve 2000'lerin başında Rusya'da yaratılmış bir e-kitap biçimidir. Bir FB2
+  dosyası, kitabın yapısını (başlık sayfası, bölümler, şiirler, epigraflar, alıntılar ve dipnotlar) anlatan ve
+  görünümü okuma uygulamasına bırakan tek bir XML belgesidir. Rusça ve Ukraynaca konuşan okurların gündelik
+  e-kitap biçimi oldu ve Doğu Avrupa'da hâlâ yaygındır; Batı'da ise neredeyse hiç bilinmez.
+</p>
+
+<h2>FB2 dosyasının içinde ne var</h2>
+<p>Bir FB2 dosyasını metin düzenleyicide açarsanız okunabilir XML görürsünüz. Üç ana bölümü vardır:</p>
+<ul>
+  <li>
+    <strong>Bir açıklama</strong>, üst verilerle: başlık, yazarlar, tür, dil, bir not (kitap tanıtımı) ve çoğu
+    zaman çeviri, kaynak ve dosyayı yapan kişi hakkında ayrıntılar.
+  </li>
+  <li>
+    <strong>Bir veya daha fazla gövde</strong>, metnin kendisiyle. Ana gövde başlıklı iç içe kısımları,
+    paragrafları, kıtalı şiirleri, epigrafları ve alıntıları tutar. Genellikle notes adı verilen ikinci bir
+    gövde dipnotları tutar ve ana metin onlara bağlanır.
+  </li>
+  <li>
+    <strong>İkili parçalar</strong>, kapak ve çizimlerle; dosyanın içinde base64 metni olarak saklanır,
+    böylece bütün kitap gerçekten tek bir dosyadır.
+  </li>
+</ul>
+<p>
+  FB2 yalnızca "bu bir bölüm başlığı" ya da "bu bir şiir" der, "bu yazı tipini bu boyutta kullan" demez; bu
+  yüzden aynı dosya bir telefonda, bir e-mürekkep okuyucuda ya da bir masaüstünde, okuyucunun tercih ettiği
+  yazı tipiyle doğru görünür. Bu bilinçli bir seçimdi ve taramalardan ya da düz metinden dönüştürülen FB2
+  dosyalarının genellikle iyi yapılandırılmış olmasının nedeni de budur.
+</p>
+
+<h2>FB2 ve EPUB</h2>
+<p>
+  İkisi de akışkandır, kapak, içindekiler tablosu ve görseller taşır ve dipnotları destekler. Farklar, nasıl
+  yapıldıklarındadır:
+</p>
+<ul>
+  <li>
+    EPUB, HTML sayfalarının, stil sayfalarının ve görsellerin ZIP arşividir; FB2 ise kendi kitap öğeleri
+    sözlüğüne sahip tek bir XML dosyasıdır.
+  </li>
+  <li>
+    EPUB, yayıncının kitabı CSS ile biçimlemesine izin verir; FB2'nin neredeyse hiç biçimlemesi yoktur ve
+    okuyucuya güvenir.
+  </li>
+  <li>
+    EPUB, W3C tarafından sürdürülen ve her büyük platformun desteklediği uluslararası bir standarttır; FB2 ise
+    çoğunlukla Doğu Avrupa'da popüler uygulamaların desteklediği bir topluluk biçimidir.
+  </li>
+</ul>
+<p>
+  Bir roman için ikisinin de okur açısından gerçek bir üstünlüğü yoktur. Pratik fark cihaz desteğindedir:
+  Kindle, Kobo ve Apple Books FB2 açmaz.
+</p>
+
+<h2>FBZ dosyası nedir?</h2>
+<p>
+  Görselli FB2 dosyaları büyüyebilir, çünkü base64 ikili veriyi yaklaşık üçte bir oranında şişirir. FBZ, bir
+  ZIP arşivinde sıkıştırılmış basit bir FB2 dosyasıdır. Aynı şeyin .fb2.zip adıyla anıldığını da
+  görebilirsiniz. İçerik aynıdır; dosya yalnızca indirmesi daha küçüktür.
+</p>
+
+<h2>FB2 dosyası nasıl açılır</h2>
+<p>
+  Özel bir uygulaması olmayan bir masaüstünde ya da telefonda en hızlı yol tarayıcıdır. Pageturn FB2 ve FBZ'yi
+  doğrudan açar:
+</p>
+<ol>
+  <li>Pageturn'ü tarayıcınızda açın.</li>
+  <li>Kitap aç'a basın ve .fb2 ya da .fbz dosyasını seçin (.fb2.zip de çalışır).</li>
+  <li>Sayfa çevirmeli bir kitap olarak ya da kaydırma görünümünde okuyun.</li>
+</ol>
+<p>Dosyanın parçalarının nasıl göründüğü şöyle:</p>
+<ul>
+  <li>Ana gövdenin her üst düzey kısmı, içindekiler tablosunda bir bölüm olur.</li>
+  <li>Kapak ve çizimler yerlerinde gösterilir.</li>
+  <li>
+    Dipnot bağlantıları çalışır: nota gitmek için bir not numarasına dokunun; notlar son bölüm olarak bir
+    arada tutulur.
+  </li>
+  <li>Başlık ve yazar açıklamadan gelir ve kitap, konumunuzla birlikte kitaplığınıza kaydedilir.</li>
+</ul>
+<p>
+  Her şey cihazınızda olur; dosya yüklenmez. Arama, temalar, metin boyutu ve yazı tipleri tam olarak EPUB'daki
+  gibi çalışır.
+</p>
+<p>
+  Yerel bir uygulamayı tercih ederseniz FBReader, KOReader ve PocketBook'un okuyucularının hepsi FB2'yi
+  destekler ve Calibre masaüstünde onu açar ve dönüştürür.
+</p>
+
+<h2>FB2'yi EPUB'a, PDF'ye veya metne dönüştürmek</h2>
+<p>
+  Bir FB2 kitabını Kobo'ya, Apple Books'a ya da (Send to Kindle ile) Kindle'a almak için önce EPUB'a
+  dönüştürün. Pageturn'ün dönüştürücüsü bunu tarayıcıda yapar:
+</p>
+<ul>
+  <li>
+    <a href="/fb2-to-epub/">FB2'den EPUB'a</a> bölümleri, kapağı, görselleri ve içindekiler tablosunu korur.
+  </li>
+  <li><a href="/fbz-to-epub/">FBZ'den EPUB'a</a> arşivi açar ve aynı şeyi yapar.</li>
+  <li>
+    <a href="/fb2-to-pdf/">FB2'den PDF'ye</a> kitabı yazdırmak ya da paylaşmak için sayfalar halinde dizer.
+  </li>
+  <li><a href="/fb2-to-txt/">FB2'den TXT'ye</a> size düz metin verir.</li>
+</ul>
+<p>
+  Olağan yön FB2'den EPUB'adır. Pageturn FB2 yazmaz, ama bunun için nadiren bir neden vardır: EPUB, FB2 okuyan
+  her uygulamada ve çok daha fazlasında açılır.
+</p>
+
+<h2>Sık sorulan sorular</h2>
+<h3>FB2 hâlâ kullanılıyor mu?</h3>
+<p>
+  Evet. Büyük Rusça ve Ukraynaca kütüphaneler kitapları hâlâ FB2 olarak dağıtır ve PocketBook gibi Doğu
+  Avrupa'da satılan birçok e-okuyucu onu kutudan çıktığı gibi destekler.
+</p>
+<h3>FB2 dosyam garip karakterler gösteriyor</h3>
+<p>
+  Bir FB2 dosyasının XML başlığı kodlamasını bildirir. Çoğu dosya UTF-8'dir, ama eski olanlar Kiril için
+  Windows-1251 kullanıyor olabilir. Başlığı yanlış kodlamayı belirten bir dosya, her okuyucuda bozuk metin
+  gösterir; çözüm onu doğru bildirimle yeniden kaydetmek ya da daha iyi bir kopya bulmaktır.
+</p>
+<h3>FB2 dosyaları virüs içerebilir mi?</h3>
+<p>
+  Bir FB2 dosyası metin ve görsellerdir; kendi başına kod çalıştıramaz. Pageturn ayrıca içeriği göstermeden
+  önce temizler ve her biçimde olduğu gibi betikleri ve diğer etkin öğeleri kaldırır.
+</p>
+
+<h2>Sonuç</h2>
+<p>
+  FB2, Doğu Avrupa'da sadık bir kitlesi olan düzenli, yapıyı öne alan bir e-kitap biçimidir. Okumak için özel
+  bir cihaza ihtiyacınız yok: onu bir tarayıcıda açın ve Kindle'a, Kobo'ya ya da Apple Books'a taşınması
+  gerektiğinde EPUB'a dönüştürün. Hâlâ bir biçim seçiyorsanız
+  <a href="post:epub-vs-mobi-vs-azw3">biçim karşılaştırmamız</a> ana alternatifleri açıklıyor.
+</p>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç</title>
+    <meta
+      name="description"
+      content="Web e-kitap okuyucusunu Windows, macOS, Linux, Android veya iPhone'a uygulama olarak yükleyin ve kitapları dosya yöneticisinden Birlikte aç ile açın."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-reader-als-app-installieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/installer-liseuse-application-ouvrir-avec/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/instalar-lector-de-libros-electronicos-como-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/installare-lettore-ebook-come-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/instalar-leitor-de-ebooks-como-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/e-boekenlezer-installeren-als-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/vstanovyty-chytalku-yak-zastosunok/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/ustanovka-chitalki-kak-prilozheniya/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/tathbit-qari-kutub-ka-tatbiq/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-reader-app-ke-roop-mein-install-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="tr" />
+    <meta property="og:title" content="E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç" />
+    <meta
+      property="og:description"
+      content="Web e-kitap okuyucusunu Windows, macOS, Linux, Android veya iPhone'a uygulama olarak yükleyin ve kitapları dosya yöneticisinden Birlikte aç ile açın."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç" />
+    <meta
+      name="twitter:description"
+      content="Web e-kitap okuyucusunu Windows, macOS, Linux, Android veya iPhone'a uygulama olarak yükleyin ve kitapları dosya yöneticisinden Birlikte aç ile açın."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç",
+          "description": "Web e-kitap okuyucusunu Windows, macOS, Linux, Android veya iPhone'a uygulama olarak yükleyin ve kitapları dosya yöneticisinden Birlikte aç ile açın.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/",
+          "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/",
+          "wordCount": 688,
+          "inLanguage": "tr",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn blogu",
+            "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Okuyucuyu aç</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Gezinti yolu">
+        <a href="/">Pageturn</a> › <a href="/tr/blog/">Blog</a> ›
+        <span aria-current="page">E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Okuma dili">
+        <span>Okuma dili:</span>
+        <ul>
+          <li><a href="/blog/install-an-ebook-reader-app/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/ctecka-e-knih-jako-aplikace/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/citacka-e-knih-ako-aplikacia/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/ebook-reader-als-app-installieren/" hreflang="de" lang="de">Deutsch</a></li>
+          <li>
+            <a href="/fr/blog/installer-liseuse-application-ouvrir-avec/" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="/es/blog/instalar-lector-de-libros-electronicos-como-app/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li><a href="/it/blog/installare-lettore-ebook-come-app/" hreflang="it" lang="it">Italiano</a></li>
+          <li>
+            <a href="/pt/blog/instalar-leitor-de-ebooks-como-app/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/e-boekenlezer-installeren-als-app/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/vstanovyty-chytalku-yak-zastosunok/" hreflang="uk" lang="uk">Українська</a>
+          </li>
+          <li><a href="/ru/blog/ustanovka-chitalki-kak-prilozheniya/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><span aria-current="true">Türkçe</span></li>
+          <li><a href="/ar/blog/tathbit-qari-kutub-ka-tatbiq/" hreflang="ar" lang="ar">العربية</a></li>
+          <li>
+            <a href="/hi/blog/ebook-reader-app-ke-roop-mein-install-karen/" hreflang="hi" lang="hi">हिन्दी</a>
+          </li>
+          <li><a href="/ja/blog/denshi-shoseki-app-install/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç</h1>
+        <p class="post-meta">
+          Pageturn tarafından · <time datetime="2026-12-07">7 Aralık 2026</time> · 3 dk okuma
+        </p>
+        <p class="lead">
+          Bir web uygulaması Başlat menünüzde ya da Dock'ta durabilir ve e-kitapları dosya yöneticinizden
+          açabilir. Her sistemde yükleme nasıl yapılır, Birlikte aç nerede çalışır.
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn'ü Chrome, Edge veya Brave'de açın ve adres çubuğundaki yükleme simgesine basın.</p>
+          <p><a class="button" href="/">Yüklemek için Pageturn'ü aç</a></p>
+        </aside>
+        <h2>Uygulama gibi yüklenen bir web sitesi</h2>
+        <p>
+          Bazı web siteleri yüklenebilir. Bunlara aşamalı web uygulaması ya da PWA denir: tarayıcı sitenin
+          kodunu indirir, ona kendi penceresini ve simgesini verir ve cihazda saklar; böylece hızlı başlar ve
+          bağlantı olmadan çalışır. Pageturn bunlardan biridir. Yüklendiğinde bir masaüstü e-kitap okuyucusuna
+          çok benzer davranır: Başlat menüsünden, Dock'tan ya da uygulama başlatıcıdan açılır, adres çubuğu
+          yoktur, kitaplığınızı korur ve bilgisayarda e-kitapları doğrudan dosya yöneticinizden açabilir.
+        </p>
+        <p>
+          Yüklemenin maliyeti neredeyse sıfırdır. Mağaza hesabı gerekmez, uygulama az yer kaplar ve bir
+          sonraki sefer çevrimiçi açtığınızda arka planda kendini günceller. Kaldırmak diğer uygulamalar
+          gibidir ve siz sitenin verilerini temizleyene kadar kitaplarınız tarayıcının depolamasında kalır.
+        </p>
+
+        <h2>Windows, macOS, Linux veya ChromeOS'a yükleme</h2>
+        <p>
+          Chrome, Edge ya da Brave kullanın; bu tarayıcılar web uygulamalarını yüklemeyi ve, önemlisi,
+          dosyaları onlarla açmayı destekler.
+        </p>
+        <ol>
+          <li>Pageturn'ü açın.</li>
+          <li>
+            Pageturn'ün üst çubuğundaki Uygulamayı yükle'ye basın (tarayıcı uygulama yükleyebildiğinde
+            görünür) ya da adres çubuğunun sonundaki yükleme simgesine basın veya tarayıcı menüsünde Yükle'yi
+            seçin.
+          </li>
+          <li>
+            Onaylayın. Pageturn kendi penceresinde açılır ve Başlat menünüzde, Dock'ta ya da başlatıcıda bir
+            simge kazanır.
+          </li>
+          <li>
+            Tarayıcının açabileceği dosya türlerini kaydetmesi için Pageturn'ü bir kez bu yeni simgeden açın.
+          </li>
+        </ol>
+        <p>
+          Mac'teki Safari bir siteyi Dock'a da ekleyebilir ve Firefox'un web uygulamaları için kendi yaklaşımı
+          vardır, ama şu anda ikisi de bir web uygulamasının sistemdeki dosyaları işlemesine izin vermez; bu
+          yüzden orada Birlikte aç görünmez.
+        </p>
+
+        <h2>Birlikte aç: dosya yöneticinizden e-kitaplar</h2>
+        <p>
+          Yüklü bir okuyucuyu yerel hissettiren özellik budur. Chrome, Edge veya Brave'de yükledikten sonra
+          Gezgin'de, Finder'da ya da Linux dosya yöneticinizde bir kitaba sağ tıklayın, Birlikte aç'ı seçin;
+          Pageturn listededir. Kitap Pageturn penceresinde açılır ve kitaplığınıza eklenir. Pageturn zaten
+          açıksa yeni pencere yerine mevcut pencere kullanılır.
+        </p>
+        <p>Birlikte aç altında sunulan biçimler şunlardır:</p>
+        <ul>
+          <li>Kindle dosyaları: MOBI, AZW, AZW3 ve PRC</li>
+          <li>EPUB, FB2 ve FBZ</li>
+          <li>PDF ve DjVu</li>
+          <li>Çizgi romanlar: CBZ ve CBR</li>
+          <li>Arşivler: ZIP ve RAR</li>
+          <li>Düz metin ve HTML</li>
+        </ul>
+        <p>
+          Varsayılan uygulamayı işletim sistemi belirler. Pageturn yalnızca hiç uygulaması olmayan bir tür
+          için varsayılan olur. Örneğin EPUB için varsayılan yapmak üzere Birlikte aç'ı, ardından Başka bir
+          uygulama seç'i seçin, Pageturn'ü işaretleyin ve her zaman kullan seçeneğini onaylayın. ZIP, metin ve
+          web dosyaları siz değiştirmedikçe mevcut uygulamalarını korur; yani bir okuyucu yüklemek
+          arşivlerinizi ya da belgelerinizi asla ele geçirmez.
+        </p>
+        <p>
+          Bir dosya Birlikte aç ile ilk geldiğinde tarayıcı Pageturn'ün dosya açmasına izin verilip
+          verilmeyeceğini sorabilir. Pageturn'ü bir biçim eklenmeden önce yüklediyseniz uygulamayı bir kez
+          açıp yeniden başlatın; tarayıcı listeyi günceller.
+        </p>
+
+        <h2>Windows'ta dosya simgeleri</h2>
+        <p>
+          Chrome, Edge ve Brave, yüklü web uygulamalarını Windows'ta dosya simgesi olmadan kaydeder; bu yüzden
+          Pageturn ile açılan kitaplar Gezgin'de boş bir sayfa simgesi gösterebilir. Pageturn, her biçime
+          kendi simgesini veren küçük bir PowerShell betiği sunar. Yalnızca kendi kullanıcı hesabınızın
+          ayarlarını değiştirir, yönetici hakkı gerektirmez ve kendini geri alabilir.
+          <a href="/install-ebook-app/">Yükleme rehberinde</a> komut ve betiği çalıştırmadan önce
+          okuyabilmeniz için bir indirme bağlantısı bulunur.
+        </p>
+
+        <h2>Android'e yükleme</h2>
+        <ol>
+          <li>Pageturn'ü Chrome'da açın.</li>
+          <li>
+            Pageturn'ün üst çubuğunda Uygulamayı yükle'ye dokunun ya da tarayıcı menüsünü açıp Uygulamayı
+            yükle veya Ana ekrana ekle'yi seçin.
+          </li>
+          <li>Pageturn uygulamalarınız arasında görünür ve tarayıcı çubuğu olmadan tam ekran açılır.</li>
+        </ol>
+
+        <h2>iPhone ve iPad'e yükleme</h2>
+        <ol>
+          <li>Pageturn'ü Safari'de açın.</li>
+          <li>Paylaş düğmesine dokunun ve Ana Ekrana Ekle'yi seçin.</li>
+          <li>Ekle'ye dokunun. Pageturn, simgesinden bir uygulama gibi açılır.</li>
+        </ol>
+
+        <h2>Telefonlar ve tabletler: kitapları uygulamanın içinden açın</h2>
+        <p>
+          Android ve iOS henüz yüklü web uygulamalarının dosya işleyicisi olarak kaydolmasına izin vermiyor;
+          bu yüzden Pageturn, Dosyalar uygulamasının Birlikte aç menüsünde görünmez. Telefonda bunun yerine
+          Pageturn'ü açın ve kitabı Kitap aç ile seçin. Kitap kitaplığınıza girer ve bundan sonra
+          kitaplığınızda tek dokunuş uzaklığındadır. Bir e-kitabın bağlantısını bağlantı kutusuna yapıştırarak
+          önce indirmeden de açabilirsiniz.
+        </p>
+
+        <h2>Yüklemenin değiştirdikleri ve değiştirmedikleri</h2>
+        <ul>
+          <li>
+            <strong>Aynı uygulama:</strong> yüklü sürüm, web sitesiyle aynı Pageturn'dür ve aynı kitaplığa
+            sahiptir. Tarayıcı sekmesinde eklediğiniz kitaplar, aynı tarayıcıyı kullandığınız sürece uygulama
+            penceresinde de bulunur.
+          </li>
+          <li>
+            <strong>Çevrimdışı:</strong> uygulamanın kodu cihazda saklanır; bu yüzden başlar ve kayıtlı
+            kitaplarınızı bağlantı olmadan açar.
+            <a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/">Çevrimdışı e-kitap okuma</a> yazısı bir
+            yolculuktan önce nelerin hazırlanacağını anlatıyor.
+          </li>
+          <li>
+            <strong>Gizlilik:</strong> hiçbir şey değişmez. Kitapları bir sekmede, uygulama penceresinde ya da
+            Birlikte aç ile açın, kitaplar yine cihazınızda okunur ve asla yüklenmez.
+          </li>
+          <li>
+            <strong>Güncellemeler:</strong> yeni sürümler uygulamayı çevrimiçi açtığınızda otomatik gelir.
+            Elle indirecek bir şey yoktur.
+          </li>
+        </ul>
+
+        <h2>Kısaca</h2>
+        <p>
+          On beş biçim için Birlikte aç'lı gerçek bir masaüstü okuyucusu için Pageturn'ü bilgisayarda Chrome,
+          Edge ya da Brave'den yükleyin. Telefonda hızlı erişim ve çevrimdışı okuma için ana ekrana ekleyin ve
+          kitapları uygulamanın içinden açın.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn, tarayıcınızda çalışan ücretsiz bir e-kitap okuyucusudur. Dosyalarınız cihazınızda kalır.
+          </p>
+          <p><a class="button" href="/">Yüklemek için Pageturn'ü aç</a></p>
+        </aside>
+      </article>
+      <h2>Bu konuyla ilgili rehberler</h2>
+      <ul>
+        <li><a href="/install-ebook-app/">Yükle ve birlikte aç</a></li>
+        <li><a href="/about/">Pageturn hakkında</a></li>
+      </ul>
+      <h2>İlgili yazılar</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/"
+            >Tarayıcıda E-kitaplar Çevrimdışı Nasıl Okunur</a
+          >
+          <p>
+            Tarayıcıdaki bir okuyucu hiç bağlantı olmadan da çalışabilir. Çevrimdışı olmadan önce
+            yapılacaklar, kitaplarınızın nerede tutulduğu ve internet isteyen birkaç özellik.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/kindle-olmadan-kindle-kitabi-okuma/"
+            >Kindle Olmadan Kindle Kitapları Nasıl Okunur</a
+          >
+          <p>
+            MOBI, AZW ve AZW3 dosyaları Kindle cihazı olmadan da sorunsuz açılır. Hangilerini her yerde
+            okuyabilirsiniz, hangileri Amazon'a bağlı kalır ve en hızlı yol nedir.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+            >CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma</a
+          >
+          <p>
+            CBZ ve CBR, sayfa görsellerinin arşivlenmiş halidir. Çizgi roman uygulaması yüklemeden tarayıcıda
+            nasıl okunur ve sayfalar yanlış sıralanırsa nelere bakılmalı.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/tr/blog/">Tüm yazılar</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

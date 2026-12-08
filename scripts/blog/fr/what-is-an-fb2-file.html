@@ -1,0 +1,148 @@
+<h2>Le FB2 en un paragraphe</h2>
+<p>
+  FB2 signifie FictionBook 2, un format de livre numérique créé en Russie au début des années 2000. Un fichier
+  FB2 est un unique document XML qui décrit la structure d’un livre (sa page de titre, ses chapitres, poèmes,
+  épigraphes, citations et notes de bas de page) et laisse l’apparence à l’application de lecture. Il est
+  devenu le format de livre numérique de tous les jours pour les lecteurs russophones et ukrainophones et
+  reste répandu dans toute l’Europe de l’Est, alors qu’il est presque inconnu en Occident.
+</p>
+
+<h2>Ce que contient un fichier FB2</h2>
+<p>
+  Ouvrez un fichier FB2 dans un éditeur de texte et vous verrez du XML lisible. Il comporte trois parties
+  principales :
+</p>
+<ul>
+  <li>
+    <strong>Une description</strong> avec les métadonnées : titre, auteurs, genre, langue, un résumé (la
+    quatrième de couverture), et souvent des précisions sur la traduction, la source et la personne qui a créé
+    le fichier.
+  </li>
+  <li>
+    <strong>Un ou plusieurs corps</strong> contenant le texte lui-même. Le corps principal contient des
+    sections imbriquées avec titres, paragraphes, poèmes en strophes, épigraphes et citations. Un second
+    corps, généralement nommé notes, contient les notes de bas de page, et le texte principal y renvoie.
+  </li>
+  <li>
+    <strong>Des parties binaires</strong> avec la couverture et les illustrations, stockées dans le fichier en
+    texte base64, de sorte que le livre entier tient vraiment dans un seul fichier.
+  </li>
+</ul>
+<p>
+  Comme le FB2 dit seulement « ceci est un titre de section » ou « ceci est un poème » plutôt que « utiliser
+  cette police à cette taille », le même fichier convient sur un téléphone, une liseuse à encre électronique
+  ou un ordinateur, dans la police que préfère la liseuse. C’était un choix délibéré, et c’est pourquoi les
+  fichiers FB2 issus de scans ou de texte brut sont généralement bien structurés.
+</p>
+
+<h2>FB2 et EPUB</h2>
+<p>
+  Les deux formats s’adaptent à l’écran, contiennent une couverture, une table des matières et des images, et
+  gèrent les notes de bas de page. Les différences tiennent à leur construction :
+</p>
+<ul>
+  <li>
+    L’EPUB est une archive ZIP de pages HTML, de feuilles de style et d’images ; le FB2 est un seul fichier
+    XML avec son propre vocabulaire d’éléments de livre.
+  </li>
+  <li>
+    L’EPUB permet à l’éditeur de mettre en forme le livre avec du CSS ; le FB2 n’a presque aucune mise en
+    forme et s’en remet à la liseuse.
+  </li>
+  <li>
+    L’EPUB est un standard international maintenu par le W3C et pris en charge par toutes les grandes
+    plateformes ; le FB2 est un format communautaire pris en charge surtout par des applications populaires en
+    Europe de l’Est.
+  </li>
+</ul>
+<p>
+  Pour un roman, aucun des deux n’a d’avantage réel pour le lecteur. La différence pratique est la prise en
+  charge par les appareils : Kindle, Kobo et Apple Books n’ouvrent pas le FB2.
+</p>
+
+<h2>Qu’est-ce qu’un fichier FBZ ?</h2>
+<p>
+  Les fichiers FB2 avec images peuvent devenir volumineux, car le base64 gonfle les données binaires d’environ
+  un tiers. Le FBZ est simplement un fichier FB2 compressé dans une archive ZIP. Vous pouvez aussi voir la
+  même chose sous le nom .fb2.zip. Le contenu est identique ; le fichier est juste plus léger à télécharger.
+</p>
+
+<h2>Comment ouvrir un fichier FB2</h2>
+<p>
+  Sur un ordinateur ou un téléphone sans application dédiée, le navigateur est la voie la plus rapide.
+  Pageturn ouvre directement le FB2 et le FBZ :
+</p>
+<ol>
+  <li>Ouvrez Pageturn dans votre navigateur.</li>
+  <li>Cliquez sur « Ouvrir un livre » et choisissez le fichier .fb2 ou .fbz (un .fb2.zip convient aussi).</li>
+  <li>Lisez-le comme un livre à pages qui se tournent ou en affichage défilant.</li>
+</ol>
+<p>Voici comment les parties du fichier apparaissent :</p>
+<ul>
+  <li>Chaque section de premier niveau du corps principal devient un chapitre de la table des matières.</li>
+  <li>La couverture et les illustrations sont affichées à leur place.</li>
+  <li>
+    Les liens des notes fonctionnent : touchez un numéro de note pour aller à la note, et les notes sont
+    regroupées dans un dernier chapitre.
+  </li>
+  <li>
+    Le titre et l’auteur viennent de la description, et le livre est enregistré dans votre bibliothèque avec
+    votre position.
+  </li>
+</ul>
+<p>
+  Tout se passe sur votre appareil ; le fichier n’est pas envoyé. La recherche, les thèmes, la taille du texte
+  et les polices fonctionnent exactement comme pour l’EPUB.
+</p>
+<p>
+  Si vous préférez une application native, FBReader, KOReader et les liseuses PocketBook prennent tous en
+  charge le FB2, et Calibre l’ouvre et le convertit sur ordinateur.
+</p>
+
+<h2>Convertir un FB2 en EPUB, PDF ou texte</h2>
+<p>
+  Pour mettre un livre FB2 sur une Kobo, dans Apple Books ou sur un Kindle (via Send to Kindle),
+  convertissez-le d’abord en EPUB. Le convertisseur de Pageturn le fait dans le navigateur :
+</p>
+<ul>
+  <li>
+    <a href="/fb2-to-epub/">FB2 en EPUB</a> conserve les chapitres, la couverture, les images et la table des
+    matières.
+  </li>
+  <li><a href="/fbz-to-epub/">FBZ en EPUB</a> décompresse l’archive et fait la même chose.</li>
+  <li><a href="/fb2-to-pdf/">FB2 en PDF</a> met le livre en pages pour l’impression ou le partage.</li>
+  <li><a href="/fb2-to-txt/">FB2 en TXT</a> vous donne du texte brut.</li>
+</ul>
+<p>
+  Le sens habituel est FB2 vers EPUB. Pageturn n’écrit pas de FB2, mais il y a rarement une raison de le faire
+  : l’EPUB s’ouvre dans toutes les applications qui lisent le FB2 et dans bien d’autres.
+</p>
+
+<h2>Questions courantes</h2>
+<h3>Le FB2 est-il encore utilisé ?</h3>
+<p>
+  Oui. De grandes bibliothèques russophones et ukrainophones distribuent encore des livres en FB2, et de
+  nombreuses liseuses vendues en Europe de l’Est, comme PocketBook, le prennent en charge d’origine.
+</p>
+<h3>Mon FB2 affiche des caractères étranges</h3>
+<p>
+  L’en-tête XML d’un fichier FB2 déclare son encodage. La plupart des fichiers sont en UTF-8, mais les plus
+  anciens peuvent utiliser Windows-1251 pour le cyrillique. Un fichier dont l’en-tête indique le mauvais
+  encodage affichera du texte déformé dans n’importe quelle liseuse ; la solution est de le réenregistrer avec
+  la bonne déclaration ou de trouver une meilleure copie.
+</p>
+<h3>Un fichier FB2 peut-il contenir des virus ?</h3>
+<p>
+  Un fichier FB2 est du texte et des images ; il ne peut pas exécuter de code par lui-même. Pageturn nettoie
+  en plus le contenu avant de l’afficher, en retirant les scripts et autres éléments actifs, comme pour tous
+  les formats.
+</p>
+
+<h2>En conclusion</h2>
+<p>
+  Le FB2 est un format de livre numérique soigné, qui privilégie la structure, avec des adeptes fidèles en
+  Europe de l’Est. Vous n’avez pas besoin d’un appareil particulier pour le lire : ouvrez-le dans un
+  navigateur et convertissez-le en EPUB quand il doit voyager vers Kindle, Kobo ou Apple Books. Si vous
+  hésitez encore sur un format, notre <a href="post:epub-vs-mobi-vs-azw3">comparatif des formats</a> explique
+  les principales alternatives.
+</p>

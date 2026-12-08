@@ -1,0 +1,116 @@
+<h2>Qué son los archivos CBZ y CBR</h2>
+<p>
+  Un cómic digital es una secuencia de imágenes de páginas, y CBZ y CBR son la forma más sencilla posible de
+  empaquetarlas. Un archivo CBZ es un archivo ZIP normal de imágenes con la extensión cambiada a .cbz; un
+  archivo CBR es lo mismo empaquetado como archivo RAR. «CB» significa comic book, es decir, cómic. No hay
+  ninguna estructura especial dentro: el lector abre el archivo, ordena las imágenes por nombre y las muestra
+  como páginas.
+</p>
+<p>
+  Esa sencillez es la razón de que los formatos estén por todas partes. Los cómics escaneados, los tomos de
+  manga, las colecciones de webcómics, los libros de arte y los fanzines de fotos se comparten como CBZ o CBR,
+  y puedes crear los tuyos comprimiendo una carpeta de imágenes en un ZIP. Existen dos primos menos comunes,
+  CB7 (7-Zip) y CBT (tar); Pageturn no abre esos dos, pero se pueden reempaquetar como CBZ con cualquier
+  herramienta de archivos comprimidos.
+</p>
+
+<h2>Leer un cómic en el navegador</h2>
+<p>
+  No necesitas una app de cómics para una lectura rápida, ni siquiera para una larga. Pageturn abre ambos
+  formatos en el navegador de un ordenador, una tableta o un móvil:
+</p>
+<ol>
+  <li>Abre Pageturn.</li>
+  <li>Pulsa Abrir un libro y elige el archivo .cbz o .cbr, o arrástralo a la página.</li>
+  <li>Pasa las páginas, o cambia a la vista de desplazamiento para leer una tira larga.</li>
+</ol>
+<p>
+  El archivo se descomprime en tu dispositivo; no se sube nada. La primera imagen pasa a ser la portada en tu
+  biblioteca y tu posición se guarda, de modo que una serie larga se puede leer a lo largo de muchas tardes.
+</p>
+<p>
+  Los archivos CBR necesitan un descodificador de RAR, que Pageturn carga la primera vez que abres uno y luego
+  conserva, así que los siguientes CBR también se abren sin conexión. Los archivos cifrados y los divididos en
+  varios volúmenes no se pueden abrir.
+</p>
+
+<h2>¿Vista de libro o vista de desplazamiento?</h2>
+<h3>Vista de libro</h3>
+<p>
+  Cada imagen llena una página, y las páginas se pasan con un volteo animado (o con un deslizamiento rápido,
+  si prefieres menos movimiento). Haz clic o toca la mitad derecha para avanzar y la izquierda para
+  retroceder, o arrastra la página desde el borde. En una pantalla ancha se muestra una doble página, que va
+  bien para los cómics dibujados como páginas enfrentadas.
+</p>
+<h3>Vista de desplazamiento</h3>
+<p>
+  Las páginas se apilan una debajo de otra, como una página web. Es la forma natural de leer webcómics
+  verticales y funciona bien en los móviles, donde una sola columna que se desplaza resulta más fácil que ir
+  tocando página a página.
+</p>
+<p>
+  En ambas vistas, el modo concentración oculta las barras de herramientas para que el dibujo ocupe toda la
+  pantalla, y en la mayoría de los navegadores de escritorio el botón de pantalla completa elimina también el
+  marco del navegador.
+</p>
+
+<h2>Cómo conseguir el orden correcto de las páginas</h2>
+<p>
+  Como un archivo de cómic no tiene un índice propio, el orden sale de los nombres de archivo. Pageturn los
+  ordena de forma natural, de modo que page2.jpg va antes que page10.jpg aunque no tengan ceros a la
+  izquierda, y las imágenes de las subcarpetas (una carpeta por capítulo, por ejemplo) se mantienen juntas en
+  el orden de las carpetas. Los archivos ocultos y la carpeta __MACOSX que macOS añade a los archivos
+  comprimidos se ignoran.
+</p>
+<p>
+  El índice enumera los nombres de las imágenes, lo que facilita saltar a una página o a una carpeta de
+  capítulo. Si las páginas siguen saliendo en un orden incorrecto, los nombres dentro del archivo son
+  incoherentes (por ejemplo «cover.jpg», «001.jpg», «credits.jpg»). Renombrar los archivos y volver a
+  comprimirlos lo arregla para todos los lectores.
+</p>
+
+<h2>Los ZIP y RAR normales también sirven</h2>
+<p>
+  No todos los cómics tienen la extensión correcta. Si abres un archivo .zip o .rar y más de la mitad de su
+  contenido son imágenes, Pageturn lo trata como un cómic. Si el archivo contiene en cambio un libro
+  electrónico (un EPUB, MOBI, PDF u otro cómic), se abre ese libro. Así que una descarga que llega como ZIP no
+  necesita descomprimirse antes.
+</p>
+
+<h2>Convertir un cómic en PDF</h2>
+<p>
+  Un PDF es práctico para imprimir unas pocas páginas, enviar un cómic a alguien que no tiene un lector de
+  cómics o leerlo en una app de PDF en una tableta. En Pageturn, usa el conversor (<a href="/cbz-to-pdf/"
+    >CBZ a PDF</a
+  >
+  o <a href="/cbr-to-pdf/">CBR a PDF</a>) o pulsa Exportar en el lector y elige PDF. Cada imagen de página se
+  coloca en su propia hoja y se abre el diálogo de impresión del navegador; pon como destino Guardar como PDF.
+</p>
+<p>
+  También puedes exportar un cómic como EPUB, que empaqueta las imágenes en un libro electrónico con una
+  página por capítulo, para lectores que aceptan EPUB pero no CBZ.
+</p>
+
+<h2>Lo que no se aplica a los cómics</h2>
+<p>
+  Un cómic son imágenes, no texto, así que algunas funciones del lector no tienen nada con qué trabajar. La
+  búsqueda no encuentra nada, porque no hay texto que buscar, y los ajustes de texto (fuente, tamaño,
+  espaciado) no cambian las imágenes. Los temas sí cambian el fondo alrededor de la página, lo cual importa
+  más de lo que parece: un marco negro hace que el dibujo destaque por la noche.
+</p>
+
+<h2>Cómics sin conexión y como app</h2>
+<p>
+  Si lees cómics en una tableta fuera de casa, instala Pageturn como app y añade tus cómics a la biblioteca
+  mientras tengas conexión. Se guardan en el dispositivo y se abren sin conexión; consulta
+  <a href="post:read-ebooks-offline">leer libros electrónicos sin conexión</a>. En un ordenador con Windows,
+  macOS, Linux o ChromeOS, la app instalada también aparece en Abrir con para los archivos .cbz y .cbr;
+  consulta <a href="post:install-an-ebook-reader-app">instalar un lector de libros electrónicos como app</a>.
+</p>
+
+<h2>Resumen</h2>
+<p>
+  CBZ y CBR son simples archivos ZIP y RAR de imágenes. Un lector en el navegador los abre en segundos, ordena
+  las páginas con sentido, recuerda dónde ibas y puede convertir un cómic en PDF o EPUB, todo sin subir ni una
+  sola página.
+</p>

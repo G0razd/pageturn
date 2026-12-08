@@ -1,0 +1,146 @@
+<h2>Un site web peut-il fonctionner hors ligne ?</h2>
+<p>
+  Un site web ordinaire a besoin d’internet à chaque ouverture. Une application web progressive est différente
+  : lors de votre première visite, le navigateur stocke le code de l’application sur votre appareil grâce à un
+  service worker, un petit morceau du site qui continue de fonctionner quand la connexion disparaît. À la
+  prochaine ouverture, l’application se charge depuis l’appareil, pas depuis le réseau.
+</p>
+<p>
+  Pageturn fonctionne ainsi. Ajouté au fait qu’il lit de toute façon vos livres sur l’appareil, cela en fait
+  une liseuse utilisable en avion, dans un train qui traverse des tunnels ou dans un chalet sans réseau.
+</p>
+
+<h2>Où sont conservés vos livres</h2>
+<p>
+  Quand vous ouvrez un livre, Pageturn enregistre une copie du fichier dans le stockage propre à votre
+  navigateur (IndexedDB), avec le titre, l’auteur, une petite image de couverture et votre position de
+  lecture. Rien ne part vers un serveur. Cette bibliothèque est ce que vous voyez sous « Reprendre la lecture
+  » et dans la vue « Bibliothèque ».
+</p>
+<p>
+  Comme le fichier lui-même est stocké, un livre que vous avez ouvert une fois peut être rouvert sans
+  connexion, et il s’ouvre à l’endroit où vous vous étiez arrêté. Votre position est enregistrée
+  automatiquement un instant après chaque tour de page.
+</p>
+
+<h2>Se préparer avant de passer hors ligne</h2>
+<ol>
+  <li>
+    <strong>Ouvrez Pageturn en ligne.</strong> La première visite stocke l’application. L’installer comme
+    application est facultatif mais recommandé : cela vous donne une icône pour démarrer et rend le stockage
+    plus durable sur certains systèmes.
+  </li>
+  <li>
+    <strong>Ouvrez chaque livre que vous voulez emporter.</strong> Chacun est ajouté à la bibliothèque de cet
+    appareil. Un livre que vous n’avez que sous forme de lien doit être ouvert une fois en ligne pour que son
+    fichier soit enregistré.
+  </li>
+  <li>
+    <strong>Ouvrez un fichier DjVu et un fichier CBR si vous lisez ces formats.</strong> Leurs décodeurs sont
+    chargés la première fois qu’on en a besoin, puis conservés ; autant le faire avant le voyage.
+  </li>
+  <li>
+    <strong>Vérifiez.</strong> Activez le mode avion et ouvrez un livre depuis la bibliothèque. S’il s’ouvre,
+    vous êtes prêt.
+  </li>
+</ol>
+<p>
+  Le guide pour <a href="post:install-an-ebook-reader-app">installer Pageturn comme application</a> détaille
+  l’étape d’installation sur chaque système.
+</p>
+
+<h2>Ce qui fonctionne hors ligne</h2>
+<ul>
+  <li>
+    Toute la liseuse : vue livre avec tours de page, affichage défilant, sommaire, recherche, thèmes et
+    réglages de texte
+  </li>
+  <li>La bibliothèque, avec couvertures, progression, tri et recherche</li>
+  <li>L’ouverture d’un nouveau fichier de votre appareil (DjVu et CBR une fois leurs décodeurs chargés)</li>
+  <li>
+    Le convertisseur et tous les exports : EPUB, PDF via la boîte d’impression, TXT, Markdown, HTML et la
+    copie de tout le texte
+  </li>
+  <li>Le livre d’exemple intégré, une fois qu’il a été ouvert en ligne</li>
+</ul>
+
+<h2>Ce qui exige une connexion</h2>
+<ul>
+  <li>
+    <strong>Ouvrir un livre depuis un lien.</strong> Le fichier doit être téléchargé, donc il faut internet.
+    Une fois ouvert, le livre reste dans la bibliothèque.
+  </li>
+  <li>
+    <strong>« Définir » et « Expliquer ».</strong> Ils recherchent le mot sélectionné sur Wiktionnaire,
+    Wikipédia ou l’API Free Dictionary, donc ils ont besoin du réseau. Hors ligne, la carte indique qu’une
+    connexion est nécessaire ; le reste de la liseuse n’est pas affecté.
+  </li>
+  <li>
+    <strong>Partager des liens.</strong> Vous pouvez copier un lien hors ligne, mais celui qui l’ouvre doit
+    être en ligne pour récupérer le livre.
+  </li>
+</ul>
+
+<h2>Garder votre bibliothèque en sécurité</h2>
+<p>
+  Le stockage du navigateur est fiable, mais il appartient au navigateur, donc quelques choses peuvent le
+  vider :
+</p>
+<ul>
+  <li>
+    <strong>L’effacement des données de navigation.</strong> Effacer les cookies et les données du site de
+    Pageturn supprime la bibliothèque. Effacer seulement l’historique ou le cache, non.
+  </li>
+  <li>
+    <strong>Les fenêtres privées ou de navigation privée.</strong> Les livres s’ouvrent toujours, mais rien
+    n’est conservé à la fermeture de la fenêtre. Utilisez une fenêtre normale pour les livres que vous voulez
+    garder.
+  </li>
+  <li>
+    <strong>Le manque d’espace disque.</strong> Quand un appareil manque de place, le navigateur peut
+    supprimer les données stockées des sites que vous utilisez rarement.
+  </li>
+  <li>
+    <strong>La limite de stockage de Safari pour les sites web.</strong> Safari peut supprimer les données
+    stockées d’un site web quand il n’a pas été utilisé depuis un moment. Un site ajouté à l’écran d’accueil
+    est traité comme une application et n’est pas concerné, ce qui est une raison de plus d’installer Pageturn
+    sur un iPhone ou un iPad.
+  </li>
+</ul>
+<p>
+  La bibliothèque est propre à chaque navigateur et à chaque appareil. Les livres ouverts dans Chrome sur
+  votre ordinateur ne sont pas dans Safari sur votre téléphone. Gardez les fichiers d’origine dans un endroit
+  que vous maîtrisez, comme un dossier synchronisé avec votre stockage en nuage, et considérez la bibliothèque
+  comme une copie de lecture.
+</p>
+
+<h2>Économiser la batterie en lisant hors ligne</h2>
+<p>Les longs trajets se jouent autant sur la batterie que sur le réseau. Quelques réglages aident :</p>
+<ul>
+  <li>
+    Utilisez le thème « Nuit » ou « Noir » ; sur les téléphones à écran OLED, les pixels noirs consomment
+    presque rien.
+  </li>
+  <li>
+    Réglez « Performances » sur « Économe » dans les réglages « Animation ». Les tours de page deviennent un
+    simple glissement, les ombres et le flou sont supprimés, et moins de pages sont préparées à l’avance.
+    Pageturn choisit cela automatiquement sur les appareils plus lents ou quand l’économiseur de données ou la
+    réduction des animations est activé.
+  </li>
+  <li>Activez le mode concentration pour que les barres d’outils restent discrètes.</li>
+</ul>
+
+<h2>Trouver des livres à emporter</h2>
+<p>
+  Si vous préparez des lectures pour un voyage, les classiques sont gratuits. Notre guide des
+  <a href="post:free-public-domain-ebooks">e-books gratuits du domaine public</a> liste les meilleures sources
+  légales. Ouvrez-en quelques-uns pendant que vous êtes encore en ligne, et ils vous attendront dans votre
+  bibliothèque quand la connexion aura disparu.
+</p>
+
+<h2>En résumé</h2>
+<p>
+  Ouvrez Pageturn une fois en ligne, installez-le idéalement, et ouvrez les livres que vous voulez emporter.
+  Dès lors, la liseuse, votre bibliothèque et le convertisseur fonctionnent sans connexion. Seules les
+  recherches dans le dictionnaire et l’ouverture de nouveaux livres depuis des liens ont besoin d’internet.
+</p>

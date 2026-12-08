@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як читати електронні книги офлайн у браузері</title>
+    <meta
+      name="description"
+      content="Читайте книги в літаку чи без сигналу. Як браузерна читалка працює офлайн, що зберігається на пристрої і що потребує з’єднання."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebooks-offline-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-ebooks-hors-ligne-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-electronicos-sin-conexion/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-ebook-offline-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-ebooks-offline-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/czytanie-ebookow-offline-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/e-boeken-offline-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-bidun-ittisal/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-ebook-offline-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-offline-yomu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="uk" />
+    <meta property="og:title" content="Як читати електронні книги офлайн у браузері" />
+    <meta
+      property="og:description"
+      content="Читайте книги в літаку чи без сигналу. Як браузерна читалка працює офлайн, що зберігається на пристрої і що потребує з’єднання."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Як читати електронні книги офлайн у браузері" />
+    <meta
+      name="twitter:description"
+      content="Читайте книги в літаку чи без сигналу. Як браузерна читалка працює офлайн, що зберігається на пристрої і що потребує з’єднання."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Як читати електронні книги офлайн у браузері",
+          "description": "Читайте книги в літаку чи без сигналу. Як браузерна читалка працює офлайн, що зберігається на пристрої і що потребує з’єднання.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/",
+          "url": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/",
+          "wordCount": 723,
+          "inLanguage": "uk",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Блог Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/uk/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Блог",
+              "item": "https://pageturn-ebook-reader.vercel.app/uk/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Як читати електронні книги офлайн у браузері",
+              "item": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Відкрити читалку</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <a href="/">Pageturn</a> › <a href="/uk/blog/">Блог</a> ›
+        <span aria-current="page">Як читати електронні книги офлайн у браузері</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Читати мовою">
+        <span>Читати мовою:</span>
+        <ul>
+          <li><a href="/blog/read-ebooks-offline/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/cteni-e-knih-offline/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/citanie-e-knih-offline/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/ebooks-offline-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-ebooks-hors-ligne-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/leer-libros-electronicos-sin-conexion/" hreflang="es" lang="es">Español</a>
+          </li>
+          <li><a href="/it/blog/leggere-ebook-offline-nel-browser/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/ler-ebooks-offline-no-navegador/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/czytanie-ebookow-offline-w-przegladarce/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/e-boeken-offline-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li><span aria-current="true">Українська</span></li>
+          <li><a href="/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-kutub-bidun-ittisal/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-ebook-offline-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-offline-yomu/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-opeurain-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/liulanqi-lixian-yuedu-dianzishu/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li><a href="/id/blog/baca-ebook-offline/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Як читати електронні книги офлайн у браузері</h1>
+        <p class="post-meta">
+          Від Pageturn · <time datetime="2026-12-07">7 грудня 2026 р.</time> · 3 хв читання
+        </p>
+        <p class="lead">
+          Браузерна читалка може працювати зовсім без з’єднання. Що зробити перед тим, як вимкнути інтернет,
+          де зберігаються книги і кілька функцій, яким усе ж потрібна мережа.
+        </p>
+        <aside class="cta-box">
+          <p>Один раз відкрийте Pageturn з інтернетом, додайте книги — і вони готові до подорожі.</p>
+          <p><a class="button" href="/">Відкрити читалку</a></p>
+        </aside>
+        <h2>Чи може вебсайт працювати офлайн?</h2>
+        <p>
+          Звичайний вебсайт потребує інтернету щоразу, коли ви його відкриваєте. Прогресивний вебзастосунок
+          інший: коли ви вперше заходите, браузер зберігає код застосунку на вашому пристрої за допомогою
+          service worker — невеликої частини сайту, яка продовжує працювати, коли з’єднання зникло. Наступного
+          разу застосунок завантажується з пристрою, а не з мережі.
+        </p>
+        <p>
+          Pageturn працює саме так. У поєднанні з тим, що він і так читає ваші книги на пристрої, це робить
+          його читалкою, якою можна користуватися в літаку, у поїзді з тунелями чи в хатині без сигналу.
+        </p>
+
+        <h2>Де зберігаються ваші книги</h2>
+        <p>
+          Коли ви відкриваєте книгу, Pageturn зберігає копію файлу у власному сховищі вашого браузера
+          (IndexedDB) разом із назвою, автором, малою картинкою обкладинки та вашою позицією читання. Нічого
+          не йде на сервер. Ця бібліотека — те, що ви бачите в розділах «Продовжити читання» та «Бібліотека».
+        </p>
+        <p>
+          Оскільки зберігається сам файл, книгу, яку ви відкрили раз, можна відкрити знову без з’єднання, і
+          вона відкриється там, де ви зупинилися. Ваша позиція зберігається автоматично за мить після кожного
+          перегортання.
+        </p>
+
+        <h2>Підготовка перед відходом в офлайн</h2>
+        <ol>
+          <li>
+            <strong>Відкрийте Pageturn, поки маєте інтернет.</strong> Перший візит зберігає застосунок.
+            Встановити його як застосунок необов’язково, але бажано: це дає значок для запуску й у деяких
+            системах робить сховище міцнішим.
+          </li>
+          <li>
+            <strong>Відкрийте кожну книгу, яку хочете взяти з собою.</strong> Кожна додається до бібліотеки на
+            цьому пристрої. Книгу, яка в вас лише як посилання, треба один раз відкрити з інтернетом, щоб її
+            файл зберігся.
+          </li>
+          <li>
+            <strong>Відкрийте один файл DjVu й один CBR, якщо читаєте ці формати.</strong> Їхні декодери
+            завантажуються, коли вперше потрібні, і відтоді зберігаються, тож це варто зробити до поїздки.
+          </li>
+          <li>
+            <strong>Перевірте.</strong> Увімкніть режим польоту й відкрийте книгу з бібліотеки. Якщо вона
+            відкрилася, усе готово.
+          </li>
+        </ol>
+        <p>
+          Посібник про
+          <a href="/uk/blog/vstanovyty-chytalku-yak-zastosunok/">встановлення Pageturn як застосунку</a>
+          розповідає про крок встановлення в кожній системі.
+        </p>
+
+        <h2>Що працює офлайн</h2>
+        <ul>
+          <li>
+            Уся читалка: режим «Книга» з перегортанням, режим «Прокручування», зміст, пошук, теми й
+            налаштування тексту
+          </li>
+          <li>Бібліотека з обкладинками, прогресом, сортуванням і пошуком</li>
+          <li>Відкриття нового файлу з вашого пристрою (DjVu та CBR — після завантаження їхніх декодерів)</li>
+          <li>
+            Конвертер і кожен експорт: EPUB, PDF через вікно друку, TXT, Markdown, HTML і копіювання всього
+            тексту
+          </li>
+          <li>Вбудований приклад книги, після того як її відкрито з інтернетом</li>
+        </ul>
+
+        <h2>Що потребує з’єднання</h2>
+        <ul>
+          <li>
+            <strong>Відкриття книги за посиланням.</strong> Файл треба завантажити, тож потрібен інтернет.
+            Відкрита раз, книга залишається в бібліотеці.
+          </li>
+          <li>
+            <strong>«Визначити» й «Пояснити».</strong> Вони шукають виділене слово у Wiktionary, Wikipedia чи
+            Free Dictionary API, тож потребують мережі. Офлайн картка повідомляє, що потрібне з’єднання; решта
+            читалки не страждає.
+          </li>
+          <li>
+            <strong>Поширення посилань.</strong> Скопіювати посилання можна й офлайн, але той, хто його
+            відкриє, має бути онлайн, щоб отримати книгу.
+          </li>
+        </ul>
+
+        <h2>Як зберегти бібліотеку</h2>
+        <p>Сховище браузера надійне, але належить браузеру, тож кілька речей можуть його спустошити:</p>
+        <ul>
+          <li>
+            <strong>Очищення даних перегляду.</strong> Очищення файлів cookie й даних сайту для Pageturn
+            видаляє бібліотеку. Очищення лише історії чи кешу — ні.
+          </li>
+          <li>
+            <strong>Приватні вікна чи вікна анонімного перегляду.</strong> Книги відкриваються, але після
+            закриття вікна нічого не зберігається. Для книг, які хочете зберегти, користуйтеся звичайним
+            вікном.
+          </li>
+          <li>
+            <strong>Мало місця на диску.</strong> Коли на пристрої закінчується місце, браузер може видалити
+            збережені дані сайтів, якими ви рідко користуєтеся.
+          </li>
+          <li>
+            <strong>Обмеження Safari для сховища сайтів.</strong> Safari може видалити збережені дані сайту,
+            якщо ним певний час не користувалися. Сайт, доданий на екран «Додому», вважається застосунком і це
+            його не стосується, що є ще однією причиною встановити Pageturn на iPhone чи iPad.
+          </li>
+        </ul>
+        <p>
+          Бібліотека прив’язана до браузера й пристрою. Книг, відкритих у Chrome на ноутбуці, немає в Safari
+          на телефоні. Зберігайте оригінальні файли там, де ви ними керуєте, наприклад у теці, синхронізованій
+          з вашим хмарним сховищем, а бібліотеку вважайте копією для читання.
+        </p>
+
+        <h2>Економія заряду під час читання офлайн</h2>
+        <p>Довгі поїздки залежать від заряду не менше, ніж від сигналу. Допомагає кілька налаштувань:</p>
+        <ul>
+          <li>
+            Використовуйте тему «Ніч» чи «Чорна»; на телефонах з екранами OLED чорні пікселі споживають майже
+            нуль енергії.
+          </li>
+          <li>
+            Установіть «Продуктивність» на «Економно» у налаштуваннях вкладки «Рух». Перегортання стають
+            простим зсувом, тіні й розмиття вимикаються, а наперед готується менше сторінок. Pageturn вибирає
+            це автоматично на повільніших пристроях або коли ввімкнено заощадження трафіку чи зменшений рух.
+          </li>
+          <li>Увімкніть режим зосередження, щоб панелі інструментів не заважали.</li>
+        </ul>
+
+        <h2>Пошук книг у дорогу</h2>
+        <p>
+          Якщо ви збираєте матеріали для читання в поїздку, класика безкоштовна. Наш посібник про
+          <a href="/uk/blog/de-znayty-bezkoshtovni-knyhy-v-suspilnomu-nadbanni/"
+            >безкоштовні книги із суспільного надбання</a
+          >
+          перелічує найкращі легальні джерела. Відкрийте кілька книг звідти, поки ще маєте інтернет, і вони
+          чекатимуть у вашій бібліотеці, коли з’єднання зникне.
+        </p>
+
+        <h2>Підсумок</h2>
+        <p>
+          Відкрийте Pageturn раз із інтернетом, бажано встановіть його й відкрийте книги, які хочете взяти.
+          Відтоді читалка, ваша бібліотека й конвертер працюють без з’єднання. Лише пошук визначень і
+          відкриття нових книг за посиланнями потребують інтернету.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn — безкоштовна читалка електронних книг, що працює у вашому браузері. Ваші файли
+            залишаються на вашому пристрої.
+          </p>
+          <p><a class="button" href="/">Відкрити читалку</a></p>
+        </aside>
+      </article>
+      <h2>Посібники за цією темою</h2>
+      <ul>
+        <li><a href="/install-ebook-app/">Встановлення й «Відкрити за допомогою»</a></li>
+        <li><a href="/about/">Про Pageturn</a></li>
+      </ul>
+      <h2>Схожі статті</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/uk/blog/vstanovyty-chytalku-yak-zastosunok/"
+            >Читалка як застосунок і «Відкрити за допомогою»</a
+          >
+          <p>
+            Вебзастосунок може жити в меню «Пуск» чи Dock і відкривати книги з файлового менеджера. Як це
+            працює в кожній системі і де «Відкрити за допомогою» діє, а де ні.
+          </p>
+        </li>
+        <li>
+          <a href="/uk/blog/de-znayty-bezkoshtovni-knyhy-v-suspilnomu-nadbanni/"
+            >Де легально знайти безкоштовні книги в суспільному надбанні</a
+          >
+          <p>
+            Тисячі класичних творів можна безкоштовно завантажити й зберегти. Три найкращі місця, чим вони
+            різняться і як відкрити завантажене.
+          </p>
+        </li>
+        <li>
+          <a href="/uk/blog/yak-chytaty-fail-djvu-na-telefoni/">Як читати файли DjVu на телефоні</a>
+          <p>
+            DjVu чудово підходить для сканів книг, але незручний на телефонах. Як відкрити його в мобільному
+            браузері, зручно читати на малому екрані та перетворити на PDF чи текст.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/uk/blog/">Усі статті</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

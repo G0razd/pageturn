@@ -111,10 +111,10 @@ describe("blog pages", () => {
     );
   });
 
-  it("has English, Czech and Slovak with every post and only known posts elsewhere", () => {
+  it("has every app language with every post and only known posts", () => {
     const ids = shared.posts.map((post) => post.id);
     expect(ids.length).toBeGreaterThanOrEqual(10);
-    for (const code of ["en", "cs", "sk"]) {
+    for (const { code } of LOCALES) {
       for (const id of ids) expect(hasSource(code, id)).toBe(true);
     }
     for (const language of active) {

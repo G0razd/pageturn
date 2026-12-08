@@ -1,0 +1,133 @@
+<h2>FB2 w jednym akapicie</h2>
+<p>
+  FB2 to skrót od FictionBook 2, formatu e-booków stworzonego w Rosji na początku XXI wieku. Plik FB2 to jeden
+  dokument XML opisujący strukturę książki (stronę tytułową, rozdziały, wiersze, motta, cytaty i przypisy), a
+  wygląd pozostawiający aplikacji do czytania. Stał się codziennym formatem e-booków dla czytelników rosyjsko-
+  i ukraińskojęzycznych i nadal jest rozpowszechniony w całej Europie Wschodniej, a na Zachodzie prawie
+  nieznany.
+</p>
+
+<h2>Co jest w pliku FB2</h2>
+<p>Otwórz plik FB2 w edytorze tekstu, a zobaczysz czytelny XML. Ma trzy główne części:</p>
+<ul>
+  <li>
+    <strong>Opis</strong> z metadanymi: tytułem, autorami, gatunkiem, językiem, adnotacją (opisem z okładki),
+    a często także informacjami o tłumaczeniu, źródle i osobie, która przygotowała plik.
+  </li>
+  <li>
+    <strong>Jedno lub więcej ciał</strong> z samym tekstem. Główne ciało zawiera zagnieżdżone sekcje z
+    tytułami, akapitami, wierszami ze zwrotkami, mottami i cytatami. Drugie ciało, zwykle zwane notes, zawiera
+    przypisy, a tekst główny odsyła do nich.
+  </li>
+  <li>
+    <strong>Części binarne</strong> z okładką i ilustracjami, zapisane wewnątrz pliku jako tekst base64, więc
+    cała książka naprawdę jest jednym plikiem.
+  </li>
+</ul>
+<p>
+  Ponieważ FB2 mówi tylko „to jest tytuł sekcji” lub „to jest wiersz”, a nie „użyj tej czcionki w tym
+  rozmiarze”, ten sam plik wygląda dobrze na telefonie, czytniku e-ink i komputerze, w czcionce, którą czytnik
+  woli. To był świadomy wybór i dlatego pliki FB2 przekonwertowane ze skanów lub zwykłego tekstu są zwykle
+  dobrze ustrukturyzowane.
+</p>
+
+<h2>FB2 a EPUB</h2>
+<p>
+  Oba formaty dopasowują układ do ekranu, mają okładkę, spis treści i obrazy oraz obsługują przypisy. Różnice
+  tkwią w budowie:
+</p>
+<ul>
+  <li>
+    EPUB to archiwum ZIP ze stronami HTML, arkuszami stylów i obrazami; FB2 to jeden plik XML z własnym
+    słownikiem elementów książki.
+  </li>
+  <li>
+    EPUB pozwala wydawcy stylizować książkę za pomocą CSS; FB2 ma prawie zero stylizacji i polega na czytniku.
+  </li>
+  <li>
+    EPUB to międzynarodowy standard rozwijany przez W3C i obsługiwany przez każdą większą platformę; FB2 to
+    format społeczności, obsługiwany głównie przez aplikacje popularne w Europie Wschodniej.
+  </li>
+</ul>
+<p>
+  W powieści żaden z nich nie daje czytelnikowi realnej przewagi. Praktyczna różnica to obsługa urządzeń:
+  Kindle, Kobo i Apple Books nie otwierają FB2.
+</p>
+
+<h2>Czym jest plik FBZ?</h2>
+<p>
+  Pliki FB2 z obrazami mogą być duże, ponieważ base64 zwiększa dane binarne o około jedną trzecią. FBZ to po
+  prostu plik FB2 skompresowany w archiwum ZIP. Możesz też spotkać to samo pod nazwą .fb2.zip. Zawartość jest
+  identyczna; plik jest tylko mniejszy do pobrania.
+</p>
+
+<h2>Jak otworzyć plik FB2</h2>
+<p>
+  Na komputerze lub telefonie bez dedykowanej aplikacji najszybszą drogą jest przeglądarka. Pageturn otwiera
+  FB2 i FBZ bezpośrednio:
+</p>
+<ol>
+  <li>Otwórz Pageturn w przeglądarce.</li>
+  <li>Naciśnij Otwórz książkę i wybierz plik .fb2 lub .fbz (.fb2.zip też działa).</li>
+  <li>Czytaj jako książkę z przewracanymi stronami lub w widoku przewijania.</li>
+</ol>
+<p>Oto jak części pliku się wyświetlają:</p>
+<ul>
+  <li>Każda sekcja najwyższego poziomu głównego ciała staje się rozdziałem w spisie treści.</li>
+  <li>Okładka i ilustracje są pokazywane na swoich miejscach.</li>
+  <li>
+    Odnośniki do przypisów działają: dotknij numeru przypisu, aby przejść do notatki, a przypisy są zebrane
+    razem jako ostatni rozdział.
+  </li>
+  <li>Tytuł i autor pochodzą z opisu, a książka jest zapisywana w bibliotece z Twoim miejscem w tekście.</li>
+</ul>
+<p>
+  Wszystko dzieje się na Twoim urządzeniu; plik nie jest przesyłany. Wyszukiwanie, motywy, rozmiar tekstu i
+  czcionki działają dokładnie tak jak dla EPUB.
+</p>
+<p>
+  Jeśli wolisz natywną aplikację, FB2 obsługują FBReader, KOReader i czytniki PocketBook, a Calibre otwiera go
+  i konwertuje na komputerze.
+</p>
+
+<h2>Konwersja FB2 na EPUB, PDF lub tekst</h2>
+<p>
+  Aby przenieść książkę FB2 na Kobo, do Apple Books lub na Kindle (przez Send to Kindle), najpierw
+  przekonwertuj ją na EPUB. Konwerter Pageturn robi to w przeglądarce:
+</p>
+<ul>
+  <li><a href="/fb2-to-epub/">FB2 na EPUB</a> zachowuje rozdziały, okładkę, obrazy i spis treści.</li>
+  <li><a href="/fbz-to-epub/">FBZ na EPUB</a> rozpakowuje archiwum i robi to samo.</li>
+  <li><a href="/fb2-to-pdf/">FB2 na PDF</a> układa książkę w strony do druku lub udostępniania.</li>
+  <li><a href="/fb2-to-txt/">FB2 na TXT</a> daje zwykły tekst.</li>
+</ul>
+<p>
+  Zwykle konwertuje się FB2 na EPUB. Pageturn nie zapisuje FB2, ale rzadko jest ku temu powód: EPUB otwiera
+  się w każdej aplikacji, która czyta FB2, i w wielu innych.
+</p>
+
+<h2>Częste pytania</h2>
+<h3>Czy FB2 jest jeszcze używany?</h3>
+<p>
+  Tak. Duże biblioteki rosyjsko- i ukraińskojęzyczne nadal rozpowszechniają książki jako FB2, a wiele
+  czytników sprzedawanych w Europie Wschodniej, takich jak PocketBook, obsługuje go od razu.
+</p>
+<h3>Mój plik FB2 pokazuje dziwne znaki</h3>
+<p>
+  Nagłówek XML pliku FB2 deklaruje jego kodowanie. Większość plików to UTF-8, ale starsze mogą używać
+  Windows-1251 dla cyrylicy. Plik, którego nagłówek podaje złe kodowanie, pokaże zniekształcony tekst w każdym
+  czytniku; rozwiązaniem jest ponowne zapisanie go z poprawną deklaracją albo znalezienie lepszej kopii.
+</p>
+<h3>Czy pliki FB2 mogą zawierać wirusy?</h3>
+<p>
+  Plik FB2 to tekst i obrazy; sam nie może uruchomić kodu. Pageturn dodatkowo czyści zawartość przed
+  wyświetleniem, usuwając skrypty i inne aktywne elementy, jak dla każdego formatu.
+</p>
+
+<h2>Podsumowanie</h2>
+<p>
+  FB2 to schludny format e-booków stawiający na strukturę, z wiernym gronem zwolenników w Europie Wschodniej.
+  Nie potrzebujesz specjalnego urządzenia, żeby go czytać: otwórz go w przeglądarce i przekonwertuj na EPUB,
+  gdy ma trafić na Kindle, Kobo lub do Apple Books. Jeśli dopiero wybierasz format, nasze
+  <a href="post:epub-vs-mobi-vs-azw3">porównanie formatów</a> wyjaśnia główne alternatywy.
+</p>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jak czytać komiksy CBZ i CBR w przeglądarce</title>
+    <meta
+      name="description"
+      content="Czytaj komiksy CBZ i CBR w przeglądarce na dowolnym urządzeniu. Czym są te formaty, jak ustalana jest kolejność stron i jak zamienić komiks na PDF."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/cbz-cbr-comics-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-comics-cbz-cbr-en-el-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-fumetti-cbz-cbr-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/cbz-cbr-strips-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-cbz-cbr-comics-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="pl" />
+    <meta property="og:title" content="Jak czytać komiksy CBZ i CBR w przeglądarce" />
+    <meta
+      property="og:description"
+      content="Czytaj komiksy CBZ i CBR w przeglądarce na dowolnym urządzeniu. Czym są te formaty, jak ustalana jest kolejność stron i jak zamienić komiks na PDF."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jak czytać komiksy CBZ i CBR w przeglądarce" />
+    <meta
+      name="twitter:description"
+      content="Czytaj komiksy CBZ i CBR w przeglądarce na dowolnym urządzeniu. Czym są te formaty, jak ustalana jest kolejność stron i jak zamienić komiks na PDF."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Jak czytać komiksy CBZ i CBR w przeglądarce",
+          "description": "Czytaj komiksy CBZ i CBR w przeglądarce na dowolnym urządzeniu. Czym są te formaty, jak ustalana jest kolejność stron i jak zamienić komiks na PDF.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/",
+          "url": "https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/",
+          "wordCount": 783,
+          "inLanguage": "pl",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Blog Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/pl/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/pl/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Jak czytać komiksy CBZ i CBR w przeglądarce",
+              "item": "https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Otwórz czytnik</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Ścieżka nawigacji">
+        <a href="/">Pageturn</a> › <a href="/pl/blog/">Blog</a> ›
+        <span aria-current="page">Jak czytać komiksy CBZ i CBR w przeglądarce</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Czytaj w języku">
+        <span>Czytaj w języku:</span>
+        <ul>
+          <li><a href="/blog/read-comics-cbz-cbr-in-the-browser/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/cbz-cbr-comics-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-comics-cbz-cbr-en-el-navegador/" hreflang="es" lang="es">Español</a></li>
+          <li>
+            <a href="/it/blog/leggere-fumetti-cbz-cbr-nel-browser/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li><span aria-current="true">Polski</span></li>
+          <li>
+            <a href="/nl/blog/cbz-cbr-strips-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-cbz-cbr-comics-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/cbz-cbr-komikku-burauza/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/baca-komik-cbz-cbr-di-browser/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Jak czytać komiksy CBZ i CBR w przeglądarce</h1>
+        <p class="post-meta">Pageturn · <time datetime="2026-12-07">7 grudnia 2026</time> · 4 min czytania</p>
+        <p class="lead">
+          CBZ i CBR to po prostu archiwa z obrazami stron. Jak czytać je w przeglądarce bez instalowania
+          aplikacji do komiksów i co sprawdzić, gdy strony są w złej kolejności.
+        </p>
+        <aside class="cta-box">
+          <p>Upuść plik .cbz lub .cbr na Pageturn, a otworzy się jako książka, którą możesz przewracać.</p>
+          <p><a class="button" href="/">Otwórz komiks</a></p>
+        </aside>
+        <h2>Czym są pliki CBZ i CBR</h2>
+        <p>
+          Komiks cyfrowy to ciąg obrazów stron, a CBZ i CBR to najprostszy możliwy sposób ich spakowania. Plik
+          CBZ to zwykłe archiwum ZIP z obrazami, któremu zmieniono rozszerzenie na .cbz; plik CBR to to samo
+          spakowane jako archiwum RAR. „CB” oznacza comic book, czyli komiks. W środku nie ma żadnej
+          specjalnej struktury: czytnik otwiera archiwum, sortuje obrazy według nazw i pokazuje je jako
+          strony.
+        </p>
+        <p>
+          Ta prostota sprawia, że te formaty są wszędzie. Zeskanowane komiksy, tomy mangi, zbiory webkomiksów,
+          albumy artystyczne i fotozyny rozpowszechnia się jako CBZ lub CBR, a własny możesz zrobić, pakując
+          folder z obrazami do ZIP. Istnieją dwa rzadsze odpowiedniki, CB7 (7-Zip) i CBT (tar); Pageturn ich
+          nie otwiera, ale można je przepakować do CBZ dowolnym narzędziem do archiwów.
+        </p>
+
+        <h2>Czytanie komiksu w przeglądarce</h2>
+        <p>
+          Nie potrzebujesz aplikacji do komiksów, by przeczytać coś na szybko, a nawet by czytać długo.
+          Pageturn otwiera oba formaty w przeglądarce na komputerze, tablecie lub telefonie:
+        </p>
+        <ol>
+          <li>Otwórz Pageturn.</li>
+          <li>Naciśnij Otwórz książkę i wybierz plik .cbz lub .cbr albo przeciągnij go na stronę.</li>
+          <li>Przewracaj strony albo przełącz na widok przewijania, aby czytać jeden długi pasek.</li>
+        </ol>
+        <p>
+          Archiwum jest rozpakowywane na Twoim urządzeniu; nic nie jest przesyłane. Pierwszy obraz staje się
+          okładką w bibliotece, a Twoje miejsce w komiksie jest zapisywane, więc długą serię można czytać
+          przez wiele wieczorów.
+        </p>
+        <p>
+          Pliki CBR wymagają dekodera RAR, który Pageturn ładuje przy pierwszym otwarciu takiego pliku, a
+          potem zachowuje, więc kolejne pliki CBR otwierają się także offline. Szyfrowanych archiwów ani
+          archiwów podzielonych na kilka woluminów nie da się otworzyć.
+        </p>
+
+        <h2>Widok książki czy widok przewijania?</h2>
+        <h3>Widok książki</h3>
+        <p>
+          Każdy obraz wypełnia stronę, a strony przewracają się animowanym efektem (albo szybkim
+          przesunięciem, jeśli wolisz mniej ruchu). Kliknij lub dotknij prawej połowy, by iść do przodu, a
+          lewej, by wrócić, albo przeciągnij stronę za brzeg. Na szerokim ekranie dostajesz rozkładówkę z
+          dwiema stronami, co pasuje do komiksów rysowanych jako strony sąsiadujące.
+        </p>
+        <h3>Widok przewijania</h3>
+        <p>
+          Strony są ułożone jedna pod drugą, jak na stronie internetowej. To naturalny sposób czytania
+          pionowych webkomiksów, który dobrze sprawdza się na telefonach, gdzie jedna przewijana kolumna jest
+          wygodniejsza niż stukanie po kolejnych stronach.
+        </p>
+        <p>
+          W obu widokach tryb skupienia ukrywa paski narzędzi, aby grafika dostała cały ekran, a w większości
+          przeglądarek komputerowych przycisk pełnego ekranu usuwa też elementy samej przeglądarki.
+        </p>
+
+        <h2>Właściwa kolejność stron</h2>
+        <p>
+          Ponieważ archiwum komiksu nie ma własnego spisu treści, kolejność wynika z nazw plików. Pageturn
+          sortuje je naturalnie, więc page2.jpg jest przed page10.jpg nawet bez zer wiodących, a obrazy w
+          podfolderach (na przykład po jednym folderze na rozdział) trzymają się razem w kolejności folderów.
+          Ukryte pliki i folder __MACOSX, który macOS dodaje do archiwów, są pomijane.
+        </p>
+        <p>
+          Spis treści wymienia nazwy obrazów, co ułatwia przejście do strony lub folderu rozdziału. Jeśli
+          strony nadal są w złej kolejności, nazwy w archiwum są niespójne (na przykład „cover.jpg”,
+          „001.jpg”, „credits.jpg”). Zmiana nazw plików i ponowne spakowanie rozwiązuje problem w każdym
+          czytniku.
+        </p>
+
+        <h2>Zwykłe pliki ZIP i RAR też działają</h2>
+        <p>
+          Nie każdy komiks ma właściwe rozszerzenie. Jeśli otworzysz plik .zip lub .rar, w którym ponad połowę
+          zawartości stanowią obrazy, Pageturn potraktuje go jako komiks. Jeśli archiwum zawiera zamiast tego
+          e-booka (EPUB, MOBI, PDF lub inny komiks), otwierana jest ta książka. Pobrany plik ZIP nie musi więc
+          być najpierw rozpakowywany.
+        </p>
+
+        <h2>Zamiana komiksu na PDF</h2>
+        <p>
+          PDF przydaje się do wydrukowania kilku stron, wysłania komiksu komuś, kto nie ma czytnika komiksów,
+          albo do czytania go w aplikacji PDF na tablecie. W Pageturn użyj konwertera (<a href="/cbz-to-pdf/"
+            >CBZ na PDF</a
+          >
+          lub <a href="/cbr-to-pdf/">CBR na PDF</a>) albo naciśnij Eksportuj w czytniku i wybierz PDF. Każdy
+          obraz strony trafia na osobny arkusz, a okno drukowania przeglądarki się otwiera; ustaw miejsce
+          docelowe na Zapisz jako PDF.
+        </p>
+        <p>
+          Komiks można też wyeksportować jako EPUB, który pakuje obrazy do e-booka z jedną stroną na rozdział,
+          dla czytników przyjmujących EPUB, ale nie CBZ.
+        </p>
+
+        <h2>Co nie dotyczy komiksów</h2>
+        <p>
+          Komiks to obrazy, a nie tekst, więc kilka funkcji czytnika nie ma na czym działać. Wyszukiwanie
+          niczego nie znajdzie, bo nie ma tekstu do przeszukania, a ustawienia tekstu (czcionka, rozmiar,
+          odstępy) nie zmieniają obrazów. Motywy nadal zmieniają tło wokół strony, co znaczy więcej, niż można
+          by sądzić: czarne otoczenie sprawia, że grafika wyróżnia się nocą.
+        </p>
+
+        <h2>Komiksy offline i jako aplikacja</h2>
+        <p>
+          Jeśli czytasz komiksy na tablecie w podróży, zainstaluj Pageturn jako aplikację i dodaj komiksy do
+          biblioteki, gdy masz internet. Są przechowywane na urządzeniu i otwierają się bez połączenia; zobacz
+          <a href="/pl/blog/czytanie-ebookow-offline-w-przegladarce/">czytanie e-booków offline</a>. Na
+          komputerze z Windows, macOS, Linuksem lub ChromeOS zainstalowana aplikacja pojawia się też w „Otwórz
+          za pomocą” dla plików .cbz i .cbr; zobacz
+          <a href="/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/"
+            >instalowanie czytnika e-booków jako aplikacji</a
+          >.
+        </p>
+
+        <h2>Podsumowanie</h2>
+        <p>
+          CBZ i CBR to po prostu archiwa ZIP i RAR z obrazami. Czytnik w przeglądarce otwiera je w kilka
+          sekund, rozsądnie sortuje strony, zapamiętuje miejsce i potrafi zamienić komiks na PDF lub EPUB, bez
+          przesyłania ani jednej strony.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn to darmowy czytnik e-booków działający w Twojej przeglądarce. Twoje pliki zostają na
+            Twoim urządzeniu.
+          </p>
+          <p><a class="button" href="/">Otwórz komiks</a></p>
+        </aside>
+      </article>
+      <h2>Poradniki na ten temat</h2>
+      <ul>
+        <li><a href="/cbz-cbr-comic-reader/">Czytnik komiksów CBZ/CBR</a></li>
+        <li><a href="/cbz-to-pdf/">Konwersja CBZ na PDF</a></li>
+        <li><a href="/cbr-to-pdf/">Konwersja CBR na PDF</a></li>
+      </ul>
+      <h2>Powiązane artykuły</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/pl/blog/czytanie-ebookow-offline-w-przegladarce/"
+            >Jak czytać e-booki offline w przeglądarce</a
+          >
+          <p>
+            Czytnik w przeglądarce może działać bez żadnego połączenia. Co zrobić, zanim stracisz zasięg,
+            gdzie przechowywane są Twoje książki i które nieliczne funkcje nadal potrzebują internetu.
+          </p>
+        </li>
+        <li>
+          <a href="/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/"
+            >Zainstaluj czytnik e-booków jako aplikację</a
+          >
+          <p>
+            Aplikacja internetowa może trafić do menu Start lub Docka i otwierać e-booki z menedżera plików.
+            Jak wygląda instalacja w każdym systemie i gdzie „Otwórz za pomocą” działa, a gdzie nie.
+          </p>
+        </li>
+        <li>
+          <a href="/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/"
+            >Jak wydrukować e-booka lub zapisać go jako PDF</a
+          >
+          <p>
+            Pliki e-booków nie są stworzone do druku, ale przeglądarka potrafi złożyć je w czyste strony. Jak
+            wydrukować książkę lub zapisać ją jako PDF i uzyskać ładny wynik.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/pl/blog/">Wszystkie artykuły</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

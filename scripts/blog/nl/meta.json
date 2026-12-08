@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "De lezer openen",
+    "home": "Pageturn",
+    "blog": "Blog",
+    "breadcrumb": "Kruimelpad",
+    "byline": "Door Pageturn",
+    "minRead": "{n} min leestijd",
+    "guides": "Gidsen over dit onderwerp",
+    "related": "Verwante artikelen",
+    "allPosts": "Alle artikelen",
+    "languages": "Lezen in"
+  },
+  "blog": {
+    "name": "Pageturn-blog",
+    "title": "Pageturn-blog: e-boekformaten, lezen en converteren",
+    "heading": "De Pageturn-blog",
+    "description": "Praktische gidsen over e-boekformaten, Kindle-bestanden, DjVu, FB2 en strips, gratis boeken uit het publieke domein, offline lezen en converteren.",
+    "lead": "Heldere antwoorden op de vragen die mensen over e-boeken stellen: welk formaat is welk, hoe open je de zeldzame, waar vind je legaal gratis boeken en hoe blijf je offline lezen.",
+    "closing": "Pageturn is een gratis e-boekenlezer die in je browser draait. Je bestanden blijven op je apparaat."
+  },
+  "guides": {
+    "/about/": "Over Pageturn",
+    "/azw3-reader/": "AZW3-lezer",
+    "/azw3-to-epub/": "AZW3 naar EPUB converteren",
+    "/cbr-to-pdf/": "CBR naar PDF converteren",
+    "/cbz-cbr-comic-reader/": "CBZ/CBR-striplezer",
+    "/cbz-to-pdf/": "CBZ naar PDF converteren",
+    "/convert/": "Alle e-boekconverters",
+    "/djvu-reader/": "DjVu-lezer",
+    "/djvu-to-pdf/": "DjVu naar PDF converteren",
+    "/djvu-to-txt/": "DjVu naar TXT converteren",
+    "/embed-ebook-reader/": "Een boek openen via een link",
+    "/epub-reader/": "EPUB-lezer",
+    "/epub-to-pdf/": "EPUB naar PDF converteren",
+    "/fb2-reader/": "FB2-lezer",
+    "/fb2-to-epub/": "FB2 naar EPUB converteren",
+    "/fbz-to-epub/": "FBZ naar EPUB converteren",
+    "/how-to-open-mobi-files/": "MOBI-bestanden openen",
+    "/install-ebook-app/": "Installeren en openen met",
+    "/mobi-reader/": "MOBI-lezer",
+    "/mobi-to-epub/": "MOBI naar EPUB converteren",
+    "/mobi-to-pdf/": "MOBI naar PDF converteren",
+    "/pdf-to-txt/": "PDF naar TXT converteren"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "kapotte-letters-in-ebooks-herstellen",
+      "title": "Kapotte Tsjechische en Poolse letters in e-books oplossen",
+      "description": "Waarom ž, š, ť of ś als vakjes of rare tekens verschijnen in oude MOBI-bestanden en pdf's, hoe Pageturn dit herstelt en hoe je een EPUB opslaat.",
+      "summary": "Vakjes, vraagtekens of rare tekens in plaats van Midden-Europese letters komen door een verwisseling van codetabellen, niet door een beschadigd bestand. Wat de oorzaak is, wat Pageturn herstelt en hoe je een schone kopie bewaart.",
+      "ctaLabel": "De converter openen",
+      "ctaText": "Open het boek in Pageturn en de letters worden hersteld; converteer het naar EPUB om een schone kopie te bewaren."
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "kindle-boeken-lezen-zonder-kindle",
+      "title": "Kindle-boeken lezen zonder Kindle",
+      "description": "Open Kindle-e-boeken in MOBI, AZW en AZW3 op een laptop, telefoon of tablet zonder Kindle en ontdek welke Kindle-bestanden een browserlezer kan openen.",
+      "summary": "MOBI-, AZW- en AZW3-bestanden openen prima zonder Kindle. Hier lees je welke je overal kunt lezen, welke aan Amazon vastzitten en wat de snelste manier is.",
+      "ctaLabel": "Een Kindle-bestand openen",
+      "ctaText": "Heb je een MOBI- of AZW3-bestand bij de hand? Sleep het naar Pageturn en begin binnen een paar seconden te lezen."
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-azw3-verschillen",
+      "title": "EPUB, MOBI of AZW3: e-boekformaten uitgelegd",
+      "description": "Wat EPUB, MOBI en AZW3 zijn, waar elk vandaan komt, welke apparaten ze lezen en in welk formaat je je e-boeken tegenwoordig het best bewaart.",
+      "summary": "Drie formaten dekken de meeste e-boeken die je tegenkomt. Een korte geschiedenis van elk, waar ze goed in zijn en welke je kiest als je de keuze hebt.",
+      "ctaLabel": "Een e-boek openen",
+      "ctaText": "Pageturn leest EPUB, MOBI en AZW3 in dezelfde lezer, dus het formaat doet er minder toe dan je denkt."
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "mobi-gratis-naar-epub-converteren",
+      "title": "MOBI gratis naar EPUB converteren",
+      "description": "Zet een MOBI- of AZW3-e-boek gratis om naar EPUB, in je browser en zonder uploaden. Stap voor stap, met wat er behouden blijft en wat niet.",
+      "summary": "Een stapsgewijze manier om MOBI- en AZW3-boeken in je browser naar EPUB om te zetten, wat er behouden blijft en wat je doet als een bestand niet wil converteren.",
+      "ctaLabel": "MOBI naar EPUB converteren",
+      "ctaText": "De converter opent met MOBI naar EPUB al gekozen. Kies een bestand en sla het resultaat op."
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "djvu-bestanden-lezen-op-telefoon",
+      "title": "DjVu-bestanden lezen op je telefoon",
+      "description": "Open DjVu-scans op Android of iPhone in de browser, zonder app. Wat DjVu is, waarom telefoons er moeite mee hebben en hoe je het prettig leest.",
+      "summary": "DjVu is ideaal voor gescande boeken en lastig op telefoons. Hoe je er een opent in een mobiele browser, prettig leest op een klein scherm en omzet naar pdf of tekst.",
+      "ctaLabel": "Een DjVu-bestand openen",
+      "ctaText": "Open Pageturn in de browser van je telefoon en kies het DjVu-bestand. Geen appstore, geen plug-in."
+    },
+    "what-is-an-fb2-file": {
+      "slug": "wat-is-een-fb2-bestand",
+      "title": "Wat is een FB2-bestand en hoe open je het?",
+      "description": "FB2 (FictionBook) uitgelegd: waar het formaat vandaan komt, hoe het verschilt van EPUB, wat FBZ is en hoe je FB2-boeken gratis opent of converteert.",
+      "summary": "FB2 is een e-boekformaat op basis van XML dat in Oost-Europa veel voorkomt en elders zeldzaam is. Wat er in een FB2-bestand zit en hoe je er een leest of converteert.",
+      "ctaLabel": "Een FB2-bestand openen",
+      "ctaText": "Pageturn opent .fb2- en .fbz-bestanden rechtstreeks, met afbeeldingen en voetnoten."
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "cbz-cbr-strips-lezen-in-de-browser",
+      "title": "CBZ- en CBR-strips lezen in je browser",
+      "description": "Lees CBZ- en CBR-strips in een browser op elk apparaat. Wat de formaten zijn, hoe de pagina's gesorteerd worden en hoe je een strip naar pdf omzet.",
+      "summary": "CBZ en CBR zijn gewoon archieven met paginabeelden. Hoe je ze in een browser leest zonder stripapp en wat je controleert als pagina's in de verkeerde volgorde staan.",
+      "ctaLabel": "Een strip openen",
+      "ctaText": "Sleep een .cbz- of .cbr-bestand naar Pageturn en het opent als een boek waarin je kunt bladeren."
+    },
+    "free-public-domain-ebooks": {
+      "slug": "gratis-e-books-publiek-domein",
+      "title": "Waar vind je legaal gratis e-boeken uit het publieke domein",
+      "description": "Waar je legale gratis e-boeken uit het publieke domein downloadt: Project Gutenberg, Standard Ebooks en Wikisource, hun formaten en hoe je ze leest.",
+      "summary": "Duizenden klassiekers zijn gratis te downloaden en te bewaren. De drie beste plekken om ze te vinden, wat elk bijzonder maakt en hoe je het gedownloade opent.",
+      "ctaLabel": "Alice in Wonderland lezen",
+      "ctaText": "Pageturn bevat een klassieker uit het publieke domein. Open Alice's Adventures in Wonderland en probeer de lezer."
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "e-boekenlezer-installeren-als-app",
+      "title": "Een e-boekenlezer installeren als app en Openen met",
+      "description": "Installeer een e-boekenlezer als app op Windows, macOS, Linux, Android of iPhone en open boeken vanuit je bestandsbeheer met Openen met.",
+      "summary": "Een webapp kan in je Startmenu of Dock staan en e-boeken openen vanuit je bestandsbeheer. Hoe installeren op elk systeem werkt en waar Openen met wel en niet werkt.",
+      "ctaLabel": "Pageturn openen om te installeren",
+      "ctaText": "Open Pageturn in Chrome, Edge of Brave en klik op het installatiepictogram in de adresbalk."
+    },
+    "read-ebooks-offline": {
+      "slug": "e-boeken-offline-lezen-in-de-browser",
+      "title": "E-boeken offline lezen in je browser",
+      "description": "Blijf e-boeken lezen in het vliegtuig of zonder bereik. Hoe een browserlezer offline werkt, wat op je apparaat blijft en wat een verbinding nodig heeft.",
+      "summary": "Een browserlezer kan helemaal zonder verbinding werken. Wat je moet doen voordat je offline gaat, waar je boeken bewaard worden en de paar functies die internet nodig houden.",
+      "ctaLabel": "De lezer openen",
+      "ctaText": "Open Pageturn één keer online, voeg je boeken toe en ze zijn klaar voor onderweg."
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "ebook-afdrukken-of-opslaan-als-pdf",
+      "title": "Een e-boek afdrukken of opslaan als pdf",
+      "description": "Druk een EPUB-, MOBI-, AZW3- of FB2-e-boek af of sla het op als nette pdf met het afdrukvenster van je browser. Gratis, zonder uploaden, stap voor stap.",
+      "summary": "E-boekbestanden zijn niet gemaakt voor papier, maar een browser kan ze netjes op pagina's zetten. Hoe je een boek afdrukt of als pdf opslaat en een verzorgd resultaat krijgt.",
+      "ctaLabel": "Een pdf van een e-boek maken",
+      "ctaText": "De converter opent met EPUB naar PDF gekozen. Elk ander e-boekformaat werkt ook."
+    }
+  }
+}

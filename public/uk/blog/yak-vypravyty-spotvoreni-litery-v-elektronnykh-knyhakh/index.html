@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Як виправити спотворені літери в електронних книгах</title>
+    <meta
+      name="description"
+      content="Чому літери ž, š, ť чи ś у старих файлах MOBI і PDF стають квадратиками чи зайвими символами, як Pageturn виправляє їх сам і як зберегти чистий EPUB."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kaputte-buchstaben-in-ebooks-reparieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/reparer-lettres-cassees-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/correggere-caratteri-errati-negli-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/corrigir-letras-quebradas-em-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kapotte-letters-in-ebooks-herstellen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/islah-huruf-talifa-kutub/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-mein-toote-akshar-theek-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-moji-bake-naoshikata/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-kkaejin-geulja-bogu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="uk" />
+    <meta property="og:title" content="Як виправити спотворені літери в електронних книгах" />
+    <meta
+      property="og:description"
+      content="Чому літери ž, š, ť чи ś у старих файлах MOBI і PDF стають квадратиками чи зайвими символами, як Pageturn виправляє їх сам і як зберегти чистий EPUB."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Як виправити спотворені літери в електронних книгах" />
+    <meta
+      name="twitter:description"
+      content="Чому літери ž, š, ť чи ś у старих файлах MOBI і PDF стають квадратиками чи зайвими символами, як Pageturn виправляє їх сам і як зберегти чистий EPUB."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Як виправити спотворені літери в електронних книгах",
+          "description": "Чому літери ž, š, ť чи ś у старих файлах MOBI і PDF стають квадратиками чи зайвими символами, як Pageturn виправляє їх сам і як зберегти чистий EPUB.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/",
+          "url": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/",
+          "wordCount": 1541,
+          "inLanguage": "uk",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Блог Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/uk/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Блог",
+              "item": "https://pageturn-ebook-reader.vercel.app/uk/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Як виправити спотворені літери в електронних книгах",
+              "item": "https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Відкрити читалку</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Навігаційний ланцюжок">
+        <a href="/">Pageturn</a> › <a href="/uk/blog/">Блог</a> ›
+        <span aria-current="page">Як виправити спотворені літери в електронних книгах</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Читати мовою">
+        <span>Читати мовою:</span>
+        <ul>
+          <li><a href="/blog/fix-broken-characters-in-ebooks/" hreflang="en" lang="en">English</a></li>
+          <li>
+            <a href="/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" hreflang="cs" lang="cs">Čeština</a>
+          </li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/kaputte-buchstaben-in-ebooks-reparieren/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li><a href="/fr/blog/reparer-lettres-cassees-ebooks/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li>
+            <a href="/it/blog/correggere-caratteri-errati-negli-ebook/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/corrigir-letras-quebradas-em-ebooks/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/kapotte-letters-in-ebooks-herstellen/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li><span aria-current="true">Українська</span></li>
+          <li>
+            <a href="/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/islah-huruf-talifa-kutub/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-mein-toote-akshar-theek-karen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-moji-bake-naoshikata/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-kkaejin-geulja-bogu/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/xiufu-dianzishu-luanma/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/perbaiki-huruf-rusak-di-ebook/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Як виправити спотворені літери в електронних книгах</h1>
+        <p class="post-meta">
+          Від Pageturn · <time datetime="2026-12-07">7 грудня 2026 р.</time> · 7 хв читання
+        </p>
+        <p class="lead">
+          Квадратики, знаки питання чи зайві символи замість літер центральноєвропейських мов — це плутанина
+          кодових сторінок, а не пошкоджений файл. Причини, що Pageturn виправляє сам і як зберегти чисту
+          копію.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Відкрийте книгу в Pageturn — літери буде виправлено; конвертуйте її в EPUB, щоб зберегти чисту
+            копію.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Відкрити конвертер</a></p>
+        </aside>
+        <h2>Симптом</h2>
+        <p>
+          Ви відкриваєте чеську, словацьку, польську чи угорську електронну книгу, і здебільшого текст
+          нормальний, але деякі літери — ні. Замість ž, š, ť чи ś ви бачите порожній квадратик, знак питання,
+          нічого або хибний символ, як-от ¯ чи ·. У PDF сторінки можуть виглядати бездоганно, але текст, який
+          ви з них копіюєте, чи слова, які ви шукаєте, виходять спотвореними: «sta¯ec» замість «stařec»,
+          «ryb·¯» замість «rybář». В інших книгах цілі слова виглядають як «Å¾ena» чи «Ã©tÃ©», або кожне č і ř
+          показується як è й ø.
+        </p>
+        <p>
+          Файл не пошкоджений. Літери в ньому є, але їх записали за допомогою однієї таблиці символів, а
+          прочитали за допомогою іншої. Коли ви знаєте, яка саме плутанина сталася, її можна скасувати точно.
+        </p>
+
+        <h2>Чому так стається: кодові сторінки</h2>
+        <p>
+          Поки Unicode не став загальним, комп’ютери зберігали текст по одному байту на літеру, а кожен регіон
+          мав власну таблицю значень цих байтів. Windows використовувала Windows-1252 для західноєвропейських
+          мов і Windows-1250 для центральноєвропейських. Той самий байт у кожній може означати різні літери:
+          0xE8 — це č у Windows-1250, але è у Windows-1252, 0xF8 — це ř в одній і ø в іншій, а 0x8D — це Ť у
+          Windows-1250, тоді як Windows-1252 залишає його порожнім.
+        </p>
+        <p>
+          Проблеми починаються, коли текст файлу створили в одній таблиці, а файл заявляє іншу, або коли його
+          конвертує інструмент, що вгадує неправильно. В електронних книгах поширені два випадки.
+        </p>
+
+        <h2>Випадок 1: старі файли MOBI та інші книги з керувальними символами</h2>
+        <p>
+          Деякі файли MOBI, особливо старіші, конвертовані з чеських чи польських джерел, оголошують свій
+          текст як UTF-8 або Latin-1, але містять кілька байтів, які насправді були Windows-1250. Коли такий
+          байт прочитано як Latin-1, він перетворюється на невидимий керувальний символ із діапазону від
+          U+0080 до U+009F, відомий як керувальні символи C1. Читалки показують їх як квадратики, знаки
+          питання чи нічого, тож «žena» стає «ena» з прогалиною, а «Šťastný» втрачає дві літери.
+        </p>
+        <p>
+          Тут є корисний факт: керувальні символи C1 ніколи не трапляються у справжньому тексті. Якщо книга їх
+          містить, напевно щось пішло не так, і можна з’ясувати, чим був кожен із них.
+        </p>
+        <h3>Що робить Pageturn</h3>
+        <p>
+          Щоразу, коли відкривається книга з текстом, що підлаштовується під екран (MOBI, AZW, AZW3, EPUB,
+          FB2, звичайний текст чи HTML), Pageturn перевіряє текст, назву й автора на керувальні символи C1.
+          Якщо їх немає, книга залишається точно такою, як є. Якщо є, кожен із них повертається до байта, яким
+          був спочатку, і декодується правильною кодовою сторінкою:
+        </p>
+        <ul>
+          <li>
+            Windows-1250, коли мова книги — чеська, словацька, польська, угорська, хорватська, словенська,
+            боснійська, румунська, албанська чи сербська латинкою;
+          </li>
+          <li>
+            Windows-1250 також тоді, коли в тексті є байт, що існує лише в цій таблиці (ті, що для Ť, Ź і ť),
+            — це видає відповідь, навіть якщо книга не вказує мови;
+          </li>
+          <li>
+            В усіх інших випадках — Windows-1252, що виправляє ту саму ваду в західноєвропейських книгах
+            (фігурні лапки, тире, €).
+          </li>
+        </ul>
+        <p>
+          Розділи, зміст, назву й автора виправляють усі, тож пошук і бібліотека теж показують правильні
+          літери. Жодних запитів і нічого вмикати не потрібно; виправлення відбувається ще до показу першої
+          сторінки.
+        </p>
+        <p>
+          Звичайні текстові файли перевіряються ще раз. У файлу .txt кодування взагалі не оголошене, тож
+          Pageturn спершу пробує UTF-8, а якщо байти не є коректним UTF-8, обирає між Windows-1250 і
+          Windows-1252 за тим, яка з них дає більше справжніх літер з діакритикою.
+        </p>
+
+        <h2>Випадок 2: PDF зі зламаним текстовим шаром</h2>
+        <p>
+          PDF зберігає малюнок кожного гліфа окремо від інформації про те, який це символ. Малюнок — це те, що
+          ви бачите, тож сторінка виглядає правильно. Інформація про символи, таблиця всередині шрифту під
+          назвою ToUnicode, використовується для копіювання, пошуку та експорту тексту. Якщо програма, що
+          створила PDF, записала цю таблицю неправильно, сторінка виглядає нормально, а текст за нею — хибний.
+        </p>
+        <p>
+          Типовий випадок — чеський PDF, текст якого виходить як байти Windows-1250, прочитані як символи Mac
+          Roman, через що «ř» перетворюється на «¯», а «á» на «·». Інший випадок — діакритика, збережена
+          окремими знаками після літери, тож «č» приходить як «c», за яким іде окремий гачек.
+        </p>
+        <h3>Що робить Pageturn</h3>
+        <p>
+          Коли відкривається PDF, Pageturn бере зразок тексту з кількох сторінок, розкиданих документом. Якщо
+          зразок повен символів, які рідко трапляються в справжньому тексті, він пробує три виправлення:
+          перечитати кожен символ як байт Mac Roman і декодувати його як Windows-1250, зробити те саме з
+          Windows-1252 і приєднати окремі знаки діакритики до літери перед ними. Виправлення використовується,
+          лише якщо воно дає виразно кращий чеський, словацький, польський чи німецький текст, ніж оригінал.
+        </p>
+        <p>
+          Коли це трапляється, угорі сторінки з’являється сповіщення про те, що текст виправлено, з кнопкою
+          «Залишити оригінал». Натисніть її, щоб знову побачити власний текст PDF; тоді те саме сповіщення
+          пропонує «Виправити текст», щоб знову ввімкнути виправлення. Ваш вибір запам’ятовується для цього
+          PDF. Виправлення діє на пошук, на текст, який ви виділяєте й копіюєте, і на експорт, як-от TXT,
+          Markdown і EPUB. Самі зображення сторінок ніколи не змінюються, бо вони й так були правильні.
+        </p>
+
+        <h2>Випадок 3: текст, прочитаний із хибною таблицею</h2>
+        <p>Ще дві плутанини перетворюють літери на інші літери, а не на керувальні символи:</p>
+        <ul>
+          <li>
+            <strong>UTF-8, прочитаний як Windows-1252.</strong> Літера UTF-8, як-от ž, займає два байти. Якщо
+            читати по одному байту із західною таблицею, вона стає двома символами, «Å¾», а é стає «Ã©». Якщо
+            книгу після цього зберегли знову, саме ці пари тепер у ній і містяться.
+          </li>
+          <li>
+            <strong>Windows-1250, прочитаний як Windows-1252.</strong> Кожен центральноєвропейський байт
+            потрапляє на західну літеру: č показується як è, ř як ø, ě як ì, ů як ù, ł як ³, а ą як ¹.
+            «Příběh» перетворюється на «Pøíbìh».
+          </li>
+        </ul>
+        <p>
+          Російські книги страждають так само, коли текст Windows-1251 чи KOI8-R читають із західною таблицею:
+          «привет» стає «ïðèâåò» або «ÐÒÉ×ÅÔ».
+        </p>
+        <h3>Що робить Pageturn</h3>
+        <p>
+          Коли відкривається книга з текстом, що підлаштовується під екран, Pageturn переглядає весь її текст
+          на ці шаблони. Пару UTF-8 повертають у літеру, лише коли її байти справді утворюють коректний UTF-8,
+          тож одинока «Ã» залишається як є. Західну літеру перечитують як Windows-1250, лише коли це дає
+          значно більше чеських, словацьких чи польських літер, а мова книги визначає, наскільки Pageturn
+          упевнений:
+        </p>
+        <ul>
+          <li>
+            Коли ознаки очевидні (багато хибно прочитаних пар або чеська, словацька, польська, угорська чи
+            інша центральноєвропейська книга, повна è, ø та ì), текст виправляють до показу першої сторінки.
+            Угорі сповіщення повідомляє про це й має кнопку «Залишити оригінал».
+          </li>
+          <li>
+            Коли ознаки слабші, наприклад книга без вказаної мови, що містить ì та ø, книга відкривається як
+            є, а сповіщення пропонує «Виправити текст». Pageturn запам’ятовує ваш вибір для цієї книги.
+          </li>
+          <li>
+            Французькі, данські, італійські та інші західні книги зберігають свої è, ø та à: книгу цими мовами
+            ніколи не перечитують як Windows-1250.
+          </li>
+        </ul>
+        <p>
+          Як і з іншими виправленнями, розділи, зміст, назву й автора виправляють, тож пошук, копіювання та
+          експорт бачать правильні літери.
+        </p>
+
+        <h2>Власні правила виправлення</h2>
+        <p>
+          Якщо в книжці є плутанина, якої не знає жодне з цих виправлень, натисніть «Виправити текст» на
+          верхній панелі читалки й напишіть власні правила: знайти «è», замінити на «č» або регулярний вираз
+          для цілих шаблонів. Панель показує збіги в поточному розділі до і після, застосовує правила до всієї
+          книжки й зберігає їх на вашому пристрої, тож вони спрацьовують знову щоразу, коли відкривається ця
+          книжка (або, якщо захочете, кожна книжка цією мовою). Ви можете експортувати їх як файл JSON, а
+          «Надіслати до Pageturn» передає їх нам як issue на GitHub, щоб виправлення, яке допомогло одній
+          книжці, стало вбудованою підказкою для всіх. Текст книжки не надсилається, якщо ви самі не додасте
+          короткий уривок.
+        </p>
+
+        <h2>Як виправити книгу крок за кроком</h2>
+        <ol>
+          <li>
+            Відкрийте Pageturn і виберіть книгу кнопкою «Відкрити книгу» або перетягніть файл на сторінку.
+          </li>
+          <li>
+            Читайте. Для MOBI, EPUB, FB2, TXT і подібних файлів літери виправляються автоматично, або
+            сповіщення угорі пропонує «Виправити текст», коли Pageturn не впевнений. Для PDF перевірте, що
+            сповіщення каже, що текст виправлено, і залиште його ввімкненим.
+          </li>
+          <li>
+            Якщо вам потрібен виправлений файл, щоб зберегти чи читати деінде, натисніть «Експорт» на верхній
+            панелі читалки й виберіть EPUB або скористайтеся конвертером. Новий файл містить виправлені
+            літери, тож будь-який застосунок для читання показує їх правильно.
+          </li>
+        </ol>
+        <p>
+          Конвертер, відкритий кнопкою на цій сторінці, починає з вибраного «MOBI в EPUB», що є найпоширенішим
+          випадком. Там можна вибрати файл і в будь-якому іншому форматі.
+        </p>
+
+        <h2>Чого це не виправляє</h2>
+        <p>Точне розуміння меж заощаджує час:</p>
+        <ul>
+          <li>
+            <strong>Втрачені літери.</strong> Якщо конвертер замінив невідомі літери знаками питання,
+            порожніми квадратиками чи символом заміни �, початкових літер у файлі вже немає, і жодна читалка
+            не поверне їх. Pageturn залишає ці символи як є.
+          </li>
+          <li>
+            <strong>Текст, спотворений більше ніж раз.</strong> Кожне виправлення скасовує одну плутанину.
+            Книга, що двічі пройшла через хибну таблицю, наприклад «Ã…Â¾» замість ž, не виправляється.
+          </li>
+          <li>
+            <strong>Інші старі кодові сторінки.</strong> Таблиці DOS, як-от кодова сторінка 852, та рідші
+            плутанини не розпізнаються.
+          </li>
+          <li>
+            <strong>Невизначені випадки лишаються недоторканими.</strong> Коли ніщо в книзі чи її мові не
+            вказує на центральноєвропейський текст, Pageturn не вгадує. Якщо літери все одно виглядають хибно,
+            спробувати виправлення можна кнопкою «Виправити текст» у сповіщенні.
+          </li>
+          <li>
+            <strong>Скановані PDF без тексту.</strong> Скан має лише зображення; текстового шару для
+            виправлення немає. Спершу потрібне розпізнавання (OCR).
+          </li>
+          <li>
+            <strong>Відсутні шрифти.</strong> Якщо літера показується квадратиком лише в перегляді книги,
+            спробуйте інший шрифт у налаштуваннях вкладки «Текст». Іноді в шрифті, якого вимагає книга, немає
+            центральноєвропейських літер.
+          </li>
+        </ul>
+
+        <h2>Підсумок</h2>
+        <p>
+          Квадратики та хибні символи в чеських, словацьких, польських чи угорських електронних книгах
+          зазвичай походять від плутанини кодових сторінок, а не від пошкодженого файлу. Pageturn виправляє
+          керувальні символи, пари на кшталт «Å¾» і літери è замість č у книгах із текстом, що підлаштовується
+          під екран, питає спершу, коли не впевнений, і пропонує зворотне виправлення для PDF зі зламаним
+          текстовим шаром. Літери, уже замінені знаками питання чи квадратиками, відновити не можна. Потім
+          експортуйте книгу як EPUB — і матимете чисту копію, що правильно читається скрізь. Більше про
+          конвертацію — у
+          <a href="/uk/blog/yak-bezkoshtovno-konvertuvaty-mobi-v-epub/"
+            >посібнику про конвертацію MOBI в EPUB</a
+          >.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn — безкоштовна читалка електронних книг, що працює у вашому браузері. Ваші файли
+            залишаються на вашому пристрої.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Відкрити конвертер</a></p>
+        </aside>
+      </article>
+      <h2>Посібники за цією темою</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">Конвертувати MOBI в EPUB</a></li>
+        <li><a href="/pdf-to-txt/">Конвертувати PDF в TXT</a></li>
+        <li><a href="/mobi-reader/">Читалка MOBI</a></li>
+      </ul>
+      <h2>Схожі статті</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/uk/blog/yak-bezkoshtovno-konvertuvaty-mobi-v-epub/"
+            >Як безкоштовно конвертувати MOBI в EPUB</a
+          >
+          <p>
+            Покроковий спосіб перетворити книги MOBI і AZW3 на EPUB у браузері, що при цьому зберігається і що
+            робити, якщо файл не конвертується.
+          </p>
+        </li>
+        <li>
+          <a href="/uk/blog/epub-chy-mobi-chy-azw3/">EPUB, MOBI чи AZW3: формати електронних книг</a>
+          <p>
+            Більшість електронних книг, які вам трапляться, — це три формати. Коротка історія кожного, у чому
+            він сильний і який обрати, якщо є вибір.
+          </p>
+        </li>
+        <li>
+          <a href="/uk/blog/shcho-take-fail-fb2-i-yak-yoho-vidkryty/">Що таке файл FB2 і як його відкрити</a>
+          <p>
+            FB2 — це XML-формат електронних книг, дуже поширений у Східній Європі та рідкісний деінде. Що
+            всередині файлу FB2 і як його читати чи конвертувати.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/uk/blog/">Усі статті</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

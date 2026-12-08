@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "Apri il lettore",
+    "home": "Pageturn",
+    "blog": "Blog",
+    "breadcrumb": "Percorso di navigazione",
+    "byline": "Di Pageturn",
+    "minRead": "{n} min di lettura",
+    "guides": "Guide su questo argomento",
+    "related": "Articoli correlati",
+    "allPosts": "Tutti gli articoli",
+    "languages": "Leggi in"
+  },
+  "blog": {
+    "name": "Blog di Pageturn",
+    "title": "Blog Pageturn: formati e-book, lettura e conversione",
+    "heading": "Il blog di Pageturn",
+    "description": "Guide pratiche ai formati e-book, ai file Kindle, a DjVu, FB2 e fumetti, ai libri gratuiti di pubblico dominio, alla lettura offline e alla conversione.",
+    "lead": "Risposte chiare alle domande che si fanno sugli e-book: quale formato è quale, come aprire quelli insoliti, dove trovare libri gratuiti in modo legale e come continuare a leggere offline.",
+    "closing": "Pageturn è un lettore di e-book gratuito che funziona nel browser. I tuoi file restano sul tuo dispositivo."
+  },
+  "guides": {
+    "/about/": "Informazioni su Pageturn",
+    "/azw3-reader/": "Lettore AZW3",
+    "/azw3-to-epub/": "Converti AZW3 in EPUB",
+    "/cbr-to-pdf/": "Converti CBR in PDF",
+    "/cbz-cbr-comic-reader/": "Lettore di fumetti CBZ/CBR",
+    "/cbz-to-pdf/": "Converti CBZ in PDF",
+    "/convert/": "Tutti i convertitori di e-book",
+    "/djvu-reader/": "Lettore DjVu",
+    "/djvu-to-pdf/": "Converti DjVu in PDF",
+    "/djvu-to-txt/": "Converti DjVu in TXT",
+    "/embed-ebook-reader/": "Apri un libro da un link",
+    "/epub-reader/": "Lettore EPUB",
+    "/epub-to-pdf/": "Converti EPUB in PDF",
+    "/fb2-reader/": "Lettore FB2",
+    "/fb2-to-epub/": "Converti FB2 in EPUB",
+    "/fbz-to-epub/": "Converti FBZ in EPUB",
+    "/how-to-open-mobi-files/": "Come aprire i file MOBI",
+    "/install-ebook-app/": "Installa e apri con",
+    "/mobi-reader/": "Lettore MOBI",
+    "/mobi-to-epub/": "Converti MOBI in EPUB",
+    "/mobi-to-pdf/": "Converti MOBI in PDF",
+    "/pdf-to-txt/": "Converti PDF in TXT"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "correggere-caratteri-errati-negli-ebook",
+      "title": "Correggere i caratteri errati negli e-book",
+      "description": "Perché ž, š, ť o ś appaiono come quadratini o simboli sbagliati in vecchi MOBI e PDF, come Pageturn li ripara da solo e come salvare un EPUB corretto.",
+      "summary": "Quadratini, punti interrogativi o simboli strani al posto delle lettere dell'Europa centrale dipendono da uno scambio di tabella dei caratteri, non da un file danneggiato. Cause, riparazioni automatiche e copia pulita.",
+      "ctaLabel": "Apri il convertitore",
+      "ctaText": "Apri il libro in Pageturn e le lettere vengono riparate; convertilo in EPUB per conservarne una copia pulita."
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "leggere-libri-kindle-senza-kindle",
+      "title": "Come leggere i libri Kindle senza un Kindle",
+      "description": "Apri gli e-book Kindle MOBI, AZW e AZW3 su computer, telefono o tablet senza un Kindle e scopri quali file Kindle può aprire un lettore nel browser.",
+      "summary": "I file MOBI, AZW e AZW3 si aprono benissimo senza un Kindle. Quali puoi leggere ovunque, quali restano legati ad Amazon e il modo più rapido per iniziare.",
+      "ctaLabel": "Apri un file Kindle",
+      "ctaText": "Hai a portata di mano un file MOBI o AZW3? Trascinalo su Pageturn e inizia a leggere in pochi secondi."
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-azw3-differenze",
+      "title": "EPUB, MOBI e AZW3: i formati e-book a confronto",
+      "description": "Cosa sono EPUB, MOBI e AZW3, da dove arrivano, quali dispositivi li leggono e in quale formato conviene conservare oggi i tuoi e-book.",
+      "summary": "Tre formati coprono la maggior parte degli e-book che incontrerai. La storia di ciascuno, i loro punti di forza e quale scegliere quando puoi decidere.",
+      "ctaLabel": "Apri un e-book",
+      "ctaText": "Pageturn legge EPUB, MOBI e AZW3 nello stesso lettore, quindi il formato conta meno di quanto pensi."
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "convertire-mobi-in-epub-gratis",
+      "title": "Come convertire MOBI in EPUB gratis",
+      "description": "Trasforma un e-book MOBI o AZW3 in EPUB gratis, nel browser e senza caricarlo online. Passo per passo, con ciò che si conserva e ciò che cambia.",
+      "summary": "Un metodo passo per passo per convertire libri MOBI e AZW3 in EPUB nel browser, cosa si conserva nel passaggio e cosa fare se un file non si converte.",
+      "ctaLabel": "Converti MOBI in EPUB",
+      "ctaText": "Il convertitore si apre con MOBI in EPUB già selezionato. Scegli un file e salva il risultato."
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "leggere-file-djvu-su-telefono",
+      "title": "Come leggere i file DjVu sul telefono",
+      "description": "Apri le scansioni DjVu su Android o iPhone nel browser, senza installare app. Cos'è DjVu, perché i telefoni faticano e come leggerlo comodamente.",
+      "summary": "DjVu è ottimo per i libri scansionati ma scomodo sui telefoni. Come aprirlo in un browser mobile, leggerlo bene su uno schermo piccolo e convertirlo in PDF o testo.",
+      "ctaLabel": "Apri un file DjVu",
+      "ctaText": "Apri Pageturn nel browser del telefono e scegli il file DjVu. Niente app store, niente plugin."
+    },
+    "what-is-an-fb2-file": {
+      "slug": "cos-e-un-file-fb2",
+      "title": "Cos'è un file FB2 e come si apre?",
+      "description": "FB2 (FictionBook) spiegato: l'origine del formato, le differenze con EPUB, cos'è FBZ e come aprire o convertire gratis i libri FB2.",
+      "summary": "FB2 è un formato e-book XML diffuso nell'Europa orientale e raro altrove. Cosa c'è dentro un file FB2 e come leggerlo o convertirlo.",
+      "ctaLabel": "Apri un file FB2",
+      "ctaText": "Pageturn apre direttamente i file .fb2 e .fbz, con immagini e note a piè di pagina."
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "leggere-fumetti-cbz-cbr-nel-browser",
+      "title": "Come leggere i fumetti CBZ e CBR nel browser",
+      "description": "Leggi gli archivi di fumetti CBZ e CBR nel browser su qualsiasi dispositivo. Cosa sono, come vengono ordinate le pagine e come ottenere un PDF.",
+      "summary": "CBZ e CBR sono semplici archivi di immagini delle pagine. Come leggerli nel browser senza installare app e cosa controllare se le pagine sono in ordine sbagliato.",
+      "ctaLabel": "Apri un fumetto",
+      "ctaText": "Trascina un file .cbz o .cbr su Pageturn e si apre come un libro da sfogliare."
+    },
+    "free-public-domain-ebooks": {
+      "slug": "ebook-gratuiti-pubblico-dominio",
+      "title": "Dove trovare e-book gratuiti di pubblico dominio",
+      "description": "Dove scaricare legalmente e-book gratuiti di pubblico dominio: Project Gutenberg, Standard Ebooks e Wikisource, i formati offerti e come leggerli.",
+      "summary": "Migliaia di classici si scaricano e si conservano gratis. I tre posti migliori dove trovarli, cosa distingue ciascuno e come aprire ciò che scarichi.",
+      "ctaLabel": "Leggi Alice nel Paese delle Meraviglie",
+      "ctaText": "Pageturn include un classico di pubblico dominio. Apri Alice nel Paese delle Meraviglie e prova il lettore."
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "installare-lettore-ebook-come-app",
+      "title": "Installa un lettore e-book come app e usa Apri con",
+      "description": "Installa un lettore e-book web come app su Windows, macOS, Linux, Android o iPhone e apri i libri dal file manager con Apri con.",
+      "summary": "Una web app può stare nel menu Start o nel Dock e aprire gli e-book dal file manager. Come installarla su ogni sistema e dove Apri con funziona o no.",
+      "ctaLabel": "Apri Pageturn per installarlo",
+      "ctaText": "Apri Pageturn in Chrome, Edge o Brave e premi l'icona di installazione nella barra degli indirizzi."
+    },
+    "read-ebooks-offline": {
+      "slug": "leggere-ebook-offline-nel-browser",
+      "title": "Come leggere gli e-book offline nel browser",
+      "description": "Continua a leggere in aereo o senza segnale. Come funziona offline un lettore e-book nel browser, cosa resta sul dispositivo e cosa richiede internet.",
+      "summary": "Un lettore nel browser può funzionare senza alcuna connessione. Cosa fare prima di restare offline, dove sono conservati i tuoi libri e le poche funzioni che richiedono internet.",
+      "ctaLabel": "Apri il lettore",
+      "ctaText": "Apri Pageturn una volta online, aggiungi i tuoi libri e saranno pronti per il viaggio."
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "stampare-ebook-o-salvarlo-come-pdf",
+      "title": "Come stampare un e-book o salvarlo come PDF",
+      "description": "Stampa un e-book EPUB, MOBI, AZW3 o FB2, o salvalo come PDF pulito, con la finestra di stampa del browser. Gratis, senza upload, passo per passo.",
+      "summary": "I file e-book non sono pensati per la carta, ma un browser può impaginarli in pagine pulite. Come stampare un libro o salvarlo come PDF con un risultato ordinato.",
+      "ctaLabel": "Crea un PDF da un e-book",
+      "ctaText": "Il convertitore si apre con EPUB in PDF selezionato. Va bene anche qualsiasi altro formato di e-book."
+    }
+  }
+}

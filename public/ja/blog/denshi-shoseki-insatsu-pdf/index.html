@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>電子書籍を印刷する・PDF として保存する方法</title>
+    <meta
+      name="description"
+      content="EPUB、MOBI、AZW3、FB2 の電子書籍を、ブラウザの印刷機能で印刷したり PDF として保存したりする方法。無料でアップロード不要、手順つきです。"
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/stampare-ebook-o-salvarlo-come-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/imprimir-ebook-ou-salvar-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-print-karen-ya-pdf-banayen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-inswae-pdf-jeojang/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="ja" />
+    <meta property="og:title" content="電子書籍を印刷する・PDF として保存する方法" />
+    <meta
+      property="og:description"
+      content="EPUB、MOBI、AZW3、FB2 の電子書籍を、ブラウザの印刷機能で印刷したり PDF として保存したりする方法。無料でアップロード不要、手順つきです。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="電子書籍を印刷する・PDF として保存する方法" />
+    <meta
+      name="twitter:description"
+      content="EPUB、MOBI、AZW3、FB2 の電子書籍を、ブラウザの印刷機能で印刷したり PDF として保存したりする方法。無料でアップロード不要、手順つきです。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "電子書籍を印刷する・PDF として保存する方法",
+          "description": "EPUB、MOBI、AZW3、FB2 の電子書籍を、ブラウザの印刷機能で印刷したり PDF として保存したりする方法。無料でアップロード不要、手順つきです。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/",
+          "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/",
+          "wordCount": 161,
+          "inLanguage": "ja",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn ブログ",
+            "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ブログ",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "電子書籍を印刷する・PDF として保存する方法",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">リーダーを開く</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">Pageturn</a> › <a href="/ja/blog/">ブログ</a> ›
+        <span aria-current="page">電子書籍を印刷する・PDF として保存する方法</span>
+      </nav>
+      <nav class="language-switcher" aria-label="他の言語で読む">
+        <span>他の言語で読む:</span>
+        <ul>
+          <li><a href="/blog/print-an-ebook-as-pdf/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/tisk-e-knihy-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/ebook-drucken-oder-als-pdf-speichern/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li>
+            <a href="/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li><a href="/it/blog/stampare-ebook-o-salvarlo-come-pdf/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/imprimir-ebook-ou-salvar-como-pdf/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-print-karen-ya-pdf-banayen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><span aria-current="true">日本語</span></li>
+          <li><a href="/ko/blog/jeonjachaek-inswae-pdf-jeojang/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/dayin-dianzishu-baocun-pdf/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>電子書籍を印刷する・PDF として保存する方法</h1>
+        <p class="post-meta">
+          Pageturn 編集部 · <time datetime="2026-12-07">2026年12月7日</time> · 1分で読めます
+        </p>
+        <p class="lead">
+          電子書籍のファイルは紙向けではありませんが、ブラウザできれいなページに組み直せます。印刷や PDF
+          保存の手順と、きれいに仕上げるコツを紹介します。
+        </p>
+        <aside class="cta-box">
+          <p>コンバーターは「EPUB から PDF」を選んだ状態で開きます。他の電子書籍形式も使えます。</p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">電子書籍から PDF を作る</a></p>
+        </aside>
+        <h2>電子書籍が印刷しにくい理由</h2>
+        <p>
+          EPUB、MOBI、AZW3
+          のファイルには、ページがありません。テキストは表示する画面に合わせて組み直されます。これがスマホでの読みやすさの理由であり、ほとんどの読書アプリに印刷ボタンがない理由でもあります。電子書籍を紙や
+          PDF にするには、まず何かがテキストを固定のページに組む必要があります。
+        </p>
+        <p>
+          最近のブラウザには、印刷ダイアログの裏側にある、優れたページレイアウトエンジンがすでに備わっています。Pageturn
+          はそれを使います。本全体を 1
+          つの印刷用文書として用意してブラウザに渡すと、ブラウザがページに組み、プリンターに送るか、PDF
+          として保存します。
+        </p>
+
+        <h2>電子書籍を印刷する、または PDF として保存する手順</h2>
+        <ol>
+          <li>
+            このページのボタンでコンバーターを開きます。「EPUB から
+            PDF」が選ばれた状態で始まりますが、MOBI、AZW、AZW3、PRC、EPUB、FB2、FBZ、TXT、HTML、CBZ や CBR
+            のコミック、DjVu のスキャンなど、対応しているどの形式のファイルでも選べます。
+          </li>
+          <li>端末から本を選び、変換先が PDF になっていることを確認します。</li>
+          <li>「変換」を押します。本がページに組まれた状態で、ブラウザの印刷ダイアログが開きます。</li>
+          <li>
+            ファイルにするには、送信先（またはプリンター）を「PDFとして保存」にして保存を押します。紙に印刷するには、プリンターを選びます。
+          </li>
+        </ol>
+        <p>
+          すでにリーダーで本を開いているなら、上部のバーで「エクスポート」を押して「PDF（印刷）」を選んでください。読んでいる本に対して同じ処理をします。
+        </p>
+        <p>本が端末の外に出ることはありません。PDF はお使いのブラウザ自身が作成します。</p>
+
+        <h2>印刷前にレイアウトを選ぶ</h2>
+        <p>
+          PDF
+          を選ぶと、コンバーターとリーダーのエクスポートパネルに、最初の数ページの小さな印刷プレビューつきの「PDF
+          のレイアウト」が表示されます。選択は次回のために記憶されます。
+        </p>
+        <ul>
+          <li>
+            <strong>用紙サイズ：</strong> A4、レター、A5、6 × 9 インチ。家庭用プリンターには A4
+            かレターが向いています。A5 と 6 × 9 は本のサイズのページで、タブレットで PDF
+            として読むのにも適しています。
+          </li>
+          <li><strong>余白：</strong> 標準か狭いか。余白を狭くすると、1 ページに入るテキストが増えます。</li>
+          <li><strong>柱（書名と章）：</strong> 左ページに書名、右ページに章のタイトルを入れます。</li>
+          <li>各ページの下に<strong>ページ番号</strong>を入れます。</li>
+          <li>扉ページの後に<strong>目次</strong>を入れます。</li>
+        </ul>
+        <p>
+          テキストは、リーダーの設定に従います。読むときのフォント、行間、段落の間隔、両端揃え、ハイフネーションが紙にも引き継がれ、印刷に適した範囲に収められます。文字サイズは
+          11 ポイント（小さい用紙サイズでは 10
+          ポイント）で、画面で使っているテーマに関係なく、常に白地に黒です。
+        </p>
+
+        <h2>ページの仕上がり</h2>
+        <ul>
+          <li>表紙がある本では最初のページに表紙、続けて書名と著者を入れた扉ページ</li>
+          <li>各章は新しいページから開始</li>
+          <li>見出しは直後のテキストと同じページにまとめ、タイトルだけがページの末尾に残らないようにする</li>
+          <li>ページの先頭や末尾に 1 行だけ取り残されることがない</li>
+          <li>画像はページに収まるよう縮小され、2 ページにまたがって分割されることはない</li>
+        </ul>
+
+        <h2>印刷ダイアログの設定</h2>
+        <p>
+          用紙サイズと余白は Pageturn
+          がすでに設定しているので、ブラウザの印刷ダイアログでは、ほとんどの場合、送信先を選ぶだけです。ただし、いくつかのオプションは確認しておく価値があります。
+        </p>
+        <ul>
+          <li>
+            <strong>ヘッダーとフッター。</strong> Chrome と Edge
+            は、余白部分に独自の日付、ページのアドレス、ページ番号を追加できます。これはオフにしてください。Pageturn
+            の柱とページ番号は、すでにページに含まれています。
+          </li>
+          <li>
+            <strong>ページ。</strong> 1
+            つの章だけを印刷するには、プレビューでページ番号を確認して、範囲を入力します。
+          </li>
+          <li>
+            <strong>両面印刷と 1 枚あたりのページ数。</strong> A5 のページ 2 枚は、横向きの A4
+            用紙に並べて収まるので、紙の量が半分になります。
+          </li>
+        </ul>
+        <p>
+          長編小説は数百ページになることがあるので、プリンターに送る前に、プレビューでページ数を確認するのがおすすめです。
+        </p>
+
+        <h2>コミック、スキャン、PDF</h2>
+        <h3>コミック</h3>
+        <p>
+          CBZ や CBR のコミックでは、各ページの画像が 1
+          枚の用紙に、ページの幅に合わせて配置されます。コミックについては、<a
+            href="/ja/blog/cbz-cbr-komikku-burauza/"
+            >コミックをブラウザで読む方法</a
+          >をご覧ください。
+        </p>
+        <h3>DjVu のスキャン</h3>
+        <p>
+          DjVu は、すでにページが固定されています。Pageturn は各ページを画像にして 1 枚の用紙に 1
+          ページずつ印刷するので、PDF
+          はスキャンと同じ見た目になります。ページを準備している間は進捗メーターがページ数を数えます。分厚い本では時間がかかることがありますが、いつでもキャンセルできます。詳しくは、<a
+            href="/ja/blog/djvu-sumaho-de-yomu/"
+            >DjVu ファイルの読み方</a
+          >をご覧ください。
+        </p>
+        <h3>PDF ファイル</h3>
+        <p>
+          本がすでに PDF なら、変換するものはありません。リーダーの「エクスポート」では元の PDF
+          ファイルを入手でき、どの PDF ビューアーからでも元のレイアウトのまま印刷できます。
+        </p>
+
+        <h2>本を別の形式にするほかの方法</h2>
+        <p>PDF が常に最適な変換先とは限りません。目的に応じて選んでください。</p>
+        <ul>
+          <li>
+            <strong>EPUB</strong> なら、別の読書アプリ向けにリフロー型のまま保てます。<a
+              href="/ja/blog/mobi-epub-muryou-henkan/"
+              >MOBI を EPUB に変換する方法</a
+            >をご覧ください。
+          </li>
+          <li><strong>TXT</strong> は、引用や分析、読み上げアプリに使えるプレーンテキストです。</li>
+          <li>
+            <strong>Markdown</strong>
+            は、見出し、強調、リスト、リンクを保ち、ノートアプリやエディターで使えます。
+          </li>
+          <li>
+            <strong>HTML</strong> は、画像を含む 1 つの自己完結したウェブページで、どのブラウザでも開けます。
+          </li>
+          <li>
+            <strong>「すべてのテキストをコピー」</strong
+            >を使うと、本全体を一度にクリップボードへコピーできます。
+          </li>
+        </ul>
+        <p>
+          これらはどれも、コンバーターとリーダーの「エクスポート」パネルにあります。
+          <a href="/convert/">コンバーター一覧</a>
+          では、すべての組み合わせを、それぞれのガイドとともに紹介しています。
+        </p>
+
+        <h2>著作権について</h2>
+        <p>
+          DRM
+          のない本を自分用に印刷するのは、一般に問題ありません。パブリックドメインの本は、自由に印刷し、共有できます。DRM
+          のある本は、Pageturn
+          では開けないので、印刷もできません。他の人のために印刷物を作る場合は、その本がパブリックドメインであるか、許可を得ているかを確認してください。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          電子書籍を印刷する、または PDF にするには、Pageturn のコンバーターかリーダーで本を開いて PDF
+          を選び、あとはブラウザの印刷ダイアログに任せます。ファイルにするなら「PDFとして保存」、紙にするならプリンターを選びます。用紙サイズとオプションを先に選んでおけば、各章が新しいページから始まり、普段の読書と同じフォントで、画像やコミックのページも用紙に収まります。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn はブラウザで動く無料の電子書籍リーダーです。ファイルはお使いの端末の外に出ません。</p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">電子書籍から PDF を作る</a></p>
+        </aside>
+      </article>
+      <h2>このテーマのガイド</h2>
+      <ul>
+        <li><a href="/epub-to-pdf/">EPUB を PDF に変換</a></li>
+        <li><a href="/mobi-to-pdf/">MOBI を PDF に変換</a></li>
+        <li><a href="/convert/">電子書籍コンバーター一覧</a></li>
+      </ul>
+      <h2>関連記事</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/ja/blog/mobi-epub-muryou-henkan/">MOBI を EPUB に無料で変換する方法</a>
+          <p>
+            ブラウザで MOBI や AZW3 を EPUB
+            に変換する手順と、変換で残るもの、ファイルが変換できないときの対処法を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/cbz-cbr-komikku-burauza/">CBZ・CBR コミックをブラウザで読む方法</a>
+          <p>
+            CBZ と CBR
+            は、ページ画像をまとめただけのアーカイブです。コミックアプリなしでブラウザで読む方法と、ページ順がおかしいときの確認点を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/djvu-sumaho-de-yomu/">スマホで DjVu ファイルを読む方法</a>
+          <p>
+            DjVu
+            は書籍のスキャンに向いていますが、スマホでは扱いにくい形式です。モバイルブラウザでの開き方、小さな画面で読みやすくする設定、PDF
+            やテキストへの変換を紹介します。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/ja/blog/">すべての記事</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

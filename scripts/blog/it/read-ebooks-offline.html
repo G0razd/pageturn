@@ -1,0 +1,137 @@
+<h2>Può un sito web funzionare offline?</h2>
+<p>
+  Un normale sito web ha bisogno di internet ogni volta che lo apri. Una progressive web app è diversa: la
+  prima volta che la visiti, il browser memorizza sul tuo dispositivo il codice dell'app con un service
+  worker, una piccola parte del sito che continua a funzionare quando la connessione manca. La volta
+  successiva che la apri, l'app si carica dal dispositivo e non dalla rete.
+</p>
+<p>
+  Pageturn funziona così. Insieme al fatto che legge comunque i tuoi libri sul dispositivo, ne fa un lettore
+  che puoi usare su un aereo, su un treno in mezzo alle gallerie o in una baita senza segnale.
+</p>
+
+<h2>Dove sono conservati i tuoi libri</h2>
+<p>
+  Quando apri un libro, Pageturn salva una copia del file nella memoria del tuo browser (IndexedDB), insieme a
+  titolo, autore, una piccola immagine di copertina e la tua posizione di lettura. Nulla va a un server.
+  Quella libreria è ciò che vedi in Continua a leggere e nella vista Libreria.
+</p>
+<p>
+  Poiché viene memorizzato il file stesso, un libro che hai aperto una volta si può riaprire senza connessione
+  e si apre nel punto in cui ti eri fermato. La tua posizione viene salvata automaticamente un istante dopo
+  ogni cambio pagina.
+</p>
+
+<h2>Prepararsi prima di restare offline</h2>
+<ol>
+  <li>
+    <strong>Apri Pageturn mentre sei online.</strong> La prima visita memorizza l'app. Installarla come app è
+    facoltativo ma consigliato: ti dà un'icona da cui partire e rende la memorizzazione più duratura su alcuni
+    sistemi.
+  </li>
+  <li>
+    <strong>Apri ogni libro che vuoi portare con te.</strong> Ciascuno viene aggiunto alla libreria su quel
+    dispositivo. Un libro che hai solo come link va aperto una volta online perché il suo file venga salvato.
+  </li>
+  <li>
+    <strong>Apri un file DjVu e uno CBR se leggi quei formati.</strong> I loro decodificatori vengono caricati
+    la prima volta che servono e poi conservati, quindi conviene farlo prima del viaggio.
+  </li>
+  <li>
+    <strong>Verifica.</strong> Attiva la modalità aereo e apri un libro dalla libreria. Se si apre, sei a
+    posto.
+  </li>
+</ol>
+<p>
+  La guida su <a href="post:install-an-ebook-reader-app">come installare Pageturn come app</a> illustra il
+  passaggio di installazione su ogni sistema.
+</p>
+
+<h2>Cosa funziona offline</h2>
+<ul>
+  <li>
+    L'intero lettore: vista libro con cambi pagina, vista a scorrimento, indice, ricerca, temi e impostazioni
+    del testo
+  </li>
+  <li>La libreria, con copertine, avanzamento, ordinamento e ricerca</li>
+  <li>
+    L'apertura di un nuovo file dal tuo dispositivo (DjVu e CBR una volta caricati i loro decodificatori)
+  </li>
+  <li>
+    Il convertitore e ogni esportazione: EPUB, PDF tramite la finestra di stampa, TXT, Markdown, HTML e copia
+    di tutto il testo
+  </li>
+  <li>Il libro di esempio integrato, una volta che è stato aperto online</li>
+</ul>
+
+<h2>Cosa richiede una connessione</h2>
+<ul>
+  <li>
+    <strong>Aprire un libro da un link.</strong> Il file va scaricato, quindi serve internet. Una volta
+    aperto, il libro resta nella libreria.
+  </li>
+  <li>
+    <strong>Definisci e Spiega.</strong> Cercano la parola selezionata su Wiktionary, Wikipedia o Free
+    Dictionary API, quindi richiedono la rete. Offline, la scheda dice che serve una connessione; il resto del
+    lettore non ne risente.
+  </li>
+  <li>
+    <strong>Condividere i link.</strong> Puoi copiare un link offline, ma chi lo apre deve essere online per
+    scaricare il libro.
+  </li>
+</ul>
+
+<h2>Mettere al sicuro la tua libreria</h2>
+<p>La memoria del browser è affidabile, ma appartiene al browser, quindi alcune cose possono svuotarla:</p>
+<ul>
+  <li>
+    <strong>Cancellare i dati di navigazione.</strong> Cancellare cookie e dati del sito per Pageturn elimina
+    la libreria. Cancellare solo la cronologia o la cache no.
+  </li>
+  <li>
+    <strong>Finestre private o in incognito.</strong> I libri si aprono comunque, ma alla chiusura della
+    finestra non resta nulla. Usa una finestra normale per i libri che vuoi conservare.
+  </li>
+  <li>
+    <strong>Poco spazio su disco.</strong> Quando un dispositivo esaurisce lo spazio, il browser può rimuovere
+    i dati memorizzati dei siti che usi di rado.
+  </li>
+  <li>
+    <strong>Il limite di archiviazione di Safari per i siti web.</strong> Safari può eliminare i dati
+    memorizzati di un sito se non lo usi da un po'. Un sito aggiunto alla schermata Home è trattato come
+    un'app e non è interessato, un motivo in più per installare Pageturn su un iPhone o un iPad.
+  </li>
+</ul>
+<p>
+  La libreria è per browser e per dispositivo. I libri aperti in Chrome sul portatile non sono in Safari sul
+  telefono. Conserva i file originali in un posto che controlli, come una cartella sincronizzata con il tuo
+  archivio cloud, e considera la libreria una copia di lettura.
+</p>
+
+<h2>Risparmiare batteria leggendo offline</h2>
+<p>I viaggi lunghi dipendono dalla batteria quanto dal segnale. Alcune impostazioni aiutano:</p>
+<ul>
+  <li>Usa il tema Notte o Nero; sui telefoni con schermo OLED, i pixel neri consumano quasi nulla.</li>
+  <li>
+    Imposta Prestazioni su Leggero nelle impostazioni Movimento. I cambi pagina diventano un semplice
+    scorrimento, ombre e sfocature vengono eliminate e si preparano meno pagine in anticipo. Pageturn lo
+    sceglie automaticamente sui dispositivi più lenti o quando il risparmio dati o la riduzione del movimento
+    sono attivi.
+  </li>
+  <li>Attiva la modalità concentrazione così le barre degli strumenti non ti disturbano.</li>
+</ul>
+
+<h2>Trovare libri da portare con te</h2>
+<p>
+  Se stai preparando le letture per un viaggio, i classici sono gratis. La nostra guida agli
+  <a href="post:free-public-domain-ebooks">e-book gratuiti di pubblico dominio</a> elenca le migliori fonti
+  legali. Apri alcuni libri da lì mentre sei ancora online e ti aspetteranno nella libreria quando la
+  connessione non ci sarà più.
+</p>
+
+<h2>In sintesi</h2>
+<p>
+  Apri Pageturn una volta online, meglio se lo installi, e apri i libri che vuoi portare. Da quel momento il
+  lettore, la tua libreria e il convertitore funzionano senza connessione. Solo le ricerche nel dizionario e
+  l'apertura di nuovi libri da link richiedono internet.
+</p>

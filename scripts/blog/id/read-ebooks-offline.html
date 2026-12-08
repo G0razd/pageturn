@@ -1,0 +1,133 @@
+<h2>Bisakah situs web bekerja offline?</h2>
+<p>
+  Situs web biasa membutuhkan internet setiap kali dibuka. Progressive web app berbeda: pada kunjungan
+  pertama, browser menyimpan kode aplikasi di perangkat Anda dengan service worker, bagian kecil situs yang
+  tetap berjalan saat koneksi hilang. Saat Anda membukanya lagi, aplikasi dimuat dari perangkat, bukan dari
+  jaringan.
+</p>
+<p>
+  Pageturn bekerja dengan cara ini. Ditambah kenyataan bahwa ia membaca buku Anda di perangkat sejak awal,
+  hasilnya adalah pembaca yang bisa dipakai di pesawat, di kereta yang melewati terowongan, atau di pondok
+  tanpa sinyal.
+</p>
+
+<h2>Tempat buku Anda disimpan</h2>
+<p>
+  Saat Anda membuka buku, Pageturn menyimpan salinan file di penyimpanan browser Anda sendiri (IndexedDB),
+  bersama judul, penulis, gambar sampul kecil, dan posisi baca Anda. Tidak ada yang dikirim ke server.
+  Perpustakaan itulah yang Anda lihat di bawah Lanjutkan membaca dan di tampilan Perpustakaan.
+</p>
+<p>
+  Karena file-nya sendiri disimpan, buku yang pernah Anda buka sekali bisa dibuka lagi tanpa koneksi, dan
+  terbuka di tempat Anda berhenti. Posisi Anda tersimpan otomatis sesaat setelah setiap balik halaman.
+</p>
+
+<h2>Bersiap sebelum offline</h2>
+<ol>
+  <li>
+    <strong>Buka Pageturn saat Anda online.</strong> Kunjungan pertama menyimpan aplikasinya. Memasangnya
+    sebagai aplikasi bersifat opsional tetapi disarankan: Anda mendapat ikon untuk memulai dan penyimpanan
+    menjadi lebih awet di beberapa sistem.
+  </li>
+  <li>
+    <strong>Buka setiap buku yang ingin Anda bawa.</strong> Masing-masing ditambahkan ke perpustakaan di
+    perangkat itu. Buku yang hanya Anda miliki sebagai tautan harus dibuka sekali dalam keadaan online agar
+    filenya tersimpan.
+  </li>
+  <li>
+    <strong>Buka satu file DjVu dan satu file CBR jika Anda membaca format itu.</strong> Dekodernya dimuat
+    saat pertama kali dibutuhkan lalu disimpan seterusnya, jadi sebaiknya itu diselesaikan sebelum bepergian.
+  </li>
+  <li>
+    <strong>Periksa.</strong> Aktifkan mode pesawat dan buka buku dari perpustakaan. Jika terbuka, Anda siap.
+  </li>
+</ol>
+<p>
+  Panduan <a href="post:install-an-ebook-reader-app">memasang Pageturn sebagai aplikasi</a> menjelaskan
+  langkah pemasangan di setiap sistem.
+</p>
+
+<h2>Apa yang berfungsi offline</h2>
+<ul>
+  <li>
+    Seluruh pembaca: tampilan buku dengan balik halaman, tampilan gulir, daftar isi, pencarian, tema, dan
+    pengaturan teks
+  </li>
+  <li>Perpustakaan, lengkap dengan sampul, kemajuan, pengurutan, dan pencarian</li>
+  <li>Membuka file baru dari perangkat Anda (DjVu dan CBR setelah dekodernya dimuat)</li>
+  <li>
+    Konverter dan semua ekspor: EPUB, PDF lewat dialog cetak, TXT, Markdown, HTML, dan menyalin semua teks
+  </li>
+  <li>Buku contoh bawaan, setelah pernah dibuka dalam keadaan online</li>
+</ul>
+
+<h2>Apa yang membutuhkan koneksi</h2>
+<ul>
+  <li>
+    <strong>Membuka buku dari tautan.</strong> File harus diunduh, jadi ini butuh internet. Setelah terbuka,
+    buku tetap ada di perpustakaan.
+  </li>
+  <li>
+    <strong>Definisi dan Jelaskan.</strong> Keduanya mencari kata terpilih di Wiktionary, Wikipedia, atau Free
+    Dictionary API, jadi butuh jaringan. Saat offline, kartunya menyatakan perlu koneksi; bagian pembaca
+    lainnya tidak terpengaruh.
+  </li>
+  <li>
+    <strong>Berbagi tautan.</strong> Anda bisa menyalin tautan saat offline, tetapi orang yang membukanya
+    harus online untuk mengambil bukunya.
+  </li>
+</ul>
+
+<h2>Menjaga perpustakaan Anda tetap aman</h2>
+<p>Penyimpanan browser andal, tetapi miliknya browser, jadi beberapa hal bisa mengosongkannya:</p>
+<ul>
+  <li>
+    <strong>Menghapus data penjelajahan.</strong> Menghapus cookie dan data situs untuk Pageturn menghilangkan
+    perpustakaan. Menghapus hanya riwayat atau cache tidak berpengaruh.
+  </li>
+  <li>
+    <strong>Jendela privat atau penyamaran.</strong> Buku tetap terbuka, tetapi tidak ada yang disimpan
+    setelah jendela ditutup. Gunakan jendela biasa untuk buku yang ingin Anda simpan.
+  </li>
+  <li>
+    <strong>Ruang disk menipis.</strong> Saat perangkat kehabisan ruang, browser mungkin menghapus data
+    tersimpan dari situs yang jarang Anda pakai.
+  </li>
+  <li>
+    <strong>Batas penyimpanan Safari untuk situs web.</strong> Safari bisa menghapus data tersimpan sebuah
+    situs web jika situs itu lama tidak dipakai. Situs yang ditambahkan ke Layar Utama diperlakukan sebagai
+    aplikasi dan tidak terpengaruh, yang menjadi satu alasan lagi untuk memasang Pageturn di iPhone atau iPad.
+  </li>
+</ul>
+<p>
+  Perpustakaan bersifat per browser dan per perangkat. Buku yang dibuka di Chrome pada laptop Anda tidak ada
+  di Safari pada ponsel Anda. Simpan file aslinya di tempat yang Anda kendalikan, misalnya folder yang
+  disinkronkan dengan penyimpanan cloud, dan perlakukan perpustakaan sebagai salinan untuk membaca.
+</p>
+
+<h2>Menghemat baterai saat membaca offline</h2>
+<p>Perjalanan panjang berkaitan dengan baterai sama seperti dengan sinyal. Beberapa pengaturan membantu:</p>
+<ul>
+  <li>Gunakan tema Malam atau Hitam; di ponsel berlayar OLED, piksel hitam hampir tidak memakai daya.</li>
+  <li>
+    Atur Kinerja ke Ringan di pengaturan Gerak. Balik halaman menjadi geseran sederhana, bayangan dan blur
+    dihilangkan, dan lebih sedikit halaman yang disiapkan lebih dulu. Pageturn memilih ini otomatis di
+    perangkat yang lebih lambat atau saat penghemat data atau gerakan berkurang aktif.
+  </li>
+  <li>Aktifkan mode fokus agar bilah alat tidak mengganggu.</li>
+</ul>
+
+<h2>Mencari buku untuk dibawa</h2>
+<p>
+  Jika Anda menyiapkan bahan bacaan untuk perjalanan, karya klasik gratis. Panduan kami tentang
+  <a href="post:free-public-domain-ebooks">e-book domain publik gratis</a> mendaftar sumber legal terbaik.
+  Buka beberapa buku dari sana selagi masih online, dan buku-buku itu akan menunggu di perpustakaan Anda saat
+  koneksi hilang.
+</p>
+
+<h2>Kesimpulan</h2>
+<p>
+  Buka Pageturn sekali dalam keadaan online, sebaiknya pasang, lalu buka buku yang ingin Anda bawa. Setelah
+  itu pembaca, perpustakaan, dan konverter semuanya bekerja tanpa koneksi. Hanya pencarian kamus dan membuka
+  buku baru dari tautan yang membutuhkan internet.
+</p>

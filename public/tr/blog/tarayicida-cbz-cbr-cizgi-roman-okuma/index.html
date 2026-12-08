@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma</title>
+    <meta
+      name="description"
+      content="CBZ ve CBR çizgi roman arşivlerini her cihazda tarayıcıdan okuyun. Biçimler nedir, sayfa sırası nasıl belirlenir, çizgi roman PDF'ye nasıl çevrilir."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/cbz-cbr-comics-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-comics-cbz-cbr-en-el-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-fumetti-cbz-cbr-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/cbz-cbr-strips-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-cbz-cbr-comics-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="tr" />
+    <meta property="og:title" content="CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma" />
+    <meta
+      property="og:description"
+      content="CBZ ve CBR çizgi roman arşivlerini her cihazda tarayıcıdan okuyun. Biçimler nedir, sayfa sırası nasıl belirlenir, çizgi roman PDF'ye nasıl çevrilir."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma" />
+    <meta
+      name="twitter:description"
+      content="CBZ ve CBR çizgi roman arşivlerini her cihazda tarayıcıdan okuyun. Biçimler nedir, sayfa sırası nasıl belirlenir, çizgi roman PDF'ye nasıl çevrilir."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma",
+          "description": "CBZ ve CBR çizgi roman arşivlerini her cihazda tarayıcıdan okuyun. Biçimler nedir, sayfa sırası nasıl belirlenir, çizgi roman PDF'ye nasıl çevrilir.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/",
+          "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/",
+          "wordCount": 744,
+          "inLanguage": "tr",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn blogu",
+            "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Okuyucuyu aç</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Gezinti yolu">
+        <a href="/">Pageturn</a> › <a href="/tr/blog/">Blog</a> ›
+        <span aria-current="page">CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Okuma dili">
+        <span>Okuma dili:</span>
+        <ul>
+          <li><a href="/blog/read-comics-cbz-cbr-in-the-browser/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/cbz-cbr-comics-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-comics-cbz-cbr-en-el-navegador/" hreflang="es" lang="es">Español</a></li>
+          <li>
+            <a href="/it/blog/leggere-fumetti-cbz-cbr-nel-browser/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li><a href="/pl/blog/komiksy-cbz-cbr-w-przegladarce/" hreflang="pl" lang="pl">Polski</a></li>
+          <li>
+            <a href="/nl/blog/cbz-cbr-strips-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><span aria-current="true">Türkçe</span></li>
+          <li><a href="/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-cbz-cbr-comics-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/cbz-cbr-komikku-burauza/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/baca-komik-cbz-cbr-di-browser/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma</h1>
+        <p class="post-meta">
+          Pageturn tarafından · <time datetime="2026-12-07">7 Aralık 2026</time> · 3 dk okuma
+        </p>
+        <p class="lead">
+          CBZ ve CBR, sayfa görsellerinin arşivlenmiş halidir. Çizgi roman uygulaması yüklemeden tarayıcıda
+          nasıl okunur ve sayfalar yanlış sıralanırsa nelere bakılmalı.
+        </p>
+        <aside class="cta-box">
+          <p>
+            .cbz veya .cbr dosyasını Pageturn'e bırakın; sayfalarını çevirebileceğiniz bir kitap olarak
+            açılır.
+          </p>
+          <p><a class="button" href="/">Çizgi roman aç</a></p>
+        </aside>
+        <h2>CBZ ve CBR dosyaları nedir</h2>
+        <p>
+          Dijital bir çizgi roman, bir dizi sayfa görselidir ve CBZ ile CBR bunları paketlemenin olabilecek en
+          basit yoludur. CBZ dosyası, uzantısı .cbz yapılmış sıradan bir görseller ZIP arşividir; CBR dosyası
+          aynı şeyin RAR arşivi olarak paketlenmiş halidir. "CB", comic book (çizgi roman) anlamına gelir.
+          İçinde özel bir yapı yoktur: okuyucu arşivi açar, görselleri ada göre sıralar ve sayfa olarak
+          gösterir.
+        </p>
+        <p>
+          Biçimlerin her yerde olmasının nedeni bu sadeliktir. Taranmış çizgi romanlar, manga ciltleri, web
+          çizgi roman koleksiyonları, sanat kitapları ve fotoğraf fanzinleri CBZ ya da CBR olarak paylaşılır
+          ve görsellerin olduğu bir klasörü zipleyerek kendi dosyanızı yapabilirsiniz. İki nadir akraba daha
+          vardır: CB7 (7-Zip) ve CBT (tar); Pageturn bu ikisini açmaz, ama herhangi bir arşiv aracıyla CBZ
+          olarak yeniden paketlenebilirler.
+        </p>
+
+        <h2>Bir çizgi romanı tarayıcıda okumak</h2>
+        <p>
+          Hızlı bir okuma için, hatta uzun bir okuma için bile çizgi roman uygulamasına ihtiyacınız yok.
+          Pageturn her iki biçimi de bilgisayarda, tablette ya da telefonda tarayıcıda açar:
+        </p>
+        <ol>
+          <li>Pageturn'ü açın.</li>
+          <li>Kitap aç'a basın ve .cbz ya da .cbr dosyasını seçin veya sayfaya sürükleyin.</li>
+          <li>Sayfaları çevirin ya da tek uzun bir şerit okumak için kaydırma görünümüne geçin.</li>
+        </ol>
+        <p>
+          Arşiv cihazınızda açılır; hiçbir şey yüklenmez. İlk görsel kitaplığınızda kapak olur ve konumunuz
+          kaydedilir; böylece uzun bir seri birçok akşama yayılarak okunabilir.
+        </p>
+        <p>
+          CBR dosyaları bir RAR çözücüsü gerektirir; Pageturn onu ilk CBR açışınızda yükler ve saklar, böylece
+          sonraki CBR dosyaları da çevrimdışı açılır. Şifreli arşivler ve birkaç cilde bölünmüş arşivler
+          açılamaz.
+        </p>
+
+        <h2>Kitap görünümü mü, kaydırma görünümü mü?</h2>
+        <h3>Kitap görünümü</h3>
+        <p>
+          Her görsel bir sayfayı doldurur ve sayfalar animasyonlu bir sayfa çevirmeyle (daha az hareket tercih
+          ederseniz hızlı bir kaydırmayla) döner. İleri gitmek için sağ yarıya, geri gitmek için sol yarıya
+          tıklayın ya da dokunun veya sayfayı kenarından sürükleyin. Geniş ekranda iki sayfalık bir açılım
+          görürsünüz; bu, karşılıklı sayfalar olarak çizilmiş çizgi romanlara uygundur.
+        </p>
+        <h3>Kaydırma görünümü</h3>
+        <p>
+          Sayfalar bir web sayfası gibi alt alta dizilir. Bu, dikey web çizgi romanlarını okumanın doğal
+          yoludur ve tek bir kayan sütunun sayfalara tek tek dokunmaktan kolay olduğu telefonlarda iyi
+          çalışır.
+        </p>
+        <p>
+          Her iki görünümde de odak modu araç çubuklarını gizler; böylece çizimler tüm ekranı alır ve çoğu
+          masaüstü tarayıcıda tam ekran düğmesi tarayıcının arayüzünü de kaldırır.
+        </p>
+
+        <h2>Sayfa sırasını doğru almak</h2>
+        <p>
+          Bir çizgi roman arşivinin kendi içindekiler tablosu olmadığından sıra dosya adlarından gelir.
+          Pageturn onları doğal biçimde sıralar; böylece baştaki sıfırlar olmasa bile page2.jpg,
+          page10.jpg'den önce gelir ve alt klasörlerdeki görseller (örneğin bölüm başına bir klasör) klasör
+          sırasıyla bir arada tutulur. Gizli dosyalar ve macOS'in arşivlere eklediği __MACOSX klasörü yok
+          sayılır.
+        </p>
+        <p>
+          İçindekiler tablosu görsel adlarını listeler; bu da bir sayfaya ya da bölüm klasörüne atlamayı
+          kolaylaştırır. Sayfalar yine de yanlış sırada çıkıyorsa arşivin içindeki adlar tutarsızdır (örneğin
+          "cover.jpg", "001.jpg", "credits.jpg"). Dosyaları yeniden adlandırıp tekrar ziplemek bunu her
+          okuyucu için düzeltir.
+        </p>
+
+        <h2>Düz ZIP ve RAR dosyaları da çalışır</h2>
+        <p>
+          Her çizgi romanın doğru uzantısı olmaz. Bir .zip ya da .rar dosyası açarsanız ve içindekilerin
+          yarısından fazlası görselse Pageturn onu çizgi roman olarak ele alır. Arşiv bunun yerine bir e-kitap
+          (bir EPUB, MOBI, PDF veya başka bir çizgi roman) içeriyorsa o kitap açılır. Yani ZIP olarak gelen
+          bir indirmenin önce açılması gerekmez.
+        </p>
+
+        <h2>Bir çizgi romanı PDF'ye çevirmek</h2>
+        <p>
+          PDF, birkaç sayfa yazdırmak, çizgi roman okuyucusu olmayan birine bir çizgi roman göndermek ya da
+          onu tablette bir PDF uygulamasında okumak için kullanışlıdır. Pageturn'de dönüştürücüyü (<a
+            href="/cbz-to-pdf/"
+            >CBZ'den PDF'ye</a
+          >
+          veya <a href="/cbr-to-pdf/">CBR'den PDF'ye</a>) kullanın ya da okuyucuda Dışa aktar'a basıp PDF'yi
+          seçin. Her sayfa görseli kendi kâğıdına yerleştirilir ve tarayıcının yazdırma penceresi açılır;
+          hedefi PDF olarak kaydet yapın.
+        </p>
+        <p>
+          Bir çizgi romanı, görselleri bölüm başına bir sayfa olacak biçimde bir e-kitaba paketleyen EPUB
+          olarak da dışa aktarabilirsiniz; bu, EPUB kabul edip CBZ kabul etmeyen okuyucular içindir.
+        </p>
+
+        <h2>Çizgi romanlar için geçerli olmayanlar</h2>
+        <p>
+          Bir çizgi roman metin değil resimdir; bu yüzden birkaç okuyucu özelliğinin üzerinde çalışacağı bir
+          şey yoktur. Aranacak metin olmadığı için arama hiçbir şey bulmaz ve metin ayarları (yazı tipi,
+          boyut, aralık) görselleri değiştirmez. Temalar sayfanın çevresindeki arka planı yine de değiştirir;
+          bu, sandığınızdan daha önemlidir: siyah bir çerçeve geceleri çizimleri öne çıkarır.
+        </p>
+
+        <h2>Çevrimdışı çizgi romanlar ve uygulama olarak</h2>
+        <p>
+          Çizgi romanları yolda tablette okuyorsanız Pageturn'ü uygulama olarak yükleyin ve çevrimiçiyken
+          çizgi romanlarınızı kitaplığa ekleyin. Cihazda saklanır ve bağlantı olmadan açılır; bkz.
+          <a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/">çevrimdışı e-kitap okuma</a>. Windows,
+          macOS, Linux veya ChromeOS bilgisayarda yüklü uygulama .cbz ve .cbr dosyaları için Birlikte aç
+          altında da görünür; bkz.
+          <a href="/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+            >e-kitap okuyucuyu uygulama olarak yükleme</a
+          >.
+        </p>
+
+        <h2>Özet</h2>
+        <p>
+          CBZ ve CBR, yalnızca görsellerin ZIP ve RAR arşivleridir. Tarayıcı okuyucusu onları saniyeler içinde
+          açar, sayfaları mantıklı biçimde sıralar, kaldığınız yeri hatırlar ve tek bir sayfa yüklemeden bir
+          çizgi romanı PDF'ye ya da EPUB'a çevirebilir.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn, tarayıcınızda çalışan ücretsiz bir e-kitap okuyucusudur. Dosyalarınız cihazınızda kalır.
+          </p>
+          <p><a class="button" href="/">Çizgi roman aç</a></p>
+        </aside>
+      </article>
+      <h2>Bu konuyla ilgili rehberler</h2>
+      <ul>
+        <li><a href="/cbz-cbr-comic-reader/">CBZ/CBR çizgi roman okuyucu</a></li>
+        <li><a href="/cbz-to-pdf/">CBZ'yi PDF'ye dönüştür</a></li>
+        <li><a href="/cbr-to-pdf/">CBR'yi PDF'ye dönüştür</a></li>
+      </ul>
+      <h2>İlgili yazılar</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/"
+            >Tarayıcıda E-kitaplar Çevrimdışı Nasıl Okunur</a
+          >
+          <p>
+            Tarayıcıdaki bir okuyucu hiç bağlantı olmadan da çalışabilir. Çevrimdışı olmadan önce
+            yapılacaklar, kitaplarınızın nerede tutulduğu ve internet isteyen birkaç özellik.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+            >E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç</a
+          >
+          <p>
+            Bir web uygulaması Başlat menünüzde ya da Dock'ta durabilir ve e-kitapları dosya yöneticinizden
+            açabilir. Her sistemde yükleme nasıl yapılır, Birlikte aç nerede çalışır.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+            >E-kitabı Yazdırma veya PDF Olarak Kaydetme</a
+          >
+          <p>
+            E-kitap dosyaları kâğıt için tasarlanmaz, ama tarayıcı onları düzgün sayfalara dizebilir. Kitap
+            nasıl yazdırılır ya da PDF yapılır, düzenli sonuç nasıl alınır.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/tr/blog/">Tüm yazılar</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

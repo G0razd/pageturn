@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EPUB、MOBI 与 AZW3：电子书格式详解</title>
+    <meta
+      name="description"
+      content="EPUB、MOBI 和 AZW3 分别是什么，各自的来历，哪些设备能读，以及今天应该用哪种格式保存你的电子书。"
+    />
+    <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/epub-mobi-azw3-unterschiede/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/epub-mobi-azw3-differences/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/epub-mobi-azw3-diferencias/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/epub-mobi-azw3-differenze/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/epub-mobi-azw3-diferencas/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/epub-mobi-azw3-roznice-formatow/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/epub-mobi-azw3-verschillen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/epub-chy-mobi-chy-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/epub-ili-mobi-ili-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/epub-mobi-azw3-farklari/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/farq-epub-mobi-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/epub-mobi-azw3-mein-antar/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/epub-mobi-azw3-chigai/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/epub-mobi-azw3-bigyo/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="zh" />
+    <meta property="og:title" content="EPUB、MOBI 与 AZW3：电子书格式详解" />
+    <meta
+      property="og:description"
+      content="EPUB、MOBI 和 AZW3 分别是什么，各自的来历，哪些设备能读，以及今天应该用哪种格式保存你的电子书。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EPUB、MOBI 与 AZW3：电子书格式详解" />
+    <meta
+      name="twitter:description"
+      content="EPUB、MOBI 和 AZW3 分别是什么，各自的来历，哪些设备能读，以及今天应该用哪种格式保存你的电子书。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "EPUB、MOBI 与 AZW3：电子书格式详解",
+          "description": "EPUB、MOBI 和 AZW3 分别是什么，各自的来历，哪些设备能读，以及今天应该用哪种格式保存你的电子书。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/",
+          "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/",
+          "wordCount": 244,
+          "inLanguage": "zh",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 博客",
+            "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EPUB、MOBI 与 AZW3：电子书格式详解",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">打开阅读器</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">Pageturn</a> › <a href="/zh/blog/">博客</a> ›
+        <span aria-current="page">EPUB、MOBI 与 AZW3：电子书格式详解</span>
+      </nav>
+      <nav class="language-switcher" aria-label="阅读语言">
+        <span>阅读语言:</span>
+        <ul>
+          <li><a href="/blog/epub-vs-mobi-vs-azw3/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/epub-mobi-nebo-azw3/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/epub-mobi-alebo-azw3/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/epub-mobi-azw3-unterschiede/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/epub-mobi-azw3-differences/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/epub-mobi-azw3-diferencias/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/it/blog/epub-mobi-azw3-differenze/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/epub-mobi-azw3-diferencas/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/pl/blog/epub-mobi-azw3-roznice-formatow/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="/nl/blog/epub-mobi-azw3-verschillen/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/uk/blog/epub-chy-mobi-chy-azw3/" hreflang="uk" lang="uk">Українська</a></li>
+          <li><a href="/ru/blog/epub-ili-mobi-ili-azw3/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/epub-mobi-azw3-farklari/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/farq-epub-mobi-azw3/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/epub-mobi-azw3-mein-antar/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/epub-mobi-azw3-chigai/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/epub-mobi-azw3-bigyo/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><span aria-current="true">简体中文</span></li>
+          <li><a href="/id/blog/perbedaan-epub-mobi-azw3/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>EPUB、MOBI 与 AZW3：电子书格式详解</h1>
+        <p class="post-meta">
+          作者：Pageturn · <time datetime="2026-12-07">2026年12月7日</time> · 阅读约 1 分钟
+        </p>
+        <p class="lead">
+          你遇到的大多数电子书都是这三种格式。本文简述它们的历史、各自的长处，以及在可以选择时该如何取舍。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn 用同一个阅读器读取 EPUB、MOBI 和 AZW3，所以格式的差别没有你想象的那么大。</p>
+          <p><a class="button" href="/">打开电子书</a></p>
+        </aside>
+        <h2>简短的回答</h2>
+        <p>
+          如果你在挑选保存电子书的格式，请选
+          EPUB。它是开放标准，几乎所有阅读应用和电子阅读器都能打开，亚马逊的 Send to Kindle 服务也接受它。MOBI
+          和 AZW3 是亚马逊的格式：你仍然会遇到它们，它们读起来也完全没问题，但很少有理由再去创建新的。
+        </p>
+        <p>更长的回答会解释原因，以及另外两种格式何时仍然有意义。</p>
+
+        <h2>EPUB：开放标准</h2>
+        <p>
+          EPUB 由国际数字出版论坛（International Digital Publishing Forum）于 2007
+          年发布，现在由制定网络标准的 W3C 维护。EPUB 文件是一个 ZIP 压缩包，里面以 XHTML
+          页面存放一本书的各章，另有样式表、图片和字体，以及一个列出内容的小型包文件和一个用于目录的导航文档。
+        </p>
+        <p>
+          由于 EPUB 的内部本质上就是一个小型网站，它可以重排：文字会适应任何屏幕尺寸、字体和边距。2011
+          年发布的 EPUB 3 增加了
+          HTML5、对从右到左和竖排文字更好的支持、无障碍功能、固定版式图书，以及可选的音频和视频。
+        </p>
+        <p>
+          谁能读它：Kobo、PocketBook、Tolino、Apple Books、Google Play 图书、几乎所有 Android
+          阅读应用、桌面阅读器，以及 Pageturn 这样的浏览器阅读器。新款 Kindle 可以通过 Send to Kindle
+          接收它，亚马逊会在途中把它转成自己的格式。
+        </p>
+
+        <h2>MOBI：旧的 Kindle 格式</h2>
+        <p>
+          MOBI 来自 Mobipocket，这是一家法国公司，其阅读器运行在掌上电脑和早期智能手机上。亚马逊在 2005
+          年收购了 Mobipocket，并以它为基础设计了第一代 Kindle 的格式。你有时看到的 .azw 和 .prc
+          扩展名，本质上是同一种容器，AZW 在历史上用于亚马逊商店的图书。
+        </p>
+        <p>
+          MOBI 是为小型、速度慢的设备设计的。它支持章节、目录、图片和基本格式，但与现代 HTML 和 CSS
+          相比，样式能力有限。EPUB 或 AZW3 轻松处理的许多版式，它都无法表达。亚马逊已经不再使用它：Send to
+          Kindle 不再接受 MOBI，Kindle 的新功能也面向更新的格式。
+        </p>
+        <p>
+          谁能读它：Kindle 设备和 Kindle 应用、Calibre、KOReader，以及 Pageturn 这样的浏览器阅读器。Kobo 和
+          Apple Books 不能。
+        </p>
+
+        <h2>AZW3：Kindle Format 8</h2>
+        <p>
+          AZW3 也称为 KF8，随 2011 年的 Kindle Fire 一同出现。它让 Kindle 图书在能力上接近 EPUB：内容是 HTML5
+          和 CSS3，所以嵌入字体、浮动图片、表格和更讲究的排版都得以保留。2011 年之后销售或分发的许多 MOBI
+          文件实际上是组合文件，同时包含旧的 MOBI 版本和 KF8 版本，所以较老的 Kindle 也能读。
+        </p>
+        <p>
+          如今亚马逊以更新的 KFX 格式提供商店中的图书，但 AZW3 仍然是无 DRM Kindle 文件的常用格式，例如来自
+          Standard Ebooks 的文件。
+        </p>
+        <p>谁能读它：Kindle 设备、Kindle 应用、Calibre、KOReader 和 Pageturn。Kobo 和 Apple Books 不能。</p>
+
+        <h2>并排比较</h2>
+        <ul>
+          <li><strong>开放性：</strong>EPUB 是开放、有文档的标准；MOBI 和 AZW3 是亚马逊的格式。</li>
+          <li>
+            <strong>设备支持：</strong>EPUB 几乎在所有地方都能用；MOBI 和 AZW3 能在 Kindle
+            和少数独立应用上使用。
+          </li>
+          <li><strong>样式：</strong>EPUB 3 和 AZW3 都基于现代 HTML 和 CSS；MOBI 的能力有限得多。</li>
+          <li><strong>固定版式：</strong>EPUB 3 和亚马逊的新格式支持；MOBI 不支持。</li>
+          <li>
+            <strong>前景：</strong>EPUB 在 W3C 持续演进；MOBI 已是遗留格式，而 AZW3 在亚马逊自己的商店里已被
+            KFX 取代。
+          </li>
+        </ul>
+
+        <h2>DRM 呢？</h2>
+        <p>
+          DRM 不是格式本身的属性。EPUB 可以被锁定（例如使用 Adobe 或 Apple 的 DRM），MOBI
+          也可以是完全开放的。格式告诉你书是怎么构造的；DRM
+          告诉你谁可以打开它。无论扩展名是什么，被锁定的书只能在售出它的商店的应用里阅读。
+        </p>
+
+        <h2>你该选哪一种？</h2>
+        <h3>你在建立或下载个人书库</h3>
+        <p>
+          只要有提供，就选 EPUB。它保留了最多的可能性：你几乎可以在任何设备上阅读，把它发送到
+          Kindle，之后也可以转换成其他格式而损失很少。
+        </p>
+        <h3>你只在 Kindle 上阅读</h3>
+        <p>
+          下载 EPUB 并使用 Send to Kindle，或者在网站提供时下载 AZW3，通过 USB 复制过去。只有对非常老的 Kindle
+          型号，MOBI 才值得选择。
+        </p>
+        <h3>你已经有一个装满 MOBI 文件的文件夹</h3>
+        <p>
+          不必急着转换。它们会继续在 Kindle 应用和 Pageturn 这样的阅读器中打开。当某本书需要转到 Kobo 或 Apple
+          Books 时，再把那一本转换为 EPUB；我们的<a href="/zh/blog/mobi-zhuan-epub-mianfei/"
+            >MOBI 转 EPUB 指南</a
+          >会一步步讲解。
+        </p>
+
+        <h2>一个阅读器读遍三种格式</h2>
+        <p>
+          格式问题在选择设备时最重要。在浏览器里，它就没那么重要了：Pageturn 用同一个阅读器读取
+          EPUB、MOBI、AZW、PRC 和 AZW3，主题和文字设置、搜索和书库都相同，同时还支持
+          PDF、DjVu、FB2、漫画和纯文本。打开你手头有的任何文件即可阅读；之后如果需要其他格式，内置的转换器可以写出
+          EPUB、PDF、TXT、Markdown 和 HTML。
+        </p>
+        <p>
+          如果你的文件来自亚马逊，并且只能在 Kindle 应用中打开，请阅读<a
+            href="/zh/blog/meiyou-kindle-yuedu-kindle-shu/"
+            >如何不用 Kindle 阅读 Kindle 图书</a
+          >，了解哪些可行、哪些不可行。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn 是一款在浏览器中运行的免费电子书阅读器，你的文件只保存在你自己的设备上。</p>
+          <p><a class="button" href="/">打开电子书</a></p>
+        </aside>
+      </article>
+      <h2>相关主题指南</h2>
+      <ul>
+        <li><a href="/epub-reader/">EPUB 阅读器</a></li>
+        <li><a href="/mobi-reader/">MOBI 阅读器</a></li>
+        <li><a href="/azw3-reader/">AZW3 阅读器</a></li>
+        <li><a href="/convert/">所有电子书转换器</a></li>
+      </ul>
+      <h2>相关文章</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/zh/blog/mobi-zhuan-epub-mianfei/">免费将 MOBI 转换为 EPUB</a>
+          <p>
+            在浏览器中把 MOBI 和 AZW3 图书转换为 EPUB
+            的分步方法，转换后会保留什么，以及文件无法转换时该怎么办。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/meiyou-kindle-yuedu-kindle-shu/">没有 Kindle 也能阅读 Kindle 电子书</a>
+          <p>
+            MOBI、AZW 和 AZW3 文件不需要 Kindle
+            设备也能打开。本文说明哪些文件可以随处阅读，哪些被锁定在亚马逊的应用里，以及最快的打开方法。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/shenme-shi-fb2-wenjian/">FB2 文件是什么？如何打开？</a>
+          <p>
+            FB2 是一种基于 XML 的电子书格式，在东欧很常见，在其他地区却很少见。本文介绍 FB2
+            文件的内部结构，以及如何阅读或转换它。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/zh/blog/">全部文章</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

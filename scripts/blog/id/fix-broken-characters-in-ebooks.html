@@ -1,0 +1,217 @@
+<h2>Gejalanya</h2>
+<p>
+  Anda membuka e-book berbahasa Ceko, Slovakia, Polandia, atau Hongaria dan sebagian besar teksnya baik-baik
+  saja, tetapi beberapa huruf tidak. Sebagai ganti ž, š, ť, atau ś Anda melihat kotak kosong, tanda tanya,
+  kekosongan, atau simbol yang salah seperti ¯ atau ·. Di PDF, halaman mungkin tampak sempurna, tetapi teks
+  yang Anda salin darinya, atau kata yang Anda cari, keluar kacau: "sta¯ec" sebagai ganti "stařec", "ryb·¯"
+  sebagai ganti "rybář". Di buku lain, seluruh kata tampak seperti "Å¾ena" atau "Ã©tÃ©", atau setiap č dan ř
+  tampil sebagai è dan ø.
+</p>
+<p>
+  File itu tidak rusak. Hurufnya ada, tetapi ditulis dengan satu tabel karakter dan dibaca kembali dengan
+  tabel lain. Begitu Anda tahu tertukarnya yang mana, kekeliruan itu bisa dibatalkan dengan tepat.
+</p>
+
+<h2>Mengapa ini terjadi: code page</h2>
+<p>
+  Sebelum Unicode menjadi universal, komputer menyimpan teks satu byte per huruf, dan setiap wilayah punya
+  tabel sendiri tentang arti byte-byte itu. Windows memakai Windows-1252 untuk bahasa Eropa Barat dan
+  Windows-1250 untuk bahasa Eropa Tengah. Byte yang sama bisa berarti huruf berbeda di masing-masing: 0xE8
+  adalah č di Windows-1250 tetapi è di Windows-1252, 0xF8 adalah ř di yang satu dan ø di yang lain, dan 0x8D
+  adalah Ť di Windows-1250 sementara Windows-1252 membiarkannya kosong.
+</p>
+<p>
+  Masalah dimulai ketika teks sebuah file dibuat dengan satu tabel tetapi file itu mengaku memakai tabel lain,
+  atau dikonversi oleh alat yang menebak dengan salah. Dua kasus umum terjadi pada e-book.
+</p>
+
+<h2>Kasus 1: file MOBI lama dan e-book lain dengan karakter kontrol</h2>
+<p>
+  Sebagian file MOBI, terutama yang lebih lama hasil konversi dari sumber berbahasa Ceko atau Polandia,
+  menyatakan teksnya sebagai UTF-8 atau Latin-1 tetapi berisi beberapa byte yang sebenarnya Windows-1250.
+  Ketika byte seperti itu dibaca sebagai Latin-1, ia berubah menjadi karakter kontrol tak terlihat dari
+  rentang U+0080 sampai U+009F, yang dikenal sebagai kontrol C1. Pembaca menampilkannya sebagai kotak, tanda
+  tanya, atau tidak sama sekali, sehingga "žena" menjadi "ena" dengan celah, dan "Šťastný" kehilangan dua
+  hurufnya.
+</p>
+<p>
+  Ada fakta berguna yang tersembunyi di sini: karakter kontrol C1 tidak pernah muncul dalam teks yang
+  sebenarnya. Jika sebuah buku memuatnya, pasti ada yang salah, dan bisa dihitung apa yang dimaksudkan oleh
+  masing-masingnya.
+</p>
+<h3>Yang dilakukan Pageturn</h3>
+<p>
+  Setiap kali buku yang bisa mengalir dibuka (MOBI, AZW, AZW3, EPUB, FB2, teks biasa, atau HTML), Pageturn
+  memeriksa teks, judul, dan penulis untuk karakter kontrol C1. Jika tidak ada, buku dibiarkan persis apa
+  adanya. Jika ada, masing-masing dikembalikan menjadi byte asalnya dan didekode dengan code page yang benar:
+</p>
+<ul>
+  <li>
+    Windows-1250 jika bahasa buku adalah Ceko, Slovakia, Polandia, Hongaria, Kroasia, Slovenia, Bosnia,
+    Rumania, Albania, atau Serbia beraksara Latin;
+  </li>
+  <li>
+    Windows-1250 juga jika teks memuat byte yang hanya ada di tabel itu (byte untuk Ť, Ź, dan ť), yang
+    membocorkan jawabannya bahkan ketika buku tidak menyatakan bahasa;
+  </li>
+  <li>
+    Windows-1252 selain itu, yang memperbaiki kesalahan yang sama pada buku Eropa Barat (tanda kutip
+    melengkung, tanda pisah, €).
+  </li>
+</ul>
+<p>
+  Bab, daftar isi, judul, dan penulis semuanya diperbaiki, sehingga pencarian dan perpustakaan juga
+  menampilkan huruf yang benar. Tidak ada pertanyaan dan tidak ada yang perlu diaktifkan; perbaikan terjadi
+  sebelum halaman pertama ditampilkan.
+</p>
+<p>
+  File teks biasa mendapat satu pemeriksaan tambahan. File .txt sama sekali tidak punya pengodean yang
+  dinyatakan, jadi Pageturn lebih dulu mencoba UTF-8 dan, jika byte-nya bukan UTF-8 yang valid, memilih antara
+  Windows-1250 dan Windows-1252 berdasarkan mana yang menghasilkan lebih banyak huruf beraksen yang nyata.
+</p>
+
+<h2>Kasus 2: PDF dengan lapisan teks yang rusak</h2>
+<p>
+  PDF menyimpan gambar setiap glif secara terpisah dari informasi tentang karakter apa itu. Gambarnya yang
+  Anda lihat, jadi halaman tampak benar. Informasi karakter, tabel di dalam font yang disebut peta ToUnicode,
+  adalah yang dipakai untuk menyalin, mencari, dan mengekspor teks. Jika program yang membuat PDF menulis
+  tabel itu dengan salah, halaman tampak baik sementara teks di baliknya salah.
+</p>
+<p>
+  Kasus khasnya adalah PDF berbahasa Ceko yang teksnya keluar sebagai byte Windows-1250 yang ditafsirkan
+  sebagai karakter Mac Roman, itulah cara "ř" berubah menjadi "¯" dan "á" menjadi "·". Kasus lain adalah aksen
+  yang disimpan sebagai tanda terpisah setelah huruf, sehingga "č" tiba sebagai "c" diikuti caron yang lepas.
+</p>
+<h3>Yang dilakukan Pageturn</h3>
+<p>
+  Saat PDF dibuka, Pageturn mengambil sampel teks dari beberapa halaman yang tersebar di seluruh dokumen. Jika
+  sampel penuh simbol yang jarang muncul dalam teks nyata, ia mencoba tiga perbaikan: membaca ulang setiap
+  karakter sebagai byte Mac Roman dan mendekodenya sebagai Windows-1250, melakukan hal yang sama dari
+  Windows-1252, dan menyatukan tanda aksen yang lepas dengan huruf di depannya. Perbaikan hanya dipakai jika
+  menghasilkan teks Ceko, Slovakia, Polandia, atau Jerman yang jelas lebih baik daripada aslinya.
+</p>
+<p>
+  Ketika itu terjadi, sebuah pemberitahuan muncul di bagian atas halaman yang menyatakan teks telah
+  diperbaiki, dengan tombol Pertahankan asli. Tekan untuk melihat teks bawaan PDF lagi; pemberitahuan yang
+  sama kemudian menawarkan Perbaiki teks untuk mengaktifkan perbaikan kembali. Pilihan Anda diingat untuk PDF
+  itu. Perbaikan berlaku untuk pencarian, untuk teks yang Anda pilih dan salin, dan untuk ekspor seperti TXT,
+  Markdown, dan EPUB. Gambar halamannya sendiri tidak pernah diubah, karena sudah benar sejak awal.
+</p>
+
+<h2>Kasus 3: teks dibaca dengan tabel yang salah</h2>
+<p>Dua kekeliruan lain mengubah huruf menjadi huruf lain, bukan menjadi karakter kontrol:</p>
+<ul>
+  <li>
+    <strong>UTF-8 dibaca sebagai Windows-1252.</strong> Huruf UTF-8 seperti ž terdiri dari dua byte. Dibaca
+    satu byte demi satu byte dengan tabel Barat, ia menjadi dua karakter, "Å¾", dan é menjadi "Ã©". Jika buku
+    itu kemudian disimpan lagi, pasangan itulah yang kini dikandungnya.
+  </li>
+  <li>
+    <strong>Windows-1250 dibaca sebagai Windows-1252.</strong> Setiap byte Eropa Tengah jatuh ke huruf Barat:
+    č tampil sebagai è, ř sebagai ø, ě sebagai ì, ů sebagai ù, ł sebagai ³, dan ą sebagai ¹. "Příběh" menjadi
+    "Pøíbìh".
+  </li>
+</ul>
+<p>
+  Buku berbahasa Rusia mengalami hal yang sama ketika teks Windows-1251 atau KOI8-R dibaca dengan tabel Barat:
+  "привет" menjadi "ïðèâåò" atau "ÐÒÉ×ÅÔ".
+</p>
+<h3>Yang dilakukan Pageturn</h3>
+<p>
+  Saat buku yang bisa mengalir dibuka, Pageturn memeriksa seluruh teksnya untuk pola-pola ini. Pasangan UTF-8
+  hanya dikembalikan ke hurufnya jika byte-nya benar-benar membentuk UTF-8 yang valid, sehingga "Ã" yang
+  berdiri sendiri dibiarkan. Huruf Barat hanya dibaca ulang sebagai Windows-1250 jika itu menghasilkan jauh
+  lebih banyak huruf Ceko, Slovakia, atau Polandia, dan bahasa buku menentukan seberapa yakin Pageturn:
+</p>
+<ul>
+  <li>
+    Ketika tandanya jelas (banyak pasangan yang salah baca, atau buku Ceko, Slovakia, Polandia, Hongaria, atau
+    Eropa Tengah lain yang penuh è, ø, dan ì), teks diperbaiki sebelum halaman pertama ditampilkan. Sebuah
+    pemberitahuan di bagian atas menyatakannya dan punya tombol Pertahankan asli.
+  </li>
+  <li>
+    Ketika tandanya lebih lemah, misalnya buku tanpa bahasa yang memuat ì dan ø, buku terbuka apa adanya dan
+    pemberitahuan menawarkan Perbaiki teks. Pageturn mengingat pilihan Anda untuk buku itu.
+  </li>
+  <li>
+    Buku Prancis, Denmark, Italia, dan Barat lainnya mempertahankan è, ø, dan à mereka: buku dalam
+    bahasa-bahasa itu tidak pernah dibaca ulang sebagai Windows-1250.
+  </li>
+</ul>
+<p>
+  Seperti perbaikan lain, bab, daftar isi, judul, dan penulis diperbaiki, sehingga pencarian, penyalinan, dan
+  ekspor melihat huruf yang benar.
+</p>
+
+<h2>Aturan perbaikan Anda sendiri</h2>
+<p>
+  Jika sebuah buku punya kekeliruan huruf yang tidak dikenali oleh perbaikan mana pun di atas, tekan "Perbaiki
+  teks" di bilah atas pembaca dan tulis aturan Anda sendiri: cari "è", ganti dengan "č", atau gunakan ekspresi
+  reguler untuk pola utuh. Panel menampilkan kecocokan di bab saat ini sebelum dan sesudah, menerapkan aturan
+  ke seluruh buku, dan menyimpannya di perangkat Anda, sehingga aturan berjalan lagi setiap kali buku itu
+  (atau, jika Anda mau, setiap buku dalam bahasanya) dibuka. Anda bisa mengekspornya sebagai file JSON, dan
+  "Kirim ke Pageturn" mengirimkannya kepada kami sebagai issue GitHub, sehingga perbaikan yang berhasil untuk
+  satu buku bisa menjadi saran bawaan bagi semua orang. Tidak ada teks buku yang dikirim kecuali Anda sendiri
+  menambahkan cuplikan singkat.
+</p>
+
+<h2>Cara memperbaiki buku, langkah demi langkah</h2>
+<ol>
+  <li>Buka Pageturn dan pilih buku dengan Buka buku, atau seret file ke halaman.</li>
+  <li>
+    Bacalah. Untuk MOBI, EPUB, FB2, TXT, dan file serupa, hurufnya diperbaiki otomatis, atau pemberitahuan di
+    bagian atas menawarkan Perbaiki teks saat Pageturn tidak yakin. Untuk PDF, periksa bahwa pemberitahuan
+    menyatakan teks telah diperbaiki, dan biarkan tetap aktif.
+  </li>
+  <li>
+    Jika Anda ingin file yang sudah dikoreksi untuk disimpan atau dibaca di tempat lain, tekan Ekspor di bilah
+    atas pembaca dan pilih EPUB, atau gunakan konverter. File baru memuat huruf yang sudah diperbaiki,
+    sehingga aplikasi baca mana pun menampilkannya dengan benar.
+  </li>
+</ol>
+<p>
+  Konverter yang dibuka dengan tombol di halaman ini mulai dengan MOBI ke EPUB terpilih, kasus yang paling
+  umum. Anda juga bisa memilih file dalam format lain di sana.
+</p>
+
+<h2>Yang tidak bisa diperbaiki</h2>
+<p>Bersikap tepat tentang batasnya menghemat waktu:</p>
+<ul>
+  <li>
+    <strong>Huruf yang hilang.</strong> Jika sebuah konverter mengganti huruf yang tidak dikenal dengan tanda
+    tanya, kotak kosong, atau tanda pengganti �, huruf aslinya sudah hilang dari file dan tidak ada pembaca
+    yang bisa mengembalikannya. Pageturn membiarkan karakter itu apa adanya.
+  </li>
+  <li>
+    <strong>Teks yang kacau lebih dari sekali.</strong> Setiap perbaikan membatalkan satu kekeliruan. Buku
+    yang melewati tabel yang salah dua kali, misalnya "Ã…Â¾" untuk ž, tidak diperbaiki.
+  </li>
+  <li>
+    <strong>Code page lama lainnya.</strong> Tabel DOS seperti code page 852 dan kekeliruan yang lebih jarang
+    tidak dikenali.
+  </li>
+  <li>
+    <strong>Kasus yang tidak pasti dibiarkan.</strong> Ketika tidak ada apa pun dalam buku atau bahasanya yang
+    menunjuk ke teks Eropa Tengah, Pageturn tidak menebak. Jika huruf masih tampak salah, Perbaiki teks pada
+    pemberitahuan adalah cara untuk mencoba perbaikan.
+  </li>
+  <li>
+    <strong>PDF pindaian tanpa teks.</strong> Pindaian hanya berisi gambar; tidak ada lapisan teks untuk
+    diperbaiki. Perlu OCR lebih dulu.
+  </li>
+  <li>
+    <strong>Font yang hilang.</strong> Jika sebuah huruf tampil sebagai kotak hanya di tampilan buku, coba
+    font lain di pengaturan Teks. Jarang sekali, font yang diminta buku tidak memiliki huruf Eropa Tengah.
+  </li>
+</ul>
+
+<h2>Ringkasan</h2>
+<p>
+  Kotak dan simbol salah di e-book berbahasa Ceko, Slovakia, Polandia, atau Hongaria biasanya berasal dari
+  tertukarnya code page, bukan file yang rusak. Pageturn memperbaiki karakter kontrol, pasangan bergaya "Å¾",
+  dan huruf è-sebagai-ganti-č pada buku yang bisa mengalir, bertanya lebih dulu saat tidak yakin, dan
+  menawarkan perbaikan yang bisa dibatalkan untuk PDF dengan lapisan teks rusak. Huruf yang sudah diganti
+  tanda tanya atau kotak tidak bisa dipulihkan. Ekspor buku sebagai EPUB setelahnya dan Anda memiliki salinan
+  bersih yang terbaca benar di mana saja. Untuk keterangan lebih lanjut tentang konversi, lihat
+  <a href="post:convert-mobi-to-epub-free">mengonversi MOBI ke EPUB</a>.
+</p>

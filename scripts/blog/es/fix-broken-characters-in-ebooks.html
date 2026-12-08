@@ -1,0 +1,217 @@
+<h2>El síntoma</h2>
+<p>
+  Abres un libro electrónico checo, eslovaco, polaco o húngaro y casi todo el texto está bien, pero algunas
+  letras no. En lugar de ž, š, ť o ś ves un cuadro vacío, un signo de interrogación, nada en absoluto o un
+  símbolo equivocado como ¯ o ·. En un PDF las páginas pueden verse perfectas, pero el texto que copias de
+  ellas o las palabras que buscas salen deformados: «sta¯ec» en lugar de «stařec», «ryb·¯» en lugar de
+  «rybář». En otros libros palabras enteras se ven como «Å¾ena» o «Ã©tÃ©», o cada č y ř aparece como è y ø.
+</p>
+<p>
+  El archivo no está dañado. Las letras están ahí, pero se escribieron con una tabla de caracteres y se
+  leyeron con otra. Una vez que sabes qué confusión ha ocurrido, se puede deshacer con exactitud.
+</p>
+
+<h2>Por qué ocurre: las páginas de códigos</h2>
+<p>
+  Antes de que Unicode se generalizara, los ordenadores guardaban el texto con un byte por letra, y cada
+  región tenía su propia tabla con el significado de esos bytes. Windows usaba Windows-1252 para los idiomas
+  de Europa occidental y Windows-1250 para los de Europa central. El mismo byte puede significar letras
+  distintas en cada una: 0xE8 es č en Windows-1250 pero è en Windows-1252, 0xF8 es ř en una y ø en la otra, y
+  0x8D es Ť en Windows-1250 mientras que Windows-1252 lo deja vacío.
+</p>
+<p>
+  Los problemas empiezan cuando el texto de un archivo se generó con una tabla y el archivo declara otra, o lo
+  convierte una herramienta que adivina mal. En los libros electrónicos son habituales dos casos.
+</p>
+
+<h2>Caso 1: MOBI antiguos y otros libros con caracteres de control</h2>
+<p>
+  Algunos archivos MOBI, sobre todo los más antiguos convertidos a partir de fuentes checas o polacas,
+  declaran su texto como UTF-8 o Latin-1 pero contienen algunos bytes que en realidad eran Windows-1250.
+  Cuando uno de esos bytes se lee como Latin-1, se convierte en un carácter de control invisible del rango
+  U+0080 a U+009F, conocido como controles C1. Los lectores los muestran como cuadros, signos de interrogación
+  o nada, así que «žena» pasa a ser «ena» con un hueco y «Šťastný» pierde dos de sus letras.
+</p>
+<p>
+  Hay un dato útil escondido aquí: los caracteres de control C1 nunca aparecen en un texto real. Si un libro
+  los contiene, es seguro que algo ha ido mal, y es posible deducir qué letra debía ser cada uno.
+</p>
+<h3>Qué hace Pageturn</h3>
+<p>
+  Cada vez que se abre un libro de texto adaptable (MOBI, AZW, AZW3, EPUB, FB2, texto sin formato o HTML),
+  Pageturn busca caracteres de control C1 en el texto, el título y el autor. Si no hay ninguno, el libro se
+  deja exactamente como está. Si hay alguno, cada uno se convierte de nuevo en el byte que era originalmente y
+  se decodifica con la página de códigos correcta:
+</p>
+<ul>
+  <li>
+    Windows-1250 cuando el idioma del libro es checo, eslovaco, polaco, húngaro, croata, esloveno, bosnio,
+    rumano, albanés o serbio en alfabeto latino;
+  </li>
+  <li>
+    Windows-1250 también cuando el texto contiene un byte que solo existe en esa tabla (los de Ť, Ź y ť), lo
+    que delata la página de códigos aunque el libro no declare ningún idioma;
+  </li>
+  <li>
+    Windows-1252 en los demás casos, que repara el mismo fallo en libros de Europa occidental (comillas
+    tipográficas, rayas, €).
+  </li>
+</ul>
+<p>
+  Los capítulos, el índice, el título y el autor se reparan, así que la búsqueda y la biblioteca también
+  muestran las letras correctas. No hay ningún aviso previo ni nada que activar; la reparación se hace antes
+  de mostrar la primera página.
+</p>
+<p>
+  Los archivos de texto sin formato reciben una comprobación más. Un archivo .txt no declara ninguna
+  codificación, así que Pageturn prueba primero UTF-8 y, si los bytes no son UTF-8 válido, elige entre
+  Windows-1250 y Windows-1252 según cuál produzca más letras acentuadas reales.
+</p>
+
+<h2>Caso 2: PDF con la capa de texto rota</h2>
+<p>
+  Un PDF guarda el dibujo de cada glifo por separado de la información sobre qué carácter es. El dibujo es lo
+  que ves, así que la página se ve bien. La información del carácter, una tabla dentro de la fuente llamada
+  mapa ToUnicode, es lo que usan copiar, buscar y exportar el texto. Si el programa que creó el PDF escribió
+  mal esa tabla, la página se ve bien y el texto que hay detrás es incorrecto.
+</p>
+<p>
+  Un caso típico es un PDF checo cuyo texto sale como bytes de Windows-1250 interpretados como caracteres Mac
+  Roman, que es como «ř» se convierte en «¯» y «á» en «·». Otro es el de los acentos guardados como marcas
+  sueltas después de la letra, de modo que «č» llega como «c» seguida de un caron suelto.
+</p>
+<h3>Qué hace Pageturn</h3>
+<p>
+  Cuando se abre un PDF, Pageturn toma una muestra del texto de unas cuantas páginas repartidas por el
+  documento. Si la muestra está llena de símbolos que rara vez aparecen en un texto real, prueba tres
+  reparaciones: releer cada carácter como un byte Mac Roman y decodificarlo como Windows-1250, hacer lo mismo
+  desde Windows-1252 y unir las marcas de acento sueltas a la letra que las precede. Solo se aplica una
+  reparación si produce un texto checo, eslovaco, polaco o alemán claramente mejor que el original.
+</p>
+<p>
+  Cuando eso ocurre, aparece un aviso en la parte superior de la página que dice que el texto se ha reparado,
+  con un botón Mantener el original. Púlsalo para ver de nuevo el texto propio del PDF; el mismo aviso
+  ofrecerá entonces Reparar texto para volver a activar la reparación. Tu elección se recuerda para ese PDF.
+  La reparación se aplica a la búsqueda, al texto que seleccionas y copias, y a exportaciones como TXT,
+  Markdown y EPUB. Las imágenes de las páginas nunca se modifican, porque ya estaban bien.
+</p>
+
+<h2>Caso 3: texto leído con la tabla equivocada</h2>
+<p>Otras dos confusiones convierten letras en otras letras en lugar de en caracteres de control:</p>
+<ul>
+  <li>
+    <strong>UTF-8 leído como Windows-1252.</strong> Una letra UTF-8 como ž son dos bytes. Leída byte a byte
+    con la tabla occidental, se convierte en dos caracteres, «Å¾», y é se convierte en «Ã©». Si después se
+    guardó de nuevo el libro, esos pares son lo que ahora contiene.
+  </li>
+  <li>
+    <strong>Windows-1250 leído como Windows-1252.</strong> Cada byte centroeuropeo cae en una letra
+    occidental: č se muestra como è, ř como ø, ě como ì, ů como ù, ł como ³ y ą como ¹. «Příběh» se convierte
+    en «Pøíbìh».
+  </li>
+</ul>
+<p>
+  Los libros rusos sufren lo mismo cuando el texto en Windows-1251 o KOI8-R se lee con la tabla occidental:
+  «привет» se convierte en «ïðèâåò» o «ÐÒÉ×ÅÔ».
+</p>
+<h3>Qué hace Pageturn</h3>
+<p>
+  Cuando se abre un libro de texto adaptable, Pageturn examina todo su texto en busca de estos patrones. Un
+  par UTF-8 solo se convierte de nuevo en su letra cuando sus bytes forman realmente UTF-8 válido, así que una
+  «Ã» aislada se queda como está. Una letra occidental solo se vuelve a leer como Windows-1250 cuando eso da
+  muchas más letras checas, eslovacas o polacas, y el idioma del libro decide el grado de seguridad de
+  Pageturn:
+</p>
+<ul>
+  <li>
+    Cuando los indicios son claros (muchos pares mal leídos, o un libro checo, eslovaco, polaco, húngaro o de
+    otro idioma centroeuropeo lleno de è, ø y ì), el texto se repara antes de mostrar la primera página. Un
+    aviso en la parte superior lo indica y tiene un botón Mantener el original.
+  </li>
+  <li>
+    Cuando los indicios son más débiles, por ejemplo un libro sin idioma que contiene ì y ø, el libro se abre
+    tal cual y el aviso ofrece Reparar texto. Pageturn recuerda tu elección para ese libro.
+  </li>
+  <li>
+    Los libros en francés, danés, italiano y otros idiomas occidentales conservan sus è, ø y à: un libro en
+    esos idiomas nunca se vuelve a leer como Windows-1250.
+  </li>
+</ul>
+<p>
+  Igual que con las otras reparaciones, se corrigen los capítulos, el índice, el título y el autor, de modo
+  que la búsqueda, el copiado y las exportaciones ven las letras correctas.
+</p>
+
+<h2>Tus propias reglas de corrección</h2>
+<p>
+  Cuando un libro tiene una confusión que ninguna de estas reparaciones conoce, pulsa «Reparar texto» en la
+  barra superior del lector y escribe tus propias reglas: buscar «è», reemplazar por «č», o una expresión
+  regular para patrones completos. El panel muestra las coincidencias del capítulo actual antes y después,
+  aplica las reglas a todo el libro y las guarda en tu dispositivo, para que vuelvan a aplicarse cada vez que
+  se abra ese libro (o, si quieres, cualquier libro en su idioma). Puedes exportarlas como archivo JSON, y
+  «Enviar a Pageturn» nos las envía como una issue de GitHub, para que una corrección que sirve para un libro
+  pueda convertirse en una sugerencia integrada para todos. No se envía texto del libro salvo que tú mismo
+  añadas un fragmento corto.
+</p>
+
+<h2>Cómo arreglar un libro, paso a paso</h2>
+<ol>
+  <li>Abre Pageturn y elige el libro con Abrir un libro, o arrastra el archivo a la página.</li>
+  <li>
+    Léelo. En MOBI, EPUB, FB2, TXT y archivos similares las letras se reparan automáticamente, o el aviso de
+    la parte superior ofrece Reparar texto cuando Pageturn no está seguro. En un PDF, comprueba que el aviso
+    diga que el texto se ha reparado y déjalo activado.
+  </li>
+  <li>
+    Si quieres un archivo corregido para conservarlo o leerlo en otro sitio, pulsa Exportar en la barra
+    superior del lector y elige EPUB, o usa el conversor. El archivo nuevo contiene las letras reparadas, así
+    que cualquier app de lectura las muestra correctamente.
+  </li>
+</ol>
+<p>
+  El conversor que se abre con el botón de esta página empieza con MOBI a EPUB seleccionado, que es el caso
+  más habitual. También puedes elegir allí un archivo en cualquier otro formato.
+</p>
+
+<h2>Lo que esto no arregla</h2>
+<p>Ser precisos con los límites ahorra tiempo:</p>
+<ul>
+  <li>
+    <strong>Letras que se perdieron.</strong> Si un conversor sustituyó letras desconocidas por signos de
+    interrogación, cuadros vacíos o el signo de sustitución �, las letras originales han desaparecido del
+    archivo y ningún lector puede recuperarlas. Pageturn deja esos caracteres como están.
+  </li>
+  <li>
+    <strong>Texto deformado más de una vez.</strong> Cada reparación deshace una confusión. Un libro que pasó
+    dos veces por la tabla equivocada, por ejemplo «Ã…Â¾» en lugar de ž, no se repara.
+  </li>
+  <li>
+    <strong>Otras páginas de códigos antiguas.</strong> Las tablas de DOS como la página de códigos 852 y las
+    confusiones menos comunes no se reconocen.
+  </li>
+  <li>
+    <strong>Casos dudosos que se dejan sin tocar.</strong> Cuando nada en el libro ni en su idioma apunta a un
+    texto centroeuropeo, Pageturn no adivina. Si las letras siguen viéndose mal, el Reparar texto del aviso es
+    la forma de probar la reparación.
+  </li>
+  <li>
+    <strong>PDF escaneados sin texto.</strong> Un escaneo solo tiene imágenes; no hay capa de texto que
+    reparar. Antes necesita OCR.
+  </li>
+  <li>
+    <strong>Fuentes que faltan.</strong> Si una letra se ve como un cuadro solo en la vista del libro, prueba
+    otra fuente en los ajustes de Texto. En raras ocasiones, la fuente que pide un libro no tiene letras
+    centroeuropeas.
+  </li>
+</ul>
+
+<h2>Resumen</h2>
+<p>
+  Los cuadros y símbolos equivocados en libros electrónicos checos, eslovacos, polacos o húngaros suelen venir
+  de una confusión de páginas de códigos, no de un archivo dañado. Pageturn repara los caracteres de control,
+  los pares del tipo «Å¾» y las letras è en lugar de č en los libros de texto adaptable, pregunta primero
+  cuando no está seguro y ofrece una reparación reversible para los PDF con la capa de texto rota. Las letras
+  que ya se sustituyeron por signos de interrogación o cuadros no se pueden recuperar. Exporta después el
+  libro como EPUB y tendrás una copia limpia que se lee correctamente en todas partes. Para más información
+  sobre la conversión, consulta <a href="post:convert-mobi-to-epub-free">convertir MOBI a EPUB</a>.
+</p>

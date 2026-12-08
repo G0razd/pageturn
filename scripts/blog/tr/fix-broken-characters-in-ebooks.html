@@ -1,0 +1,212 @@
+<h2>Belirti</h2>
+<p>
+  Çekçe, Slovakça, Lehçe ya da Macarca bir e-kitap açıyorsunuz ve metnin çoğu doğru, ama bazı harfler değil.
+  ž, š, ť veya ś yerine boş bir kutu, soru işareti, hiçbir şey ya da ¯ ve · gibi yanlış bir simge
+  görüyorsunuz. Bir PDF'de sayfalar kusursuz görünebilir, ama onlardan kopyaladığınız metin ya da aradığınız
+  sözcükler bozuk çıkar: "stařec" yerine "sta¯ec", "rybář" yerine "ryb·¯". Başka kitaplarda ise sözcüklerin
+  tamamı "Å¾ena" ya da "Ã©tÃ©" gibi görünür ya da her č ve ř, è ve ø olarak çıkar.
+</p>
+<p>
+  Dosya hasarlı değil. Harfler orada, ama bir karakter tablosuyla yazılmış ve başka bir tabloyla okunmuş.
+  Hangi karışıklığın olduğunu bilince, bu tam olarak geri alınabilir.
+</p>
+
+<h2>Neden olur: karakter tabloları</h2>
+<p>
+  Unicode yaygınlaşmadan önce bilgisayarlar metni harf başına bir bayt olarak saklardı ve her bölgenin bu
+  baytların ne anlama geldiğini söyleyen kendi tablosu vardı. Windows, Batı Avrupa dilleri için
+  Windows-1252'yi, Orta Avrupa dilleri için Windows-1250'yi kullandı. Aynı bayt her birinde farklı harfler
+  anlamına gelebilir: 0xE8, Windows-1250'de č, Windows-1252'de è'dir; 0xF8 birinde ř, ötekinde ø'dir; 0x8D,
+  Windows-1250'de Ť iken Windows-1252'de boştur.
+</p>
+<p>
+  Sorunlar, bir dosyanın metni bir tabloyla üretildiğinde ama dosya başka bir tablo bildirdiğinde ya da yanlış
+  tahmin eden bir araç tarafından dönüştürüldüğünde başlar. E-kitaplarda iki durum yaygındır.
+</p>
+
+<h2>Durum 1: eski MOBI dosyaları ve denetim karakterli diğer e-kitaplar</h2>
+<p>
+  Bazı MOBI dosyaları, özellikle Çekçe ya da Lehçe kaynaklardan dönüştürülmüş eski olanlar, metnini UTF-8 veya
+  Latin-1 olarak bildirir ama aslında Windows-1250 olan birkaç bayt içerir. Böyle bir bayt Latin-1 olarak
+  okunduğunda, C1 denetimleri denen U+0080 ile U+009F aralığındaki görünmez bir denetim karakterine dönüşür.
+  Okuyucular bunları kutu, soru işareti ya da hiçbir şey olarak gösterir; böylece "žena" bir boşlukla "ena"
+  olur ve "Šťastný" iki harfini kaybeder.
+</p>
+<p>
+  Burada işe yarar bir gerçek gizli: C1 denetim karakterleri gerçek metinde asla bulunmaz. Bir kitapta varsa,
+  bir şeylerin ters gittiği kesindir ve her birinin ne olması gerektiğini bulmak mümkündür.
+</p>
+<h3>Pageturn ne yapar</h3>
+<p>
+  Akışkan bir kitap her açıldığında (MOBI, AZW, AZW3, EPUB, FB2, düz metin veya HTML) Pageturn metni, başlığı
+  ve yazarı C1 denetim karakterleri için kontrol eder. Yoksa kitaba hiç dokunulmaz. Varsa, her biri özgün
+  baytına geri çevrilir ve doğru karakter tablosuyla çözülür:
+</p>
+<ul>
+  <li>
+    kitabın dili Çekçe, Slovakça, Lehçe, Macarca, Hırvatça, Slovence, Boşnakça, Romence, Arnavutça ya da Latin
+    alfabesiyle Sırpça ise Windows-1250;
+  </li>
+  <li>
+    metin yalnızca o tabloda bulunan bir bayt içeriyorsa (Ť, Ź ve ť için olanlar) yine Windows-1250; bu, kitap
+    hiç dil bildirmese bile cevabı ele verir;
+  </li>
+  <li>
+    diğer durumlarda Windows-1252; bu, aynı hatayı Batı Avrupa kitaplarında onarır (kıvrık tırnaklar, tireler,
+    €).
+  </li>
+</ul>
+<p>
+  Bölümler, içindekiler tablosu, başlık ve yazar onarılır; böylece arama ve kitaplık da doğru harfleri
+  gösterir. Soru yok, açılacak bir ayar yok; onarım ilk sayfa gösterilmeden önce yapılır.
+</p>
+<p>
+  Düz metin dosyaları bir kontrol daha alır. Bir .txt dosyasında bildirilmiş bir kodlama yoktur; bu yüzden
+  Pageturn önce UTF-8'i dener ve baytlar geçerli UTF-8 değilse, hangisi daha çok gerçek aksanlı harf
+  üretiyorsa Windows-1250 ile Windows-1252 arasında seçim yapar.
+</p>
+
+<h2>Durum 2: metin katmanı bozuk PDF'ler</h2>
+<p>
+  Bir PDF, her glifin çizimini hangi karakter olduğu bilgisinden ayrı saklar. Gördüğünüz çizimdir, bu yüzden
+  sayfa doğru görünür. Kopyalama, arama ve metin dışa aktarma ise karakter bilgisini, yani yazı tipinin
+  içindeki ToUnicode eşlemesi denen tabloyu kullanır. PDF'yi üreten program bu tabloyu yanlış yazmışsa, sayfa
+  iyi görünür ama arkasındaki metin yanlıştır.
+</p>
+<p>
+  Tipik bir örnek, metni Mac Roman karakterleri olarak yorumlanmış Windows-1250 baytlarından oluşan Çekçe bir
+  PDF'dir; "ř" bu yüzden "¯", "á" ise "·" olur. Bir diğeri, aksanların harfin ardından ayrı aralıklı işaretler
+  olarak saklanmasıdır; böylece "č", "c" ve ardından başıboş bir karon olarak gelir.
+</p>
+<h3>Pageturn ne yapar</h3>
+<p>
+  Bir PDF açıldığında Pageturn, belgeye yayılmış bir avuç sayfanın metninden örnek alır. Örnek gerçek metinde
+  nadiren görülen simgelerle doluysa üç onarım dener: her karakteri Mac Roman baytı olarak yeniden okuyup
+  Windows-1250 ile çözmek, aynısını Windows-1252'den yapmak ve başıboş aksan işaretlerini önlerindeki harfe
+  birleştirmek. Bir onarım yalnızca özgün metinden belirgin biçimde daha iyi Çekçe, Slovakça, Lehçe veya
+  Almanca metin üretiyorsa kullanılır.
+</p>
+<p>
+  Bu olduğunda sayfanın üstünde, metnin onarıldığını söyleyen ve Orijinali koru düğmesi olan bir bildirim
+  görünür. Düğmeye basarsanız PDF'nin kendi metnini yeniden görürsünüz; aynı bildirim bu kez onarımı geri
+  açmak için Metni düzelt'i sunar. Seçiminiz o PDF için hatırlanır. Onarım aramaya, seçip kopyaladığınız metne
+  ve TXT, Markdown ve EPUB gibi dışa aktarmalara uygulanır. Sayfa görselleri asla değiştirilmez, çünkü zaten
+  doğruydu.
+</p>
+
+<h2>Durum 3: yanlış tabloyla okunan metin</h2>
+<p>Harfleri denetim karakterlerine değil başka harflere çeviren iki karışıklık daha var:</p>
+<ul>
+  <li>
+    <strong>UTF-8'in Windows-1252 olarak okunması.</strong> ž gibi bir UTF-8 harfi iki bayttır. Batı
+    tablosuyla birer birer okunursa iki karakter olur, "Å¾"; é ise "Ã©" olur. Kitap sonra yeniden
+    kaydedildiyse artık bu çiftleri içerir.
+  </li>
+  <li>
+    <strong>Windows-1250'nin Windows-1252 olarak okunması.</strong> Her Orta Avrupa baytı bir Batı harfine
+    denk gelir: č, è; ř, ø; ě, ì; ů, ù; ł, ³ ve ą, ¹ olarak görünür. "Příběh" yazısı "Pøíbìh" olur.
+  </li>
+</ul>
+<p>
+  Rusça kitaplar da Windows-1251 veya KOI8-R metni Batı tablosuyla okunduğunda aynı şekilde zarar görür:
+  "привет" yerine "ïðèâåò" ya da "ÐÒÉ×ÅÔ" çıkar.
+</p>
+<h3>Pageturn ne yapar</h3>
+<p>
+  Akışkan bir kitap açıldığında Pageturn, bütün metnine bu örüntüler için bakar. Bir UTF-8 çifti yalnızca
+  baytları gerçekten geçerli UTF-8 oluşturuyorsa harfine geri çevrilir; yani tek başına bir "Ã" olduğu gibi
+  kalır. Bir Batı harfi yalnızca bu, çok daha fazla Çekçe, Slovakça veya Lehçe harf verdiğinde Windows-1250
+  olarak yeniden okunur ve Pageturn'ün ne kadar emin olacağını kitabın dili belirler:
+</p>
+<ul>
+  <li>
+    İşaretler net olduğunda (çok sayıda yanlış okunmuş çift ya da è, ø ve ì dolu Çekçe, Slovakça, Lehçe,
+    Macarca veya başka bir Orta Avrupa kitabı), metin ilk sayfa gösterilmeden önce onarılır. Üstteki bir
+    bildirim bunu söyler ve Orijinali koru düğmesi vardır.
+  </li>
+  <li>
+    İşaretler daha zayıf olduğunda, örneğin dili bildirilmemiş ve ì ile ø içeren bir kitapta, kitap olduğu
+    gibi açılır ve bildirim Metni düzelt'i sunar. Pageturn seçiminizi o kitap için hatırlar.
+  </li>
+  <li>
+    Fransızca, Danca, İtalyanca ve diğer Batı kitapları è, ø ve à harflerini korur: bu dillerdeki bir kitap
+    asla Windows-1250 olarak yeniden okunmaz.
+  </li>
+</ul>
+<p>
+  Diğer onarımlarda olduğu gibi bölümler, içindekiler tablosu, başlık ve yazar düzeltilir; böylece arama,
+  kopyalama ve dışa aktarmalar doğru harfleri görür.
+</p>
+
+<h2>Kendi düzeltme kurallarınız</h2>
+<p>
+  Bir kitapta bu onarımların hiçbirinin tanımadığı bir karışıklık varsa, okuyucunun üst çubuğunda “Metni
+  düzelt”e basın ve kendi kurallarınızı yazın: “è” bul, “č” ile değiştir ya da bütün kalıplar için bir düzenli
+  ifade kullan. Panel, geçerli bölümdeki eşleşmeleri önce ve sonra olarak gösterir, kuralları tüm kitaba
+  uygular ve cihazınızda saklar; böylece o kitap (ya da isterseniz o dildeki her kitap) her açıldığında
+  yeniden çalışırlar. Kuralları JSON dosyası olarak dışa aktarabilirsiniz; “Pageturn’e gönder” ise onları bize
+  bir GitHub issue olarak iletir, böylece bir kitapta işe yarayan düzeltme herkes için yerleşik bir öneriye
+  dönüşebilir. Kısa bir alıntıyı kendiniz eklemediğiniz sürece kitap metni gönderilmez.
+</p>
+
+<h2>Bir kitap adım adım nasıl düzeltilir</h2>
+<ol>
+  <li>Pageturn'ü açın ve kitabı Kitap aç ile seçin ya da dosyayı sayfaya sürükleyin.</li>
+  <li>
+    Okuyun. MOBI, EPUB, FB2, TXT ve benzeri dosyalarda harfler otomatik olarak onarılır ya da Pageturn emin
+    değilse üstteki bildirim Metni düzelt'i sunar. PDF için bildirimin metnin onarıldığını söylediğini kontrol
+    edin ve açık bırakın.
+  </li>
+  <li>
+    Saklamak ya da başka yerde okumak için düzeltilmiş bir dosya istiyorsanız okuyucunun üst çubuğunda Dışa
+    aktar'a basın ve EPUB'u seçin ya da dönüştürücüyü kullanın. Yeni dosya onarılmış harfleri içerir, bu
+    yüzden her okuma uygulaması onları doğru gösterir.
+  </li>
+</ol>
+<p>
+  Bu sayfadaki düğmeyle açılan dönüştürücü, en yaygın durum olan MOBI'den EPUB'a seçili olarak başlar. Orada
+  başka herhangi bir biçimde de dosya seçebilirsiniz.
+</p>
+
+<h2>Bunun düzeltmediği şeyler</h2>
+<p>Sınırları açıkça bilmek zaman kazandırır:</p>
+<ul>
+  <li>
+    <strong>Kaybolmuş harfler.</strong> Bir dönüştürücü bilinmeyen harfleri soru işaretleri, boş kutular ya da
+    � yerine koyma işaretiyle değiştirdiyse, özgün harfler dosyadan gitmiştir ve hiçbir okuyucu onları geri
+    getiremez. Pageturn bu karakterleri olduğu gibi bırakır.
+  </li>
+  <li>
+    <strong>Birden fazla kez bozulmuş metin.</strong> Her onarım tek bir karışıklığı geri alır. Yanlış
+    tablodan iki kez geçmiş bir kitap, örneğin ž için "Ã…Â¾", onarılmaz.
+  </li>
+  <li>
+    <strong>Diğer eski karakter tabloları.</strong> 852 kod sayfası gibi DOS tabloları ve daha seyrek
+    karışıklıklar tanınmaz.
+  </li>
+  <li>
+    <strong>Belirsiz durumlar dokunulmadan bırakılır.</strong> Kitapta ya da dilinde hiçbir şey Orta Avrupa
+    metnine işaret etmiyorsa Pageturn tahmin yürütmez. Harfler hâlâ yanlış görünüyorsa, onarımı denemenin yolu
+    bildirimdeki Metni düzelt'tir.
+  </li>
+  <li>
+    <strong>Metinsiz taranmış PDF'ler.</strong> Bir taramada yalnızca görseller vardır; onarılacak bir metin
+    katmanı yoktur. Önce OCR gerekir.
+  </li>
+  <li>
+    <strong>Eksik yazı tipleri.</strong> Bir harf yalnızca kitap görünümünde kutu olarak görünüyorsa Metin
+    ayarlarında başka bir yazı tipi deneyin. Nadiren, kitabın istediği yazı tipinde Orta Avrupa harfleri
+    bulunmaz.
+  </li>
+</ul>
+
+<h2>Özet</h2>
+<p>
+  Çekçe, Slovakça, Lehçe veya Macarca e-kitaplardaki kutular ve yanlış simgeler genellikle hasarlı bir
+  dosyadan değil, karakter tablosu karışıklığından gelir. Pageturn akışkan kitaplarda denetim karakterlerini,
+  "Å¾" türü çiftleri ve č yerine è harflerini onarır, emin olmadığında önce sorar ve metin katmanı bozuk
+  PDF'ler için geri alınabilir bir düzeltme sunar. Zaten soru işaretleri ya da kutularla değiştirilmiş harfler
+  kurtarılamaz. Kitabı sonra EPUB olarak dışa aktarırsanız her yerde doğru okunan temiz bir kopyanız olur.
+  Dönüştürme hakkında daha fazlası için
+  <a href="post:convert-mobi-to-epub-free">MOBI'yi EPUB'a dönüştürme</a> yazısına bakın.
+</p>

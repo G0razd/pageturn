@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-kitabı Yazdırma veya PDF Olarak Kaydetme</title>
+    <meta
+      name="description"
+      content="EPUB, MOBI, AZW3 veya FB2 e-kitabını tarayıcının yazdırma penceresiyle yazdırın ya da temiz bir PDF olarak kaydedin. Ücretsiz, yüklemesiz, adım adım."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/stampare-ebook-o-salvarlo-come-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/imprimir-ebook-ou-salvar-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-print-karen-ya-pdf-banayen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-inswae-pdf-jeojang/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="tr" />
+    <meta property="og:title" content="E-kitabı Yazdırma veya PDF Olarak Kaydetme" />
+    <meta
+      property="og:description"
+      content="EPUB, MOBI, AZW3 veya FB2 e-kitabını tarayıcının yazdırma penceresiyle yazdırın ya da temiz bir PDF olarak kaydedin. Ücretsiz, yüklemesiz, adım adım."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-kitabı Yazdırma veya PDF Olarak Kaydetme" />
+    <meta
+      name="twitter:description"
+      content="EPUB, MOBI, AZW3 veya FB2 e-kitabını tarayıcının yazdırma penceresiyle yazdırın ya da temiz bir PDF olarak kaydedin. Ücretsiz, yüklemesiz, adım adım."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "E-kitabı Yazdırma veya PDF Olarak Kaydetme",
+          "description": "EPUB, MOBI, AZW3 veya FB2 e-kitabını tarayıcının yazdırma penceresiyle yazdırın ya da temiz bir PDF olarak kaydedin. Ücretsiz, yüklemesiz, adım adım.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/",
+          "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/",
+          "wordCount": 820,
+          "inLanguage": "tr",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn blogu",
+            "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "E-kitabı Yazdırma veya PDF Olarak Kaydetme",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Okuyucuyu aç</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Gezinti yolu">
+        <a href="/">Pageturn</a> › <a href="/tr/blog/">Blog</a> ›
+        <span aria-current="page">E-kitabı Yazdırma veya PDF Olarak Kaydetme</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Okuma dili">
+        <span>Okuma dili:</span>
+        <ul>
+          <li><a href="/blog/print-an-ebook-as-pdf/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/tisk-e-knihy-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/ebook-drucken-oder-als-pdf-speichern/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li>
+            <a href="/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li><a href="/it/blog/stampare-ebook-o-salvarlo-come-pdf/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/imprimir-ebook-ou-salvar-como-pdf/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><span aria-current="true">Türkçe</span></li>
+          <li><a href="/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-print-karen-ya-pdf-banayen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-insatsu-pdf/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-inswae-pdf-jeojang/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/dayin-dianzishu-baocun-pdf/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>E-kitabı Yazdırma veya PDF Olarak Kaydetme</h1>
+        <p class="post-meta">
+          Pageturn tarafından · <time datetime="2026-12-07">7 Aralık 2026</time> · 4 dk okuma
+        </p>
+        <p class="lead">
+          E-kitap dosyaları kâğıt için tasarlanmaz, ama tarayıcı onları düzgün sayfalara dizebilir. Kitap
+          nasıl yazdırılır ya da PDF yapılır, düzenli sonuç nasıl alınır.
+        </p>
+        <aside class="cta-box">
+          <p>Dönüştürücü, EPUB'dan PDF'ye seçili olarak açılır. Başka e-kitap biçimleri de çalışır.</p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">E-kitaptan PDF yap</a></p>
+        </aside>
+        <h2>E-kitapları yazdırmak neden zordur</h2>
+        <p>
+          Bir EPUB, MOBI veya AZW3 dosyasında sayfa yoktur. Metin, gösterildiği ekrana sığacak biçimde yeniden
+          akar; e-kitapları telefonda okumayı keyifli yapan da budur, çoğu okuma uygulamasında Yazdır düğmesi
+          olmamasının nedeni de. Bir e-kitabı kâğıda ya da PDF'ye dökmek için önce bir şeyin metni sabit
+          sayfalara yerleştirmesi gerekir.
+        </p>
+        <p>
+          Her modern tarayıcıda zaten iyi bir sayfa düzeni motoru vardır: yazdırma penceresinin arkasındaki
+          motor. Pageturn onu kullanır. Bütün kitabı tek bir yazdırma belgesi olarak hazırlar ve tarayıcıya
+          verir; tarayıcı da onu sayfalara çevirir, yazıcıya gönderir ya da PDF olarak kaydeder.
+        </p>
+
+        <h2>Bir e-kitabı adım adım yazdırın veya PDF olarak kaydedin</h2>
+        <ol>
+          <li>
+            Dönüştürücüyü bu sayfadaki düğmeyle açın. EPUB'dan PDF'ye seçili olarak başlar, ama desteklenen
+            herhangi bir biçimde dosya seçebilirsiniz: MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, TXT, HTML, bir
+            CBZ ya da CBR çizgi romanı veya bir DjVu taraması.
+          </li>
+          <li>Kitabı cihazınızdan seçin ve hedefin PDF olduğundan emin olun.</li>
+          <li>
+            Dönüştür'e basın. Tarayıcının yazdırma penceresi, kitap sayfalar halinde yerleştirilmiş olarak
+            açılır.
+          </li>
+          <li>
+            Dosya almak için hedefi (ya da yazıcıyı) PDF olarak kaydet yapın ve Kaydet'e basın. Kâğıda
+            yazdırmak için bunun yerine yazıcınızı seçin.
+          </li>
+        </ol>
+        <p>
+          Kitap zaten okuyucuda açıksa üst çubukta Dışa aktar'a basın ve PDF (yazdır)'ı seçin; okuduğunuz
+          kitap için aynı şeyi yapar.
+        </p>
+        <p>Kitap cihazınızdan asla çıkmaz. PDF, kendi tarayıcınız tarafından oluşturulur.</p>
+
+        <h2>Yazdırmadan önce düzeni seçin</h2>
+        <p>
+          PDF seçildiğinde dönüştürücüde ve okuyucunun Dışa aktar panelinde, ilk sayfaların küçük bir yazdırma
+          önizlemesiyle birlikte PDF düzeni bölümü görünür. Seçimleriniz bir sonraki sefer için hatırlanır:
+        </p>
+        <ul>
+          <li>
+            <strong>Kâğıt boyutu:</strong> A4, Letter, A5 veya 6 × 9 inç. Ev yazıcısı için A4 ya da Letter
+            uygundur; A5 ve 6 × 9, tablette PDF olarak da iyi okunan kitap boyutunda bir sayfa verir.
+          </li>
+          <li>
+            <strong>Kenar boşlukları:</strong> normal veya dar. Dar kenar boşlukları her sayfaya daha çok
+            metin sığdırır.
+          </li>
+          <li>
+            <strong>Üst bilgi (başlık ve bölüm):</strong> sol sayfalarda kitap başlığı, sağ sayfalarda bölüm
+            başlığı.
+          </li>
+          <li>Her sayfanın altında <strong>Sayfa numaraları</strong>.</li>
+          <li>Kapak sayfasından sonra <strong>İçindekiler</strong>.</li>
+        </ul>
+        <p>
+          Metin okuyucu ayarlarınızı izler: okurken kullandığınız yazı tipi, satır yüksekliği, paragraf
+          aralığı, iki yana yaslama ve heceleme kâğıda aktarılır; yazdırma için makul sınırlar içinde tutulur.
+          Metin 11 punto, daha küçük kâğıt boyutlarında 10 punto olarak dizilir ve ekranda hangi temayla
+          okursanız okuyun her zaman beyaz üzerine siyahtır.
+        </p>
+
+        <h2>Sayfalar nasıl görünür</h2>
+        <ul>
+          <li>Kitabın varsa ilk sayfada kapağı, ardından başlık ve yazarın bulunduğu bir başlık sayfası</li>
+          <li>Her bölümün yeni bir sayfada başlaması</li>
+          <li>
+            Başlıkların ardından gelen metinle birlikte tutulması; böylece bir başlık sayfanın altında tek
+            başına kalmaz
+          </li>
+          <li>Sayfanın üstünde ya da altında tek başına kalmış satır olmaması</li>
+          <li>Sayfaya sığacak biçimde ölçeklenen ve asla iki sayfaya bölünmeyen görseller</li>
+        </ul>
+
+        <h2>Yazdırma penceresindeki ayarlar</h2>
+        <p>
+          Pageturn kâğıt boyutunu ve kenar boşluklarını zaten ayarlar; bu yüzden tarayıcının yazdırma
+          penceresi çoğunlukla yalnızca bir hedef ister. Seçeneklerinden birkaçına yine de bakmaya değer:
+        </p>
+        <ul>
+          <li>
+            <strong>Üst bilgi ve alt bilgiler.</strong> Chrome ve Edge kenarlara kendi tarihini, sayfa
+            adresini ve sayfa numaralarını ekleyebilir. Bunu kapatın; Pageturn'ün üst bilgisi ve sayfa
+            numaraları sayfaların zaten parçasıdır.
+          </li>
+          <li>
+            <strong>Sayfalar.</strong> Yalnızca bir bölümü yazdırmak için önizlemede sayfa numaralarına bakın
+            ve bir aralık girin.
+          </li>
+          <li>
+            <strong>Çift taraflı yazdırma ve kâğıt başına sayfa.</strong> Yatay bir A4 kâğıda yan yana iki A5
+            sayfa sığar; bu kâğıt tüketimini yarıya indirir.
+          </li>
+        </ul>
+        <p>
+          Uzun bir roman yüzlerce sayfa tutabilir; bu yüzden yazıcıya göndermeden önce önizlemede sayfa
+          sayısına bakmaya değer.
+        </p>
+
+        <h2>Çizgi romanlar, taramalar ve PDF'ler</h2>
+        <h3>Çizgi romanlar</h3>
+        <p>
+          CBZ ve CBR çizgi romanlarında her sayfa görseli kendi kâğıdına, sayfa genişliğine ölçeklenerek
+          yerleştirilir. Çizgi romanlar hakkında daha fazlası için
+          <a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/">çizgi romanları tarayıcıda okuma</a>
+          yazısına bakın.
+        </p>
+        <h3>DjVu taramaları</h3>
+        <p>
+          Bir DjVu'nun sayfaları zaten sabittir. Pageturn her sayfayı bir görsel olarak işler ve kâğıt başına
+          bir sayfa yazdırır; böylece PDF taramaya benzer. Sayfalar hazırlanırken bir ilerleme göstergesi
+          sayfaları sayar; kalın bir kitapta bu biraz sürebilir ve istediğiniz zaman iptal edebilirsiniz. Daha
+          fazlası için
+          <a href="/tr/blog/telefonda-djvu-dosyasi-okuma/">DjVu dosyalarını okuma</a> yazısına bakın.
+        </p>
+        <h3>PDF dosyaları</h3>
+        <p>
+          Kitap zaten bir PDF ise dönüştürülecek bir şey yoktur. Okuyucuda Dışa aktar, özgün PDF dosyasını
+          sunar; onu özgün düzeniyle herhangi bir PDF görüntüleyicisinden yazdırabilirsiniz.
+        </p>
+
+        <h2>Bir kitabı biçiminden çıkarmanın diğer yolları</h2>
+        <p>PDF her zaman en iyi hedef değildir. İhtiyacınıza göre:</p>
+        <ul>
+          <li>
+            <strong>EPUB</strong>, kitabı başka bir okuma uygulaması için akışkan tutar. Bkz.
+            <a href="/tr/blog/mobi-epub-ucretsiz-donusturme/">MOBI'yi EPUB'a dönüştürme</a>.
+          </li>
+          <li>
+            <strong>TXT</strong>, alıntı yapmak, çözümleme ya da bir metin okuma uygulaması için düz metin
+            verir.
+          </li>
+          <li>
+            <strong>Markdown</strong>, not uygulamaları ve düzenleyiciler için başlıkları, vurguyu, listeleri
+            ve bağlantıları korur.
+          </li>
+          <li>
+            <strong>HTML</strong>, görselleri dahil, herhangi bir tarayıcıda açılan tek parça bir web sayfası
+            verir.
+          </li>
+          <li><strong>Tüm metni kopyala</strong>, bütün kitabı tek seferde panoya koyar.</li>
+        </ul>
+        <p>
+          Bunların her biri dönüştürücüde ve okuyucunun Dışa aktar panelinde bulunur.
+          <a href="/convert/">Dönüştürücü genel bakışı</a>
+          her kombinasyonu kendi rehberiyle listeler.
+        </p>
+
+        <h2>Telif hakkı üzerine bir not</h2>
+        <p>
+          DRM'siz bir kitabı kendi kullanımınız için yazdırmak genellikle sorun değildir; kamu malı kitaplar
+          serbestçe yazdırılıp paylaşılabilir. DRM'li kitaplar Pageturn'de açılamaz, dolayısıyla yazdırılamaz.
+          Başkaları için kopya yazdırmayı planlıyorsanız kitabın kamu malı olduğundan ya da iznin
+          bulunduğundan emin olun.
+        </p>
+
+        <h2>Özet</h2>
+        <p>
+          Bir e-kitabı yazdırmak ya da PDF yapmak için onu Pageturn'ün dönüştürücüsünde veya okuyucusunda
+          açın, PDF'yi seçin ve gerisini tarayıcının yazdırma penceresine bırakın: dosya için PDF olarak
+          kaydet, kâğıt için bir yazıcı. Önce kâğıt boyutunu ve ekstraları seçin; bölümler kendi okuma yazı
+          tipinizle yeni sayfalarda başlar, görseller ve çizgi roman sayfaları kâğıda sığar.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn, tarayıcınızda çalışan ücretsiz bir e-kitap okuyucusudur. Dosyalarınız cihazınızda kalır.
+          </p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">E-kitaptan PDF yap</a></p>
+        </aside>
+      </article>
+      <h2>Bu konuyla ilgili rehberler</h2>
+      <ul>
+        <li><a href="/epub-to-pdf/">EPUB'u PDF'ye dönüştür</a></li>
+        <li><a href="/mobi-to-pdf/">MOBI'yi PDF'ye dönüştür</a></li>
+        <li><a href="/convert/">Tüm e-kitap dönüştürücüler</a></li>
+      </ul>
+      <h2>İlgili yazılar</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/tr/blog/mobi-epub-ucretsiz-donusturme/">MOBI Dosyasını Ücretsiz EPUB'a Dönüştürme</a>
+          <p>
+            MOBI ve AZW3 kitaplarını tarayıcınızda EPUB'a çevirmenin adım adım yolu, dönüşümde nelerin
+            korunduğu ve bir dosya dönüşmediğinde ne yapılacağı.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+            >CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma</a
+          >
+          <p>
+            CBZ ve CBR, sayfa görsellerinin arşivlenmiş halidir. Çizgi roman uygulaması yüklemeden tarayıcıda
+            nasıl okunur ve sayfalar yanlış sıralanırsa nelere bakılmalı.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/telefonda-djvu-dosyasi-okuma/">Telefonda DjVu Dosyaları Nasıl Okunur</a>
+          <p>
+            DjVu taranmış kitaplar için harikadır ama telefonlarda zahmetlidir. Mobil tarayıcıda nasıl açılır,
+            küçük ekranda rahat nasıl okunur, PDF veya metne nasıl çevrilir.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/tr/blog/">Tüm yazılar</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

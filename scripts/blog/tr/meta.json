@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "Okuyucuyu aç",
+    "home": "Pageturn",
+    "blog": "Blog",
+    "breadcrumb": "Gezinti yolu",
+    "byline": "Pageturn tarafından",
+    "minRead": "{n} dk okuma",
+    "guides": "Bu konuyla ilgili rehberler",
+    "related": "İlgili yazılar",
+    "allPosts": "Tüm yazılar",
+    "languages": "Okuma dili"
+  },
+  "blog": {
+    "name": "Pageturn blogu",
+    "title": "Pageturn Blog: E-kitap Biçimleri, Okuma, Dönüştürme",
+    "heading": "Pageturn blogu",
+    "description": "E-kitap biçimleri, Kindle dosyaları, DjVu, FB2 ve çizgi romanlar, kamu malı kitaplar, çevrimdışı okuma ve dönüştürme üzerine pratik rehberler.",
+    "lead": "E-kitaplar hakkında sık sorulan soruların açık yanıtları: hangi biçim nedir, alışılmadık dosyalar nasıl açılır, ücretsiz kitaplar yasal olarak nereden bulunur ve çevrimdışı okumaya nasıl devam edilir.",
+    "closing": "Pageturn, tarayıcınızda çalışan ücretsiz bir e-kitap okuyucusudur. Dosyalarınız cihazınızda kalır."
+  },
+  "guides": {
+    "/about/": "Pageturn hakkında",
+    "/azw3-reader/": "AZW3 okuyucu",
+    "/azw3-to-epub/": "AZW3'ü EPUB'a dönüştür",
+    "/cbr-to-pdf/": "CBR'yi PDF'ye dönüştür",
+    "/cbz-cbr-comic-reader/": "CBZ/CBR çizgi roman okuyucu",
+    "/cbz-to-pdf/": "CBZ'yi PDF'ye dönüştür",
+    "/convert/": "Tüm e-kitap dönüştürücüler",
+    "/djvu-reader/": "DjVu okuyucu",
+    "/djvu-to-pdf/": "DjVu'yu PDF'ye dönüştür",
+    "/djvu-to-txt/": "DjVu'yu TXT'ye dönüştür",
+    "/embed-ebook-reader/": "Bağlantıdan kitap aç",
+    "/epub-reader/": "EPUB okuyucu",
+    "/epub-to-pdf/": "EPUB'u PDF'ye dönüştür",
+    "/fb2-reader/": "FB2 okuyucu",
+    "/fb2-to-epub/": "FB2'yi EPUB'a dönüştür",
+    "/fbz-to-epub/": "FBZ'yi EPUB'a dönüştür",
+    "/how-to-open-mobi-files/": "MOBI dosyaları nasıl açılır",
+    "/install-ebook-app/": "Yükle ve birlikte aç",
+    "/mobi-reader/": "MOBI okuyucu",
+    "/mobi-to-epub/": "MOBI'yi EPUB'a dönüştür",
+    "/mobi-to-pdf/": "MOBI'yi PDF'ye dönüştür",
+    "/pdf-to-txt/": "PDF'yi TXT'ye dönüştür"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "e-kitaplarda-bozuk-harfleri-duzeltme",
+      "title": "E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme",
+      "description": "Eski MOBI ve PDF dosyalarında ž, š, ť veya ś harfleri neden kutu ya da yanlış simge görünür, Pageturn bunları nasıl onarır, temiz EPUB nasıl kaydedilir.",
+      "summary": "Orta Avrupa harfleri yerine kutu, soru işareti ya da garip simgeler görmek, dosyanın bozuk olmasından değil karakter tablosu karışıklığından gelir. Nedeni, Pageturn'ün otomatik onardıkları ve temiz kopya kaydetme.",
+      "ctaLabel": "Dönüştürücüyü aç",
+      "ctaText": "Kitabı Pageturn'de açın, harfler onarılsın; temiz bir kopya için EPUB'a dönüştürün."
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "kindle-olmadan-kindle-kitabi-okuma",
+      "title": "Kindle Olmadan Kindle Kitapları Nasıl Okunur",
+      "description": "MOBI, AZW ve AZW3 Kindle e-kitaplarını Kindle olmadan bilgisayarda, telefonda veya tablette açın; tarayıcı hangi Kindle dosyalarını okuyabilir öğrenin.",
+      "summary": "MOBI, AZW ve AZW3 dosyaları Kindle cihazı olmadan da sorunsuz açılır. Hangilerini her yerde okuyabilirsiniz, hangileri Amazon'a bağlı kalır ve en hızlı yol nedir.",
+      "ctaLabel": "Kindle dosyası aç",
+      "ctaText": "Elinizde bir MOBI ya da AZW3 dosyası mı var? Pageturn'e bırakın, birkaç saniye içinde okumaya başlayın."
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-azw3-farklari",
+      "title": "EPUB, MOBI ve AZW3: E-kitap Biçimleri Açıklandı",
+      "description": "EPUB, MOBI ve AZW3 nedir, nereden çıktı, hangi cihazlar okur ve e-kitaplarınızı bugün hangi biçimde saklamalısınız.",
+      "summary": "Karşılaşacağınız e-kitapların çoğunu üç biçim kapsar. Her birinin kısa tarihi, güçlü yanları ve seçme şansınız olduğunda hangisini seçmeniz gerektiği.",
+      "ctaLabel": "E-kitap aç",
+      "ctaText": "Pageturn, EPUB, MOBI ve AZW3 dosyalarını aynı okuyucuda açar; yani biçim sandığınızdan daha az önemlidir."
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "mobi-epub-ucretsiz-donusturme",
+      "title": "MOBI Dosyasını Ücretsiz EPUB'a Dönüştürme",
+      "description": "MOBI veya AZW3 e-kitabını tarayıcınızda, yüklemeden ve ücretsiz EPUB'a çevirin. Adım adım anlatım; nelerin korunduğu ve nelerin korunmadığı.",
+      "summary": "MOBI ve AZW3 kitaplarını tarayıcınızda EPUB'a çevirmenin adım adım yolu, dönüşümde nelerin korunduğu ve bir dosya dönüşmediğinde ne yapılacağı.",
+      "ctaLabel": "MOBI'yi EPUB'a dönüştür",
+      "ctaText": "Dönüştürücü, MOBI'den EPUB'a seçili olarak açılır. Bir dosya seçin ve sonucu kaydedin."
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "telefonda-djvu-dosyasi-okuma",
+      "title": "Telefonda DjVu Dosyaları Nasıl Okunur",
+      "description": "DjVu taramalarını Android veya iPhone'da tarayıcıda açın, uygulama yüklemeden. DjVu nedir, telefonlar neden zorlanır, rahat okuma yolları.",
+      "summary": "DjVu taranmış kitaplar için harikadır ama telefonlarda zahmetlidir. Mobil tarayıcıda nasıl açılır, küçük ekranda rahat nasıl okunur, PDF veya metne nasıl çevrilir.",
+      "ctaLabel": "DjVu dosyası aç",
+      "ctaText": "Telefonunuzun tarayıcısında Pageturn'ü açın ve DjVu dosyasını seçin. Uygulama mağazası yok, eklenti yok."
+    },
+    "what-is-an-fb2-file": {
+      "slug": "fb2-dosyasi-nedir",
+      "title": "FB2 Dosyası Nedir ve Nasıl Açılır?",
+      "description": "FB2 (FictionBook) açıklandı: biçimin kökeni, EPUB'dan farkı, FBZ nedir ve FB2 kitapları ücretsiz nasıl açılır veya dönüştürülür.",
+      "summary": "FB2, Doğu Avrupa'da yaygın, başka yerlerde nadir görülen XML tabanlı bir e-kitap biçimidir. FB2 dosyasının içinde ne var, nasıl okunur ve dönüştürülür.",
+      "ctaLabel": "FB2 dosyası aç",
+      "ctaText": "Pageturn, .fb2 ve .fbz dosyalarını görselleri ve dipnotlarıyla birlikte doğrudan açar."
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "tarayicida-cbz-cbr-cizgi-roman-okuma",
+      "title": "CBZ ve CBR Çizgi Romanları Tarayıcıda Okuma",
+      "description": "CBZ ve CBR çizgi roman arşivlerini her cihazda tarayıcıdan okuyun. Biçimler nedir, sayfa sırası nasıl belirlenir, çizgi roman PDF'ye nasıl çevrilir.",
+      "summary": "CBZ ve CBR, sayfa görsellerinin arşivlenmiş halidir. Çizgi roman uygulaması yüklemeden tarayıcıda nasıl okunur ve sayfalar yanlış sıralanırsa nelere bakılmalı.",
+      "ctaLabel": "Çizgi roman aç",
+      "ctaText": ".cbz veya .cbr dosyasını Pageturn'e bırakın; sayfalarını çevirebileceğiniz bir kitap olarak açılır."
+    },
+    "free-public-domain-ebooks": {
+      "slug": "ucretsiz-kamu-mali-e-kitaplar",
+      "title": "Ücretsiz Kamu Malı E-kitaplar Yasal Olarak Nerede Bulunur",
+      "description": "Ücretsiz ve yasal kamu malı e-kitapları nereden indirirsiniz: Project Gutenberg, Standard Ebooks ve Wikisource, sundukları biçimler ve okuma yolu.",
+      "summary": "Binlerce klasik ücretsiz indirilir ve ömür boyu saklanır. Bulabileceğiniz en iyi üç yer, her birinin farkı ve indirdiklerinizi nasıl açacağınız.",
+      "ctaLabel": "Alice Harikalar Diyarında'yı oku",
+      "ctaText": "Pageturn, kamu malı bir klasikle gelir. Alice Harikalar Diyarında'yı açın ve okuyucuyu deneyin."
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "e-kitap-okuyucuyu-uygulama-olarak-yukleme",
+      "title": "E-kitap Okuyucuyu Uygulama Olarak Yükleme ve Birlikte Aç",
+      "description": "Web e-kitap okuyucusunu Windows, macOS, Linux, Android veya iPhone'a uygulama olarak yükleyin ve kitapları dosya yöneticisinden Birlikte aç ile açın.",
+      "summary": "Bir web uygulaması Başlat menünüzde ya da Dock'ta durabilir ve e-kitapları dosya yöneticinizden açabilir. Her sistemde yükleme nasıl yapılır, Birlikte aç nerede çalışır.",
+      "ctaLabel": "Yüklemek için Pageturn'ü aç",
+      "ctaText": "Pageturn'ü Chrome, Edge veya Brave'de açın ve adres çubuğundaki yükleme simgesine basın."
+    },
+    "read-ebooks-offline": {
+      "slug": "tarayicida-cevrimdisi-e-kitap-okuma",
+      "title": "Tarayıcıda E-kitaplar Çevrimdışı Nasıl Okunur",
+      "description": "Uçakta ya da sinyalsiz yerde e-kitap okumaya devam edin. Tarayıcı okuyucusu çevrimdışı nasıl çalışır, cihazda ne kalır, hangi özellikler bağlantı ister.",
+      "summary": "Tarayıcıdaki bir okuyucu hiç bağlantı olmadan da çalışabilir. Çevrimdışı olmadan önce yapılacaklar, kitaplarınızın nerede tutulduğu ve internet isteyen birkaç özellik.",
+      "ctaLabel": "Okuyucuyu aç",
+      "ctaText": "Pageturn'ü bir kez çevrimiçiyken açın, kitaplarınızı ekleyin; yolculuğa hazırlar."
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "e-kitabi-yazdirma-veya-pdf-kaydetme",
+      "title": "E-kitabı Yazdırma veya PDF Olarak Kaydetme",
+      "description": "EPUB, MOBI, AZW3 veya FB2 e-kitabını tarayıcının yazdırma penceresiyle yazdırın ya da temiz bir PDF olarak kaydedin. Ücretsiz, yüklemesiz, adım adım.",
+      "summary": "E-kitap dosyaları kâğıt için tasarlanmaz, ama tarayıcı onları düzgün sayfalara dizebilir. Kitap nasıl yazdırılır ya da PDF yapılır, düzenli sonuç nasıl alınır.",
+      "ctaLabel": "E-kitaptan PDF yap",
+      "ctaText": "Dönüştürücü, EPUB'dan PDF'ye seçili olarak açılır. Başka e-kitap biçimleri de çalışır."
+    }
+  }
+}

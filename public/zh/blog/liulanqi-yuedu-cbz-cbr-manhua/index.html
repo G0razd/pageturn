@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>在浏览器中阅读 CBZ 和 CBR 漫画</title>
+    <meta
+      name="description"
+      content="在任何设备的浏览器中阅读 CBZ 和 CBR 漫画压缩包。了解这两种格式、页面顺序如何确定，以及如何把漫画转换为 PDF。"
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/cbz-cbr-comics-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-comics-cbz-cbr-en-el-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-fumetti-cbz-cbr-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/cbz-cbr-strips-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-cbz-cbr-comics-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="zh" />
+    <meta property="og:title" content="在浏览器中阅读 CBZ 和 CBR 漫画" />
+    <meta
+      property="og:description"
+      content="在任何设备的浏览器中阅读 CBZ 和 CBR 漫画压缩包。了解这两种格式、页面顺序如何确定，以及如何把漫画转换为 PDF。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="在浏览器中阅读 CBZ 和 CBR 漫画" />
+    <meta
+      name="twitter:description"
+      content="在任何设备的浏览器中阅读 CBZ 和 CBR 漫画压缩包。了解这两种格式、页面顺序如何确定，以及如何把漫画转换为 PDF。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "在浏览器中阅读 CBZ 和 CBR 漫画",
+          "description": "在任何设备的浏览器中阅读 CBZ 和 CBR 漫画压缩包。了解这两种格式、页面顺序如何确定，以及如何把漫画转换为 PDF。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/",
+          "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/",
+          "wordCount": 132,
+          "inLanguage": "zh",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 博客",
+            "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "在浏览器中阅读 CBZ 和 CBR 漫画",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">打开阅读器</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">Pageturn</a> › <a href="/zh/blog/">博客</a> ›
+        <span aria-current="page">在浏览器中阅读 CBZ 和 CBR 漫画</span>
+      </nav>
+      <nav class="language-switcher" aria-label="阅读语言">
+        <span>阅读语言:</span>
+        <ul>
+          <li><a href="/blog/read-comics-cbz-cbr-in-the-browser/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/cbz-cbr-comics-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-comics-cbz-cbr-en-el-navegador/" hreflang="es" lang="es">Español</a></li>
+          <li>
+            <a href="/it/blog/leggere-fumetti-cbz-cbr-nel-browser/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li><a href="/pl/blog/komiksy-cbz-cbr-w-przegladarce/" hreflang="pl" lang="pl">Polski</a></li>
+          <li>
+            <a href="/nl/blog/cbz-cbr-strips-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-cbz-cbr-comics-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/cbz-cbr-komikku-burauza/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><span aria-current="true">简体中文</span></li>
+          <li>
+            <a href="/id/blog/baca-komik-cbz-cbr-di-browser/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>在浏览器中阅读 CBZ 和 CBR 漫画</h1>
+        <p class="post-meta">
+          作者：Pageturn · <time datetime="2026-12-07">2026年12月7日</time> · 阅读约 1 分钟
+        </p>
+        <p class="lead">
+          CBZ 和 CBR
+          其实只是页面图片的压缩包。本文介绍如何不装漫画应用、直接在浏览器中阅读，以及页面顺序错乱时该检查什么。
+        </p>
+        <aside class="cta-box">
+          <p>把 .cbz 或 .cbr 文件拖到 Pageturn 上，它会像一本书一样打开，可以逐页翻阅。</p>
+          <p><a class="button" href="/">打开漫画</a></p>
+        </aside>
+        <h2>CBZ 和 CBR 文件是什么</h2>
+        <p>
+          数字漫画就是一系列页面图片，而 CBZ 和 CBR 是打包它们最简单的方式。CBZ 文件是由图片组成的普通 ZIP
+          压缩包，只是扩展名改成了 .cbz；CBR 文件是同样的东西，只是打包成 RAR 压缩包。“CB”代表 comic
+          book，即漫画书。内部没有任何特殊结构：阅读器打开压缩包，按文件名对图片排序，并把它们显示为页面。
+        </p>
+        <p>
+          正是这种简单让这些格式无处不在。扫描的漫画、漫画单行本、网络漫画合集、画册和摄影小册子都以 CBZ 或
+          CBR 的形式分享，你也可以把一个图片文件夹压缩来自己制作。还有两种较少见的同类格式：CB7（7-Zip）和
+          CBT（tar）；Pageturn 不能打开这两种，但可以用任何压缩工具把它们重新打包为 CBZ。
+        </p>
+
+        <h2>在浏览器中阅读漫画</h2>
+        <p>
+          快速读一下，甚至长时间阅读，都不需要漫画应用。Pageturn
+          可以在电脑、平板或手机的浏览器中打开这两种格式：
+        </p>
+        <ol>
+          <li>打开 Pageturn。</li>
+          <li>点击“打开图书”，选择 .cbz 或 .cbr 文件，或者把它拖到页面上。</li>
+          <li>逐页翻阅，或者切换到滚动视图，把它当作一条长长的连续画面来读。</li>
+        </ol>
+        <p>
+          压缩包在你的设备上解开，不会上传任何东西。第一张图片会成为书库中的封面，你的阅读位置也会被保存，所以一部长系列可以分许多个晚上读完。
+        </p>
+        <p>
+          CBR 文件需要 RAR 解码器，Pageturn 会在你第一次打开 CBR 时加载并保存它，所以之后的 CBR
+          文件也可以离线打开。加密的压缩包和分成多个分卷的压缩包无法打开。
+        </p>
+
+        <h2>书本视图还是滚动视图？</h2>
+        <h3>书本视图</h3>
+        <p>
+          每张图片占满一页，翻页时有翻页动画（如果你想减少动效，也可以用快速滑动）。点击或轻触右半边向前翻，左半边向后翻，也可以从页面边缘拖动页面。在宽屏上你会看到双页展开，适合按对开页绘制的漫画。
+        </p>
+        <h3>滚动视图</h3>
+        <p>
+          页面像网页一样上下堆叠。这是阅读竖向网络漫画的自然方式，在手机上也很好用，因为一栏连续滚动比一页页点按更轻松。
+        </p>
+        <p>
+          在两种视图中，专注模式都会隐藏工具栏，让画面占据整个屏幕；在大多数桌面浏览器上，全屏按钮还会去掉浏览器的界面元素。
+        </p>
+
+        <h2>让页面顺序正确</h2>
+        <p>
+          漫画压缩包本身没有目录，所以顺序来自文件名。Pageturn 会进行自然排序，所以即使没有前导零，page2.jpg
+          也排在 page10.jpg 之前，子文件夹中的图片（比如每章一个文件夹）会按文件夹顺序放在一起。隐藏文件以及
+          macOS 添加到压缩包里的 __MACOSX 文件夹会被忽略。
+        </p>
+        <p>
+          目录中列出的是图片名称，这样就可以方便地跳转到某一页或某个章节文件夹。如果页面顺序仍然不对，说明压缩包内的文件名不一致（例如“cover.jpg”、“001.jpg”、“credits.jpg”）。重命名这些文件并重新压缩，就能为所有阅读器解决问题。
+        </p>
+
+        <h2>普通的 ZIP 和 RAR 文件也可以</h2>
+        <p>
+          并不是每本漫画都有正确的扩展名。如果你打开一个 .zip 或 .rar 文件，而其中一半以上是图片，Pageturn
+          会把它当作漫画。如果压缩包里装的是一本电子书（EPUB、MOBI、PDF 或另一本漫画），就会打开那本书。所以以
+          ZIP 形式下载的文件不需要先解压。
+        </p>
+
+        <h2>把漫画转换成 PDF</h2>
+        <p>
+          PDF 很方便：可以打印几页，把漫画发给没有漫画阅读器的人，或者在平板的 PDF 应用中阅读。在 Pageturn
+          中，可以使用转换器（<a href="/cbz-to-pdf/">CBZ 转 PDF</a>或<a href="/cbr-to-pdf/">CBR 转 PDF</a
+          >），也可以在阅读器中点击“导出”并选择
+          PDF。每张页面图片会放在单独的一页上，浏览器的打印对话框随之打开；请把目标位置设为“另存为 PDF”。
+        </p>
+        <p>
+          你也可以把漫画导出为 EPUB，它会把图片打包成一本每章一页的电子书，供接受 EPUB 但不接受 CBZ
+          的阅读器使用。
+        </p>
+
+        <h2>哪些功能不适用于漫画</h2>
+        <p>
+          漫画是图画而不是文字，所以阅读器的一些功能无从下手。搜索什么也找不到，因为没有可搜索的文字；文字设置（字体、大小、间距）也不会改变图片。主题仍然会改变页面周围的背景，这比你想象的更重要：黑色背景让画面在夜里更突出。
+        </p>
+
+        <h2>离线阅读漫画和作为应用使用</h2>
+        <p>
+          如果你在平板上边走边读漫画，请把 Pageturn
+          安装为应用，并趁着在线把漫画添加到书库。它们会保存在设备上，没有网络也能打开；请见<a
+            href="/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+            >离线阅读电子书</a
+          >。在 Windows、macOS、Linux 或 ChromeOS 电脑上，安装后的应用还会出现在 .cbz 和 .cbr
+          文件的“打开方式”中；请见<a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/"
+            >把电子书阅读器安装为应用</a
+          >。
+        </p>
+
+        <h2>小结</h2>
+        <p>
+          CBZ 和 CBR 只是图片的 ZIP 和 RAR
+          压缩包。浏览器阅读器几秒钟就能打开它们，合理地排好页面顺序，记住你读到哪里，还能把漫画转换成 PDF 或
+          EPUB，而且不会上传任何一页。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn 是一款在浏览器中运行的免费电子书阅读器，你的文件只保存在你自己的设备上。</p>
+          <p><a class="button" href="/">打开漫画</a></p>
+        </aside>
+      </article>
+      <h2>相关主题指南</h2>
+      <ul>
+        <li><a href="/cbz-cbr-comic-reader/">CBZ/CBR 漫画阅读器</a></li>
+        <li><a href="/cbz-to-pdf/">CBZ 转 PDF</a></li>
+        <li><a href="/cbr-to-pdf/">CBR 转 PDF</a></li>
+      </ul>
+      <h2>相关文章</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/zh/blog/liulanqi-lixian-yuedu-dianzishu/">如何在浏览器中离线阅读电子书</a>
+          <p>
+            浏览器阅读器可以完全不联网使用。本文说明离线之前要做哪些准备，图书保存在哪里，以及哪些少数功能仍需要联网。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/">把电子书阅读器安装为应用并使用“打开方式”</a>
+          <p>
+            网页应用可以出现在开始菜单或 Dock
+            中，并从文件管理器打开电子书。本文介绍各系统的安装方法，以及“打开方式”在哪些情况下可用、哪些不可用。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/dayin-dianzishu-baocun-pdf/">如何打印电子书或保存为 PDF</a>
+          <p>
+            电子书文件本来不是为纸张设计的，但浏览器可以把它们排成整洁的页面。本文介绍如何打印图书或保存为
+            PDF，以及如何得到整洁的效果。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/zh/blog/">全部文章</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<h2>Kan een website offline werken?</h2>
+<p>
+  Een gewone website heeft elke keer dat je hem opent internet nodig. Een progressive web app is anders: de
+  eerste keer dat je langskomt, bewaart de browser de code van de app op je apparaat met een service worker,
+  een klein onderdeel van de site dat blijft werken als de verbinding wegvalt. De volgende keer dat je hem
+  opent, laadt de app vanaf het apparaat, niet vanaf het netwerk.
+</p>
+<p>
+  Pageturn werkt zo. Samen met het feit dat het je boeken sowieso op het apparaat leest, maakt dat het een
+  lezer die je kunt gebruiken in het vliegtuig, in de trein door tunnels of in een hut zonder bereik.
+</p>
+
+<h2>Waar je boeken worden bewaard</h2>
+<p>
+  Wanneer je een boek opent, bewaart Pageturn een kopie van het bestand in de eigen opslag van je browser
+  (IndexedDB), samen met de titel, de auteur, een klein omslagplaatje en je leespositie. Er gaat niets naar
+  een server. Die bibliotheek zie je onder Verder lezen en in de weergave Bibliotheek.
+</p>
+<p>
+  Omdat het bestand zelf wordt bewaard, kan een boek dat je één keer hebt geopend zonder verbinding opnieuw
+  worden geopend, en wel op de plek waar je bent gestopt. Je positie wordt automatisch een moment na elke
+  paginaomslag bewaard.
+</p>
+
+<h2>Voorbereiden voordat je offline gaat</h2>
+<ol>
+  <li>
+    <strong>Open Pageturn terwijl je online bent.</strong> Het eerste bezoek bewaart de app. Hem als app
+    installeren is optioneel maar aanbevolen: je krijgt een pictogram om mee te starten en de opslag wordt op
+    sommige systemen duurzamer.
+  </li>
+  <li>
+    <strong>Open elk boek dat je mee wilt nemen.</strong> Elk boek wordt aan de bibliotheek op dat apparaat
+    toegevoegd. Een boek dat je alleen als link hebt, moet één keer online worden geopend zodat het bestand
+    wordt bewaard.
+  </li>
+  <li>
+    <strong>Open één DjVu- en één CBR-bestand als je die formaten leest.</strong> Hun decoders worden de
+    eerste keer dat ze nodig zijn geladen en daarna bewaard, dus het is verstandig dat voor de reis te doen.
+  </li>
+  <li>
+    <strong>Controleer het.</strong> Zet de vliegtuigmodus aan en open een boek uit de bibliotheek. Opent het,
+    dan ben je klaar.
+  </li>
+</ol>
+<p>
+  De gids over <a href="post:install-an-ebook-reader-app">Pageturn installeren als app</a> loopt de
+  installatiestap voor elk systeem door.
+</p>
+
+<h2>Wat offline werkt</h2>
+<ul>
+  <li>
+    De hele lezer: boekweergave met pagina's omslaan, scrolweergave, inhoud, zoeken, thema's en
+    tekstinstellingen
+  </li>
+  <li>De bibliotheek, met omslagen, voortgang, sorteren en zoeken</li>
+  <li>Een nieuw bestand van je apparaat openen (DjVu en CBR zodra hun decoders zijn geladen)</li>
+  <li>
+    De converter en elke export: EPUB, PDF via het afdrukvenster, TXT, Markdown, HTML en alle tekst kopiëren
+  </li>
+  <li>Het ingebouwde voorbeeldboek, zodra het online is geopend</li>
+</ul>
+
+<h2>Wat een verbinding nodig heeft</h2>
+<ul>
+  <li>
+    <strong>Een boek openen vanaf een link.</strong> Het bestand moet worden gedownload, dus daarvoor is
+    internet nodig. Eenmaal geopend blijft het boek in de bibliotheek.
+  </li>
+  <li>
+    <strong>Definieer en Uitleggen.</strong> Die zoeken het geselecteerde woord op in Wiktionary, Wikipedia of
+    de Free Dictionary API, dus ze hebben het netwerk nodig. Offline zegt de kaart dat er een verbinding nodig
+    is; de rest van de lezer blijft ongemoeid.
+  </li>
+  <li>
+    <strong>Links delen.</strong> Je kunt offline een link kopiëren, maar wie hem opent moet online zijn om
+    het boek op te halen.
+  </li>
+</ul>
+
+<h2>Je bibliotheek veilig houden</h2>
+<p>Browseropslag is betrouwbaar, maar behoort aan de browser, dus een paar dingen kunnen hem leegmaken:</p>
+<ul>
+  <li>
+    <strong>Browsegegevens wissen.</strong> Cookies en sitegegevens van Pageturn wissen verwijdert de
+    bibliotheek. Alleen de geschiedenis of de cache wissen doet dat niet.
+  </li>
+  <li>
+    <strong>Privé- of incognitovensters.</strong> Boeken openen nog wel, maar er wordt niets bewaard nadat het
+    venster is gesloten. Gebruik een gewoon venster voor boeken die je wilt houden.
+  </li>
+  <li>
+    <strong>Weinig schijfruimte.</strong> Als een apparaat zonder ruimte komt, kan de browser opgeslagen
+    gegevens van sites die je zelden gebruikt verwijderen.
+  </li>
+  <li>
+    <strong>De opslaglimiet van Safari voor websites.</strong> Safari kan de opgeslagen gegevens van een
+    website verwijderen als de site een tijd niet is gebruikt. Een site die aan het beginscherm is toegevoegd
+    wordt als app behandeld en heeft daar geen last van, nog een reden om Pageturn op een iPhone of iPad te
+    installeren.
+  </li>
+</ul>
+<p>
+  De bibliotheek hoort bij een browser en een apparaat. Boeken die je in Chrome op je laptop hebt geopend
+  staan niet in Safari op je telefoon. Bewaar de originele bestanden op een plek die je zelf beheert, zoals
+  een map die met je cloudopslag wordt gesynchroniseerd, en zie de bibliotheek als een leeskopie.
+</p>
+
+<h2>Batterij sparen bij offline lezen</h2>
+<p>Lange reizen gaan net zo goed over batterij als over bereik. Een paar instellingen helpen:</p>
+<ul>
+  <li>
+    Gebruik het thema Nacht of Zwart; op telefoons met een OLED-scherm gebruiken zwarte pixels bijna geen
+    stroom.
+  </li>
+  <li>
+    Zet Prestaties op Licht in de instellingen onder Beweging. Pagina's omslaan wordt een eenvoudige schuif,
+    schaduwen en vervaging vervallen en er worden minder pagina's vooraf voorbereid. Pageturn kiest dit
+    automatisch op tragere apparaten of als databesparing of verminderde beweging aanstaat.
+  </li>
+  <li>Zet de focusmodus aan zodat de werkbalken uit de weg blijven.</li>
+</ul>
+
+<h2>Boeken zoeken om mee te nemen</h2>
+<p>
+  Pak je leesvoer in voor een reis, dan zijn de klassiekers gratis. Onze gids over
+  <a href="post:free-public-domain-ebooks">gratis e-boeken uit het publieke domein</a> noemt de beste legale
+  bronnen. Open daar een paar boeken terwijl je nog online bent, en ze staan klaar in je bibliotheek als de
+  verbinding weg is.
+</p>
+
+<h2>Samenvatting</h2>
+<p>
+  Open Pageturn één keer online, installeer het bij voorkeur en open de boeken die je mee wilt nemen. Vanaf
+  dan werken de lezer, je bibliotheek en de converter zonder verbinding. Alleen het opzoeken van woorden en
+  het openen van nieuwe boeken vanaf links hebben internet nodig.
+</p>

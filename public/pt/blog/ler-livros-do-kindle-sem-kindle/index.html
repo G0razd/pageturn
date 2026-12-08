@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Como ler livros do Kindle sem um Kindle</title>
+    <meta
+      name="description"
+      content="Abra e-books Kindle MOBI, AZW e AZW3 no notebook, no celular ou no tablet sem ter um Kindle e saiba quais arquivos um leitor de navegador consegue abrir."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kindle-buecher-ohne-kindle-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-livres-kindle-sans-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-kindle-sin-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-libri-kindle-senza-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/jak-czytac-ksiazki-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kindle-boeken-lezen-zonder-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-knyhy-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/kindle-olmadan-kindle-kitabi-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-kindle-bidun-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/kindle-ke-bina-kindle-kitaben-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/meiyou-kindle-yuedu-kindle-shu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="pt" />
+    <meta property="og:title" content="Como ler livros do Kindle sem um Kindle" />
+    <meta
+      property="og:description"
+      content="Abra e-books Kindle MOBI, AZW e AZW3 no notebook, no celular ou no tablet sem ter um Kindle e saiba quais arquivos um leitor de navegador consegue abrir."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Como ler livros do Kindle sem um Kindle" />
+    <meta
+      name="twitter:description"
+      content="Abra e-books Kindle MOBI, AZW e AZW3 no notebook, no celular ou no tablet sem ter um Kindle e saiba quais arquivos um leitor de navegador consegue abrir."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Como ler livros do Kindle sem um Kindle",
+          "description": "Abra e-books Kindle MOBI, AZW e AZW3 no notebook, no celular ou no tablet sem ter um Kindle e saiba quais arquivos um leitor de navegador consegue abrir.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/",
+          "url": "https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/",
+          "wordCount": 1080,
+          "inLanguage": "pt",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Blog do Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/pt/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/pt/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Como ler livros do Kindle sem um Kindle",
+              "item": "https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Abrir o leitor</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <a href="/">Pageturn</a> › <a href="/pt/blog/">Blog</a> ›
+        <span aria-current="page">Como ler livros do Kindle sem um Kindle</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Ler em">
+        <span>Ler em:</span>
+        <ul>
+          <li><a href="/blog/read-kindle-books-without-a-kindle/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li>
+            <a href="/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/" hreflang="sk" lang="sk">Slovenčina</a>
+          </li>
+          <li><a href="/de/blog/kindle-buecher-ohne-kindle-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-livres-kindle-sans-kindle/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-libros-kindle-sin-kindle/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/it/blog/leggere-libri-kindle-senza-kindle/" hreflang="it" lang="it">Italiano</a></li>
+          <li><span aria-current="true">Português</span></li>
+          <li><a href="/pl/blog/jak-czytac-ksiazki-kindle-bez-kindle/" hreflang="pl" lang="pl">Polski</a></li>
+          <li>
+            <a href="/nl/blog/kindle-boeken-lezen-zonder-kindle/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-knyhy-kindle-bez-kindle/" hreflang="uk" lang="uk">Українська</a>
+          </li>
+          <li><a href="/ru/blog/kak-chitat-knigi-kindle-bez-kindle/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/kindle-olmadan-kindle-kitabi-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-kutub-kindle-bidun-kindle/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/kindle-ke-bina-kindle-kitaben-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/kindle-eobsi-kindle-chaek-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/meiyou-kindle-yuedu-kindle-shu/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/baca-buku-kindle-tanpa-kindle/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Como ler livros do Kindle sem um Kindle</h1>
+        <p class="post-meta">
+          Por Pageturn · <time datetime="2026-12-07">7 de dezembro de 2026</time> · 5 min de leitura
+        </p>
+        <p class="lead">
+          Arquivos MOBI, AZW e AZW3 abrem sem um aparelho Kindle. Veja quais você pode ler em qualquer lugar,
+          quais ficam presos à Amazon e o caminho mais rápido.
+        </p>
+        <aside class="cta-box">
+          <p>Tem um arquivo MOBI ou AZW3 à mão? Solte-o no Pageturn e comece a ler em poucos segundos.</p>
+          <p><a class="button" href="/">Abrir um arquivo Kindle</a></p>
+        </aside>
+        <h2>Livros do Kindle são arquivos, e arquivos viajam</h2>
+        <p>
+          Quando as pessoas falam em "livro do Kindle", em geral querem dizer um de alguns tipos de arquivo
+          que a Amazon usou ao longo dos anos: MOBI (.mobi), o AZW (.azw) e o PRC (.prc), muito parecidos, e o
+          AZW3 (.azw3), mais novo, também conhecido como KF8. São arquivos comuns. Se você tem um no
+          computador, no celular ou num pendrive, não precisa de um aparelho Kindle para lê-lo; precisa de um
+          programa que entenda o formato.
+        </p>
+        <p>
+          O problema é que "ter o arquivo" e "poder abri-lo" são coisas diferentes. Antes de tentar qualquer
+          leitor, ajuda saber que tipo de arquivo Kindle você tem em mãos.
+        </p>
+
+        <h2>Dois tipos de arquivo Kindle</h2>
+        <h3>Arquivos sem DRM</h3>
+        <p>
+          Muitos arquivos MOBI e AZW3 não têm nenhuma proteção contra cópia. Clássicos em domínio público do
+          Projeto Gutenberg ou da Standard Ebooks, livros vendidos sem DRM por pequenas editoras, manuais
+          técnicos, seus próprios manuscritos e arquivos gerados por um conversor como o Calibre entram nesse
+          grupo. Eles abrem em qualquer leitor que aceite o formato, em qualquer aparelho.
+        </p>
+        <h3>Livros comprados na loja Kindle</h3>
+        <p>
+          A maioria dos livros comprados na Amazon é protegida por DRM (gerenciamento de direitos digitais),
+          que os prende à sua conta da Amazon e aos apps da própria Amazon. Nenhum leitor independente
+          consegue abri-los, e o Pageturn não tenta remover o DRM. Para esses, o caminho são as opções
+          gratuitas da Amazon: o app Kindle para Android, iPhone, iPad, Windows e macOS, e o Kindle Cloud
+          Reader no navegador. Eles sincronizam suas compras e sua posição de leitura entre os aparelhos.
+        </p>
+        <p>
+          Um jeito rápido de distinguir os dois: se um leitor diz que o arquivo é protegido, ou simplesmente
+          se recusa a abrir um livro que você comprou na Amazon, quase certamente é DRM, e não um arquivo
+          quebrado.
+        </p>
+
+        <h2>O jeito mais rápido de ler um arquivo Kindle sem DRM</h2>
+        <p>
+          Um leitor de navegador dispensa a instalação, o que é útil num notebook do trabalho, num computador
+          emprestado ou num Chromebook. Com o Pageturn são três passos:
+        </p>
+        <ol>
+          <li>Abra o Pageturn em qualquer navegador moderno.</li>
+          <li>
+            Clique em Abrir um livro e escolha seu arquivo .mobi, .azw, .prc ou .azw3, ou arraste o arquivo
+            para a página.
+          </li>
+          <li>
+            Leia. O livro abre como um livro de páginas viráveis; mude para a visualização em rolagem se
+            preferir uma única coluna longa.
+          </li>
+        </ol>
+        <p>
+          O arquivo é lido por um código que roda na aba do seu navegador. Ele não é enviado a nenhum
+          servidor, então nada sobre o livro sai do seu aparelho. O livro é adicionado a uma biblioteca
+          guardada no seu navegador, que lembra onde você parou, e da próxima vez você pode continuar a partir
+          da biblioteca.
+        </p>
+        <p>
+          Se o livro está num site, e não no seu aparelho, cole o link dele na caixa de link da tela inicial
+          do Pageturn. O livro abre direto do endereço, e a biblioteca guarda o link para você poder
+          compartilhar sua posição depois.
+        </p>
+
+        <h2>O que você tem em comparação a um Kindle</h2>
+        <p>
+          Um Kindle de tinta eletrônica ainda é a forma mais confortável de ler por horas, graças à tela e à
+          duração da bateria. Mas, para conferir um arquivo, ler num notebook ou usar o celular num aperto, um
+          leitor de navegador cobre o essencial:
+        </p>
+        <ul>
+          <li>Um sumário com links funcionando entre os capítulos, inclusive os links internos do livro</li>
+          <li>Busca em todo o texto do livro</li>
+          <li>
+            Cinco temas, do papel claro ao modo noturno totalmente preto, além de sépia e alto contraste
+          </li>
+          <li>
+            Tamanho do texto, fontes (incluindo uma opção para quem tem dislexia e as fontes da própria
+            editora), espaçamento entre linhas, margens e hifenização
+          </li>
+          <li>Um modo foco que esconde as barras de ferramentas e a tela cheia, onde o navegador permitir</li>
+          <li>
+            Definir e Explicar para uma palavra ou frase selecionada, consultadas no Wikcionário ou na
+            Wikipédia quando você pede
+          </li>
+        </ul>
+        <p>
+          O último item é o único que contata outro serviço, e só para as palavras que você seleciona e só
+          quando você toca no botão.
+        </p>
+
+        <h2>MOBI, AZW ou AZW3: faz diferença?</h2>
+        <p>
+          Para ler, não muita. O MOBI é o formato mais antigo, baseado no projeto da Mobipocket do início dos
+          anos 2000; lida bem com romances simples, mas tem formatação limitada. O AZW3 (KF8) chegou com o
+          Kindle Fire em 2011 e se baseia em HTML5 e CSS, então preserva layouts, fontes e imagens mais ricos.
+          Muitos arquivos são "combo" e contêm as duas versões; o Pageturn prefere a parte KF8, mais nova,
+          quando ela existe.
+        </p>
+        <p>
+          Se você tem curiosidade sobre as diferenças, ou está decidindo em que formato manter uma coleção,
+          nossa
+          <a href="/pt/blog/epub-mobi-azw3-diferencas/">comparação entre EPUB, MOBI e AZW3</a> entra em
+          detalhes.
+        </p>
+
+        <h2>Quando você quer o livro em outro leitor</h2>
+        <p>
+          Kobo, PocketBook, Apple Books e Google Play Livros não leem MOBI nem AZW3, mas todos leem EPUB. Se
+          você quer um arquivo Kindle sem DRM num deles, converta-o em EPUB primeiro. O conversor do Pageturn
+          também faz isso no navegador; veja
+          <a href="/pt/blog/converter-mobi-em-epub-gratis/">como converter MOBI em EPUB de graça</a> para os
+          passos e o que é mantido.
+        </p>
+        <p>
+          O caminho inverso também funciona. O serviço Enviar para o Kindle, da Amazon, aceita arquivos EPUB e
+          os entrega à sua biblioteca Kindle, então um EPUB é a forma mais simples de levar um livro de outro
+          lugar para um Kindle.
+        </p>
+
+        <h2>Problemas comuns</h2>
+        <h3>O arquivo não abre</h3>
+        <p>
+          Se veio da loja Kindle, ele tem proteção DRM; use o app Kindle ou o Kindle Cloud Reader. Se não
+          veio, verifique se o download terminou. Um arquivo de poucos kilobytes costuma ser uma página de
+          erro salva com nome .mobi.
+        </p>
+        <h3>Caracteres estranhos no lugar das letras acentuadas</h3>
+        <p>
+          Alguns arquivos MOBI antigos declaram uma codificação de texto e usam outra, então letras como č, ž
+          ou é saem como símbolos. O Pageturn detecta o caso comum de tabelas de caracteres da Europa Central
+          e da Europa Ocidental misturadas a texto UTF-8 e o corrige automaticamente quando o livro abre.
+        </p>
+        <h3>O livro inteiro é um capítulo gigante</h3>
+        <p>
+          Alguns conversores colocam um romance inteiro numa única seção. O Pageturn divide seções muito
+          longas em partes menores nos bastidores para que a virada de página continue rápida, e o cabeçalho
+          corrente mostra o título do livro quando não há títulos de capítulo para exibir.
+        </p>
+
+        <h2>Resumindo</h2>
+        <p>
+          Você não precisa de um Kindle para ler arquivos Kindle. Livros da loja Kindle pertencem aos apps da
+          própria Amazon. Todo o resto (MOBI, AZW, PRC e AZW3 sem DRM) abre num navegador em segundos, em
+          qualquer aparelho, sem enviar o arquivo a lugar nenhum.
+        </p>
+        <aside class="cta-box">
+          <p>
+            O Pageturn é um leitor de e-books gratuito que roda no seu navegador. Seus arquivos ficam no seu
+            dispositivo.
+          </p>
+          <p><a class="button" href="/">Abrir um arquivo Kindle</a></p>
+        </aside>
+      </article>
+      <h2>Guias sobre este assunto</h2>
+      <ul>
+        <li><a href="/mobi-reader/">Leitor de MOBI</a></li>
+        <li><a href="/azw3-reader/">Leitor de AZW3</a></li>
+        <li><a href="/how-to-open-mobi-files/">Como abrir arquivos MOBI</a></li>
+      </ul>
+      <h2>Posts relacionados</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/pt/blog/epub-mobi-azw3-diferencas/">EPUB, MOBI e AZW3: formatos de e-book explicados</a>
+          <p>
+            Três formatos cobrem a maioria dos e-books que você vai encontrar. Um breve histórico de cada um,
+            no que são bons e qual escolher quando houver opção.
+          </p>
+        </li>
+        <li>
+          <a href="/pt/blog/converter-mobi-em-epub-gratis/">Como converter MOBI em EPUB de graça</a>
+          <p>
+            Um passo a passo para transformar livros MOBI e AZW3 em EPUB no navegador, o que sobrevive à
+            conversão e o que fazer quando um arquivo não converte.
+          </p>
+        </li>
+        <li>
+          <a href="/pt/blog/ebooks-gratis-em-dominio-publico/"
+            >Onde achar e-books grátis em domínio público, legalmente</a
+          >
+          <p>
+            Milhares de clássicos podem ser baixados e guardados de graça. Os três melhores lugares para
+            encontrá-los, o que torna cada um diferente e como abrir o que você baixar.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/pt/blog/">Todos os posts</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

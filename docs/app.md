@@ -134,7 +134,10 @@
     translation plus `x-default` (English), a language switcher, breadcrumbs, `BlogPosting` (`Blog` on the index)
     and `BreadcrumbList` JSON-LD, two calls to action into the app and the header's "Open the reader" button. The
     footer is the shared English footer. Static guide links stay on the English pages.
-  - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, run the test.
+  - All 19 app languages have every post; the test fails when one is missing. The app footer's "Blog" link opens
+    the reader's own language (`blogHref` and `BLOG_LOCALES` in `src/ui/SiteFooter.tsx`, `test/siteFooter.test.ts`).
+  - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, add the code to
+    `BLOG_LOCALES`, run the tests.
 
 ## Languages
 

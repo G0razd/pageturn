@@ -1,0 +1,133 @@
+<h2>Bir web sitesi çevrimdışı çalışabilir mi?</h2>
+<p>
+  Normal bir web sitesi her açışınızda internete ihtiyaç duyar. Aşamalı web uygulaması farklıdır: ilk
+  ziyaretinizde tarayıcı uygulamanın kodunu, bağlantı kesildiğinde de çalışmaya devam eden küçük bir site
+  parçası olan bir service worker ile cihazınızda saklar. Bir sonraki açışınızda uygulama ağdan değil cihazdan
+  yüklenir.
+</p>
+<p>
+  Pageturn bu şekilde çalışır. Kitaplarınızı zaten cihazda okuyor olmasıyla birleşince, uçakta, tünellerden
+  geçen bir trende ya da sinyalsiz bir kulübede kullanabileceğiniz bir okuyucu olur.
+</p>
+
+<h2>Kitaplarınız nerede tutulur</h2>
+<p>
+  Bir kitap açtığınızda Pageturn, dosyanın bir kopyasını başlığı, yazarı, küçük bir kapak resmi ve okuma
+  konumunuzla birlikte tarayıcının kendi depolamasına (IndexedDB) kaydeder. Hiçbir şey bir sunucuya gitmez.
+  Okumaya devam et altında ve Kitaplık görünümünde gördüğünüz kitaplık budur.
+</p>
+<p>
+  Dosyanın kendisi saklandığı için bir kez açtığınız kitap bağlantı olmadan yeniden açılabilir ve kaldığınız
+  yerde açılır. Konumunuz, her sayfa çevirmeden kısa bir süre sonra otomatik olarak kaydedilir.
+</p>
+
+<h2>Çevrimdışı olmadan önce hazırlanın</h2>
+<ol>
+  <li>
+    <strong>Pageturn'ü çevrimiçiyken açın.</strong> İlk ziyaret uygulamayı saklar. Uygulama olarak yüklemek
+    isteğe bağlıdır ama önerilir: başlamanız için bir simge verir ve bazı sistemlerde depolamayı daha kalıcı
+    yapar.
+  </li>
+  <li>
+    <strong>Yanınıza almak istediğiniz her kitabı açın.</strong> Her biri o cihazdaki kitaplığa eklenir.
+    Yalnızca bağlantı olarak sahip olduğunuz bir kitabın dosyasının kaydedilmesi için çevrimiçiyken bir kez
+    açılması gerekir.
+  </li>
+  <li>
+    <strong>Bu biçimleri okuyorsanız bir DjVu ve bir CBR dosyası açın.</strong> Çözücüleri ilk gerektiklerinde
+    yüklenir ve o andan sonra saklanır; bu yüzden bunu yolculuktan önce halletmeye değer.
+  </li>
+  <li><strong>Deneyin.</strong> Uçak modunu açın ve kitaplıktan bir kitap açın. Açılıyorsa hazırsınız.</li>
+</ol>
+<p>
+  <a href="post:install-an-ebook-reader-app">Pageturn'ü uygulama olarak yükleme</a> rehberi, yükleme adımını
+  her sistemde anlatıyor.
+</p>
+
+<h2>Çevrimdışı neler çalışır</h2>
+<ul>
+  <li>
+    Okuyucunun tamamı: sayfa çevirmeli kitap görünümü, kaydırma görünümü, içindekiler, arama, temalar ve metin
+    ayarları
+  </li>
+  <li>Kapaklar, ilerleme, sıralama ve aramayla kitaplık</li>
+  <li>Cihazınızdan yeni bir dosya açmak (DjVu ve CBR, çözücüleri yüklendikten sonra)</li>
+  <li>
+    Dönüştürücü ve her dışa aktarma: EPUB, yazdırma penceresiyle PDF, TXT, Markdown, HTML ve tüm metni
+    kopyalama
+  </li>
+  <li>Yerleşik örnek kitap, bir kez çevrimiçi açıldıktan sonra</li>
+</ul>
+
+<h2>Neler bağlantı gerektirir</h2>
+<ul>
+  <li>
+    <strong>Bir kitabı bağlantıdan açmak.</strong> Dosyanın indirilmesi gerekir; bu yüzden internet ister.
+    Açıldıktan sonra kitap kitaplıkta kalır.
+  </li>
+  <li>
+    <strong>Tanımla ve Açıkla.</strong> Bunlar seçili sözcüğü Wiktionary, Wikipedia ya da Free Dictionary
+    API'de arar; bu yüzden ağ gerekir. Çevrimdışıyken kart bağlantı gerektiğini söyler; okuyucunun geri kalanı
+    etkilenmez.
+  </li>
+  <li>
+    <strong>Bağlantı paylaşmak.</strong> Çevrimdışıyken bir bağlantıyı kopyalayabilirsiniz, ama onu açan
+    kişinin kitabı getirmek için çevrimiçi olması gerekir.
+  </li>
+</ul>
+
+<h2>Kitaplığınızı güvende tutmak</h2>
+<p>Tarayıcı depolaması güvenilirdir, ama tarayıcıya aittir; bu yüzden birkaç şey onu boşaltabilir:</p>
+<ul>
+  <li>
+    <strong>Tarama verilerini temizlemek.</strong> Pageturn için çerezleri ve site verilerini temizlemek
+    kitaplığı siler. Yalnızca geçmişi ya da önbelleği temizlemek silmez.
+  </li>
+  <li>
+    <strong>Gizli veya incognito pencereler.</strong> Kitaplar yine açılır, ama pencere kapandıktan sonra
+    hiçbir şey tutulmaz. Saklamak istediğiniz kitaplar için normal pencere kullanın.
+  </li>
+  <li>
+    <strong>Düşük disk alanı.</strong> Bir cihazın alanı bittiğinde tarayıcı, nadiren kullandığınız sitelerin
+    saklı verilerini kaldırabilir.
+  </li>
+  <li>
+    <strong>Safari'nin web siteleri için depolama sınırı.</strong> Safari, bir site bir süre kullanılmadığında
+    sitenin saklı verilerini silebilir. Ana Ekrana eklenen bir site uygulama olarak ele alınır ve etkilenmez;
+    bu, Pageturn'ü iPhone veya iPad'e yüklemek için bir neden daha.
+  </li>
+</ul>
+<p>
+  Kitaplık tarayıcıya ve cihaza özgüdür. Dizüstü bilgisayarınızdaki Chrome'da açılan kitaplar telefonunuzdaki
+  Safari'de yoktur. Özgün dosyaları bulut depolamanızla eşitlenen bir klasör gibi kontrol ettiğiniz bir yerde
+  saklayın ve kitaplığı bir okuma kopyası olarak görün.
+</p>
+
+<h2>Çevrimdışı okurken pil tasarrufu</h2>
+<p>Uzun yolculuklar sinyal kadar pille de ilgilidir. Birkaç ayar yardımcı olur:</p>
+<ul>
+  <li>
+    Gece ya da Siyah temayı kullanın; OLED ekranlı telefonlarda siyah pikseller neredeyse hiç güç harcamaz.
+  </li>
+  <li>
+    Hareket ayarlarında Performans'ı Hafif yapın. Sayfa çevirmeler basit bir kaydırmaya dönüşür, gölgeler ve
+    bulanıklık kaldırılır ve önceden daha az sayfa hazırlanır. Pageturn bunu daha yavaş cihazlarda ya da veri
+    tasarrufu veya azaltılmış hareket açıkken otomatik seçer.
+  </li>
+  <li>Araç çubukları yolunuzdan çekilsin diye odak modunu açın.</li>
+</ul>
+
+<h2>Yanınıza alacak kitaplar bulmak</h2>
+<p>
+  Yolculuk için okuma malzemesi hazırlıyorsanız klasikler ücretsizdir.
+  <a href="post:free-public-domain-ebooks">Ücretsiz kamu malı e-kitaplar</a> rehberimiz en iyi yasal
+  kaynakları listeliyor. Oradan birkaç kitabı hâlâ çevrimiçiyken açın; bağlantı gittiğinde kitaplığınızda sizi
+  bekleyecekler.
+</p>
+
+<h2>Özet</h2>
+<p>
+  Pageturn'ü bir kez çevrimiçi açın, mümkünse yükleyin ve almak istediğiniz kitapları açın. Bundan sonra
+  okuyucu, kitaplığınız ve dönüştürücü bağlantı olmadan çalışır. Yalnızca sözlük aramaları ve bağlantıdan yeni
+  kitap açmak internete ihtiyaç duyar.
+</p>

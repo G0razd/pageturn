@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>修复电子书中的捷克语和波兰语乱码</title>
+    <meta
+      name="description"
+      content="为什么旧 MOBI 文件和 PDF 中的 ž、š、ť、ś 会显示为方框或错误符号，Pageturn 如何自动修复，以及如何保存修复后的 EPUB。"
+    />
+    <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kaputte-buchstaben-in-ebooks-reparieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/reparer-lettres-cassees-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/correggere-caratteri-errati-negli-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/corrigir-letras-quebradas-em-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kapotte-letters-in-ebooks-herstellen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/islah-huruf-talifa-kutub/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-mein-toote-akshar-theek-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-moji-bake-naoshikata/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-kkaejin-geulja-bogu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="zh" />
+    <meta property="og:title" content="修复电子书中的捷克语和波兰语乱码" />
+    <meta
+      property="og:description"
+      content="为什么旧 MOBI 文件和 PDF 中的 ž、š、ť、ś 会显示为方框或错误符号，Pageturn 如何自动修复，以及如何保存修复后的 EPUB。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="修复电子书中的捷克语和波兰语乱码" />
+    <meta
+      name="twitter:description"
+      content="为什么旧 MOBI 文件和 PDF 中的 ž、š、ť、ś 会显示为方框或错误符号，Pageturn 如何自动修复，以及如何保存修复后的 EPUB。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "修复电子书中的捷克语和波兰语乱码",
+          "description": "为什么旧 MOBI 文件和 PDF 中的 ž、š、ť、ś 会显示为方框或错误符号，Pageturn 如何自动修复，以及如何保存修复后的 EPUB。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/",
+          "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/",
+          "wordCount": 254,
+          "inLanguage": "zh",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 博客",
+            "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "修复电子书中的捷克语和波兰语乱码",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">打开阅读器</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">Pageturn</a> › <a href="/zh/blog/">博客</a> ›
+        <span aria-current="page">修复电子书中的捷克语和波兰语乱码</span>
+      </nav>
+      <nav class="language-switcher" aria-label="阅读语言">
+        <span>阅读语言:</span>
+        <ul>
+          <li><a href="/blog/fix-broken-characters-in-ebooks/" hreflang="en" lang="en">English</a></li>
+          <li>
+            <a href="/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" hreflang="cs" lang="cs">Čeština</a>
+          </li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/kaputte-buchstaben-in-ebooks-reparieren/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li><a href="/fr/blog/reparer-lettres-cassees-ebooks/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li>
+            <a href="/it/blog/correggere-caratteri-errati-negli-ebook/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/corrigir-letras-quebradas-em-ebooks/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/kapotte-letters-in-ebooks-herstellen/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/islah-huruf-talifa-kutub/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-mein-toote-akshar-theek-karen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-moji-bake-naoshikata/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-kkaejin-geulja-bogu/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><span aria-current="true">简体中文</span></li>
+          <li>
+            <a href="/id/blog/perbaiki-huruf-rusak-di-ebook/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>修复电子书中的捷克语和波兰语乱码</h1>
+        <p class="post-meta">
+          作者：Pageturn · <time datetime="2026-12-07">2026年12月7日</time> · 阅读约 1 分钟
+        </p>
+        <p class="lead">
+          中欧语言字母显示为方框、问号或奇怪的符号，是代码页混用造成的，并不是文件损坏。本文讲解成因、Pageturn
+          会自动修复什么，以及如何保存一份干净的副本。
+        </p>
+        <aside class="cta-box">
+          <p>在 Pageturn 中打开这本书，字母会被自动修复；再转换为 EPUB，即可保留一份干净的副本。</p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">打开转换器</a></p>
+        </aside>
+        <h2>症状</h2>
+        <p>
+          你打开一本捷克语、斯洛伐克语、波兰语或匈牙利语电子书，大部分文字都正常，但有些字母不对。本该是
+          ž、š、ť 或 ś 的地方，出现了空方框、问号、什么都没有，或者是 ¯、· 之类的错误符号。在 PDF
+          中，页面看起来可能完美无缺，但你从中复制出来的文字、或者搜索的词语却是乱码：“stařec”变成了“sta¯ec”，“rybář”变成了“ryb·¯”。在另一些书里，整个单词看起来像“Å¾ena”或“Ã©tÃ©”，或者每个
+          č 和 ř 都显示成 è 和 ø。
+        </p>
+        <p>
+          文件并没有损坏。字母都在，只是它们用一张字符表写入，又用另一张字符表读出。一旦你弄清是哪种混用，就可以准确地还原。
+        </p>
+
+        <h2>成因：代码页</h2>
+        <p>
+          在 Unicode 普及之前，计算机每个字母只存一个字节，每个地区都有自己的一套字节含义表。Windows
+          为西欧语言使用 Windows-1252，为中欧语言使用
+          Windows-1250。同一个字节在两张表里可能代表不同的字母：0xE8 在 Windows-1250 中是 č，在 Windows-1252
+          中是 è；0xF8 在一张表中是 ř，在另一张表中是 ø；0x8D 在 Windows-1250 中是 Ť，而 Windows-1252
+          把它留空。
+        </p>
+        <p>
+          当文件的文字是用一张表生成、文件却声明另一张表，或者被某个猜错的工具转换时，问题就出现了。电子书中常见两种情况。
+        </p>
+
+        <h2>情况一：含控制字符的旧 MOBI 文件和其他电子书</h2>
+        <p>
+          一些 MOBI 文件，尤其是由捷克语或波兰语来源转换的旧文件，声明文字是 UTF-8 或
+          Latin-1，却含有少数实际上属于 Windows-1250 的字节。当这样的字节被当作 Latin-1 读取时，它会变成
+          U+0080 到 U+009F 范围内的不可见控制字符，称为 C1
+          控制字符。阅读器会把它们显示为方框、问号或什么都没有，于是“žena”变成中间留一个空隙的“ena”，“Šťastný”则丢掉了两个字母。
+        </p>
+        <p>
+          这里藏着一个有用的事实：C1
+          控制字符绝不会出现在真实的文本中。如果书里有这些字符，就可以确定出了问题，并且可以推算出每个字符原本应该是什么。
+        </p>
+        <h3>Pageturn 的做法</h3>
+        <p>
+          每次打开可重排的图书（MOBI、AZW、AZW3、EPUB、FB2、纯文本或 HTML）时，Pageturn
+          都会检查正文、书名和作者中是否有 C1
+          控制字符。如果没有，图书保持原样。如果有，就把每个字符还原成它原来的字节，再用正确的代码页解码：
+        </p>
+        <ul>
+          <li>
+            当图书语言是捷克语、斯洛伐克语、波兰语、匈牙利语、克罗地亚语、斯洛文尼亚语、波斯尼亚语、罗马尼亚语、阿尔巴尼亚语或拉丁字母的塞尔维亚语时，使用
+            Windows-1250；
+          </li>
+          <li>
+            当文本中含有只存在于该表的字节（对应 Ť、Ź 和 ť 的那些）时，同样使用
+            Windows-1250，这样即使书没有声明语言，也能判断出来；
+          </li>
+          <li>其他情况使用 Windows-1252，这样可以修复西欧图书中的同类错误（弯引号、破折号、€）。</li>
+        </ul>
+        <p>
+          章节、目录、书名和作者都会被修复，所以搜索和书库显示的也是正确的字母。没有提示，也没有需要打开的开关；修复在显示第一页之前就已完成。
+        </p>
+        <p>
+          纯文本文件还要多做一次检查。.txt 文件完全没有声明编码，所以 Pageturn 先尝试
+          UTF-8；如果这些字节不是有效的 UTF-8，就根据哪一种能产生更多真实的带重音字母，在 Windows-1250 和
+          Windows-1252 之间选择。
+        </p>
+
+        <h2>情况二：文本层损坏的 PDF</h2>
+        <p>
+          PDF
+          把每个字形的绘制信息与“它是哪个字符”的信息分开保存。绘制信息就是你看到的内容，所以页面看起来是对的。而字符信息，也就是字体里一张名为
+          ToUnicode 映射的表，则用于复制、搜索和文本导出。如果生成 PDF
+          的程序把这张表写错了，页面看起来没问题，背后的文字却是错的。
+        </p>
+        <p>
+          一个典型的例子是捷克语 PDF，其文本是 Windows-1250 字节被当作 Mac Roman
+          字符解读，于是“ř”变成“¯”，“á”变成“·”。另一个例子是重音符号作为单独的间隔符号存放在字母之后，于是“č”变成了“c”加一个游离的抑扬符。
+        </p>
+        <h3>Pageturn 的做法</h3>
+        <p>
+          打开 PDF 时，Pageturn
+          会对文档中均匀分布的几页文字进行抽样。如果样本里充满了在真实文本中很少出现的符号，它会尝试三种修复：把每个字符重新当作
+          Mac Roman 字节读取并按 Windows-1250 解码，从 Windows-1252
+          出发做同样的处理，以及把游离的重音符号与前面的字母合并。只有当修复后得到的捷克语、斯洛伐克语、波兰语或德语文本明显好于原文时，才会采用修复结果。
+        </p>
+        <p>
+          发生这种情况时，页面顶部会出现一条提示，说明文本已被修复，并带有“保留原文”按钮。点击它即可再次看到
+          PDF 自带的文字；同一条提示随后会提供“修复文本”，用来重新开启修复。你的选择会针对这份 PDF
+          记住。修复作用于搜索、你选择并复制的文字，以及 TXT、Markdown 和 EPUB
+          等导出。页面图像本身从不改变，因为它们本来就是对的。
+        </p>
+
+        <h2>情况三：用错误的字符表读取的文本</h2>
+        <p>还有两种混用会把字母变成其他字母，而不是控制字符：</p>
+        <ul>
+          <li>
+            <strong>UTF-8 被当作 Windows-1252 读取。</strong>像 ž 这样的 UTF-8
+            字母占两个字节。用西欧字符表一次读一个字节，它就变成两个字符“Å¾”，而 é
+            变成“Ã©”。如果这本书之后又被重新保存，现在它里面保存的就是这些成对的字符。
+          </li>
+          <li>
+            <strong>Windows-1250 被当作 Windows-1252 读取。</strong>每个中欧字节都落在一个西欧字母上：č 显示为
+            è，ř 显示为 ø，ě 显示为 ì，ů 显示为 ù，ł 显示为 ³，ą 显示为 ¹。“Příběh”变成“Pøíbìh”。
+          </li>
+        </ul>
+        <p>
+          当 Windows-1251 或 KOI8-R
+          文本用西欧字符表读取时，俄语图书也会遭遇同样的问题：“привет”变成“ïðèâåò”或“ÐÒÉ×ÅÔ”。
+        </p>
+        <h3>Pageturn 的做法</h3>
+        <p>
+          打开可重排的图书时，Pageturn 会在整个文本中查找这些模式。只有当一对 UTF-8 字节确实构成有效的 UTF-8
+          时，才会把它还原成对应的字母，所以单独出现的“Ã”会保持原样。只有当按 Windows-1250
+          重新读取能得到多得多的捷克语、斯洛伐克语或波兰语字母时，才会这样重读西欧字母，并且图书的语言决定了
+          Pageturn 有多大把握：
+        </p>
+        <ul>
+          <li>
+            当迹象明显时（大量误读的字符对，或者一本满是 è、ø 和 ì
+            的捷克语、斯洛伐克语、波兰语、匈牙利语或其他中欧语言的书），文本会在显示第一页之前修复。顶部会有提示说明这一点，并带有“保留原文”按钮。
+          </li>
+          <li>
+            当迹象较弱时，例如一本没有声明语言、但含有 ì 和 ø
+            的书，书会按原样打开，提示会提供“修复文本”。Pageturn 会记住你对这本书的选择。
+          </li>
+          <li>
+            法语、丹麦语、意大利语和其他西欧语言的书会保留它们的 è、ø 和 à：这些语言的书绝不会被当作
+            Windows-1250 重读。
+          </li>
+        </ul>
+        <p>与其他修复一样，章节、目录、书名和作者都会被修正，所以搜索、复制和导出看到的都是正确的字母。</p>
+
+        <h2>自定义修复规则</h2>
+        <p>
+          如果书中的乱码这些修复都无法识别，请在阅读器顶部栏点按“修复文本”，自己编写规则：查找“è”，替换为“č”，或用正则表达式处理整类模式。面板会显示当前章节中的匹配项修复前后的样子，把规则应用到整本书，并保存在你的设备上，这样每次打开这本书（或者按你的选择，打开同一语言的任何书）时都会再次生效。你可以把规则导出为
+          JSON 文件，“提交给 Pageturn”会把它们以 GitHub issue
+          的形式发给我们，让对一本书有效的修复成为所有人都能用的内置建议。除非你自己添加一小段摘录，否则不会发送任何书籍文本。
+        </p>
+
+        <h2>如何一步步修复一本书</h2>
+        <ol>
+          <li>打开 Pageturn，用“打开图书”选择这本书，或者把文件拖到页面上。</li>
+          <li>
+            开始阅读。对于 MOBI、EPUB、FB2、TXT 等文件，字母会被自动修复；当 Pageturn
+            没有把握时，顶部的提示会提供“修复文本”。对于 PDF，请确认提示说明文本已被修复，并保持开启。
+          </li>
+          <li>
+            如果你想要一份修正后的文件来保存或在别处阅读，请点击阅读器顶栏中的“导出”并选择
+            EPUB，或者使用转换器。新文件包含修复后的字母，所以任何阅读应用都能正确显示。
+          </li>
+        </ol>
+        <p>
+          用本页按钮打开的转换器，初始选中的是“MOBI 转
+          EPUB”，这是最常见的情况。你也可以在那里选择任何其他格式的文件。
+        </p>
+
+        <h2>哪些问题它无法修复</h2>
+        <p>把局限说清楚可以节省时间：</p>
+        <ul>
+          <li>
+            <strong>已经丢失的字母。</strong>如果某个转换器把不认识的字母替换成问号、空方框或替换符号
+            �，那么原来的字母已经从文件中消失，没有任何阅读器能找回它们。Pageturn 会保持这些字符不变。
+          </li>
+          <li>
+            <strong>被多次弄乱的文本。</strong>每次修复只能撤销一次混用。如果一本书两次经过错误的字符表（例如
+            ž 变成“Ã…Â¾”），就无法修复。
+          </li>
+          <li><strong>其他旧代码页。</strong>852 之类的 DOS 字符表以及更少见的混用情况无法识别。</li>
+          <li>
+            <strong>不确定的情况不会改动。</strong>当书里和语言上都没有任何线索指向中欧文字时，Pageturn
+            不会猜测。如果字母看起来仍然不对，可以用提示中的“修复文本”来尝试修复。
+          </li>
+          <li><strong>没有文字的扫描版 PDF。</strong>扫描件只有图像，没有可修复的文本层，需要先进行 OCR。</li>
+          <li>
+            <strong>缺少字体。</strong
+            >如果某个字母只在书本视图里显示为方框，请在“文字”设置里换一种字体试试。偶尔会有书指定的字体缺少中欧字母。
+          </li>
+        </ul>
+
+        <h2>小结</h2>
+        <p>
+          捷克语、斯洛伐克语、波兰语或匈牙利语电子书中的方框和错误符号，通常来自代码页混用，而不是文件损坏。Pageturn
+          会修复可重排图书中的控制字符、“Å¾”这类字符对，以及用 è 代替 č
+          的字母；没有把握时会先询问；对文本层损坏的 PDF
+          则提供可撤销的修复。已经被问号或方框替换掉的字母无法恢复。之后把书导出为
+          EPUB，你就有了一份在任何地方都能正确阅读的干净副本。更多转换方面的内容，请见<a
+            href="/zh/blog/mobi-zhuan-epub-mianfei/"
+            >将 MOBI 转换为 EPUB</a
+          >。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn 是一款在浏览器中运行的免费电子书阅读器，你的文件只保存在你自己的设备上。</p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">打开转换器</a></p>
+        </aside>
+      </article>
+      <h2>相关主题指南</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">MOBI 转 EPUB</a></li>
+        <li><a href="/pdf-to-txt/">PDF 转 TXT</a></li>
+        <li><a href="/mobi-reader/">MOBI 阅读器</a></li>
+      </ul>
+      <h2>相关文章</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/zh/blog/mobi-zhuan-epub-mianfei/">免费将 MOBI 转换为 EPUB</a>
+          <p>
+            在浏览器中把 MOBI 和 AZW3 图书转换为 EPUB
+            的分步方法，转换后会保留什么，以及文件无法转换时该怎么办。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/epub-mobi-azw3-qubie/">EPUB、MOBI 与 AZW3：电子书格式详解</a>
+          <p>
+            你遇到的大多数电子书都是这三种格式。本文简述它们的历史、各自的长处，以及在可以选择时该如何取舍。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/shenme-shi-fb2-wenjian/">FB2 文件是什么？如何打开？</a>
+          <p>
+            FB2 是一种基于 XML 的电子书格式，在东欧很常见，在其他地区却很少见。本文介绍 FB2
+            文件的内部结构，以及如何阅读或转换它。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/zh/blog/">全部文章</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

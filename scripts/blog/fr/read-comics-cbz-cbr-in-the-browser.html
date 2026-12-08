@@ -1,0 +1,119 @@
+<h2>Ce que sont les fichiers CBZ et CBR</h2>
+<p>
+  Une BD numérique est une suite d’images de pages, et CBZ et CBR sont la façon la plus simple possible de les
+  regrouper. Un fichier CBZ est une archive ZIP ordinaire d’images dont l’extension a été changée en .cbz ; un
+  fichier CBR est la même chose empaquetée en archive RAR. « CB » signifie comic book. Il n’y a aucune
+  structure particulière à l’intérieur : la liseuse ouvre l’archive, trie les images par nom et les affiche
+  comme des pages.
+</p>
+<p>
+  Cette simplicité explique que les formats soient partout. BD numérisées, volumes de mangas, recueils de
+  webcomics, livres d’art et fanzines photo sont tous partagés en CBZ ou CBR, et vous pouvez créer les vôtres
+  en compressant un dossier d’images. Deux cousins plus rares existent, CB7 (7-Zip) et CBT (tar) ; Pageturn
+  n’ouvre pas ces deux-là, mais ils peuvent être reconditionnés en CBZ avec n’importe quel outil d’archivage.
+</p>
+
+<h2>Lire une BD dans le navigateur</h2>
+<p>
+  Vous n’avez pas besoin d’une application de BD pour une lecture rapide, ni même pour une longue. Pageturn
+  ouvre les deux formats dans le navigateur, sur ordinateur, tablette ou téléphone :
+</p>
+<ol>
+  <li>Ouvrez Pageturn.</li>
+  <li>
+    Cliquez sur « Ouvrir un livre » et choisissez le fichier .cbz ou .cbr, ou faites-le glisser sur la page.
+  </li>
+  <li>Feuilletez les pages, ou passez en affichage défilant pour lire une longue bande.</li>
+</ol>
+<p>
+  L’archive est décompressée sur votre appareil ; rien n’est envoyé. La première image devient la couverture
+  dans votre bibliothèque, et votre position est enregistrée : une longue série peut donc se lire sur de
+  nombreuses soirées.
+</p>
+<p>
+  Les fichiers CBR demandent un décodeur RAR, que Pageturn charge la première fois que vous en ouvrez un puis
+  conserve, si bien que les CBR suivants s’ouvrent aussi hors ligne. Les archives chiffrées et celles
+  découpées en plusieurs volumes ne peuvent pas être ouvertes.
+</p>
+
+<h2>Vue livre ou affichage défilant ?</h2>
+<h3>Vue livre</h3>
+<p>
+  Chaque image remplit une page, et les pages se tournent avec un effet de page animé (ou un glissement
+  rapide, si vous préférez moins de mouvement). Cliquez ou touchez la moitié droite pour avancer et la moitié
+  gauche pour reculer, ou faites glisser la page par son bord. Sur un écran large, vous obtenez une double
+  page, qui convient aux BD dessinées en pages se faisant face.
+</p>
+<h3>Affichage défilant</h3>
+<p>
+  Les pages sont empilées les unes sous les autres, comme une page web. C’est la façon naturelle de lire les
+  webcomics verticaux et cela fonctionne bien sur téléphone, où une seule colonne défilante est plus facile
+  que de toucher page après page.
+</p>
+<p>
+  Dans les deux vues, le mode concentration masque les barres d’outils pour que le dessin occupe tout l’écran,
+  et sur la plupart des navigateurs de bureau, le bouton plein écran retire aussi l’interface du navigateur.
+</p>
+
+<h2>Obtenir le bon ordre des pages</h2>
+<p>
+  Comme une archive de BD n’a pas de table des matières propre, l’ordre vient des noms de fichiers. Pageturn
+  les trie de façon naturelle, si bien que page2.jpg passe avant page10.jpg même sans zéros initiaux, et les
+  images dans des sous-dossiers (un dossier par chapitre, par exemple) restent groupées dans l’ordre des
+  dossiers. Les fichiers cachés et le dossier __MACOSX que macOS ajoute aux archives sont ignorés.
+</p>
+<p>
+  La table des matières liste les noms d’images, ce qui facilite l’accès à une page ou à un dossier de
+  chapitre. Si les pages sortent encore dans le mauvais ordre, c’est que les noms dans l’archive sont
+  incohérents (par exemple « cover.jpg », « 001.jpg », « credits.jpg »). Renommer les fichiers et les
+  recompresser règle le problème pour toutes les liseuses.
+</p>
+
+<h2>Les ZIP et RAR ordinaires fonctionnent aussi</h2>
+<p>
+  Toutes les BD n’ont pas la bonne extension. Si vous ouvrez un fichier .zip ou .rar dont plus de la moitié du
+  contenu est composé d’images, Pageturn le traite comme une BD. Si l’archive contient plutôt un livre
+  numérique (un EPUB, un MOBI, un PDF ou une autre BD), ce livre est ouvert. Un téléchargement qui arrive en
+  ZIP n’a donc pas besoin d’être décompressé au préalable.
+</p>
+
+<h2>Transformer une BD en PDF</h2>
+<p>
+  Un PDF est pratique pour imprimer quelques pages, envoyer une BD à quelqu’un qui n’a pas de lecteur de BD,
+  ou la lire dans une application PDF sur une tablette. Dans Pageturn, utilisez le convertisseur (<a
+    href="/cbz-to-pdf/"
+    >CBZ en PDF</a
+  >
+  ou <a href="/cbr-to-pdf/">CBR en PDF</a>) ou cliquez sur « Exporter » dans la liseuse et choisissez PDF.
+  Chaque image de page est placée sur sa propre feuille et la boîte d’impression du navigateur s’ouvre ;
+  réglez la destination sur « Enregistrer au format PDF ».
+</p>
+<p>
+  Vous pouvez aussi exporter une BD en EPUB, qui regroupe les images dans un livre numérique à raison d’une
+  page par chapitre, pour les liseuses qui acceptent l’EPUB mais pas le CBZ.
+</p>
+
+<h2>Ce qui ne s’applique pas aux BD</h2>
+<p>
+  Une BD, ce sont des images, pas du texte, donc quelques fonctions de la liseuse n’ont rien à traiter. La
+  recherche ne trouve rien, car il n’y a pas de texte à chercher, et les réglages de texte (police, taille,
+  espacement) ne changent pas les images. Les thèmes changent toujours le fond autour de la page, ce qui
+  compte plus qu’on ne le croit : un pourtour noir fait ressortir le dessin la nuit.
+</p>
+
+<h2>Les BD hors ligne et en application</h2>
+<p>
+  Si vous lisez des BD sur une tablette en déplacement, installez Pageturn comme application et ajoutez vos BD
+  à la bibliothèque pendant que vous êtes en ligne. Elles sont stockées sur l’appareil et s’ouvrent sans
+  connexion ; voyez <a href="post:read-ebooks-offline">lire des e-books hors ligne</a>. Sur un ordinateur
+  Windows, macOS, Linux ou ChromeOS, l’application installée apparaît aussi sous « Ouvrir avec » pour les
+  fichiers .cbz et .cbr ; voyez
+  <a href="post:install-an-ebook-reader-app">installer une liseuse en application</a>.
+</p>
+
+<h2>En résumé</h2>
+<p>
+  CBZ et CBR ne sont que des archives ZIP et RAR d’images. Une liseuse de navigateur les ouvre en quelques
+  secondes, trie les pages de façon sensée, retient votre position et peut transformer une BD en PDF ou en
+  EPUB, sans envoyer une seule page.
+</p>

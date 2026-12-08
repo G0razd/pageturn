@@ -1,0 +1,135 @@
+<h2>FB2 em um parágrafo</h2>
+<p>
+  FB2 quer dizer FictionBook 2, um formato de e-book criado na Rússia no início dos anos 2000. Um arquivo FB2
+  é um único documento XML que descreve a estrutura de um livro (sua folha de rosto, capítulos, poemas,
+  epígrafes, citações e notas de rodapé) e deixa a aparência a cargo do app de leitura. Tornou-se o formato de
+  e-book do dia a dia de leitores de língua russa e ucraniana e ainda é muito difundido no Leste Europeu,
+  embora seja quase desconhecido no Ocidente.
+</p>
+
+<h2>O que há dentro de um arquivo FB2</h2>
+<p>Abra um arquivo FB2 num editor de texto e você verá um XML legível. Ele tem três partes principais:</p>
+<ul>
+  <li>
+    <strong>Uma descrição</strong> com os metadados: título, autores, gênero, idioma, uma anotação (a sinopse)
+    e, muitas vezes, detalhes sobre a tradução, a fonte e a pessoa que fez o arquivo.
+  </li>
+  <li>
+    <strong>Um ou mais corpos</strong> com o texto propriamente dito. O corpo principal contém seções
+    aninhadas com títulos, parágrafos, poemas com estrofes, epígrafes e citações. Um segundo corpo, geralmente
+    chamado notes, guarda as notas de rodapé, e o texto principal aponta para elas.
+  </li>
+  <li>
+    <strong>Partes binárias</strong> com a capa e as ilustrações, guardadas dentro do arquivo como texto
+    base64, de modo que o livro inteiro realmente é um único arquivo.
+  </li>
+</ul>
+<p>
+  Como o FB2 diz apenas "isto é um título de seção" ou "isto é um poema", em vez de "use esta fonte neste
+  tamanho", o mesmo arquivo fica certo num celular, num leitor de tinta eletrônica ou num computador, na fonte
+  que o leitor preferir. Foi uma escolha deliberada, e é por isso que arquivos FB2 convertidos de
+  digitalizações ou de texto simples costumam ser bem estruturados.
+</p>
+
+<h2>FB2 versus EPUB</h2>
+<p>
+  Os dois formatos se adaptam à tela, levam capa, sumário e imagens e aceitam notas de rodapé. As diferenças
+  estão em como são construídos:
+</p>
+<ul>
+  <li>
+    O EPUB é um arquivo ZIP de páginas HTML, folhas de estilo e imagens; o FB2 é um único arquivo XML com seu
+    próprio vocabulário de elementos de livro.
+  </li>
+  <li>
+    O EPUB permite que a editora estilize o livro com CSS; o FB2 quase não tem estilo e depende do leitor.
+  </li>
+  <li>
+    O EPUB é um padrão internacional mantido pelo W3C e aceito por todas as grandes plataformas; o FB2 é um
+    formato de comunidade aceito principalmente por apps populares no Leste Europeu.
+  </li>
+</ul>
+<p>
+  Num romance, nenhum dos dois leva vantagem real para o leitor. A diferença prática é o suporte nos
+  aparelhos: Kindle, Kobo e Apple Books não abrem FB2.
+</p>
+
+<h2>O que é um arquivo FBZ?</h2>
+<p>
+  Arquivos FB2 com imagens podem ficar grandes, porque o base64 aumenta os dados binários em cerca de um
+  terço. O FBZ é simplesmente um arquivo FB2 compactado em um ZIP. Você também pode ver a mesma coisa com o
+  nome .fb2.zip. O conteúdo é idêntico; o arquivo só é menor para baixar.
+</p>
+
+<h2>Como abrir um arquivo FB2</h2>
+<p>
+  Num computador ou celular sem um app específico, o navegador é o caminho mais rápido. O Pageturn abre FB2 e
+  FBZ diretamente:
+</p>
+<ol>
+  <li>Abra o Pageturn no seu navegador.</li>
+  <li>Clique em Abrir um livro e escolha o arquivo .fb2 ou .fbz (um .fb2.zip também funciona).</li>
+  <li>Leia como um livro de páginas viráveis ou na visualização em rolagem.</li>
+</ol>
+<p>Veja como as partes do arquivo aparecem:</p>
+<ul>
+  <li>Cada seção de primeiro nível do corpo principal vira um capítulo no sumário.</li>
+  <li>A capa e as ilustrações são mostradas no lugar certo.</li>
+  <li>
+    Os links das notas de rodapé funcionam: toque no número de uma nota para ir até ela, e as notas ficam
+    reunidas num capítulo final.
+  </li>
+  <li>O título e o autor vêm da descrição, e o livro é salvo na sua biblioteca com a sua posição.</li>
+</ul>
+<p>
+  Tudo acontece no seu aparelho; o arquivo não é enviado. Busca, temas, tamanho do texto e fontes funcionam
+  exatamente como no EPUB.
+</p>
+<p>
+  Se você prefere um app nativo, FBReader, KOReader e os leitores da PocketBook aceitam FB2, e o Calibre o
+  abre e converte no computador.
+</p>
+
+<h2>Convertendo FB2 em EPUB, PDF ou texto</h2>
+<p>
+  Para pôr um livro FB2 num Kobo, no Apple Books ou num Kindle (pelo Enviar para o Kindle), converta-o em EPUB
+  primeiro. O conversor do Pageturn faz isso no navegador:
+</p>
+<ul>
+  <li><a href="/fb2-to-epub/">FB2 para EPUB</a> mantém capítulos, capa, imagens e o sumário.</li>
+  <li><a href="/fbz-to-epub/">FBZ para EPUB</a> descompacta o arquivo e faz o mesmo.</li>
+  <li><a href="/fb2-to-pdf/">FB2 para PDF</a> diagrama o livro em páginas para imprimir ou compartilhar.</li>
+  <li><a href="/fb2-to-txt/">FB2 para TXT</a> entrega texto simples.</li>
+</ul>
+<p>
+  O caminho usual é de FB2 para EPUB. O Pageturn não grava FB2, mas raramente há motivo para isso: o EPUB abre
+  em todos os apps que leem FB2 e em muitos outros.
+</p>
+
+<h2>Perguntas comuns</h2>
+<h3>O FB2 ainda é usado?</h3>
+<p>
+  Sim. Grandes bibliotecas em russo e ucraniano ainda distribuem livros em FB2, e muitos e-readers vendidos no
+  Leste Europeu, como os da PocketBook, o aceitam de fábrica.
+</p>
+<h3>Meu FB2 mostra caracteres estranhos</h3>
+<p>
+  O cabeçalho XML de um arquivo FB2 declara sua codificação. A maioria dos arquivos é UTF-8, mas os mais
+  antigos podem usar Windows-1251 para o cirílico. Um arquivo cujo cabeçalho nomeia a codificação errada
+  mostrará texto embaralhado em qualquer leitor; a solução é salvá-lo de novo com a declaração correta ou
+  achar uma cópia melhor.
+</p>
+<h3>Arquivos FB2 podem conter vírus?</h3>
+<p>
+  Um arquivo FB2 é texto e imagens; ele não consegue executar código sozinho. O Pageturn também limpa o
+  conteúdo antes de mostrá-lo, removendo scripts e outros elementos ativos, como faz com todos os formatos.
+</p>
+
+<h2>Em resumo</h2>
+<p>
+  O FB2 é um formato de e-book organizado, que põe a estrutura em primeiro lugar, com seguidores fiéis no
+  Leste Europeu. Você não precisa de um aparelho especial para lê-lo: abra-o no navegador e converta em EPUB
+  quando ele precisar viajar para o Kindle, o Kobo ou o Apple Books. Se você ainda está escolhendo um formato,
+  nossa
+  <a href="post:epub-vs-mobi-vs-azw3">comparação de formatos</a> explica as principais alternativas.
+</p>

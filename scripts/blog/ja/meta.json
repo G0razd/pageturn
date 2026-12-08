@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "リーダーを開く",
+    "home": "Pageturn",
+    "blog": "ブログ",
+    "breadcrumb": "パンくずリスト",
+    "byline": "Pageturn 編集部",
+    "minRead": "{n}分で読めます",
+    "guides": "このテーマのガイド",
+    "related": "関連記事",
+    "allPosts": "すべての記事",
+    "languages": "他の言語で読む"
+  },
+  "blog": {
+    "name": "Pageturn ブログ",
+    "title": "Pageturn ブログ：電子書籍の形式・読み方・変換",
+    "heading": "Pageturn ブログ",
+    "description": "電子書籍の形式、Kindle ファイル、DjVu、FB2、コミック、無料のパブリックドメインの本、オフライン読書、変換の実用ガイドです。",
+    "lead": "電子書籍でよくある疑問にわかりやすくお答えします。形式の違い、珍しいファイルの開き方、無料で合法的に本を入手できる場所、オフラインで読み続ける方法などを紹介します。",
+    "closing": "Pageturn はブラウザで動く無料の電子書籍リーダーです。ファイルはお使いの端末の外に出ません。"
+  },
+  "guides": {
+    "/about/": "Pageturn について",
+    "/azw3-reader/": "AZW3 リーダー",
+    "/azw3-to-epub/": "AZW3 を EPUB に変換",
+    "/cbr-to-pdf/": "CBR を PDF に変換",
+    "/cbz-cbr-comic-reader/": "CBZ/CBR コミックリーダー",
+    "/cbz-to-pdf/": "CBZ を PDF に変換",
+    "/convert/": "電子書籍コンバーター一覧",
+    "/djvu-reader/": "DjVu リーダー",
+    "/djvu-to-pdf/": "DjVu を PDF に変換",
+    "/djvu-to-txt/": "DjVu を TXT に変換",
+    "/embed-ebook-reader/": "リンクから本を開く",
+    "/epub-reader/": "EPUB リーダー",
+    "/epub-to-pdf/": "EPUB を PDF に変換",
+    "/fb2-reader/": "FB2 リーダー",
+    "/fb2-to-epub/": "FB2 を EPUB に変換",
+    "/fbz-to-epub/": "FBZ を EPUB に変換",
+    "/how-to-open-mobi-files/": "MOBI ファイルの開き方",
+    "/install-ebook-app/": "インストールと「プログラムから開く」",
+    "/mobi-reader/": "MOBI リーダー",
+    "/mobi-to-epub/": "MOBI を EPUB に変換",
+    "/mobi-to-pdf/": "MOBI を PDF に変換",
+    "/pdf-to-txt/": "PDF を TXT に変換"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "denshi-shoseki-moji-bake-naoshikata",
+      "title": "電子書籍の文字化けを直す方法",
+      "description": "古い MOBI や PDF で ž、š、ť、ś が四角や別の記号になる原因と、Pageturn による自動修復、修復済み EPUB の保存方法を解説します。",
+      "summary": "中央ヨーロッパの文字が四角や疑問符、見慣れない記号になるのは、ファイルの破損ではなくコードページの取り違えが原因です。原因と Pageturn が自動で直す範囲、きれいなコピーの保存方法を紹介します。",
+      "ctaLabel": "コンバーターを開く",
+      "ctaText": "Pageturn で本を開けば文字は自動で修復されます。EPUB に変換すれば、きれいなコピーを保存できます。"
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "kindle-nashi-de-kindle-bon-wo-yomu",
+      "title": "Kindle なしで Kindle の本を読む方法",
+      "description": "MOBI、AZW、AZW3 の Kindle 本を、Kindle 端末なしでパソコンやスマホ、タブレットで開く方法と、ブラウザで開ける Kindle ファイルの種類を解説します。",
+      "summary": "MOBI、AZW、AZW3 のファイルは Kindle 端末がなくても開けます。どこでも読めるもの、Amazon にひもづくもの、いちばん手早い開き方を紹介します。",
+      "ctaLabel": "Kindle ファイルを開く",
+      "ctaText": "手元に MOBI や AZW3 のファイルはありますか。Pageturn にドロップすれば、数秒で読み始められます。"
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-azw3-chigai",
+      "title": "EPUB・MOBI・AZW3 の違いをわかりやすく解説",
+      "description": "EPUB、MOBI、AZW3 とは何か、それぞれの由来、対応する端末、そして今どの形式で電子書籍を保管するべきかを解説します。",
+      "summary": "よく出会う電子書籍の形式は主にこの 3 つです。それぞれの歴史と得意分野、選べるときにどれを選ぶべきかを簡潔に紹介します。",
+      "ctaLabel": "電子書籍を開く",
+      "ctaText": "Pageturn なら EPUB、MOBI、AZW3 を同じリーダーで読めるので、形式の違いはあまり気になりません。"
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "mobi-epub-muryou-henkan",
+      "title": "MOBI を EPUB に無料で変換する方法",
+      "description": "MOBI や AZW3 の電子書籍を、アップロードなしでブラウザ上で無料で EPUB に変換します。手順と、引き継がれるもの・変わるものを解説します。",
+      "summary": "ブラウザで MOBI や AZW3 を EPUB に変換する手順と、変換で残るもの、ファイルが変換できないときの対処法を紹介します。",
+      "ctaLabel": "MOBI を EPUB に変換",
+      "ctaText": "コンバーターは「MOBI から EPUB」を選んだ状態で開きます。ファイルを選んで、結果を保存してください。"
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "djvu-sumaho-de-yomu",
+      "title": "スマホで DjVu ファイルを読む方法",
+      "description": "Android や iPhone のブラウザで、アプリなしで DjVu の書籍スキャンを開く方法。DjVu とは何か、スマホが苦手な理由、快適に読むコツを紹介します。",
+      "summary": "DjVu は書籍のスキャンに向いていますが、スマホでは扱いにくい形式です。モバイルブラウザでの開き方、小さな画面で読みやすくする設定、PDF やテキストへの変換を紹介します。",
+      "ctaLabel": "DjVu ファイルを開く",
+      "ctaText": "スマホのブラウザで Pageturn を開き、DjVu ファイルを選ぶだけ。アプリストアもプラグインも不要です。"
+    },
+    "what-is-an-fb2-file": {
+      "slug": "fb2-fairu-towa",
+      "title": "FB2 ファイルとは？開き方もあわせて解説",
+      "description": "FB2（FictionBook）の由来、EPUB との違い、FBZ とは何か、FB2 の本を無料で開く・変換する方法を解説します。",
+      "summary": "FB2 は東ヨーロッパで広く使われる XML ベースの電子書籍形式で、それ以外の地域ではほとんど見かけません。ファイルの中身と、読み方・変換方法を紹介します。",
+      "ctaLabel": "FB2 ファイルを開く",
+      "ctaText": "Pageturn は .fb2 と .fbz をそのまま開け、画像や脚注も表示されます。"
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "cbz-cbr-komikku-burauza",
+      "title": "CBZ・CBR コミックをブラウザで読む方法",
+      "description": "CBZ と CBR のコミックアーカイブを、どの端末のブラウザでも読む方法。形式の正体、ページ順の決まり方、PDF への変換方法を紹介します。",
+      "summary": "CBZ と CBR は、ページ画像をまとめただけのアーカイブです。コミックアプリなしでブラウザで読む方法と、ページ順がおかしいときの確認点を紹介します。",
+      "ctaLabel": "コミックを開く",
+      "ctaText": "Pageturn に .cbz や .cbr ファイルをドロップすると、めくって読める本として開きます。"
+    },
+    "free-public-domain-ebooks": {
+      "slug": "muryou-public-domain-denshi-shoseki",
+      "title": "無料で合法的に読めるパブリックドメイン電子書籍",
+      "description": "無料で合法的にダウンロードできるパブリックドメインの電子書籍の入手先として、Project Gutenberg、Standard Ebooks、Wikisource の特徴と読み方を紹介します。",
+      "summary": "数多くの名作が、無料でダウンロードでき、ずっと手元に置けます。おすすめの 3 つのサイトの違いと、ダウンロードした本の開き方を紹介します。",
+      "ctaLabel": "『不思議の国のアリス』を読む",
+      "ctaText": "Pageturn にはパブリックドメインの名作が入っています。『不思議の国のアリス』を開いて、リーダーを試してみましょう。"
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "denshi-shoseki-app-install",
+      "title": "電子書籍リーダーをアプリとして入れて使う方法",
+      "description": "Windows、macOS、Linux、Android、iPhone にウェブ版の電子書籍リーダーをアプリとして入れ、ファイルマネージャーから本を開く方法を解説します。",
+      "summary": "ウェブアプリは、スタートメニューや Dock に置いて、ファイルマネージャーから電子書籍を開けるようにできます。各 OS でのインストール方法と、「プログラムから開く」が使える範囲を紹介します。",
+      "ctaLabel": "Pageturn を開いてインストール",
+      "ctaText": "Chrome、Edge、Brave で Pageturn を開き、アドレスバーのインストールアイコンを押してください。"
+    },
+    "read-ebooks-offline": {
+      "slug": "denshi-shoseki-offline-yomu",
+      "title": "ブラウザで電子書籍をオフラインで読む方法",
+      "description": "飛行機の中や電波のない場所でも電子書籍を読み続けるには。ブラウザのリーダーがオフラインで動く仕組みと、端末に残るもの、通信が必要な機能を解説します。",
+      "summary": "ブラウザのリーダーは、通信なしでも使えます。オフラインにする前の準備、本の保存場所、インターネットが必要な一部の機能を紹介します。",
+      "ctaLabel": "リーダーを開く",
+      "ctaText": "オンラインのうちに Pageturn を一度開いて本を追加しておけば、旅行の準備は完了です。"
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "denshi-shoseki-insatsu-pdf",
+      "title": "電子書籍を印刷する・PDF として保存する方法",
+      "description": "EPUB、MOBI、AZW3、FB2 の電子書籍を、ブラウザの印刷機能で印刷したり PDF として保存したりする方法。無料でアップロード不要、手順つきです。",
+      "summary": "電子書籍のファイルは紙向けではありませんが、ブラウザできれいなページに組み直せます。印刷や PDF 保存の手順と、きれいに仕上げるコツを紹介します。",
+      "ctaLabel": "電子書籍から PDF を作る",
+      "ctaText": "コンバーターは「EPUB から PDF」を選んだ状態で開きます。他の電子書籍形式も使えます。"
+    }
+  }
+}

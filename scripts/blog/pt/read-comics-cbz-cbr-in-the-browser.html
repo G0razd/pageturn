@@ -1,0 +1,113 @@
+<h2>O que são arquivos CBZ e CBR</h2>
+<p>
+  Um quadrinho digital é uma sequência de imagens de páginas, e CBZ e CBR são a forma mais simples possível de
+  empacotá-las. Um arquivo CBZ é um arquivo ZIP comum de imagens com a extensão trocada para .cbz; um arquivo
+  CBR é a mesma coisa empacotada como arquivo RAR. O "CB" vem de comic book, ou gibi. Não há nenhuma estrutura
+  especial lá dentro: o leitor abre o arquivo compactado, ordena as imagens pelo nome e as mostra como
+  páginas.
+</p>
+<p>
+  É essa simplicidade que os faz estarem em toda parte. Quadrinhos digitalizados, volumes de mangá, coletâneas
+  de webcomics, livros de arte e fanzines de fotos são todos compartilhados como CBZ ou CBR, e você pode fazer
+  os seus compactando uma pasta de imagens. Existem dois primos mais raros, o CB7 (7-Zip) e o CBT (tar); o
+  Pageturn não abre esses dois, mas eles podem ser reempacotados como CBZ com qualquer ferramenta de
+  compactação.
+</p>
+
+<h2>Lendo um quadrinho no navegador</h2>
+<p>
+  Você não precisa de um app de quadrinhos para uma leitura rápida, nem mesmo para uma longa. O Pageturn abre
+  os dois formatos no navegador, num computador, tablet ou celular:
+</p>
+<ol>
+  <li>Abra o Pageturn.</li>
+  <li>Clique em Abrir um livro e escolha o arquivo .cbz ou .cbr, ou arraste-o para a página.</li>
+  <li>Folheie as páginas, ou mude para a visualização em rolagem para ler uma tira longa.</li>
+</ol>
+<p>
+  O arquivo compactado é aberto no seu aparelho; nada é enviado. A primeira imagem vira a capa na sua
+  biblioteca, e sua posição é salva, então uma série longa pode ser lida ao longo de muitas noites.
+</p>
+<p>
+  Os arquivos CBR precisam de um decodificador de RAR, que o Pageturn carrega na primeira vez que você abre um
+  e depois guarda, então os CBR seguintes também abrem offline. Arquivos criptografados e arquivos divididos
+  em vários volumes não podem ser abertos.
+</p>
+
+<h2>Visualização em livro ou em rolagem?</h2>
+<h3>Visualização em livro</h3>
+<p>
+  Cada imagem preenche uma página, e as páginas viram com uma animação de virada (ou um deslize rápido, se
+  você preferir menos movimento). Clique ou toque na metade direita para avançar e na esquerda para voltar, ou
+  arraste a página pela borda. Numa tela larga você vê uma página dupla, que combina com quadrinhos desenhados
+  em páginas opostas.
+</p>
+<h3>Visualização em rolagem</h3>
+<p>
+  As páginas ficam empilhadas uma sob a outra, como numa página web. É o jeito natural de ler webcomics
+  verticais e funciona bem em celulares, onde uma única coluna que rola é mais fácil do que tocar página por
+  página.
+</p>
+<p>
+  Nas duas visualizações, o modo foco esconde as barras de ferramentas para que a arte ocupe a tela toda, e na
+  maioria dos navegadores de computador o botão de tela cheia remove também a moldura do navegador.
+</p>
+
+<h2>Acertando a ordem das páginas</h2>
+<p>
+  Como um arquivo de quadrinhos não tem sumário próprio, a ordem vem dos nomes dos arquivos. O Pageturn os
+  ordena de forma natural, então page2.jpg vem antes de page10.jpg mesmo sem zeros à esquerda, e as imagens em
+  subpastas (uma pasta por capítulo, por exemplo) ficam juntas na ordem das pastas. Arquivos ocultos e a pasta
+  __MACOSX que o macOS adiciona aos arquivos compactados são ignorados.
+</p>
+<p>
+  O sumário lista os nomes das imagens, o que facilita pular para uma página ou para uma pasta de capítulo. Se
+  as páginas ainda saírem na ordem errada, os nomes dentro do arquivo compactado são inconsistentes (por
+  exemplo "cover.jpg", "001.jpg", "credits.jpg"). Renomear os arquivos e compactá-los de novo resolve para
+  todos os leitores.
+</p>
+
+<h2>Arquivos ZIP e RAR comuns também funcionam</h2>
+<p>
+  Nem todo quadrinho tem a extensão certa. Se você abre um arquivo .zip ou .rar e mais da metade do conteúdo
+  são imagens, o Pageturn o trata como um quadrinho. Se o arquivo compactado contém um e-book (um EPUB, MOBI,
+  PDF ou outro quadrinho), esse livro é aberto. Assim, um download que chega como ZIP não precisa ser
+  descompactado antes.
+</p>
+
+<h2>Transformando um quadrinho em PDF</h2>
+<p>
+  Um PDF é útil para imprimir algumas páginas, enviar um quadrinho a alguém que não tem leitor de quadrinhos
+  ou lê-lo num app de PDF no tablet. No Pageturn, use o conversor (<a href="/cbz-to-pdf/">CBZ para PDF</a> ou
+  <a href="/cbr-to-pdf/">CBR para PDF</a>) ou clique em Exportar no leitor e escolha PDF. Cada imagem de
+  página é colocada em sua própria folha e a janela de impressão do navegador abre; defina o destino como
+  Salvar como PDF.
+</p>
+<p>
+  Você também pode exportar um quadrinho como EPUB, que empacota as imagens num e-book com uma página por
+  capítulo, para leitores que aceitam EPUB mas não CBZ.
+</p>
+
+<h2>O que não se aplica a quadrinhos</h2>
+<p>
+  Um quadrinho é feito de imagens, não de texto, então alguns recursos do leitor não têm com o que trabalhar.
+  A busca não encontra nada, porque não há texto para pesquisar, e as configurações de texto (fonte, tamanho,
+  espaçamento) não mudam as imagens. Os temas ainda mudam o fundo ao redor da página, o que importa mais do
+  que você imagina: um entorno preto faz a arte se destacar à noite.
+</p>
+
+<h2>Quadrinhos offline e como app</h2>
+<p>
+  Se você lê quadrinhos no tablet em movimento, instale o Pageturn como app e adicione seus quadrinhos à
+  biblioteca enquanto estiver com internet. Eles ficam guardados no aparelho e abrem sem conexão; veja
+  <a href="post:read-ebooks-offline">como ler e-books offline</a>. Num computador com Windows, macOS, Linux ou
+  ChromeOS, o app instalado também aparece em Abrir com para arquivos .cbz e .cbr; veja
+  <a href="post:install-an-ebook-reader-app">como instalar um leitor de e-books como app</a>.
+</p>
+
+<h2>Resumo</h2>
+<p>
+  CBZ e CBR são apenas arquivos ZIP e RAR de imagens. Um leitor de navegador os abre em segundos, ordena as
+  páginas com bom senso, lembra onde você parou e pode transformar um quadrinho em PDF ou EPUB, tudo sem
+  enviar uma única página.
+</p>

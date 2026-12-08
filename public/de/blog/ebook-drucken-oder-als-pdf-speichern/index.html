@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-Book drucken oder als PDF speichern</title>
+    <meta
+      name="description"
+      content="Drucke ein EPUB-, MOBI-, AZW3- oder FB2-E-Book oder speichere es mit dem Druckdialog deines Browsers als sauberes PDF. Kostenlos, ohne Upload."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/stampare-ebook-o-salvarlo-come-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/imprimir-ebook-ou-salvar-como-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-print-karen-ya-pdf-banayen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-inswae-pdf-jeojang/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="de" />
+    <meta property="og:title" content="E-Book drucken oder als PDF speichern" />
+    <meta
+      property="og:description"
+      content="Drucke ein EPUB-, MOBI-, AZW3- oder FB2-E-Book oder speichere es mit dem Druckdialog deines Browsers als sauberes PDF. Kostenlos, ohne Upload."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-Book drucken oder als PDF speichern" />
+    <meta
+      name="twitter:description"
+      content="Drucke ein EPUB-, MOBI-, AZW3- oder FB2-E-Book oder speichere es mit dem Druckdialog deines Browsers als sauberes PDF. Kostenlos, ohne Upload."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "E-Book drucken oder als PDF speichern",
+          "description": "Drucke ein EPUB-, MOBI-, AZW3- oder FB2-E-Book oder speichere es mit dem Druckdialog deines Browsers als sauberes PDF. Kostenlos, ohne Upload.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/",
+          "url": "https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/",
+          "wordCount": 937,
+          "inLanguage": "de",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn-Blog",
+            "url": "https://pageturn-ebook-reader.vercel.app/de/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/de/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "E-Book drucken oder als PDF speichern",
+              "item": "https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Reader öffnen</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Brotkrümelnavigation">
+        <a href="/">Pageturn</a> › <a href="/de/blog/">Blog</a> ›
+        <span aria-current="page">E-Book drucken oder als PDF speichern</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Lesen auf">
+        <span>Lesen auf:</span>
+        <ul>
+          <li><a href="/blog/print-an-ebook-as-pdf/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/tisk-e-knihy-do-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><span aria-current="true">Deutsch</span></li>
+          <li>
+            <a href="/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li><a href="/it/blog/stampare-ebook-o-salvarlo-come-pdf/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/imprimir-ebook-ou-salvar-como-pdf/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-print-karen-ya-pdf-banayen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-insatsu-pdf/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-inswae-pdf-jeojang/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/dayin-dianzishu-baocun-pdf/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>E-Book drucken oder als PDF speichern</h1>
+        <p class="post-meta">
+          Von Pageturn · <time datetime="2026-12-07">7. Dezember 2026</time> · 4 Min. Lesezeit
+        </p>
+        <p class="lead">
+          E-Book-Dateien sind nicht für Papier gemacht, aber ein Browser kann sie sauber in Seiten setzen. So
+          druckst du ein Buch oder speicherst es als PDF.
+        </p>
+        <aside class="cta-box">
+          <p>Der Konverter öffnet sich mit EPUB zu PDF. Jedes andere E-Book-Format funktioniert ebenfalls.</p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">PDF aus einem E-Book erstellen</a></p>
+        </aside>
+        <h2>Warum E-Books schwer zu drucken sind</h2>
+        <p>
+          Eine EPUB-, MOBI- oder AZW3-Datei hat keine Seiten. Der Text fließt um, um auf jeden Bildschirm zu
+          passen, was E-Books auf dem Handy angenehm macht und genau der Grund ist, warum die meisten
+          Lese-Apps keine Drucken-Schaltfläche haben. Um ein E-Book auf Papier oder in ein PDF zu bringen,
+          muss zuerst etwas den Text auf feste Seiten setzen.
+        </p>
+        <p>
+          Jeder moderne Browser hat bereits eine gute Seitenlayout-Engine: die hinter seinem Druckdialog.
+          Pageturn nutzt sie. Es bereitet das ganze Buch als ein Druckdokument vor und übergibt es dem
+          Browser, der daraus Seiten macht, sie an einen Drucker schickt oder als PDF speichert.
+        </p>
+
+        <h2>E-Book drucken oder als PDF speichern, Schritt für Schritt</h2>
+        <ol>
+          <li>
+            Öffne den Konverter mit dem Button auf dieser Seite. Er startet mit EPUB zu PDF, aber du kannst
+            eine Datei in jedem unterstützten Format wählen: MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, TXT, HTML,
+            ein CBZ- oder CBR-Comic oder einen DjVu-Scan.
+          </li>
+          <li>Wähle das Buch von deinem Gerät und achte darauf, dass PDF das Ziel ist.</li>
+          <li>Drücke Umwandeln. Der Druckdialog des Browsers öffnet sich mit dem Buch, in Seiten gesetzt.</li>
+          <li>
+            Für eine Datei stelle das Ziel (oder den Drucker) auf Als PDF speichern und drücke Speichern. Für
+            Papier wähle stattdessen deinen Drucker.
+          </li>
+        </ol>
+        <p>
+          Ist das Buch bereits im Reader geöffnet, drücke in der oberen Leiste auf Exportieren und wähle PDF
+          (Drucken); das tut dasselbe für das Buch, das du gerade liest.
+        </p>
+        <p>Das Buch verlässt nie dein Gerät. Das PDF wird von deinem eigenen Browser erstellt.</p>
+
+        <h2>Wähle das Layout vor dem Drucken</h2>
+        <p>
+          Ist PDF gewählt, zeigen der Konverter und das Export-Fenster des Readers einen Bereich PDF-Layout
+          mit einer kleinen Druckvorschau der ersten Seiten. Deine Auswahl wird für das nächste Mal
+          gespeichert:
+        </p>
+        <ul>
+          <li>
+            <strong>Papierformat:</strong> A4, Letter, A5 oder 6 × 9 Zoll. A4 oder Letter passen zu einem
+            Heimdrucker; A5 und 6 × 9 ergeben eine Seite in Buchgröße, die sich auch als PDF auf einem Tablet
+            gut liest.
+          </li>
+          <li>
+            <strong>Ränder:</strong> Normal oder Schmal. Schmale Ränder bringen mehr Text auf jede Seite.
+          </li>
+          <li>
+            <strong>Kopfzeile:</strong> der Buchtitel auf linken Seiten und der Kapiteltitel auf rechten
+            Seiten.
+          </li>
+          <li><strong>Seitenzahlen</strong> am Fuß jeder Seite.</li>
+          <li><strong>Inhaltsverzeichnis</strong> nach der Titelseite.</li>
+        </ul>
+        <p>
+          Der Text folgt deinen Reader-Einstellungen: Schrift, Zeilenhöhe, Absatzabstand, Blocksatz und
+          Silbentrennung, mit denen du liest, werden aufs Papier übernommen, in vernünftigen Grenzen für den
+          Druck. Der Text wird in 11 Punkt gesetzt, auf den kleineren Papierformaten in 10 Punkt, immer
+          schwarz auf weiß, egal in welchem Design du am Bildschirm liest.
+        </p>
+
+        <h2>Wie die Seiten aussehen</h2>
+        <ul>
+          <li>
+            Das Titelbild des Buchs auf der ersten Seite, wenn es eines hat, gefolgt von einer Titelseite mit
+            Titel und Autor
+          </li>
+          <li>Jedes Kapitel beginnt auf einer neuen Seite</li>
+          <li>
+            Überschriften bleiben mit dem folgenden Text zusammen, sodass ein Titel nie allein am Seitenende
+            steht
+          </li>
+          <li>Keine einzelnen Zeilen am Anfang oder Ende einer Seite</li>
+          <li>Bilder werden an die Seite angepasst und nie auf zwei Seiten geteilt</li>
+        </ul>
+
+        <h2>Einstellungen im Druckdialog</h2>
+        <p>
+          Pageturn legt Papierformat und Ränder bereits fest, daher braucht der Druckdialog des Browsers meist
+          nur ein Ziel. Ein paar seiner Optionen sind trotzdem einen Blick wert:
+        </p>
+        <ul>
+          <li>
+            <strong>Kopf- und Fußzeilen.</strong> Chrome und Edge können an den Rändern eigenes Datum,
+            Seitenadresse und Seitenzahlen einfügen. Schalte das aus; die Kopfzeile und die Seitenzahlen von
+            Pageturn sind schon Teil der Seiten.
+          </li>
+          <li>
+            <strong>Seiten.</strong> Um nur ein Kapitel zu drucken, prüfe die Seitenzahlen in der Vorschau und
+            gib einen Bereich ein.
+          </li>
+          <li>
+            <strong>Beidseitiger Druck und Seiten pro Blatt.</strong> Zwei A5-Seiten passen nebeneinander auf
+            ein A4-Blatt im Querformat, was das Papier halbiert.
+          </li>
+        </ul>
+        <p>
+          Ein langer Roman kann Hunderte Seiten umfassen, daher lohnt es sich, die Seitenzahl in der Vorschau
+          zu prüfen, bevor du ihn an einen Drucker schickst.
+        </p>
+
+        <h2>Comics, Scans und PDFs</h2>
+        <h3>Comics</h3>
+        <p>
+          Bei CBZ- und CBR-Comics kommt jedes Seitenbild auf ein eigenes Blatt, an die Seitenbreite angepasst.
+          Mehr zu Comics findest du unter
+          <a href="/de/blog/cbz-cbr-comics-im-browser-lesen/">Comics im Browser lesen</a>.
+        </p>
+        <h3>DjVu-Scans</h3>
+        <p>
+          Eine DjVu-Datei hat bereits feste Seiten. Pageturn rendert jede Seite als Bild und druckt eine Seite
+          pro Blatt, sodass das PDF aussieht wie der Scan. Ein Fortschrittsbalken zählt die Seiten, während
+          sie vorbereitet werden, was bei einem dicken Buch eine Weile dauern kann, und du kannst jederzeit
+          abbrechen. Mehr dazu unter
+          <a href="/de/blog/djvu-dateien-auf-dem-handy-lesen/">DjVu-Dateien lesen</a>.
+        </p>
+        <h3>PDF-Dateien</h3>
+        <p>
+          Ist das Buch bereits ein PDF, gibt es nichts umzuwandeln. Im Reader bietet Exportieren die
+          ursprüngliche PDF-Datei an, die du aus jedem PDF-Viewer mit ihrem Originallayout drucken kannst.
+        </p>
+
+        <h2>Andere Wege, ein Buch aus seinem Format zu holen</h2>
+        <p>Ein PDF ist nicht immer das beste Ziel. Je nachdem, was du brauchst:</p>
+        <ul>
+          <li>
+            <strong>EPUB</strong> hält das Buch für eine andere Lese-App umfließend. Siehe
+            <a href="/de/blog/mobi-in-epub-umwandeln-kostenlos/">MOBI in EPUB umwandeln</a>.
+          </li>
+          <li><strong>TXT</strong> liefert reinen Text zum Zitieren, für Analysen oder eine Vorlese-App.</li>
+          <li>
+            <strong>Markdown</strong> behält Überschriften, Hervorhebungen, Listen und Links, für Notiz-Apps
+            und Editoren.
+          </li>
+          <li>
+            <strong>HTML</strong> liefert eine einzelne, in sich geschlossene Webseite mit Bildern, die sich
+            in jedem Browser öffnet.
+          </li>
+          <li>
+            <strong>Gesamten Text kopieren</strong> legt das ganze Buch auf einmal in die Zwischenablage.
+          </li>
+        </ul>
+        <p>
+          Jede dieser Möglichkeiten gibt es im Konverter und im Export-Fenster des Readers. Die
+          <a href="/convert/">Konverter-Übersicht</a>
+          listet jede Kombination mit einem eigenen Ratgeber auf.
+        </p>
+
+        <h2>Ein Hinweis zum Urheberrecht</h2>
+        <p>
+          Ein DRM-freies Buch für den eigenen Gebrauch zu drucken ist im Allgemeinen in Ordnung, und
+          gemeinfreie Bücher dürfen frei gedruckt und weitergegeben werden. Bücher mit DRM lassen sich in
+          Pageturn nicht öffnen und daher auch nicht drucken. Wenn du Exemplare für andere drucken willst,
+          stelle sicher, dass das Buch gemeinfrei ist oder du die Erlaubnis hast.
+        </p>
+
+        <h2>Zusammenfassung</h2>
+        <p>
+          Um ein E-Book zu drucken oder in ein PDF zu verwandeln, öffne es im Konverter oder Reader von
+          Pageturn, wähle PDF und überlasse den Rest dem Druckdialog des Browsers: Als PDF speichern für eine
+          Datei, ein Drucker für Papier. Wähle vorher Papierformat und Extras; Kapitel beginnen auf neuen
+          Seiten in deiner eigenen Leseschrift, und Bilder und Comic-Seiten passen auf das Blatt.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn ist ein kostenloser E-Book-Reader, der in deinem Browser läuft. Deine Dateien bleiben auf
+            deinem Gerät.
+          </p>
+          <p><a class="button" href="/#/convert?from=epub&amp;to=pdf">PDF aus einem E-Book erstellen</a></p>
+        </aside>
+      </article>
+      <h2>Ratgeber zum Thema</h2>
+      <ul>
+        <li><a href="/epub-to-pdf/">EPUB in PDF umwandeln</a></li>
+        <li><a href="/mobi-to-pdf/">MOBI in PDF umwandeln</a></li>
+        <li><a href="/convert/">Alle E-Book-Konverter</a></li>
+      </ul>
+      <h2>Ähnliche Beiträge</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/de/blog/mobi-in-epub-umwandeln-kostenlos/">MOBI kostenlos in EPUB umwandeln</a>
+          <p>
+            So wandelst du MOBI- und AZW3-Bücher Schritt für Schritt im Browser in EPUB um, was dabei erhalten
+            bleibt und was du tun kannst, wenn eine Datei nicht umgewandelt wird.
+          </p>
+        </li>
+        <li>
+          <a href="/de/blog/cbz-cbr-comics-im-browser-lesen/">CBZ- und CBR-Comics im Browser lesen</a>
+          <p>
+            CBZ und CBR sind nur Archive aus Seitenbildern. So liest du sie im Browser ohne Comic-App und was
+            du prüfst, wenn die Seiten in falscher Reihenfolge erscheinen.
+          </p>
+        </li>
+        <li>
+          <a href="/de/blog/djvu-dateien-auf-dem-handy-lesen/">DjVu-Dateien auf dem Handy lesen</a>
+          <p>
+            DjVu eignet sich bestens für gescannte Bücher, aber schlecht für Handys. So öffnest du eine Datei
+            im mobilen Browser, liest bequem und machst PDF oder Text daraus.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/de/blog/">Alle Beiträge</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

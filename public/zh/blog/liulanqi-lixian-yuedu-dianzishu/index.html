@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>如何在浏览器中离线阅读电子书</title>
+    <meta
+      name="description"
+      content="在飞机上或没有信号时继续阅读电子书。了解浏览器电子书阅读器如何离线工作，哪些内容保存在设备上，哪些需要联网。"
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebooks-offline-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-ebooks-hors-ligne-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-electronicos-sin-conexion/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-ebook-offline-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-ebooks-offline-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/czytanie-ebookow-offline-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/e-boeken-offline-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-bidun-ittisal/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-ebook-offline-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-offline-yomu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="zh" />
+    <meta property="og:title" content="如何在浏览器中离线阅读电子书" />
+    <meta
+      property="og:description"
+      content="在飞机上或没有信号时继续阅读电子书。了解浏览器电子书阅读器如何离线工作，哪些内容保存在设备上，哪些需要联网。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="如何在浏览器中离线阅读电子书" />
+    <meta
+      name="twitter:description"
+      content="在飞机上或没有信号时继续阅读电子书。了解浏览器电子书阅读器如何离线工作，哪些内容保存在设备上，哪些需要联网。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "如何在浏览器中离线阅读电子书",
+          "description": "在飞机上或没有信号时继续阅读电子书。了解浏览器电子书阅读器如何离线工作，哪些内容保存在设备上，哪些需要联网。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/",
+          "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/",
+          "wordCount": 94,
+          "inLanguage": "zh",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 博客",
+            "url": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "博客",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "如何在浏览器中离线阅读电子书",
+              "item": "https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">打开阅读器</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">Pageturn</a> › <a href="/zh/blog/">博客</a> ›
+        <span aria-current="page">如何在浏览器中离线阅读电子书</span>
+      </nav>
+      <nav class="language-switcher" aria-label="阅读语言">
+        <span>阅读语言:</span>
+        <ul>
+          <li><a href="/blog/read-ebooks-offline/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/cteni-e-knih-offline/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/citanie-e-knih-offline/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/ebooks-offline-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-ebooks-hors-ligne-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/leer-libros-electronicos-sin-conexion/" hreflang="es" lang="es">Español</a>
+          </li>
+          <li><a href="/it/blog/leggere-ebook-offline-nel-browser/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/ler-ebooks-offline-no-navegador/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/czytanie-ebookow-offline-w-przegladarce/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/e-boeken-offline-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li><a href="/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-kutub-bidun-ittisal/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-ebook-offline-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-offline-yomu/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-opeurain-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><span aria-current="true">简体中文</span></li>
+          <li><a href="/id/blog/baca-ebook-offline/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>如何在浏览器中离线阅读电子书</h1>
+        <p class="post-meta">
+          作者：Pageturn · <time datetime="2026-12-07">2026年12月7日</time> · 阅读约 1 分钟
+        </p>
+        <p class="lead">
+          浏览器阅读器可以完全不联网使用。本文说明离线之前要做哪些准备，图书保存在哪里，以及哪些少数功能仍需要联网。
+        </p>
+        <aside class="cta-box">
+          <p>趁着在线，先打开一次 Pageturn 并添加你的书，出行时它们就已准备就绪。</p>
+          <p><a class="button" href="/">打开阅读器</a></p>
+        </aside>
+        <h2>网站可以离线工作吗？</h2>
+        <p>
+          普通网站每次打开都需要联网。渐进式网页应用则不同：你第一次访问时，浏览器会通过 service worker
+          把应用的代码保存到你的设备上，service worker
+          是网站的一小部分，即使网络断开也能继续工作。下次打开时，应用是从设备而不是从网络加载的。
+        </p>
+        <p>
+          Pageturn
+          就是这样工作的。再加上它本来就在设备上读取你的书，这就使它成为一款可以在飞机上、穿过隧道的火车上或没有信号的小木屋里使用的阅读器。
+        </p>
+
+        <h2>你的书保存在哪里</h2>
+        <p>
+          打开一本书时，Pageturn
+          会把文件的一份副本保存在浏览器自己的存储（IndexedDB）中，同时保存书名、作者、小封面图和你的阅读位置。没有任何内容发送到服务器。这个书库就是你在“继续阅读”和“书库”视图中看到的内容。
+        </p>
+        <p>
+          因为文件本身被保存下来，所以打开过一次的书没有网络也能再次打开，并且停在你读到的地方。每次翻页后片刻，你的位置就会自动保存。
+        </p>
+
+        <h2>离线前的准备</h2>
+        <ol>
+          <li>
+            <strong>联网时打开 Pageturn。</strong
+            >第一次访问会保存应用。把它安装为应用是可选的，但建议这样做：它给你一个启动图标，在某些系统上还能让存储更持久。
+          </li>
+          <li>
+            <strong>打开每一本你想带走的书。</strong
+            >每一本都会被添加到该设备的书库中。只有链接的书必须联网打开一次，才能保存它的文件。
+          </li>
+          <li>
+            <strong>如果你读 DjVu 和 CBR，各打开一个这样的文件。</strong
+            >它们的解码器在第一次需要时加载，并从此保留，所以最好在出行前就完成这一步。
+          </li>
+          <li><strong>测试一下。</strong>打开飞行模式，从书库中打开一本书。如果能打开，就准备好了。</li>
+        </ol>
+        <p>
+          <a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/">把 Pageturn 安装为应用</a
+          >的指南讲解了各系统上的安装步骤。
+        </p>
+
+        <h2>离线时可用的功能</h2>
+        <ul>
+          <li>整个阅读器：带翻页的书本视图、滚动视图、目录、搜索、主题和文字设置</li>
+          <li>书库，包括封面、进度、排序和搜索</li>
+          <li>从你的设备打开新文件（DjVu 和 CBR 在解码器加载之后可用）</li>
+          <li>转换器和所有导出：EPUB、通过打印对话框生成 PDF、TXT、Markdown、HTML，以及复制全部文字</li>
+          <li>内置的示例图书，前提是已经联网打开过</li>
+        </ul>
+
+        <h2>需要联网的功能</h2>
+        <ul>
+          <li>
+            <strong>从链接打开图书。</strong>文件需要下载，所以这需要联网。打开之后，这本书会留在书库中。
+          </li>
+          <li>
+            <strong>“释义”和“解释”。</strong>它们会在 Wiktionary、维基百科或 Free Dictionary API
+            上查询所选的词语，所以需要网络。离线时，卡片会提示需要网络连接；阅读器的其余部分不受影响。
+          </li>
+          <li><strong>分享链接。</strong>你可以离线复制链接，但打开链接的人需要联网才能获取这本书。</li>
+        </ul>
+
+        <h2>保管好你的书库</h2>
+        <p>浏览器存储是可靠的，但它属于浏览器，所以有几种情况可能会清空它：</p>
+        <ul>
+          <li>
+            <strong>清除浏览数据。</strong>清除 Pageturn 的 Cookie
+            和网站数据会删除书库。只清除历史记录或缓存则不会。
+          </li>
+          <li>
+            <strong>隐私或无痕窗口。</strong
+            >书仍然可以打开，但窗口关闭后什么都不会保留。想保存的书请在普通窗口中使用。
+          </li>
+          <li>
+            <strong>磁盘空间不足。</strong>设备空间耗尽时，浏览器可能会删除你很少使用的网站所存储的数据。
+          </li>
+          <li>
+            <strong>Safari 对网站的存储限制。</strong>如果网站有一段时间没有被使用，Safari
+            可能会删除该网站存储的数据。添加到主屏幕的网站会被视为应用，不受影响，这也是在 iPhone 或 iPad
+            上安装 Pageturn 的又一个理由。
+          </li>
+        </ul>
+        <p>
+          书库是按浏览器、按设备区分的。你在笔记本电脑的 Chrome 中打开的书，不会出现在手机的 Safari
+          里。请把原始文件保存在你能掌控的地方，比如与云存储同步的文件夹，并把书库当作阅读用的副本。
+        </p>
+
+        <h2>离线阅读时省电</h2>
+        <p>长途旅行既要考虑信号，也要考虑电量。几个设置会有帮助：</p>
+        <ul>
+          <li>使用“夜间”或“纯黑”主题；在 OLED 屏幕的手机上，黑色像素几乎不耗电。</li>
+          <li>
+            在“动效”设置中把“性能”设为“轻量”。翻页会变成简单的滑动，去掉阴影和模糊，预先准备的页面也更少。在较慢的设备上，或者开启了流量节省或减少动态效果时，Pageturn
+            会自动选择这一模式。
+          </li>
+          <li>开启专注模式，让工具栏不碍事。</li>
+        </ul>
+
+        <h2>寻找可以带走的书</h2>
+        <p>
+          如果你在为旅行准备阅读材料，经典作品都是免费的。我们的<a
+            href="/zh/blog/mianfei-gongyou-lingyu-dianzishu/"
+            >免费公有领域电子书</a
+          >指南列出了最好的合法来源。趁着还在线，从那里打开几本书，等网络断开时，它们就已经在你的书库里等着了。
+        </p>
+
+        <h2>小结</h2>
+        <p>
+          联网时打开一次
+          Pageturn，最好把它安装好，再打开你想带走的书。从此以后，阅读器、你的书库和转换器都可以在没有网络的情况下使用。只有词典查询和从链接打开新书需要联网。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn 是一款在浏览器中运行的免费电子书阅读器，你的文件只保存在你自己的设备上。</p>
+          <p><a class="button" href="/">打开阅读器</a></p>
+        </aside>
+      </article>
+      <h2>相关主题指南</h2>
+      <ul>
+        <li><a href="/install-ebook-app/">安装并用“打开方式”打开</a></li>
+        <li><a href="/about/">关于 Pageturn</a></li>
+      </ul>
+      <h2>相关文章</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/">把电子书阅读器安装为应用并使用“打开方式”</a>
+          <p>
+            网页应用可以出现在开始菜单或 Dock
+            中，并从文件管理器打开电子书。本文介绍各系统的安装方法，以及“打开方式”在哪些情况下可用、哪些不可用。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/mianfei-gongyou-lingyu-dianzishu/">合法获取免费公有领域电子书的去处</a>
+          <p>
+            成千上万的经典作品可以免费下载并永久保存。本文介绍三个最好的来源，它们各自的特点，以及如何打开下载的文件。
+          </p>
+        </li>
+        <li>
+          <a href="/zh/blog/shouji-yuedu-djvu-wenjian/">如何在手机上阅读 DjVu 文件</a>
+          <p>
+            DjVu 很适合保存扫描图书，却不太适合手机。本文介绍如何在手机浏览器中打开
+            DjVu，在小屏幕上舒适阅读，并把它转换为 PDF 或文本。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/zh/blog/">全部文章</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CBZ・CBR コミックをブラウザで読む方法</title>
+    <meta
+      name="description"
+      content="CBZ と CBR のコミックアーカイブを、どの端末のブラウザでも読む方法。形式の正体、ページ順の決まり方、PDF への変換方法を紹介します。"
+    />
+    <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/cbz-cbr-comics-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-comics-cbz-cbr-en-el-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-fumetti-cbz-cbr-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/cbz-cbr-strips-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-cbz-cbr-comics-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="ja" />
+    <meta property="og:title" content="CBZ・CBR コミックをブラウザで読む方法" />
+    <meta
+      property="og:description"
+      content="CBZ と CBR のコミックアーカイブを、どの端末のブラウザでも読む方法。形式の正体、ページ順の決まり方、PDF への変換方法を紹介します。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CBZ・CBR コミックをブラウザで読む方法" />
+    <meta
+      name="twitter:description"
+      content="CBZ と CBR のコミックアーカイブを、どの端末のブラウザでも読む方法。形式の正体、ページ順の決まり方、PDF への変換方法を紹介します。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "CBZ・CBR コミックをブラウザで読む方法",
+          "description": "CBZ と CBR のコミックアーカイブを、どの端末のブラウザでも読む方法。形式の正体、ページ順の決まり方、PDF への変換方法を紹介します。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/",
+          "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/",
+          "wordCount": 149,
+          "inLanguage": "ja",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn ブログ",
+            "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ブログ",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "CBZ・CBR コミックをブラウザで読む方法",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">リーダーを開く</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">Pageturn</a> › <a href="/ja/blog/">ブログ</a> ›
+        <span aria-current="page">CBZ・CBR コミックをブラウザで読む方法</span>
+      </nav>
+      <nav class="language-switcher" aria-label="他の言語で読む">
+        <span>他の言語で読む:</span>
+        <ul>
+          <li><a href="/blog/read-comics-cbz-cbr-in-the-browser/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/cbz-cbr-comics-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-comics-cbz-cbr-en-el-navegador/" hreflang="es" lang="es">Español</a></li>
+          <li>
+            <a href="/it/blog/leggere-fumetti-cbz-cbr-nel-browser/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li><a href="/pl/blog/komiksy-cbz-cbr-w-przegladarce/" hreflang="pl" lang="pl">Polski</a></li>
+          <li>
+            <a href="/nl/blog/cbz-cbr-strips-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-cbz-cbr-comics-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><span aria-current="true">日本語</span></li>
+          <li><a href="/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/baca-komik-cbz-cbr-di-browser/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>CBZ・CBR コミックをブラウザで読む方法</h1>
+        <p class="post-meta">
+          Pageturn 編集部 · <time datetime="2026-12-07">2026年12月7日</time> · 1分で読めます
+        </p>
+        <p class="lead">
+          CBZ と CBR
+          は、ページ画像をまとめただけのアーカイブです。コミックアプリなしでブラウザで読む方法と、ページ順がおかしいときの確認点を紹介します。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn に .cbz や .cbr ファイルをドロップすると、めくって読める本として開きます。</p>
+          <p><a class="button" href="/">コミックを開く</a></p>
+        </aside>
+        <h2>CBZ と CBR ファイルとは</h2>
+        <p>
+          デジタルコミックはページ画像が連なったもので、CBZ と CBR
+          は、それらをまとめるいちばん単純な方法です。CBZ ファイルは、画像を入れた普通の ZIP
+          アーカイブの拡張子を .cbz に変えたもので、CBR ファイルは同じものを RAR
+          アーカイブにしたものです。「CB」は comic book
+          の略です。中に特別な構造はなく、リーダーはアーカイブを開き、画像を名前順に並べて、ページとして表示します。
+        </p>
+        <p>
+          この単純さが、これらの形式が広く使われている理由です。スキャンしたコミック、マンガの単行本、ウェブコミックの合本、画集、フォトジンは、いずれも
+          CBZ や CBR で共有されており、画像のフォルダを ZIP にすれば自分でも作れます。ほかに、CB7（7-Zip）と
+          CBT（tar）という珍しい仲間もあります。Pageturn ではこの 2 つは開けませんが、アーカイブツールで CBZ
+          に詰め直せます。
+        </p>
+
+        <h2>ブラウザでコミックを読む</h2>
+        <p>
+          ちょっと読むだけなら、長く読む場合でも、コミックアプリは必要ありません。Pageturn
+          は、パソコン、タブレット、スマホのブラウザで、どちらの形式も開けます。
+        </p>
+        <ol>
+          <li>Pageturn を開きます。</li>
+          <li>「本を開く」を押して .cbz か .cbr のファイルを選ぶか、ページにドラッグします。</li>
+          <li>ページをめくって読むか、スクロール表示に切り替えて 1 本の長い帯として読みます。</li>
+        </ol>
+        <p>
+          アーカイブはお使いの端末上で展開され、アップロードはされません。最初の画像がライブラリの表紙になり、読書位置も保存されるので、長いシリーズも何晩かに分けて読めます。
+        </p>
+        <p>
+          CBR ファイルには RAR デコーダーが必要です。Pageturn は最初に CBR
+          を開いたときにそれを読み込んで保持するので、以降の CBR
+          ファイルはオフラインでも開けます。暗号化されたアーカイブや、複数のボリュームに分割されたアーカイブは開けません。
+        </p>
+
+        <h2>ブック表示とスクロール表示</h2>
+        <h3>ブック表示</h3>
+        <p>
+          各画像が 1
+          ページになり、アニメーション付きのページめくり（動きを減らしたい場合は素早いスライド）でページが進みます。右半分をクリックまたはタップすると進み、左半分で戻ります。ページの端からドラッグしてめくることもできます。広い画面では見開きの
+          2 ページ表示になり、見開きで描かれたコミックに向いています。
+        </p>
+        <h3>スクロール表示</h3>
+        <p>
+          ページが、ウェブページのように縦に並びます。縦読みのウェブコミックを読む自然な方法で、1
+          本の段をスクロールするほうがページをタップして進めるより楽なスマホでも、快適に読めます。
+        </p>
+        <p>
+          どちらの表示でも、集中モードにするとツールバーが隠れ、絵が画面全体に広がります。ほとんどのデスクトップブラウザでは、全画面ボタンでブラウザの枠も消せます。
+        </p>
+
+        <h2>ページ順を正しくする</h2>
+        <p>
+          コミックのアーカイブには目次がないため、順序はファイル名から決まります。Pageturn
+          は自然順で並べるので、先頭にゼロを付けていなくても page2.jpg は page10.jpg
+          の前に来ます。サブフォルダ（たとえば章ごとのフォルダ）にある画像は、フォルダの順にまとめられます。隠しファイルや、macOS
+          がアーカイブに追加する __MACOSX フォルダは無視されます。
+        </p>
+        <p>
+          目次には画像の名前が並ぶので、ページや章のフォルダに簡単に移動できます。それでもページ順がおかしい場合は、アーカイブ内の名前に一貫性がないのが原因です（たとえば「cover.jpg」、「001.jpg」、「credits.jpg」のような場合）。ファイル名を直して
+          ZIP にし直せば、どのリーダーでも解決します。
+        </p>
+
+        <h2>普通の ZIP や RAR でも読める</h2>
+        <p>
+          すべてのコミックが正しい拡張子を持っているわけではありません。.zip や .rar
+          ファイルを開いて、中身の半分より多くが画像なら、Pageturn
+          はコミックとして扱います。アーカイブに電子書籍（EPUB、MOBI、PDF、または別のコミック）が入っている場合は、その本が開きます。ZIP
+          で届いたダウンロードを、先に展開する必要はありません。
+        </p>
+
+        <h2>コミックを PDF にする</h2>
+        <p>
+          PDF は、数ページを印刷したり、コミックリーダーのない人にコミックを送ったり、タブレットの PDF
+          アプリで読んだりするのに便利です。Pageturn では、コンバーター（<a href="/cbz-to-pdf/"
+            >CBZ から PDF</a
+          >
+          または <a href="/cbr-to-pdf/">CBR から PDF</a>）を使うか、リーダーで「エクスポート」を押して PDF
+          を選びます。各ページの画像が 1
+          枚の用紙に配置され、ブラウザの印刷ダイアログが開くので、送信先を「PDFとして保存」にしてください。
+        </p>
+        <p>
+          コミックを EPUB として書き出すこともできます。画像を 1 ページ 1 章の電子書籍にまとめるので、EPUB
+          には対応していても CBZ には対応していないリーダーで読めます。
+        </p>
+
+        <h2>コミックでは使えない機能</h2>
+        <p>
+          コミックは文字ではなく絵なので、リーダーの機能の一部は役に立ちません。検索できる文字がないので検索しても何も見つからず、文字設定（フォント、サイズ、間隔）は画像には影響しません。テーマはページの周りの背景を変えます。これは思った以上に重要で、周りが黒いと、夜は絵が引き立ちます。
+        </p>
+
+        <h2>コミックをオフラインで、アプリとして</h2>
+        <p>
+          外出先でタブレットでコミックを読むなら、Pageturn
+          をアプリとしてインストールし、オンラインのうちにコミックをライブラリに追加しておきましょう。コミックは端末に保存され、通信なしで開けます。<a
+            href="/ja/blog/denshi-shoseki-offline-yomu/"
+            >電子書籍をオフラインで読む方法</a
+          >をご覧ください。Windows、macOS、Linux、ChromeOS のパソコンでは、インストールしたアプリが .cbz と
+          .cbr ファイルの「プログラムから開く」にも表示されます。<a
+            href="/ja/blog/denshi-shoseki-app-install/"
+            >電子書籍リーダーをアプリとして入れる方法</a
+          >をご覧ください。
+        </p>
+
+        <h2>まとめ</h2>
+        <p>
+          CBZ と CBR は、画像を ZIP や RAR
+          にまとめただけのアーカイブです。ブラウザのリーダーなら数秒で開け、ページを適切に並べ、読書位置を記憶し、コミックを
+          PDF や EPUB に変換することもできます。ページを 1 枚もアップロードする必要はありません。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn はブラウザで動く無料の電子書籍リーダーです。ファイルはお使いの端末の外に出ません。</p>
+          <p><a class="button" href="/">コミックを開く</a></p>
+        </aside>
+      </article>
+      <h2>このテーマのガイド</h2>
+      <ul>
+        <li><a href="/cbz-cbr-comic-reader/">CBZ/CBR コミックリーダー</a></li>
+        <li><a href="/cbz-to-pdf/">CBZ を PDF に変換</a></li>
+        <li><a href="/cbr-to-pdf/">CBR を PDF に変換</a></li>
+      </ul>
+      <h2>関連記事</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/ja/blog/denshi-shoseki-offline-yomu/">ブラウザで電子書籍をオフラインで読む方法</a>
+          <p>
+            ブラウザのリーダーは、通信なしでも使えます。オフラインにする前の準備、本の保存場所、インターネットが必要な一部の機能を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/denshi-shoseki-app-install/">電子書籍リーダーをアプリとして入れて使う方法</a>
+          <p>
+            ウェブアプリは、スタートメニューや Dock
+            に置いて、ファイルマネージャーから電子書籍を開けるようにできます。各 OS
+            でのインストール方法と、「プログラムから開く」が使える範囲を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/denshi-shoseki-insatsu-pdf/">電子書籍を印刷する・PDF として保存する方法</a>
+          <p>
+            電子書籍のファイルは紙向けではありませんが、ブラウザできれいなページに組み直せます。印刷や PDF
+            保存の手順と、きれいに仕上げるコツを紹介します。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/ja/blog/">すべての記事</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

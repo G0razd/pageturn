@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme</title>
+    <meta
+      name="description"
+      content="Eski MOBI ve PDF dosyalarında ž, š, ť veya ś harfleri neden kutu ya da yanlış simge görünür, Pageturn bunları nasıl onarır, temiz EPUB nasıl kaydedilir."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kaputte-buchstaben-in-ebooks-reparieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/reparer-lettres-cassees-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/correggere-caratteri-errati-negli-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/corrigir-letras-quebradas-em-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kapotte-letters-in-ebooks-herstellen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/islah-huruf-talifa-kutub/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-mein-toote-akshar-theek-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-moji-bake-naoshikata/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-kkaejin-geulja-bogu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="tr" />
+    <meta property="og:title" content="E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme" />
+    <meta
+      property="og:description"
+      content="Eski MOBI ve PDF dosyalarında ž, š, ť veya ś harfleri neden kutu ya da yanlış simge görünür, Pageturn bunları nasıl onarır, temiz EPUB nasıl kaydedilir."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme" />
+    <meta
+      name="twitter:description"
+      content="Eski MOBI ve PDF dosyalarında ž, š, ť veya ś harfleri neden kutu ya da yanlış simge görünür, Pageturn bunları nasıl onarır, temiz EPUB nasıl kaydedilir."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme",
+          "description": "Eski MOBI ve PDF dosyalarında ž, š, ť veya ś harfleri neden kutu ya da yanlış simge görünür, Pageturn bunları nasıl onarır, temiz EPUB nasıl kaydedilir.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/",
+          "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/",
+          "wordCount": 1411,
+          "inLanguage": "tr",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn blogu",
+            "url": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme",
+              "item": "https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Okuyucuyu aç</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Gezinti yolu">
+        <a href="/">Pageturn</a> › <a href="/tr/blog/">Blog</a> ›
+        <span aria-current="page">E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Okuma dili">
+        <span>Okuma dili:</span>
+        <ul>
+          <li><a href="/blog/fix-broken-characters-in-ebooks/" hreflang="en" lang="en">English</a></li>
+          <li>
+            <a href="/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" hreflang="cs" lang="cs">Čeština</a>
+          </li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/kaputte-buchstaben-in-ebooks-reparieren/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li><a href="/fr/blog/reparer-lettres-cassees-ebooks/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li>
+            <a href="/it/blog/correggere-caratteri-errati-negli-ebook/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/corrigir-letras-quebradas-em-ebooks/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/kapotte-letters-in-ebooks-herstellen/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><span aria-current="true">Türkçe</span></li>
+          <li><a href="/ar/blog/islah-huruf-talifa-kutub/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-mein-toote-akshar-theek-karen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-moji-bake-naoshikata/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-kkaejin-geulja-bogu/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/xiufu-dianzishu-luanma/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/perbaiki-huruf-rusak-di-ebook/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>E-kitaplarda Bozuk Çekçe ve Lehçe Harfleri Düzeltme</h1>
+        <p class="post-meta">
+          Pageturn tarafından · <time datetime="2026-12-07">7 Aralık 2026</time> · 6 dk okuma
+        </p>
+        <p class="lead">
+          Orta Avrupa harfleri yerine kutu, soru işareti ya da garip simgeler görmek, dosyanın bozuk
+          olmasından değil karakter tablosu karışıklığından gelir. Nedeni, Pageturn'ün otomatik onardıkları ve
+          temiz kopya kaydetme.
+        </p>
+        <aside class="cta-box">
+          <p>Kitabı Pageturn'de açın, harfler onarılsın; temiz bir kopya için EPUB'a dönüştürün.</p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Dönüştürücüyü aç</a></p>
+        </aside>
+        <h2>Belirti</h2>
+        <p>
+          Çekçe, Slovakça, Lehçe ya da Macarca bir e-kitap açıyorsunuz ve metnin çoğu doğru, ama bazı harfler
+          değil. ž, š, ť veya ś yerine boş bir kutu, soru işareti, hiçbir şey ya da ¯ ve · gibi yanlış bir
+          simge görüyorsunuz. Bir PDF'de sayfalar kusursuz görünebilir, ama onlardan kopyaladığınız metin ya
+          da aradığınız sözcükler bozuk çıkar: "stařec" yerine "sta¯ec", "rybář" yerine "ryb·¯". Başka
+          kitaplarda ise sözcüklerin tamamı "Å¾ena" ya da "Ã©tÃ©" gibi görünür ya da her č ve ř, è ve ø olarak
+          çıkar.
+        </p>
+        <p>
+          Dosya hasarlı değil. Harfler orada, ama bir karakter tablosuyla yazılmış ve başka bir tabloyla
+          okunmuş. Hangi karışıklığın olduğunu bilince, bu tam olarak geri alınabilir.
+        </p>
+
+        <h2>Neden olur: karakter tabloları</h2>
+        <p>
+          Unicode yaygınlaşmadan önce bilgisayarlar metni harf başına bir bayt olarak saklardı ve her bölgenin
+          bu baytların ne anlama geldiğini söyleyen kendi tablosu vardı. Windows, Batı Avrupa dilleri için
+          Windows-1252'yi, Orta Avrupa dilleri için Windows-1250'yi kullandı. Aynı bayt her birinde farklı
+          harfler anlamına gelebilir: 0xE8, Windows-1250'de č, Windows-1252'de è'dir; 0xF8 birinde ř, ötekinde
+          ø'dir; 0x8D, Windows-1250'de Ť iken Windows-1252'de boştur.
+        </p>
+        <p>
+          Sorunlar, bir dosyanın metni bir tabloyla üretildiğinde ama dosya başka bir tablo bildirdiğinde ya
+          da yanlış tahmin eden bir araç tarafından dönüştürüldüğünde başlar. E-kitaplarda iki durum
+          yaygındır.
+        </p>
+
+        <h2>Durum 1: eski MOBI dosyaları ve denetim karakterli diğer e-kitaplar</h2>
+        <p>
+          Bazı MOBI dosyaları, özellikle Çekçe ya da Lehçe kaynaklardan dönüştürülmüş eski olanlar, metnini
+          UTF-8 veya Latin-1 olarak bildirir ama aslında Windows-1250 olan birkaç bayt içerir. Böyle bir bayt
+          Latin-1 olarak okunduğunda, C1 denetimleri denen U+0080 ile U+009F aralığındaki görünmez bir denetim
+          karakterine dönüşür. Okuyucular bunları kutu, soru işareti ya da hiçbir şey olarak gösterir; böylece
+          "žena" bir boşlukla "ena" olur ve "Šťastný" iki harfini kaybeder.
+        </p>
+        <p>
+          Burada işe yarar bir gerçek gizli: C1 denetim karakterleri gerçek metinde asla bulunmaz. Bir kitapta
+          varsa, bir şeylerin ters gittiği kesindir ve her birinin ne olması gerektiğini bulmak mümkündür.
+        </p>
+        <h3>Pageturn ne yapar</h3>
+        <p>
+          Akışkan bir kitap her açıldığında (MOBI, AZW, AZW3, EPUB, FB2, düz metin veya HTML) Pageturn metni,
+          başlığı ve yazarı C1 denetim karakterleri için kontrol eder. Yoksa kitaba hiç dokunulmaz. Varsa, her
+          biri özgün baytına geri çevrilir ve doğru karakter tablosuyla çözülür:
+        </p>
+        <ul>
+          <li>
+            kitabın dili Çekçe, Slovakça, Lehçe, Macarca, Hırvatça, Slovence, Boşnakça, Romence, Arnavutça ya
+            da Latin alfabesiyle Sırpça ise Windows-1250;
+          </li>
+          <li>
+            metin yalnızca o tabloda bulunan bir bayt içeriyorsa (Ť, Ź ve ť için olanlar) yine Windows-1250;
+            bu, kitap hiç dil bildirmese bile cevabı ele verir;
+          </li>
+          <li>
+            diğer durumlarda Windows-1252; bu, aynı hatayı Batı Avrupa kitaplarında onarır (kıvrık tırnaklar,
+            tireler, €).
+          </li>
+        </ul>
+        <p>
+          Bölümler, içindekiler tablosu, başlık ve yazar onarılır; böylece arama ve kitaplık da doğru harfleri
+          gösterir. Soru yok, açılacak bir ayar yok; onarım ilk sayfa gösterilmeden önce yapılır.
+        </p>
+        <p>
+          Düz metin dosyaları bir kontrol daha alır. Bir .txt dosyasında bildirilmiş bir kodlama yoktur; bu
+          yüzden Pageturn önce UTF-8'i dener ve baytlar geçerli UTF-8 değilse, hangisi daha çok gerçek aksanlı
+          harf üretiyorsa Windows-1250 ile Windows-1252 arasında seçim yapar.
+        </p>
+
+        <h2>Durum 2: metin katmanı bozuk PDF'ler</h2>
+        <p>
+          Bir PDF, her glifin çizimini hangi karakter olduğu bilgisinden ayrı saklar. Gördüğünüz çizimdir, bu
+          yüzden sayfa doğru görünür. Kopyalama, arama ve metin dışa aktarma ise karakter bilgisini, yani yazı
+          tipinin içindeki ToUnicode eşlemesi denen tabloyu kullanır. PDF'yi üreten program bu tabloyu yanlış
+          yazmışsa, sayfa iyi görünür ama arkasındaki metin yanlıştır.
+        </p>
+        <p>
+          Tipik bir örnek, metni Mac Roman karakterleri olarak yorumlanmış Windows-1250 baytlarından oluşan
+          Çekçe bir PDF'dir; "ř" bu yüzden "¯", "á" ise "·" olur. Bir diğeri, aksanların harfin ardından ayrı
+          aralıklı işaretler olarak saklanmasıdır; böylece "č", "c" ve ardından başıboş bir karon olarak
+          gelir.
+        </p>
+        <h3>Pageturn ne yapar</h3>
+        <p>
+          Bir PDF açıldığında Pageturn, belgeye yayılmış bir avuç sayfanın metninden örnek alır. Örnek gerçek
+          metinde nadiren görülen simgelerle doluysa üç onarım dener: her karakteri Mac Roman baytı olarak
+          yeniden okuyup Windows-1250 ile çözmek, aynısını Windows-1252'den yapmak ve başıboş aksan
+          işaretlerini önlerindeki harfe birleştirmek. Bir onarım yalnızca özgün metinden belirgin biçimde
+          daha iyi Çekçe, Slovakça, Lehçe veya Almanca metin üretiyorsa kullanılır.
+        </p>
+        <p>
+          Bu olduğunda sayfanın üstünde, metnin onarıldığını söyleyen ve Orijinali koru düğmesi olan bir
+          bildirim görünür. Düğmeye basarsanız PDF'nin kendi metnini yeniden görürsünüz; aynı bildirim bu kez
+          onarımı geri açmak için Metni düzelt'i sunar. Seçiminiz o PDF için hatırlanır. Onarım aramaya, seçip
+          kopyaladığınız metne ve TXT, Markdown ve EPUB gibi dışa aktarmalara uygulanır. Sayfa görselleri asla
+          değiştirilmez, çünkü zaten doğruydu.
+        </p>
+
+        <h2>Durum 3: yanlış tabloyla okunan metin</h2>
+        <p>Harfleri denetim karakterlerine değil başka harflere çeviren iki karışıklık daha var:</p>
+        <ul>
+          <li>
+            <strong>UTF-8'in Windows-1252 olarak okunması.</strong> ž gibi bir UTF-8 harfi iki bayttır. Batı
+            tablosuyla birer birer okunursa iki karakter olur, "Å¾"; é ise "Ã©" olur. Kitap sonra yeniden
+            kaydedildiyse artık bu çiftleri içerir.
+          </li>
+          <li>
+            <strong>Windows-1250'nin Windows-1252 olarak okunması.</strong> Her Orta Avrupa baytı bir Batı
+            harfine denk gelir: č, è; ř, ø; ě, ì; ů, ù; ł, ³ ve ą, ¹ olarak görünür. "Příběh" yazısı "Pøíbìh"
+            olur.
+          </li>
+        </ul>
+        <p>
+          Rusça kitaplar da Windows-1251 veya KOI8-R metni Batı tablosuyla okunduğunda aynı şekilde zarar
+          görür: "привет" yerine "ïðèâåò" ya da "ÐÒÉ×ÅÔ" çıkar.
+        </p>
+        <h3>Pageturn ne yapar</h3>
+        <p>
+          Akışkan bir kitap açıldığında Pageturn, bütün metnine bu örüntüler için bakar. Bir UTF-8 çifti
+          yalnızca baytları gerçekten geçerli UTF-8 oluşturuyorsa harfine geri çevrilir; yani tek başına bir
+          "Ã" olduğu gibi kalır. Bir Batı harfi yalnızca bu, çok daha fazla Çekçe, Slovakça veya Lehçe harf
+          verdiğinde Windows-1250 olarak yeniden okunur ve Pageturn'ün ne kadar emin olacağını kitabın dili
+          belirler:
+        </p>
+        <ul>
+          <li>
+            İşaretler net olduğunda (çok sayıda yanlış okunmuş çift ya da è, ø ve ì dolu Çekçe, Slovakça,
+            Lehçe, Macarca veya başka bir Orta Avrupa kitabı), metin ilk sayfa gösterilmeden önce onarılır.
+            Üstteki bir bildirim bunu söyler ve Orijinali koru düğmesi vardır.
+          </li>
+          <li>
+            İşaretler daha zayıf olduğunda, örneğin dili bildirilmemiş ve ì ile ø içeren bir kitapta, kitap
+            olduğu gibi açılır ve bildirim Metni düzelt'i sunar. Pageturn seçiminizi o kitap için hatırlar.
+          </li>
+          <li>
+            Fransızca, Danca, İtalyanca ve diğer Batı kitapları è, ø ve à harflerini korur: bu dillerdeki bir
+            kitap asla Windows-1250 olarak yeniden okunmaz.
+          </li>
+        </ul>
+        <p>
+          Diğer onarımlarda olduğu gibi bölümler, içindekiler tablosu, başlık ve yazar düzeltilir; böylece
+          arama, kopyalama ve dışa aktarmalar doğru harfleri görür.
+        </p>
+
+        <h2>Kendi düzeltme kurallarınız</h2>
+        <p>
+          Bir kitapta bu onarımların hiçbirinin tanımadığı bir karışıklık varsa, okuyucunun üst çubuğunda
+          “Metni düzelt”e basın ve kendi kurallarınızı yazın: “è” bul, “č” ile değiştir ya da bütün kalıplar
+          için bir düzenli ifade kullan. Panel, geçerli bölümdeki eşleşmeleri önce ve sonra olarak gösterir,
+          kuralları tüm kitaba uygular ve cihazınızda saklar; böylece o kitap (ya da isterseniz o dildeki her
+          kitap) her açıldığında yeniden çalışırlar. Kuralları JSON dosyası olarak dışa aktarabilirsiniz;
+          “Pageturn’e gönder” ise onları bize bir GitHub issue olarak iletir, böylece bir kitapta işe yarayan
+          düzeltme herkes için yerleşik bir öneriye dönüşebilir. Kısa bir alıntıyı kendiniz eklemediğiniz
+          sürece kitap metni gönderilmez.
+        </p>
+
+        <h2>Bir kitap adım adım nasıl düzeltilir</h2>
+        <ol>
+          <li>Pageturn'ü açın ve kitabı Kitap aç ile seçin ya da dosyayı sayfaya sürükleyin.</li>
+          <li>
+            Okuyun. MOBI, EPUB, FB2, TXT ve benzeri dosyalarda harfler otomatik olarak onarılır ya da Pageturn
+            emin değilse üstteki bildirim Metni düzelt'i sunar. PDF için bildirimin metnin onarıldığını
+            söylediğini kontrol edin ve açık bırakın.
+          </li>
+          <li>
+            Saklamak ya da başka yerde okumak için düzeltilmiş bir dosya istiyorsanız okuyucunun üst çubuğunda
+            Dışa aktar'a basın ve EPUB'u seçin ya da dönüştürücüyü kullanın. Yeni dosya onarılmış harfleri
+            içerir, bu yüzden her okuma uygulaması onları doğru gösterir.
+          </li>
+        </ol>
+        <p>
+          Bu sayfadaki düğmeyle açılan dönüştürücü, en yaygın durum olan MOBI'den EPUB'a seçili olarak başlar.
+          Orada başka herhangi bir biçimde de dosya seçebilirsiniz.
+        </p>
+
+        <h2>Bunun düzeltmediği şeyler</h2>
+        <p>Sınırları açıkça bilmek zaman kazandırır:</p>
+        <ul>
+          <li>
+            <strong>Kaybolmuş harfler.</strong> Bir dönüştürücü bilinmeyen harfleri soru işaretleri, boş
+            kutular ya da � yerine koyma işaretiyle değiştirdiyse, özgün harfler dosyadan gitmiştir ve hiçbir
+            okuyucu onları geri getiremez. Pageturn bu karakterleri olduğu gibi bırakır.
+          </li>
+          <li>
+            <strong>Birden fazla kez bozulmuş metin.</strong> Her onarım tek bir karışıklığı geri alır. Yanlış
+            tablodan iki kez geçmiş bir kitap, örneğin ž için "Ã…Â¾", onarılmaz.
+          </li>
+          <li>
+            <strong>Diğer eski karakter tabloları.</strong> 852 kod sayfası gibi DOS tabloları ve daha seyrek
+            karışıklıklar tanınmaz.
+          </li>
+          <li>
+            <strong>Belirsiz durumlar dokunulmadan bırakılır.</strong> Kitapta ya da dilinde hiçbir şey Orta
+            Avrupa metnine işaret etmiyorsa Pageturn tahmin yürütmez. Harfler hâlâ yanlış görünüyorsa, onarımı
+            denemenin yolu bildirimdeki Metni düzelt'tir.
+          </li>
+          <li>
+            <strong>Metinsiz taranmış PDF'ler.</strong> Bir taramada yalnızca görseller vardır; onarılacak bir
+            metin katmanı yoktur. Önce OCR gerekir.
+          </li>
+          <li>
+            <strong>Eksik yazı tipleri.</strong> Bir harf yalnızca kitap görünümünde kutu olarak görünüyorsa
+            Metin ayarlarında başka bir yazı tipi deneyin. Nadiren, kitabın istediği yazı tipinde Orta Avrupa
+            harfleri bulunmaz.
+          </li>
+        </ul>
+
+        <h2>Özet</h2>
+        <p>
+          Çekçe, Slovakça, Lehçe veya Macarca e-kitaplardaki kutular ve yanlış simgeler genellikle hasarlı bir
+          dosyadan değil, karakter tablosu karışıklığından gelir. Pageturn akışkan kitaplarda denetim
+          karakterlerini, "Å¾" türü çiftleri ve č yerine è harflerini onarır, emin olmadığında önce sorar ve
+          metin katmanı bozuk PDF'ler için geri alınabilir bir düzeltme sunar. Zaten soru işaretleri ya da
+          kutularla değiştirilmiş harfler kurtarılamaz. Kitabı sonra EPUB olarak dışa aktarırsanız her yerde
+          doğru okunan temiz bir kopyanız olur. Dönüştürme hakkında daha fazlası için
+          <a href="/tr/blog/mobi-epub-ucretsiz-donusturme/">MOBI'yi EPUB'a dönüştürme</a> yazısına bakın.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn, tarayıcınızda çalışan ücretsiz bir e-kitap okuyucusudur. Dosyalarınız cihazınızda kalır.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Dönüştürücüyü aç</a></p>
+        </aside>
+      </article>
+      <h2>Bu konuyla ilgili rehberler</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">MOBI'yi EPUB'a dönüştür</a></li>
+        <li><a href="/pdf-to-txt/">PDF'yi TXT'ye dönüştür</a></li>
+        <li><a href="/mobi-reader/">MOBI okuyucu</a></li>
+      </ul>
+      <h2>İlgili yazılar</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/tr/blog/mobi-epub-ucretsiz-donusturme/">MOBI Dosyasını Ücretsiz EPUB'a Dönüştürme</a>
+          <p>
+            MOBI ve AZW3 kitaplarını tarayıcınızda EPUB'a çevirmenin adım adım yolu, dönüşümde nelerin
+            korunduğu ve bir dosya dönüşmediğinde ne yapılacağı.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/epub-mobi-azw3-farklari/">EPUB, MOBI ve AZW3: E-kitap Biçimleri Açıklandı</a>
+          <p>
+            Karşılaşacağınız e-kitapların çoğunu üç biçim kapsar. Her birinin kısa tarihi, güçlü yanları ve
+            seçme şansınız olduğunda hangisini seçmeniz gerektiği.
+          </p>
+        </li>
+        <li>
+          <a href="/tr/blog/fb2-dosyasi-nedir/">FB2 Dosyası Nedir ve Nasıl Açılır?</a>
+          <p>
+            FB2, Doğu Avrupa'da yaygın, başka yerlerde nadir görülen XML tabanlı bir e-kitap biçimidir. FB2
+            dosyasının içinde ne var, nasıl okunur ve dönüştürülür.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/tr/blog/">Tüm yazılar</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

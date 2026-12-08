@@ -1,0 +1,219 @@
+<h2>Het verschijnsel</h2>
+<p>
+  Je opent een Tsjechisch, Slowaaks, Pools of Hongaars e-boek en het grootste deel van de tekst is goed, maar
+  sommige letters niet. In plaats van ž, š, ť of ś zie je een leeg vakje, een vraagteken, niets of een
+  verkeerd teken zoals ¯ of ·. In een pdf kunnen de pagina's er perfect uitzien, terwijl tekst die je eruit
+  kopieert, of de woorden waarop je zoekt, onleesbaar uitkomen: "sta¯ec" in plaats van "stařec", "ryb·¯" in
+  plaats van "rybář". In andere boeken zien hele woorden eruit als "Å¾ena" of "Ã©tÃ©", of elke č en ř wordt
+  getoond als è en ø.
+</p>
+<p>
+  Het bestand is niet beschadigd. De letters zijn er wel, maar ze zijn opgeschreven met de ene tekentabel en
+  met een andere teruggelezen. Zodra je weet welke verwisseling er is gebeurd, is die precies ongedaan te
+  maken.
+</p>
+
+<h2>Waarom het gebeurt: codetabellen</h2>
+<p>
+  Voordat Unicode algemeen werd, sloegen computers tekst op met één byte per letter, en elke regio had een
+  eigen tabel voor wat die bytes betekenden. Windows gebruikte Windows-1252 voor West-Europese talen en
+  Windows-1250 voor Midden-Europese. Dezelfde byte kan in elke tabel een andere letter zijn: 0xE8 is č in
+  Windows-1250 maar è in Windows-1252, 0xF8 is in de ene ř en in de andere ø, en 0x8D is Ť in Windows-1250
+  terwijl Windows-1252 die leeg laat.
+</p>
+<p>
+  Problemen beginnen wanneer de tekst van een bestand met de ene tabel is gemaakt en het bestand een andere
+  opgeeft, of wanneer een programma bij het converteren verkeerd gokt. In e-boeken komen twee gevallen vaak
+  voor.
+</p>
+
+<h2>Geval 1: oude MOBI-bestanden en andere e-boeken met stuurtekens</h2>
+<p>
+  Sommige MOBI-bestanden, vooral oudere die uit Tsjechische of Poolse bronnen zijn omgezet, geven hun tekst op
+  als UTF-8 of Latin-1, maar bevatten een paar bytes die in werkelijkheid Windows-1250 waren. Wordt zo'n byte
+  als Latin-1 gelezen, dan verandert hij in een onzichtbaar stuurteken uit het bereik U+0080 tot U+009F, de
+  zogeheten C1-stuurtekens. Lezers tonen die als vakjes, vraagtekens of niets, waardoor "žena" "ena" met een
+  gat wordt en "Šťastný" twee letters kwijtraakt.
+</p>
+<p>
+  Hier zit een bruikbaar gegeven verborgen: C1-stuurtekens komen nooit voor in echte tekst. Staan ze in een
+  boek, dan is zeker dat er iets mis is gegaan, en is uit te rekenen wat elk ervan moest zijn.
+</p>
+<h3>Wat Pageturn doet</h3>
+<p>
+  Telkens wanneer een boek met meeverende tekst opent (MOBI, AZW, AZW3, EPUB, FB2, platte tekst of HTML),
+  controleert Pageturn de tekst, de titel en de auteur op C1-stuurtekens. Zijn er geen, dan blijft het boek
+  precies zoals het is. Zijn er wel, dan wordt elk teken teruggezet naar de byte die het oorspronkelijk was en
+  gedecodeerd met de juiste codetabel:
+</p>
+<ul>
+  <li>
+    Windows-1250 als de taal van het boek Tsjechisch, Slowaaks, Pools, Hongaars, Kroatisch, Sloveens,
+    Bosnisch, Roemeens, Albanees of Servisch in Latijns schrift is;
+  </li>
+  <li>
+    Windows-1250 ook als de tekst een byte bevat die alleen in die tabel bestaat (die voor Ť, Ź en ť), wat het
+    antwoord verraadt, zelfs als het boek geen taal opgeeft;
+  </li>
+  <li>
+    Windows-1252 in alle andere gevallen, wat dezelfde fout herstelt in West-Europese boeken (gekrulde
+    aanhalingstekens, streepjes, €).
+  </li>
+</ul>
+<p>
+  De hoofdstukken, de inhoudsopgave, de titel en de auteur worden allemaal hersteld, dus ook zoeken en de
+  bibliotheek tonen de juiste letters. Er is geen melding en niets om aan te zetten; het herstel gebeurt
+  voordat de eerste pagina verschijnt.
+</p>
+<p>
+  Platte tekstbestanden krijgen nog een extra controle. Een .txt-bestand heeft helemaal geen opgegeven
+  codering, dus Pageturn probeert eerst UTF-8 en kiest, als de bytes geen geldig UTF-8 zijn, tussen
+  Windows-1250 en Windows-1252 op basis van welke meer echte letters met accenten oplevert.
+</p>
+
+<h2>Geval 2: pdf's met een kapotte tekstlaag</h2>
+<p>
+  Een pdf slaat de tekening van elk teken apart op van de informatie over welk teken het is. De tekening zie
+  je, dus de pagina ziet er goed uit. De tekeninformatie, een tabel in het lettertype die de ToUnicode-map
+  heet, wordt gebruikt bij kopiëren, zoeken en tekstexport. Heeft het programma dat de pdf maakte die tabel
+  verkeerd geschreven, dan ziet de pagina er goed uit en is de tekst erachter fout.
+</p>
+<p>
+  Een typisch geval is een Tsjechische pdf waarvan de tekst als Windows-1250-bytes wordt gelezen als Mac
+  Roman-tekens, waardoor "ř" "¯" wordt en "á" "·". Een ander is dat accenten als losse tekens achter de letter
+  zijn opgeslagen, zodat "č" aankomt als "c" gevolgd door een los hacekteken.
+</p>
+<h3>Wat Pageturn doet</h3>
+<p>
+  Wanneer een pdf opent, neemt Pageturn een steekproef van de tekst van een handvol pagina's verspreid door
+  het document. Zit die steekproef vol symbolen die zelden in echte tekst voorkomen, dan probeert Pageturn
+  drie herstelmethoden: elk teken lezen als Mac Roman-byte en decoderen als Windows-1250, hetzelfde vanuit
+  Windows-1252, en losse accenttekens aan de letter ervoor koppelen. Een herstel wordt alleen gebruikt als het
+  duidelijk betere Tsjechische, Slowaakse, Poolse of Duitse tekst oplevert dan het origineel.
+</p>
+<p>
+  Gebeurt dat, dan verschijnt bovenaan de pagina een melding dat de tekst is hersteld, met een knop Origineel
+  behouden. Klik erop om weer de eigen tekst van de pdf te zien; dezelfde melding biedt dan Tekst herstellen
+  aan om het herstel weer aan te zetten. Je keuze wordt voor die pdf onthouden. Het herstel geldt voor zoeken,
+  voor tekst die je selecteert en kopieert en voor exports zoals TXT, Markdown en EPUB. De paginabeelden zelf
+  worden nooit veranderd, omdat die al goed waren.
+</p>
+
+<h2>Geval 3: tekst gelezen met de verkeerde tabel</h2>
+<p>Nog twee verwisselingen maken van letters andere letters in plaats van stuurtekens:</p>
+<ul>
+  <li>
+    <strong>UTF-8 gelezen als Windows-1252.</strong> Een UTF-8-letter zoals ž bestaat uit twee bytes. Wordt
+    die byte voor byte met de West-Europese tabel gelezen, dan worden het twee tekens, "Å¾", en é wordt "Ã©".
+    Is het boek daarna opnieuw opgeslagen, dan bevat het nu die paren.
+  </li>
+  <li>
+    <strong>Windows-1250 gelezen als Windows-1252.</strong> Elke Midden-Europese byte landt op een
+    West-Europese letter: č wordt è, ř wordt ø, ě wordt ì, ů wordt ù, ł wordt ³ en ą wordt ¹. "Příběh" wordt
+    "Pøíbìh".
+  </li>
+</ul>
+<p>
+  Russische boeken lijden op dezelfde manier wanneer Windows-1251- of KOI8-R-tekst met de West-Europese tabel
+  wordt gelezen: "привет" wordt "ïðèâåò" of "ÐÒÉ×ÅÔ".
+</p>
+<h3>Wat Pageturn doet</h3>
+<p>
+  Wanneer een boek met meeverende tekst opent, zoekt Pageturn in de hele tekst naar deze patronen. Een
+  UTF-8-paar wordt alleen teruggezet naar zijn letter als zijn bytes echt geldig UTF-8 vormen, dus een los "Ã"
+  blijft zoals het is. Een West-Europese letter wordt alleen als Windows-1250 herlezen als dat veel meer
+  Tsjechische, Slowaakse of Poolse letters oplevert, en de taal van het boek bepaalt hoe zeker Pageturn is:
+</p>
+<ul>
+  <li>
+    Als de aanwijzingen duidelijk zijn (veel verkeerd gelezen paren, of een Tsjechisch, Slowaaks, Pools,
+    Hongaars of ander Midden-Europees boek vol è, ø en ì), wordt de tekst hersteld voordat de eerste pagina
+    verschijnt. Bovenaan staat een melding hierover met een knop Origineel behouden.
+  </li>
+  <li>
+    Als de aanwijzingen zwakker zijn, bijvoorbeeld bij een boek zonder taal dat ì en ø bevat, opent het boek
+    zoals het is en biedt de melding Tekst herstellen aan. Pageturn onthoudt je keuze voor dat boek.
+  </li>
+  <li>
+    Franse, Deense, Italiaanse en andere West-Europese boeken houden hun è, ø en à: een boek in die talen
+    wordt nooit als Windows-1250 herlezen.
+  </li>
+</ul>
+<p>
+  Net als bij de andere herstellen worden de hoofdstukken, de inhoudsopgave, de titel en de auteur
+  gecorrigeerd, zodat zoeken, kopiëren en exports de juiste letters zien.
+</p>
+
+<h2>Je eigen correctieregels</h2>
+<p>
+  Als een boek een verwisseling bevat die geen van deze reparaties kent, tik dan op Tekst herstellen in de
+  bovenbalk van de lezer en schrijf je eigen regels: zoek "è", vervang door "č", of gebruik een reguliere
+  expressie voor hele patronen. Het paneel toont de treffers in het huidige hoofdstuk voor en na, past de
+  regels toe op het hele boek en bewaart ze op je apparaat, zodat ze opnieuw draaien telkens wanneer dat boek
+  (of, als je wilt, elk boek in die taal) opent. Je kunt ze exporteren als JSON-bestand, en Naar Pageturn
+  sturen stuurt ze naar ons als GitHub-issue, zodat een correctie die voor één boek werkt een ingebouwde
+  suggestie voor iedereen kan worden. Er wordt geen boektekst verstuurd, tenzij je zelf een kort fragment
+  toevoegt.
+</p>
+
+<h2>Een boek herstellen, stap voor stap</h2>
+<ol>
+  <li>Open Pageturn en kies het boek met Een boek openen, of sleep het bestand naar de pagina.</li>
+  <li>
+    Lees het. Bij MOBI-, EPUB-, FB2-, TXT- en vergelijkbare bestanden worden de letters automatisch hersteld,
+    of biedt de melding bovenaan Tekst herstellen aan als Pageturn het niet zeker weet. Controleer bij een pdf
+    of de melding zegt dat de tekst is hersteld, en laat het zo.
+  </li>
+  <li>
+    Wil je een gecorrigeerd bestand om te bewaren of elders te lezen, klik dan in de bovenbalk van de lezer op
+    Exporteren en kies EPUB, of gebruik de converter. Het nieuwe bestand bevat de herstelde letters, dus elke
+    leesapp toont ze goed.
+  </li>
+</ol>
+<p>
+  De converter die je met de knop op deze pagina opent, begint met MOBI naar EPUB gekozen, het gangbaarste
+  geval. Je kunt daar ook een bestand in elk ander formaat kiezen.
+</p>
+
+<h2>Wat dit niet oplost</h2>
+<p>Precies zijn over de grenzen scheelt tijd:</p>
+<ul>
+  <li>
+    <strong>Letters die verloren zijn gegaan.</strong> Heeft een converter onbekende letters vervangen door
+    vraagtekens, lege vakjes of het vervangingsteken �, dan zijn de oorspronkelijke letters uit het bestand
+    verdwenen en kan geen lezer ze terugbrengen. Pageturn laat die tekens zoals ze zijn.
+  </li>
+  <li>
+    <strong>Tekst die meer dan eens is verminkt.</strong> Elk herstel maakt één verwisseling ongedaan. Een
+    boek dat twee keer door de verkeerde tabel is gegaan, bijvoorbeeld "Ã…Â¾" voor ž, wordt niet hersteld.
+  </li>
+  <li>
+    <strong>Andere oude codetabellen.</strong> DOS-tabellen zoals codetabel 852 en minder gangbare
+    verwisselingen worden niet herkend.
+  </li>
+  <li>
+    <strong>Onzekere gevallen blijven ongemoeid.</strong> Wijst niets in het boek of de taal ervan op een
+    Midden-Europese tekst, dan gokt Pageturn niet. Zien letters er nog steeds verkeerd uit, dan is Tekst
+    herstellen in de melding de manier om het herstel te proberen.
+  </li>
+  <li>
+    <strong>Gescande pdf's zonder tekst.</strong> Een scan bestaat alleen uit beelden; er is geen tekstlaag om
+    te herstellen. Daarvoor is eerst OCR nodig.
+  </li>
+  <li>
+    <strong>Ontbrekende lettertypen.</strong> Toont een letter alleen in de boekweergave als vakje, probeer
+    dan een ander lettertype in de instellingen onder Tekst. Zelden mist het lettertype dat een boek vraagt
+    Midden-Europese letters.
+  </li>
+</ul>
+
+<h2>Samenvatting</h2>
+<p>
+  Vakjes en verkeerde tekens in Tsjechische, Slowaakse, Poolse of Hongaarse e-boeken komen meestal door een
+  verwisseling van codetabellen, niet door een beschadigd bestand. Pageturn herstelt stuurtekens, paren in de
+  stijl van "Å¾" en è-voor-č-letters in boeken met meeverende tekst, vraagt eerst als het niet zeker is en
+  biedt een omkeerbaar herstel voor pdf's met een kapotte tekstlaag. Letters die al door vraagtekens of vakjes
+  zijn vervangen, zijn niet terug te halen. Exporteer het boek daarna als EPUB en je hebt een schone kopie die
+  overal goed leest. Meer over converteren vind je in
+  <a href="post:convert-mobi-to-epub-free">MOBI converteren naar EPUB</a>.
+</p>

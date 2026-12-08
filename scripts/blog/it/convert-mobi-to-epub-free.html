@@ -1,0 +1,130 @@
+<h2>Perché convertire</h2>
+<p>
+  MOBI e AZW3 sono formati di Amazon. I Kindle e le app Kindle li leggono, ma Kobo, PocketBook, Tolino, Apple
+  Books e Google Play Libri no. EPUB è il formato che questi lettori si aspettano e Send to Kindle di Amazon
+  lo accetta a sua volta. Quindi, quando un libro deve passare da un ecosistema a un altro, la destinazione è
+  quasi sempre EPUB.
+</p>
+<p>
+  La buona notizia: per i libri normali (romanzi, saggi, manuali) la conversione perde pochissimo, perché
+  MOBI, AZW3 ed EPUB descrivono tutti un libro come capitoli di testo simile a HTML con immagini e un indice.
+</p>
+
+<h2>Prima di iniziare: controlla che il file sia senza DRM</h2>
+<p>
+  Nessun convertitore onesto può trasformare in EPUB un libro protetto da DRM. I libri acquistati nello store
+  Kindle sono di solito vincolati alle app di Amazon e un convertitore semplicemente non riuscirà ad aprirli.
+  I file di Project Gutenberg, di Standard Ebooks, di piccoli editori che vendono senza DRM o i libri scritti
+  da te vanno invece benissimo.
+</p>
+
+<h2>Converti MOBI in EPUB nel browser</h2>
+<p>
+  Il convertitore di Pageturn funziona interamente nella scheda del tuo browser. Il file viene letto,
+  ricostruito e salvato sul tuo dispositivo; non viene mai caricato online, quindi funziona anche con una
+  connessione lenta e tiene riservati i documenti privati.
+</p>
+<ol>
+  <li>Apri il convertitore con MOBI in EPUB già selezionato (il pulsante in questa pagina lo fa per te).</li>
+  <li>
+    Premi Scegli un file e seleziona il tuo file .mobi, .azw, .prc o .azw3, oppure trascinalo sulla pagina.
+  </li>
+  <li>Controlla che il formato rilevato sia giusto e che come destinazione sia selezionato EPUB.</li>
+  <li>Premi Converti, poi salva il file EPUB quando è pronto.</li>
+</ol>
+<p>
+  Se il libro è già aperto nel lettore, non serve il convertitore: premi Esporta nella barra in alto del
+  lettore e scegli EPUB.
+</p>
+
+<h2>Cosa si conserva</h2>
+<ul>
+  <li>L'ordine dei capitoli, con ogni capitolo come sezione a sé nell'EPUB</li>
+  <li>
+    L'immagine di copertina, contrassegnata come copertina così le app di lettura la mostrano sullo scaffale
+  </li>
+  <li>Le immagini nel testo</li>
+  <li>
+    Un indice; se l'originale non ne ha uno, ne viene creato uno dai titoli dei capitoli, così l'EPUB resta
+    navigabile
+  </li>
+  <li>Titolo e autore dai metadati del file</li>
+  <li>Titoli, paragrafi, grassetto, corsivo, elenchi e link</li>
+</ul>
+<p>
+  Il risultato è un normale file EPUB 3. Puoi aprirlo in qualsiasi lettore EPUB, inviarlo a un Kindle con Send
+  to Kindle o caricarlo in Calibre per modificarlo ulteriormente.
+</p>
+
+<h2>Cosa cambia o viene semplificato</h2>
+<p>
+  Il convertitore compie gli stessi passaggi del lettore: apre il libro, ripulisce ogni capitolo e lo
+  riscrive. Ne derivano alcune conseguenze da conoscere:
+</p>
+<ul>
+  <li>
+    I colori, i caratteri e l'interlinea propri del libro non vengono conservati, quindi l'aspetto dipende dal
+    tema e dalle impostazioni del testo della tua app di lettura.
+  </li>
+  <li>Script, moduli e frame incorporati vengono rimossi per sicurezza. I libri normali non li usano.</li>
+  <li>
+    I capitoli insolitamente lunghi possono essere divisi in più parti. Il testo e l'ordine restano uguali;
+    significa solo più sezioni, più piccole, nell'EPUB.
+  </li>
+  <li>
+    I layout fissi specifici di Kindle, come certi libri per bambini e fumetti dello store, diventano semplice
+    testo e immagini a flusso libero.
+  </li>
+</ul>
+<p>
+  In un romanzo tipico non si nota nulla: ottieni lo stesso libro, in un formato che più app sanno leggere.
+</p>
+
+<h2>E per riconvertire un EPUB in MOBI?</h2>
+<p>
+  Pageturn non scrive MOBI o AZW3; scrive EPUB, PDF, TXT, Markdown e HTML. In pratica oggi di rado serve
+  ancora MOBI: i Kindle attuali accettano EPUB tramite Send to Kindle (per e-mail, con l'app Send to Kindle o
+  dalla pagina web) e Amazon ha smesso di accettarvi i file MOBI. Se ti serve davvero un file .azw3, per
+  esempio per un vecchio Kindle via USB, Calibre può crearlo sul computer.
+</p>
+
+<h2>Altre conversioni che servono spesso</h2>
+<ul>
+  <li>
+    <a href="/azw3-to-epub/">AZW3 in EPUB</a> funziona come MOBI ed è il caso più comune per i file Kindle
+    senza DRM di oggi.
+  </li>
+  <li>
+    <a href="/mobi-to-pdf/">MOBI in PDF</a> è utile per stampare o condividere con chi non ha un e-reader.
+  </li>
+  <li>
+    <a href="/mobi-to-txt/">MOBI in TXT</a> ti dà testo semplice da citare, analizzare o usare in un'app di
+    sintesi vocale.
+  </li>
+  <li><a href="/fb2-to-epub/">FB2 in EPUB</a> aiuta con i libri delle biblioteche dell'Europa orientale.</li>
+</ul>
+<p>La <a href="/convert/">panoramica dei convertitori</a> elenca tutte le combinazioni.</p>
+
+<h2>Risoluzione dei problemi</h2>
+<h3>Il convertitore dice di non riuscire ad aprire il file</h3>
+<p>
+  Di solito è colpa del DRM o di un download rimasto incompleto. Apri prima il file nel lettore; se il lettore
+  non riesce ad aprirlo, non ci riesce nemmeno il convertitore.
+</p>
+<h3>L'EPUB appare spoglio</h3>
+<p>
+  I colori e i caratteri originali sono stati lasciati fuori di proposito. La tua app di lettura controlla
+  caratteri e spaziatura; regolali lì. Ciò che conta in un EPUB è la struttura (capitoli, titoli, immagini).
+</p>
+<h3>Le lettere accentate nell'originale erano sbagliate</h3>
+<p>
+  Alcuni vecchi file MOBI contengono testo nella tabella dei caratteri sbagliata. Pageturn ripara i casi più
+  comuni dell'Europa centrale e occidentale quando apre il libro, quindi l'EPUB che scrive contiene le lettere
+  corrette.
+</p>
+
+<h2>In sintesi</h2>
+<p>
+  Convertire in EPUB un MOBI o AZW3 senza DRM richiede un minuto nel browser, conserva capitoli, copertina,
+  immagini e indice e ti dà un file che si apre quasi ovunque, Kindle compreso tramite Send to Kindle.
+</p>

@@ -1,7 +1,26 @@
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 
 const REPOSITORY = "https://github.com/G0razd/pageturn";
-const BLOG_LOCALES = new Set(["cs", "sk"]);
+const BLOG_LOCALES = new Set([
+  "cs",
+  "sk",
+  "de",
+  "fr",
+  "es",
+  "it",
+  "pt",
+  "pl",
+  "nl",
+  "uk",
+  "ru",
+  "tr",
+  "ar",
+  "hi",
+  "ja",
+  "ko",
+  "zh",
+  "id",
+]);
 
 export const blogHref = (locale: string) => (BLOG_LOCALES.has(locale) ? `/${locale}/blog/` : "/blog/");
 

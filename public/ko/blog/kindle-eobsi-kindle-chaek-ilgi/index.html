@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kindle 없이 Kindle 책 읽는 방법</title>
+    <meta
+      name="description"
+      content="Kindle 기기 없이 노트북, 휴대폰, 태블릿에서 MOBI, AZW, AZW3 전자책을 여는 방법과 브라우저 리더가 열 수 있는 Kindle 파일을 알려 드립니다."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kindle-buecher-ohne-kindle-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-livres-kindle-sans-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-kindle-sin-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-libri-kindle-senza-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/jak-czytac-ksiazki-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kindle-boeken-lezen-zonder-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-knyhy-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-kindle-bez-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/kindle-olmadan-kindle-kitabi-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-kindle-bidun-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/kindle-ke-bina-kindle-kitaben-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/meiyou-kindle-yuedu-kindle-shu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="ko" />
+    <meta property="og:title" content="Kindle 없이 Kindle 책 읽는 방법" />
+    <meta
+      property="og:description"
+      content="Kindle 기기 없이 노트북, 휴대폰, 태블릿에서 MOBI, AZW, AZW3 전자책을 여는 방법과 브라우저 리더가 열 수 있는 Kindle 파일을 알려 드립니다."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kindle 없이 Kindle 책 읽는 방법" />
+    <meta
+      name="twitter:description"
+      content="Kindle 기기 없이 노트북, 휴대폰, 태블릿에서 MOBI, AZW, AZW3 전자책을 여는 방법과 브라우저 리더가 열 수 있는 Kindle 파일을 알려 드립니다."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Kindle 없이 Kindle 책 읽는 방법",
+          "description": "Kindle 기기 없이 노트북, 휴대폰, 태블릿에서 MOBI, AZW, AZW3 전자책을 여는 방법과 브라우저 리더가 열 수 있는 Kindle 파일을 알려 드립니다.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/",
+          "url": "https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/",
+          "wordCount": 729,
+          "inLanguage": "ko",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 블로그",
+            "url": "https://pageturn-ebook-reader.vercel.app/ko/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "블로그",
+              "item": "https://pageturn-ebook-reader.vercel.app/ko/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Kindle 없이 Kindle 책 읽는 방법",
+              "item": "https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">리더 열기</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="탐색 경로">
+        <a href="/">Pageturn</a> › <a href="/ko/blog/">블로그</a> ›
+        <span aria-current="page">Kindle 없이 Kindle 책 읽는 방법</span>
+      </nav>
+      <nav class="language-switcher" aria-label="다른 언어로 읽기">
+        <span>다른 언어로 읽기:</span>
+        <ul>
+          <li><a href="/blog/read-kindle-books-without-a-kindle/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li>
+            <a href="/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/" hreflang="sk" lang="sk">Slovenčina</a>
+          </li>
+          <li><a href="/de/blog/kindle-buecher-ohne-kindle-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-livres-kindle-sans-kindle/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/es/blog/leer-libros-kindle-sin-kindle/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/it/blog/leggere-libri-kindle-senza-kindle/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/ler-livros-do-kindle-sem-kindle/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/pl/blog/jak-czytac-ksiazki-kindle-bez-kindle/" hreflang="pl" lang="pl">Polski</a></li>
+          <li>
+            <a href="/nl/blog/kindle-boeken-lezen-zonder-kindle/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-knyhy-kindle-bez-kindle/" hreflang="uk" lang="uk">Українська</a>
+          </li>
+          <li><a href="/ru/blog/kak-chitat-knigi-kindle-bez-kindle/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/kindle-olmadan-kindle-kitabi-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-kutub-kindle-bidun-kindle/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/kindle-ke-bina-kindle-kitaben-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><span aria-current="true">한국어</span></li>
+          <li><a href="/zh/blog/meiyou-kindle-yuedu-kindle-shu/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/baca-buku-kindle-tanpa-kindle/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Kindle 없이 Kindle 책 읽는 방법</h1>
+        <p class="post-meta">
+          작성: Pageturn · <time datetime="2026-12-07">2026년 12월 7일</time> · 3분 분량
+        </p>
+        <p class="lead">
+          MOBI, AZW, AZW3 파일은 Kindle 기기 없이도 잘 열립니다. 어디서든 읽을 수 있는 파일과 Amazon에 묶인
+          파일이 무엇인지, 가장 빠른 방법은 무엇인지 설명합니다.
+        </p>
+        <aside class="cta-box">
+          <p>MOBI나 AZW3 파일이 있나요? Pageturn에 끌어다 놓으면 몇 초 만에 읽을 수 있습니다.</p>
+          <p><a class="button" href="/">Kindle 파일 열기</a></p>
+        </aside>
+        <h2>Kindle 책도 파일이고, 파일은 옮길 수 있습니다</h2>
+        <p>
+          흔히 "Kindle 책"이라고 하면 Amazon이 여러 해 동안 써 온 몇 가지 파일 형식을 뜻합니다. MOBI(.mobi),
+          이와 거의 같은 AZW(.azw)와 PRC(.prc), 그리고 KF8이라고도 하는 새로운 AZW3(.azw3)입니다. 모두 평범한
+          파일입니다. 컴퓨터, 휴대폰, USB 메모리에 파일이 있다면 Kindle 기기는 필요 없고 그 형식을 이해하는
+          프로그램만 있으면 됩니다.
+        </p>
+        <p>
+          다만 "파일을 가지고 있는 것"과 "열 수 있는 것"은 별개의 문제입니다. 리더를 시도하기 전에 내가 가진
+          Kindle 파일이 어떤 종류인지 알아 두면 좋습니다.
+        </p>
+
+        <h2>Kindle 파일의 두 종류</h2>
+        <h3>DRM이 없는 파일</h3>
+        <p>
+          MOBI와 AZW3 파일 중에는 복제 방지가 전혀 없는 것이 많습니다. Project Gutenberg나 Standard Ebooks의
+          퍼블릭 도메인 고전, 작은 출판사가 DRM 없이 파는 책, 기술 매뉴얼, 직접 쓴 원고, Calibre 같은 변환기로
+          만든 파일이 모두 여기에 속합니다. 이런 파일은 그 형식을 지원하는 어떤 리더에서든, 어떤 기기에서든
+          열립니다.
+        </p>
+        <h3>Kindle 스토어에서 구매한 책</h3>
+        <p>
+          Amazon에서 산 책 대부분은 DRM(디지털 저작권 관리)으로 보호되어 내 Amazon 계정과 Amazon의 자체 앱에
+          묶여 있습니다. 독립 리더는 이런 책을 열 수 없으며, Pageturn도 DRM을 제거하려 하지 않습니다. 이런
+          책에는 Amazon의 무료 방법을 쓰는 것이 좋습니다. Android, iPhone, iPad, Windows, macOS용 Kindle 앱과
+          웹 브라우저의 Kindle Cloud Reader입니다. 이들은 구매한 책과 읽던 위치를 기기 간에 동기화합니다.
+        </p>
+        <p>
+          둘을 빠르게 구별하는 방법이 있습니다. Amazon에서 산 책을 리더가 보호되어 있다고 알려 주거나 그냥
+          열지 못한다면, 파일이 망가진 것이 아니라 거의 확실히 DRM 때문입니다.
+        </p>
+
+        <h2>DRM 없는 Kindle 파일을 가장 빨리 읽는 방법</h2>
+        <p>
+          브라우저 기반 리더는 설치가 아예 필요 없어서 회사 노트북, 빌린 컴퓨터, Chromebook에서 편리합니다.
+          Pageturn으로는 세 단계면 됩니다.
+        </p>
+        <ol>
+          <li>최신 브라우저에서 Pageturn을 엽니다.</li>
+          <li>책 열기를 누르고 .mobi, .azw, .prc, .azw3 파일을 고르거나 파일을 페이지로 끌어다 놓습니다.</li>
+          <li>
+            읽습니다. 책은 페이지를 넘기는 책 형태로 열리며, 긴 한 단을 선호하면 스크롤 보기로 바꾸세요.
+          </li>
+        </ol>
+        <p>
+          파일은 브라우저 탭에서 실행되는 코드가 읽습니다. 서버로 업로드되지 않으므로 책에 대한 어떤 정보도 내
+          기기를 떠나지 않습니다. 책은 브라우저에 저장되는 라이브러리에 추가되고 멈춘 위치가 기억되어,
+          다음에는 라이브러리에서 이어 읽을 수 있습니다.
+        </p>
+        <p>
+          책이 내 기기가 아니라 웹사이트에 있다면 Pageturn 시작 페이지의 링크 입력란에 그 링크를 붙여
+          넣으세요. 책이 그 주소에서 바로 열리고, 라이브러리가 링크를 기억하므로 나중에 읽던 위치를 공유할 수
+          있습니다.
+        </p>
+
+        <h2>Kindle과 비교하면 무엇을 얻나</h2>
+        <p>
+          전용 e-ink Kindle은 화면과 배터리 덕분에 몇 시간씩 읽기에는 여전히 가장 편안합니다. 하지만 파일을
+          확인하거나 노트북에서 읽거나 급할 때 휴대폰으로 읽는 용도라면 브라우저 리더도 핵심 기능을 갖추고
+          있습니다.
+        </p>
+        <ul>
+          <li>장 사이 링크와 책 안의 내부 링크가 모두 동작하는 목차</li>
+          <li>책 전체를 대상으로 하는 전체 텍스트 검색</li>
+          <li>밝은 종이부터 순수한 검정 야간 모드까지 다섯 가지 테마, 세피아와 고대비 포함</li>
+          <li>글자 크기, 글꼴(난독증 친화 옵션과 출판사 고유 글꼴 포함), 줄 간격, 여백, 하이픈 처리</li>
+          <li>도구 모음을 숨기는 집중 모드와, 브라우저가 허용하면 전체 화면</li>
+          <li>
+            선택한 단어나 문구에 대한 정의와 설명, 요청할 때 Wiktionary나 Wikipedia에서 찾아 보여 줍니다
+          </li>
+        </ul>
+        <p>
+          마지막 항목만 다른 서비스에 접속하며, 그것도 내가 선택한 단어에 대해서만, 버튼을 누를 때만
+          접속합니다.
+        </p>
+
+        <h2>MOBI, AZW, AZW3: 중요할까요?</h2>
+        <p>
+          읽는 데는 크게 중요하지 않습니다. MOBI는 2000년대 초 Mobipocket의 설계에 기반한 오래된 형식으로,
+          일반 소설은 잘 다루지만 스타일 표현이 제한적입니다. AZW3(KF8)는 2011년 Kindle Fire와 함께 등장했으며
+          HTML5와 CSS 기반이라 더 풍부한 레이아웃, 글꼴, 이미지를 유지합니다. 많은 파일이 두 버전을 모두 담은
+          "콤보" 파일이며, Pageturn은 새로운 KF8 부분이 있으면 그쪽을 우선합니다.
+        </p>
+        <p>
+          차이가 궁금하거나 컬렉션을 어떤 형식으로 보관할지 정하는 중이라면
+          <a href="/ko/blog/epub-mobi-azw3-bigyo/">EPUB, MOBI, AZW3 비교</a>에서 자세히 다룹니다.
+        </p>
+
+        <h2>다른 리더에서 읽고 싶을 때</h2>
+        <p>
+          Kobo, PocketBook, Apple Books, Google Play Books는 MOBI나 AZW3를 읽지 못하지만 EPUB는 모두 읽습니다.
+          DRM 없는 Kindle 파일을 그런 곳에서 읽고 싶다면 먼저 EPUB로 변환하세요. Pageturn의 변환기도
+          브라우저에서 그 작업을 합니다. 단계와 변환 시 유지되는 것은
+          <a href="/ko/blog/mobi-epub-muryo-byeonhwan/">MOBI를 EPUB로 무료 변환하는 방법</a>을 참고하세요.
+        </p>
+        <p>
+          반대 방향도 가능합니다. Amazon의 Send to Kindle 서비스는 EPUB 파일을 받아 Kindle 라이브러리로
+          전달하므로, 다른 곳의 책을 Kindle로 옮기는 가장 간단한 방법은 EPUB입니다.
+        </p>
+
+        <h2>자주 생기는 문제</h2>
+        <h3>파일이 열리지 않아요</h3>
+        <p>
+          Kindle 스토어에서 온 파일이라면 DRM으로 보호된 것이니 Kindle 앱이나 Kindle Cloud Reader를 쓰세요.
+          그렇지 않다면 다운로드가 끝까지 되었는지 확인하세요. 몇 킬로바이트밖에 안 되는 파일은 대개 오류
+          페이지가 .mobi 이름으로 저장된 것입니다.
+        </p>
+        <h3>악센트 글자가 이상한 문자로 보여요</h3>
+        <p>
+          오래된 MOBI 파일 중에는 한 가지 텍스트 인코딩을 밝혀 놓고 다른 것을 쓴 경우가 있어 č, ž, é 같은
+          글자가 기호로 나옵니다. Pageturn은 중부 유럽과 서유럽 코드 페이지가 UTF-8 텍스트에 섞인 흔한 경우를
+          감지하여 책을 열 때 자동으로 복구합니다.
+        </p>
+        <h3>책 전체가 거대한 한 장이에요</h3>
+        <p>
+          일부 변환기는 소설 전체를 하나의 섹션에 넣습니다. Pageturn은 페이지 넘김이 빠르도록 아주 긴 섹션을
+          보이지 않게 더 작은 부분으로 나누며, 표시할 장 제목이 없을 때는 러닝 헤드에 책 제목을 보여 줍니다.
+        </p>
+
+        <h2>요약</h2>
+        <p>
+          Kindle 파일을 읽는 데 Kindle은 필요 없습니다. Kindle 스토어의 책은 Amazon의 자체 앱에서 읽어야
+          하지만, 나머지(DRM이 없는 MOBI, AZW, PRC, AZW3)는 어떤 기기에서든 브라우저에서 몇 초 만에 열리고
+          파일을 어디에도 업로드하지 않습니다.
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn은 브라우저에서 실행되는 무료 전자책 리더입니다. 파일은 내 기기에만 남습니다.</p>
+          <p><a class="button" href="/">Kindle 파일 열기</a></p>
+        </aside>
+      </article>
+      <h2>이 주제의 안내 페이지</h2>
+      <ul>
+        <li><a href="/mobi-reader/">MOBI 리더</a></li>
+        <li><a href="/azw3-reader/">AZW3 리더</a></li>
+        <li><a href="/how-to-open-mobi-files/">MOBI 파일 여는 방법</a></li>
+      </ul>
+      <h2>관련 글</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/ko/blog/epub-mobi-azw3-bigyo/">EPUB, MOBI, AZW3 비교: 전자책 형식 이해하기</a>
+          <p>
+            우리가 만나는 전자책 대부분은 세 가지 형식입니다. 각 형식의 짧은 역사와 장점, 선택할 수 있다면
+            어떤 것을 고를지 정리했습니다.
+          </p>
+        </li>
+        <li>
+          <a href="/ko/blog/mobi-epub-muryo-byeonhwan/">MOBI를 EPUB로 무료 변환하는 방법</a>
+          <p>
+            브라우저에서 MOBI와 AZW3 책을 EPUB로 바꾸는 단계별 방법, 변환 후에도 남는 것, 파일이 변환되지 않을
+            때의 대처법을 알려 드립니다.
+          </p>
+        </li>
+        <li>
+          <a href="/ko/blog/muryo-jeonjachaek-chajneun-got/"
+            >무료 퍼블릭 도메인 전자책을 합법적으로 구하는 곳</a
+          >
+          <p>
+            수많은 고전을 무료로 내려받아 영구 보관할 수 있습니다. 가장 좋은 세 곳의 차이와 받은 파일을 여는
+            방법을 정리했습니다.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/ko/blog/">모든 글</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

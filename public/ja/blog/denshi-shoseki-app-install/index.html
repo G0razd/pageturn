@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>電子書籍リーダーをアプリとして入れて使う方法</title>
+    <meta
+      name="description"
+      content="Windows、macOS、Linux、Android、iPhone にウェブ版の電子書籍リーダーをアプリとして入れ、ファイルマネージャーから本を開く方法を解説します。"
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebook-reader-als-app-installieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/installer-liseuse-application-ouvrir-avec/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/instalar-lector-de-libros-electronicos-como-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/installare-lettore-ebook-come-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/instalar-leitor-de-ebooks-como-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/e-boekenlezer-installeren-als-app/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/vstanovyty-chytalku-yak-zastosunok/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/ustanovka-chitalki-kak-prilozheniya/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/tathbit-qari-kutub-ka-tatbiq/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-reader-app-ke-roop-mein-install-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="ja" />
+    <meta property="og:title" content="電子書籍リーダーをアプリとして入れて使う方法" />
+    <meta
+      property="og:description"
+      content="Windows、macOS、Linux、Android、iPhone にウェブ版の電子書籍リーダーをアプリとして入れ、ファイルマネージャーから本を開く方法を解説します。"
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="電子書籍リーダーをアプリとして入れて使う方法" />
+    <meta
+      name="twitter:description"
+      content="Windows、macOS、Linux、Android、iPhone にウェブ版の電子書籍リーダーをアプリとして入れ、ファイルマネージャーから本を開く方法を解説します。"
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "電子書籍リーダーをアプリとして入れて使う方法",
+          "description": "Windows、macOS、Linux、Android、iPhone にウェブ版の電子書籍リーダーをアプリとして入れ、ファイルマネージャーから本を開く方法を解説します。",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/",
+          "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/",
+          "wordCount": 124,
+          "inLanguage": "ja",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn ブログ",
+            "url": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "ブログ",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "電子書籍リーダーをアプリとして入れて使う方法",
+              "item": "https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">リーダーを開く</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a href="/">Pageturn</a> › <a href="/ja/blog/">ブログ</a> ›
+        <span aria-current="page">電子書籍リーダーをアプリとして入れて使う方法</span>
+      </nav>
+      <nav class="language-switcher" aria-label="他の言語で読む">
+        <span>他の言語で読む:</span>
+        <ul>
+          <li><a href="/blog/install-an-ebook-reader-app/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/ctecka-e-knih-jako-aplikace/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/citacka-e-knih-ako-aplikacia/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/ebook-reader-als-app-installieren/" hreflang="de" lang="de">Deutsch</a></li>
+          <li>
+            <a href="/fr/blog/installer-liseuse-application-ouvrir-avec/" hreflang="fr" lang="fr">Français</a>
+          </li>
+          <li>
+            <a href="/es/blog/instalar-lector-de-libros-electronicos-como-app/" hreflang="es" lang="es"
+              >Español</a
+            >
+          </li>
+          <li><a href="/it/blog/installare-lettore-ebook-come-app/" hreflang="it" lang="it">Italiano</a></li>
+          <li>
+            <a href="/pt/blog/instalar-leitor-de-ebooks-como-app/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/e-boekenlezer-installeren-als-app/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/vstanovyty-chytalku-yak-zastosunok/" hreflang="uk" lang="uk">Українська</a>
+          </li>
+          <li><a href="/ru/blog/ustanovka-chitalki-kak-prilozheniya/" hreflang="ru" lang="ru">Русский</a></li>
+          <li>
+            <a href="/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/" hreflang="tr" lang="tr">Türkçe</a>
+          </li>
+          <li><a href="/ar/blog/tathbit-qari-kutub-ka-tatbiq/" hreflang="ar" lang="ar">العربية</a></li>
+          <li>
+            <a href="/hi/blog/ebook-reader-app-ke-roop-mein-install-karen/" hreflang="hi" lang="hi">हिन्दी</a>
+          </li>
+          <li><span aria-current="true">日本語</span></li>
+          <li><a href="/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" hreflang="id" lang="id"
+              >Bahasa Indonesia</a
+            >
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>電子書籍リーダーをアプリとして入れて使う方法</h1>
+        <p class="post-meta">
+          Pageturn 編集部 · <time datetime="2026-12-07">2026年12月7日</time> · 1分で読めます
+        </p>
+        <p class="lead">
+          ウェブアプリは、スタートメニューや Dock
+          に置いて、ファイルマネージャーから電子書籍を開けるようにできます。各 OS
+          でのインストール方法と、「プログラムから開く」が使える範囲を紹介します。
+        </p>
+        <aside class="cta-box">
+          <p>Chrome、Edge、Brave で Pageturn を開き、アドレスバーのインストールアイコンを押してください。</p>
+          <p><a class="button" href="/">Pageturn を開いてインストール</a></p>
+        </aside>
+        <h2>アプリのようにインストールできるウェブサイト</h2>
+        <p>
+          ウェブサイトの中には、インストールできるものがあります。プログレッシブウェブアプリ（PWA）と呼ばれ、ブラウザがサイトのコードをダウンロードして、専用のウィンドウとアイコンを与え、端末に保存しておくので、素早く起動でき、通信なしでも動きます。Pageturn
+          もその 1
+          つです。インストールすると、デスクトップの電子書籍リーダーとほぼ同じように動作します。スタートメニュー、Dock、アプリランチャーから起動でき、アドレスバーがなく、ライブラリが保持され、パソコンではファイルマネージャーから直接電子書籍を開けます。
+        </p>
+        <p>
+          インストールにほとんど手間はかかりません。ストアのアカウントは不要で、容量もわずかです。次にオンラインで開いたときにバックグラウンドで自動更新されます。アンインストールはほかのアプリと同じ要領で、本はサイトのデータを消去しない限りブラウザのストレージに残ります。
+        </p>
+
+        <h2>Windows、macOS、Linux、ChromeOS へのインストール</h2>
+        <p>
+          Chrome、Edge、Brave
+          を使ってください。これらのブラウザは、ウェブアプリのインストールに対応しており、そして重要なことに、ウェブアプリでファイルを開くことにも対応しています。
+        </p>
+        <ol>
+          <li>Pageturn を開きます。</li>
+          <li>
+            Pageturn
+            の上部バーにある「アプリをインストール」（ブラウザがアプリのインストールに対応しているときに表示されます）か、アドレスバーの右端にあるインストールアイコンを押すか、ブラウザのメニューから「インストール」を選びます。
+          </li>
+          <li>
+            確定します。Pageturn
+            が専用のウィンドウで開き、スタートメニュー、Dock、ランチャーにアイコンが追加されます。
+          </li>
+          <li>
+            その新しいアイコンから Pageturn
+            を一度開いてください。ブラウザが、開けるファイルの種類を登録します。
+          </li>
+        </ol>
+        <p>
+          Mac の Safari でもサイトを Dock に追加できますし、Firefox
+          にも独自のウェブアプリの仕組みがありますが、どちらも現時点では、ウェブアプリがシステムからファイルを受け取ることはできないため、「プログラムから開く」には表示されません。
+        </p>
+
+        <h2>「プログラムから開く」：ファイルマネージャーから電子書籍を開く</h2>
+        <p>
+          この機能があるおかげで、インストールしたリーダーが、ネイティブアプリのように感じられます。Chrome、Edge、Brave
+          でインストールしたあと、エクスプローラー、Finder、Linux
+          のファイルマネージャーで本を右クリックして「プログラムから開く」（OS
+          によって表記は異なります）を選ぶと、一覧に Pageturn が表示されます。本は Pageturn
+          のウィンドウで開き、ライブラリに追加されます。Pageturn
+          がすでに開いている場合は、新しいウィンドウではなく、既存のウィンドウが使われます。
+        </p>
+        <p>「プログラムから開く」に表示される形式は次のとおりです。</p>
+        <ul>
+          <li>Kindle ファイル：MOBI、AZW、AZW3、PRC</li>
+          <li>EPUB、FB2、FBZ</li>
+          <li>PDF と DjVu</li>
+          <li>コミック：CBZ と CBR</li>
+          <li>アーカイブ：ZIP と RAR</li>
+          <li>プレーンテキストと HTML</li>
+        </ul>
+        <p>
+          どのアプリを既定にするかは、OS が決めます。Pageturn が既定になるのは、もともとアプリが 1
+          つもなかった種類だけです。たとえば EPUB
+          の既定にしたい場合は、「プログラムから開く」から「別のアプリを選択」を選び、Pageturn
+          を選んで、常にそのアプリで開くオプションにチェックを入れてください。ZIP、テキスト、ウェブのファイルは、自分で変更しない限り現在のアプリのままなので、リーダーをインストールしても、アーカイブや文書が乗っ取られることはありません。
+        </p>
+        <p>
+          「プログラムから開く」からファイルを初めて開くとき、ブラウザが Pageturn
+          にファイルを開くことを許可するか尋ねる場合があります。形式が追加される前に Pageturn
+          をインストールした場合は、アプリを一度開いて再起動すると、ブラウザが一覧を更新します。
+        </p>
+
+        <h2>Windows でのファイルアイコン</h2>
+        <p>
+          Chrome、Edge、Brave は、インストールしたウェブアプリを Windows
+          にファイルアイコンなしで登録するため、Pageturn
+          で開く本が、エクスプローラーで空白のページアイコンになることがあります。Pageturn
+          には、各形式に専用のアイコンを付ける小さな PowerShell
+          スクリプトがあります。変更されるのはお使いのユーザーアカウントの設定だけで、管理者権限は不要で、元に戻すこともできます。<a
+            href="/install-ebook-app/"
+            >インストールガイド</a
+          >に、コマンドと、実行前にスクリプトの中身を確認できるダウンロードリンクがあります。
+        </p>
+
+        <h2>Android へのインストール</h2>
+        <ol>
+          <li>Chrome で Pageturn を開きます。</li>
+          <li>
+            Pageturn
+            の上部バーの「アプリをインストール」をタップするか、ブラウザのメニューから「アプリをインストール」または「ホーム画面に追加」を選びます。
+          </li>
+          <li>Pageturn がアプリ一覧に追加され、ブラウザのバーなしで全画面表示で開きます。</li>
+        </ol>
+
+        <h2>iPhone と iPad へのインストール</h2>
+        <ol>
+          <li>Safari で Pageturn を開きます。</li>
+          <li>共有ボタンをタップして、「ホーム画面に追加」を選びます。</li>
+          <li>「追加」をタップします。Pageturn が、アイコンからアプリのように開くようになります。</li>
+        </ol>
+
+        <h2>スマホとタブレット：アプリの中から本を開く</h2>
+        <p>
+          Android と iOS
+          では、インストールしたウェブアプリをファイルの開き先として登録することはまだできないので、Pageturn
+          はファイルアプリの「プログラムから開く」メニューには表示されません。スマホでは、Pageturn
+          を開いて「本を開く」で本を選んでください。本はライブラリに入り、以降はライブラリからワンタップで開けます。電子書籍のリンクをリンク欄に貼り付ければ、先にダウンロードしなくても開けます。
+        </p>
+
+        <h2>インストールで変わること、変わらないこと</h2>
+        <ul>
+          <li>
+            <strong>同じアプリ：</strong> インストール版は、ウェブサイトと同じ Pageturn
+            で、ライブラリも同じです。同じブラウザを使っている限り、ブラウザのタブで追加した本は、アプリのウィンドウにもあります。
+          </li>
+          <li>
+            <strong>オフライン：</strong>
+            アプリのコードは端末に保存されるので、通信なしでも起動し、保存済みの本を開けます。旅行前に準備すべきことは、<a
+              href="/ja/blog/denshi-shoseki-offline-yomu/"
+              >電子書籍をオフラインで読む方法</a
+            >で解説しています。
+          </li>
+          <li>
+            <strong>プライバシー：</strong>
+            何も変わりません。タブで開いても、アプリのウィンドウで開いても、「プログラムから開く」で開いても、本は端末上で読み込まれ、アップロードされません。
+          </li>
+          <li>
+            <strong>更新：</strong>
+            新しいバージョンは、オンラインでアプリを開いたときに自動で届きます。手動でダウンロードするものはありません。
+          </li>
+        </ul>
+
+        <h2>まとめ</h2>
+        <p>
+          パソコンの Chrome、Edge、Brave から Pageturn をインストールすれば、15
+          の形式で「プログラムから開く」が使える、本格的なデスクトップのリーダーになります。スマホでは、ホーム画面に追加しておくと、すぐ開けてオフラインでも読めます。本はアプリの中から開いてください。
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn はブラウザで動く無料の電子書籍リーダーです。ファイルはお使いの端末の外に出ません。</p>
+          <p><a class="button" href="/">Pageturn を開いてインストール</a></p>
+        </aside>
+      </article>
+      <h2>このテーマのガイド</h2>
+      <ul>
+        <li><a href="/install-ebook-app/">インストールと「プログラムから開く」</a></li>
+        <li><a href="/about/">Pageturn について</a></li>
+      </ul>
+      <h2>関連記事</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/ja/blog/denshi-shoseki-offline-yomu/">ブラウザで電子書籍をオフラインで読む方法</a>
+          <p>
+            ブラウザのリーダーは、通信なしでも使えます。オフラインにする前の準備、本の保存場所、インターネットが必要な一部の機能を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/">Kindle なしで Kindle の本を読む方法</a>
+          <p>
+            MOBI、AZW、AZW3 のファイルは Kindle 端末がなくても開けます。どこでも読めるもの、Amazon
+            にひもづくもの、いちばん手早い開き方を紹介します。
+          </p>
+        </li>
+        <li>
+          <a href="/ja/blog/cbz-cbr-komikku-burauza/">CBZ・CBR コミックをブラウザで読む方法</a>
+          <p>
+            CBZ と CBR
+            は、ページ画像をまとめただけのアーカイブです。コミックアプリなしでブラウザで読む方法と、ページ順がおかしいときの確認点を紹介します。
+          </p>
+        </li>
+      </ul>
+      <p><a href="/ja/blog/">すべての記事</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

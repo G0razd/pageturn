@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "打开阅读器",
+    "home": "Pageturn",
+    "blog": "博客",
+    "breadcrumb": "面包屑导航",
+    "byline": "作者：Pageturn",
+    "minRead": "阅读约 {n} 分钟",
+    "guides": "相关主题指南",
+    "related": "相关文章",
+    "allPosts": "全部文章",
+    "languages": "阅读语言"
+  },
+  "blog": {
+    "name": "Pageturn 博客",
+    "title": "Pageturn 博客：电子书格式、阅读与转换",
+    "heading": "Pageturn 博客",
+    "description": "实用指南：电子书格式、Kindle 文件、DjVu、FB2 与漫画、免费的公有领域图书、离线阅读以及格式转换。",
+    "lead": "直接回答大家关于电子书的常见问题：各种格式有什么区别，冷门文件怎么打开，去哪里合法获取免费图书，以及如何离线继续阅读。",
+    "closing": "Pageturn 是一款在浏览器中运行的免费电子书阅读器，你的文件只保存在你自己的设备上。"
+  },
+  "guides": {
+    "/about/": "关于 Pageturn",
+    "/azw3-reader/": "AZW3 阅读器",
+    "/azw3-to-epub/": "AZW3 转 EPUB",
+    "/cbr-to-pdf/": "CBR 转 PDF",
+    "/cbz-cbr-comic-reader/": "CBZ/CBR 漫画阅读器",
+    "/cbz-to-pdf/": "CBZ 转 PDF",
+    "/convert/": "所有电子书转换器",
+    "/djvu-reader/": "DjVu 阅读器",
+    "/djvu-to-pdf/": "DjVu 转 PDF",
+    "/djvu-to-txt/": "DjVu 转 TXT",
+    "/embed-ebook-reader/": "通过链接打开图书",
+    "/epub-reader/": "EPUB 阅读器",
+    "/epub-to-pdf/": "EPUB 转 PDF",
+    "/fb2-reader/": "FB2 阅读器",
+    "/fb2-to-epub/": "FB2 转 EPUB",
+    "/fbz-to-epub/": "FBZ 转 EPUB",
+    "/how-to-open-mobi-files/": "如何打开 MOBI 文件",
+    "/install-ebook-app/": "安装并用“打开方式”打开",
+    "/mobi-reader/": "MOBI 阅读器",
+    "/mobi-to-epub/": "MOBI 转 EPUB",
+    "/mobi-to-pdf/": "MOBI 转 PDF",
+    "/pdf-to-txt/": "PDF 转 TXT"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "xiufu-dianzishu-luanma",
+      "title": "修复电子书中的捷克语和波兰语乱码",
+      "description": "为什么旧 MOBI 文件和 PDF 中的 ž、š、ť、ś 会显示为方框或错误符号，Pageturn 如何自动修复，以及如何保存修复后的 EPUB。",
+      "summary": "中欧语言字母显示为方框、问号或奇怪的符号，是代码页混用造成的，并不是文件损坏。本文讲解成因、Pageturn 会自动修复什么，以及如何保存一份干净的副本。",
+      "ctaLabel": "打开转换器",
+      "ctaText": "在 Pageturn 中打开这本书，字母会被自动修复；再转换为 EPUB，即可保留一份干净的副本。"
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "meiyou-kindle-yuedu-kindle-shu",
+      "title": "没有 Kindle 也能阅读 Kindle 电子书",
+      "description": "不用 Kindle 设备，在笔记本电脑、手机或平板上打开 MOBI、AZW 和 AZW3 电子书，并了解浏览器阅读器能打开哪些 Kindle 文件。",
+      "summary": "MOBI、AZW 和 AZW3 文件不需要 Kindle 设备也能打开。本文说明哪些文件可以随处阅读，哪些被锁定在亚马逊的应用里，以及最快的打开方法。",
+      "ctaLabel": "打开 Kindle 文件",
+      "ctaText": "手边有 MOBI 或 AZW3 文件吗？把它拖到 Pageturn 上，几秒钟后就能开始阅读。"
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "epub-mobi-azw3-qubie",
+      "title": "EPUB、MOBI 与 AZW3：电子书格式详解",
+      "description": "EPUB、MOBI 和 AZW3 分别是什么，各自的来历，哪些设备能读，以及今天应该用哪种格式保存你的电子书。",
+      "summary": "你遇到的大多数电子书都是这三种格式。本文简述它们的历史、各自的长处，以及在可以选择时该如何取舍。",
+      "ctaLabel": "打开电子书",
+      "ctaText": "Pageturn 用同一个阅读器读取 EPUB、MOBI 和 AZW3，所以格式的差别没有你想象的那么大。"
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "mobi-zhuan-epub-mianfei",
+      "title": "免费将 MOBI 转换为 EPUB",
+      "description": "在浏览器中免费把 MOBI 或 AZW3 电子书转换为 EPUB，无需上传。附分步说明，以及哪些内容会保留、哪些不会。",
+      "summary": "在浏览器中把 MOBI 和 AZW3 图书转换为 EPUB 的分步方法，转换后会保留什么，以及文件无法转换时该怎么办。",
+      "ctaLabel": "将 MOBI 转换为 EPUB",
+      "ctaText": "转换器打开时已选好“MOBI 转 EPUB”。选择文件，保存结果即可。"
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "shouji-yuedu-djvu-wenjian",
+      "title": "如何在手机上阅读 DjVu 文件",
+      "description": "在 Android 或 iPhone 的浏览器中打开 DjVu 扫描件，无需安装应用。了解 DjVu 是什么、手机为何难以处理，以及如何舒适地阅读。",
+      "summary": "DjVu 很适合保存扫描图书，却不太适合手机。本文介绍如何在手机浏览器中打开 DjVu，在小屏幕上舒适阅读，并把它转换为 PDF 或文本。",
+      "ctaLabel": "打开 DjVu 文件",
+      "ctaText": "在手机浏览器中打开 Pageturn，选择 DjVu 文件即可。不用应用商店，也不用插件。"
+    },
+    "what-is-an-fb2-file": {
+      "slug": "shenme-shi-fb2-wenjian",
+      "title": "FB2 文件是什么？如何打开？",
+      "description": "FB2（FictionBook）详解：格式的来历，与 EPUB 的区别，FBZ 是什么，以及如何免费打开或转换 FB2 图书。",
+      "summary": "FB2 是一种基于 XML 的电子书格式，在东欧很常见，在其他地区却很少见。本文介绍 FB2 文件的内部结构，以及如何阅读或转换它。",
+      "ctaLabel": "打开 FB2 文件",
+      "ctaText": "Pageturn 可直接打开 .fb2 和 .fbz 文件，并显示图片和脚注。"
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "liulanqi-yuedu-cbz-cbr-manhua",
+      "title": "在浏览器中阅读 CBZ 和 CBR 漫画",
+      "description": "在任何设备的浏览器中阅读 CBZ 和 CBR 漫画压缩包。了解这两种格式、页面顺序如何确定，以及如何把漫画转换为 PDF。",
+      "summary": "CBZ 和 CBR 其实只是页面图片的压缩包。本文介绍如何不装漫画应用、直接在浏览器中阅读，以及页面顺序错乱时该检查什么。",
+      "ctaLabel": "打开漫画",
+      "ctaText": "把 .cbz 或 .cbr 文件拖到 Pageturn 上，它会像一本书一样打开，可以逐页翻阅。"
+    },
+    "free-public-domain-ebooks": {
+      "slug": "mianfei-gongyou-lingyu-dianzishu",
+      "title": "合法获取免费公有领域电子书的去处",
+      "description": "去哪里合法下载免费的公有领域电子书：古腾堡计划、Standard Ebooks 和维基文库，它们提供哪些格式，以及如何阅读。",
+      "summary": "成千上万的经典作品可以免费下载并永久保存。本文介绍三个最好的来源，它们各自的特点，以及如何打开下载的文件。",
+      "ctaLabel": "阅读《爱丽丝梦游仙境》",
+      "ctaText": "Pageturn 内置了一本公有领域的经典。打开《爱丽丝梦游仙境》，试试这款阅读器。"
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "anzhuang-dianzishu-yuedu-yingyong",
+      "title": "把电子书阅读器安装为应用并使用“打开方式”",
+      "description": "在 Windows、macOS、Linux、Android 或 iPhone 上把网页电子书阅读器安装为应用，并通过“打开方式”从文件管理器打开图书。",
+      "summary": "网页应用可以出现在开始菜单或 Dock 中，并从文件管理器打开电子书。本文介绍各系统的安装方法，以及“打开方式”在哪些情况下可用、哪些不可用。",
+      "ctaLabel": "打开 Pageturn 进行安装",
+      "ctaText": "在 Chrome、Edge 或 Brave 中打开 Pageturn，点击地址栏中的安装图标。"
+    },
+    "read-ebooks-offline": {
+      "slug": "liulanqi-lixian-yuedu-dianzishu",
+      "title": "如何在浏览器中离线阅读电子书",
+      "description": "在飞机上或没有信号时继续阅读电子书。了解浏览器电子书阅读器如何离线工作，哪些内容保存在设备上，哪些需要联网。",
+      "summary": "浏览器阅读器可以完全不联网使用。本文说明离线之前要做哪些准备，图书保存在哪里，以及哪些少数功能仍需要联网。",
+      "ctaLabel": "打开阅读器",
+      "ctaText": "趁着在线，先打开一次 Pageturn 并添加你的书，出行时它们就已准备就绪。"
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "dayin-dianzishu-baocun-pdf",
+      "title": "如何打印电子书或保存为 PDF",
+      "description": "用浏览器的打印对话框打印 EPUB、MOBI、AZW3 或 FB2 电子书，或将其保存为整洁的 PDF。免费、无需上传，附分步说明。",
+      "summary": "电子书文件本来不是为纸张设计的，但浏览器可以把它们排成整洁的页面。本文介绍如何打印图书或保存为 PDF，以及如何得到整洁的效果。",
+      "ctaLabel": "把电子书制作成 PDF",
+      "ctaText": "转换器打开时已选好“EPUB 转 PDF”，其他电子书格式同样可用。"
+    }
+  }
+}

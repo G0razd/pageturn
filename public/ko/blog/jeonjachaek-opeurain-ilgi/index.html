@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>브라우저에서 전자책을 오프라인으로 읽는 방법</title>
+    <meta
+      name="description"
+      content="비행기나 신호가 없는 곳에서도 전자책을 계속 읽으세요. 브라우저 전자책 리더가 오프라인에서 동작하는 방식과 기기에 남는 것, 연결이 필요한 기능을 알려 드립니다."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/ebooks-offline-im-browser-lesen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/lire-ebooks-hors-ligne-navigateur/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-electronicos-sin-conexion/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/leggere-ebook-offline-nel-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/ler-ebooks-offline-no-navegador/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/czytanie-ebookow-offline-w-przegladarce/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/e-boeken-offline-lezen-in-de-browser/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-bidun-ittisal/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-ebook-offline-padhen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-offline-yomu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="ko" />
+    <meta property="og:title" content="브라우저에서 전자책을 오프라인으로 읽는 방법" />
+    <meta
+      property="og:description"
+      content="비행기나 신호가 없는 곳에서도 전자책을 계속 읽으세요. 브라우저 전자책 리더가 오프라인에서 동작하는 방식과 기기에 남는 것, 연결이 필요한 기능을 알려 드립니다."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="브라우저에서 전자책을 오프라인으로 읽는 방법" />
+    <meta
+      name="twitter:description"
+      content="비행기나 신호가 없는 곳에서도 전자책을 계속 읽으세요. 브라우저 전자책 리더가 오프라인에서 동작하는 방식과 기기에 남는 것, 연결이 필요한 기능을 알려 드립니다."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "브라우저에서 전자책을 오프라인으로 읽는 방법",
+          "description": "비행기나 신호가 없는 곳에서도 전자책을 계속 읽으세요. 브라우저 전자책 리더가 오프라인에서 동작하는 방식과 기기에 남는 것, 연결이 필요한 기능을 알려 드립니다.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/",
+          "url": "https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/",
+          "wordCount": 568,
+          "inLanguage": "ko",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Pageturn 블로그",
+            "url": "https://pageturn-ebook-reader.vercel.app/ko/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "블로그",
+              "item": "https://pageturn-ebook-reader.vercel.app/ko/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "브라우저에서 전자책을 오프라인으로 읽는 방법",
+              "item": "https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">리더 열기</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="탐색 경로">
+        <a href="/">Pageturn</a> › <a href="/ko/blog/">블로그</a> ›
+        <span aria-current="page">브라우저에서 전자책을 오프라인으로 읽는 방법</span>
+      </nav>
+      <nav class="language-switcher" aria-label="다른 언어로 읽기">
+        <span>다른 언어로 읽기:</span>
+        <ul>
+          <li><a href="/blog/read-ebooks-offline/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/cs/blog/cteni-e-knih-offline/" hreflang="cs" lang="cs">Čeština</a></li>
+          <li><a href="/sk/blog/citanie-e-knih-offline/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li><a href="/de/blog/ebooks-offline-im-browser-lesen/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/fr/blog/lire-ebooks-hors-ligne-navigateur/" hreflang="fr" lang="fr">Français</a></li>
+          <li>
+            <a href="/es/blog/leer-libros-electronicos-sin-conexion/" hreflang="es" lang="es">Español</a>
+          </li>
+          <li><a href="/it/blog/leggere-ebook-offline-nel-browser/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/blog/ler-ebooks-offline-no-navegador/" hreflang="pt" lang="pt">Português</a></li>
+          <li>
+            <a href="/pl/blog/czytanie-ebookow-offline-w-przegladarce/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/e-boeken-offline-lezen-in-de-browser/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li><a href="/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/qiraat-kutub-bidun-ittisal/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/browser-mein-ebook-offline-padhen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-offline-yomu/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><span aria-current="true">한국어</span></li>
+          <li><a href="/zh/blog/liulanqi-lixian-yuedu-dianzishu/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li><a href="/id/blog/baca-ebook-offline/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+        </ul>
+      </nav>
+      <article>
+        <h1>브라우저에서 전자책을 오프라인으로 읽는 방법</h1>
+        <p class="post-meta">
+          작성: Pageturn · <time datetime="2026-12-07">2026년 12월 7일</time> · 3분 분량
+        </p>
+        <p class="lead">
+          브라우저 리더는 인터넷 연결 없이도 동작합니다. 오프라인이 되기 전에 해 둘 일, 책이 보관되는 위치,
+          인터넷이 필요한 몇 가지 기능을 정리했습니다.
+        </p>
+        <aside class="cta-box">
+          <p>온라인일 때 Pageturn을 한 번 열고 책을 추가해 두면 여행 중에도 바로 읽을 수 있습니다.</p>
+          <p><a class="button" href="/">리더 열기</a></p>
+        </aside>
+        <h2>웹사이트가 오프라인으로 동작할 수 있나요?</h2>
+        <p>
+          일반 웹사이트는 열 때마다 인터넷이 필요합니다. 프로그레시브 웹 앱은 다릅니다. 처음 방문할 때
+          브라우저가 서비스 워커, 곧 연결이 끊겨도 계속 동작하는 사이트의 작은 부분으로 앱의 코드를 기기에
+          저장합니다. 다음에 열면 앱이 네트워크가 아니라 기기에서 로드됩니다.
+        </p>
+        <p>
+          Pageturn이 이렇게 동작합니다. 애초에 책을 기기에서 읽는다는 점과 합쳐지면, 비행기에서, 터널이 많은
+          기차에서, 신호가 없는 오두막에서 쓸 수 있는 리더가 됩니다.
+        </p>
+
+        <h2>내 책은 어디에 보관되나</h2>
+        <p>
+          책을 열면 Pageturn은 파일의 사본을 브라우저 자체 저장소(IndexedDB)에 제목, 저자, 작은 표지 그림,
+          읽던 위치와 함께 저장합니다. 서버로는 아무것도 가지 않습니다. 그 라이브러리가 이어서 읽기와
+          라이브러리 보기에 나타나는 것입니다.
+        </p>
+        <p>
+          파일 자체가 저장되므로 한 번 열어 본 책은 연결 없이도 다시 열 수 있고, 멈춘 곳에서 열립니다. 위치는
+          페이지를 넘기고 잠시 뒤에 자동으로 저장됩니다.
+        </p>
+
+        <h2>오프라인이 되기 전에 준비할 것</h2>
+        <ol>
+          <li>
+            <strong>온라인일 때 Pageturn을 여세요.</strong> 첫 방문에서 앱이 저장됩니다. 앱으로 설치하는 것은
+            선택 사항이지만 권장합니다. 시작할 아이콘이 생기고, 일부 시스템에서는 저장소가 더 오래 유지됩니다.
+          </li>
+          <li>
+            <strong>가져갈 책을 모두 열어 두세요.</strong> 각각이 그 기기의 라이브러리에 추가됩니다. 링크로만
+            가지고 있는 책은 파일이 저장되도록 온라인에서 한 번 열어야 합니다.
+          </li>
+          <li>
+            <strong>그 형식을 읽는다면 DjVu 파일 하나와 CBR 파일 하나를 열어 보세요.</strong> 이 디코더들은
+            처음 필요할 때 불러와 그 뒤로 보관되므로 여행 전에 해 두는 것이 좋습니다.
+          </li>
+          <li>
+            <strong>확인하세요.</strong> 비행기 모드를 켜고 라이브러리에서 책을 열어 보세요. 열리면 준비가
+            끝난 것입니다.
+          </li>
+        </ol>
+        <p>
+          <a href="/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/">Pageturn을 앱으로 설치하기</a> 안내가
+          시스템별 설치 단계를 설명합니다.
+        </p>
+
+        <h2>오프라인에서 되는 것</h2>
+        <ul>
+          <li>리더 전체: 페이지 넘김이 있는 책 보기, 스크롤 보기, 목차, 검색, 테마, 글자 설정</li>
+          <li>표지, 진행률, 정렬, 검색이 있는 라이브러리</li>
+          <li>기기에서 새 파일 열기(DjVu와 CBR은 디코더를 불러온 뒤에)</li>
+          <li>
+            변환기와 모든 내보내기: EPUB, 인쇄 대화상자를 통한 PDF, TXT, Markdown, HTML, 전체 텍스트 복사
+          </li>
+          <li>내장 샘플 책, 온라인에서 한 번 열어 둔 뒤에</li>
+        </ul>
+
+        <h2>연결이 필요한 것</h2>
+        <ul>
+          <li>
+            <strong>링크로 책 열기.</strong> 파일을 내려받아야 하므로 인터넷이 필요합니다. 한 번 열면 책은
+            라이브러리에 남습니다.
+          </li>
+          <li>
+            <strong>정의와 설명.</strong> 선택한 단어를 Wiktionary, Wikipedia, Free Dictionary API에서
+            찾으므로 네트워크가 필요합니다. 오프라인에서는 카드에 연결이 필요하다고 나오며, 리더의 나머지에는
+            영향이 없습니다.
+          </li>
+          <li>
+            <strong>링크 공유.</strong> 오프라인에서도 링크를 복사할 수 있지만, 그것을 여는 사람은 책을
+            가져오려면 온라인 상태여야 합니다.
+          </li>
+        </ul>
+
+        <h2>라이브러리 안전하게 지키기</h2>
+        <p>브라우저 저장소는 믿을 만하지만 브라우저의 것이므로 몇 가지가 저장소를 비울 수 있습니다.</p>
+        <ul>
+          <li>
+            <strong>인터넷 사용 기록 삭제.</strong> Pageturn의 쿠키와 사이트 데이터를 지우면 라이브러리가
+            사라집니다. 방문 기록이나 캐시만 지우면 괜찮습니다.
+          </li>
+          <li>
+            <strong>비공개 또는 시크릿 창.</strong> 책은 열리지만 창을 닫으면 아무것도 남지 않습니다. 보관할
+            책은 일반 창을 쓰세요.
+          </li>
+          <li>
+            <strong>디스크 공간 부족.</strong> 기기의 공간이 바닥나면 브라우저가 잘 쓰지 않는 사이트의 저장
+            데이터를 지울 수 있습니다.
+          </li>
+          <li>
+            <strong>웹사이트에 대한 Safari의 저장소 제한.</strong> Safari는 한동안 쓰지 않은 웹사이트의 저장
+            데이터를 지울 수 있습니다. 홈 화면에 추가한 사이트는 앱으로 취급되어 영향을 받지 않으며,
+            iPhone이나 iPad에 Pageturn을 설치해야 하는 또 하나의 이유입니다.
+          </li>
+        </ul>
+        <p>
+          라이브러리는 브라우저별, 기기별입니다. 노트북의 Chrome에서 연 책이 휴대폰의 Safari에 있지는
+          않습니다. 원본 파일은 클라우드 저장소와 동기화되는 폴더처럼 내가 관리하는 곳에 보관하고,
+          라이브러리는 읽기용 사본으로 생각하세요.
+        </p>
+
+        <h2>오프라인 독서에서 배터리 아끼기</h2>
+        <p>긴 여행에서는 신호만큼 배터리도 중요합니다. 몇 가지 설정이 도움이 됩니다.</p>
+        <ul>
+          <li>밤 또는 검정 테마를 쓰세요. OLED 화면 휴대폰에서는 검은 픽셀이 전력을 거의 쓰지 않습니다.</li>
+          <li>
+            움직임 설정에서 성능을 가볍게로 두세요. 페이지 넘김이 단순한 슬라이드가 되고, 그림자와 흐림이
+            빠지며, 미리 준비하는 페이지가 줄어듭니다. Pageturn은 느린 기기이거나 데이터 절약 또는 동작
+            줄이기가 켜져 있으면 이것을 자동으로 선택합니다.
+          </li>
+          <li>도구 모음이 방해되지 않도록 집중 모드를 켜세요.</li>
+        </ul>
+
+        <h2>가져갈 책 찾기</h2>
+        <p>
+          여행에 읽을거리를 챙기고 있다면 고전은 무료입니다.
+          <a href="/ko/blog/muryo-jeonjachaek-chajneun-got/">무료 퍼블릭 도메인 전자책</a> 안내에 가장 좋은
+          합법적 출처가 있습니다. 아직 온라인일 때 거기서 몇 권을 열어 두면 연결이 사라졌을 때 라이브러리에서
+          기다리고 있습니다.
+        </p>
+
+        <h2>요약</h2>
+        <p>
+          온라인에서 Pageturn을 한 번 열고, 가능하면 설치하고, 가져갈 책을 열어 두세요. 그 뒤로는 리더,
+          라이브러리, 변환기가 모두 연결 없이 동작합니다. 사전 조회와 링크에서 새 책을 여는 것만 인터넷이
+          필요합니다.
+        </p>
+        <aside class="cta-box">
+          <p>Pageturn은 브라우저에서 실행되는 무료 전자책 리더입니다. 파일은 내 기기에만 남습니다.</p>
+          <p><a class="button" href="/">리더 열기</a></p>
+        </aside>
+      </article>
+      <h2>이 주제의 안내 페이지</h2>
+      <ul>
+        <li><a href="/install-ebook-app/">설치 및 연결 프로그램</a></li>
+        <li><a href="/about/">Pageturn 소개</a></li>
+      </ul>
+      <h2>관련 글</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/"
+            >전자책 리더를 앱으로 설치하고 연결 프로그램 쓰기</a
+          >
+          <p>
+            웹 앱도 시작 메뉴나 Dock에 두고 파일 관리자에서 전자책을 바로 열 수 있습니다. 시스템별 설치 방법과
+            연결 프로그램이 되는 곳, 안 되는 곳을 정리했습니다.
+          </p>
+        </li>
+        <li>
+          <a href="/ko/blog/muryo-jeonjachaek-chajneun-got/"
+            >무료 퍼블릭 도메인 전자책을 합법적으로 구하는 곳</a
+          >
+          <p>
+            수많은 고전을 무료로 내려받아 영구 보관할 수 있습니다. 가장 좋은 세 곳의 차이와 받은 파일을 여는
+            방법을 정리했습니다.
+          </p>
+        </li>
+        <li>
+          <a href="/ko/blog/hyudaepon-djvu-pail-ilgi/">휴대폰에서 DjVu 파일 읽는 방법</a>
+          <p>
+            DjVu는 스캔한 책에 좋지만 휴대폰에서는 다루기 까다롭습니다. 모바일 브라우저에서 여는 방법, 작은
+            화면에서 편하게 읽는 방법, PDF나 텍스트로 바꾸는 방법을 소개합니다.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/ko/blog/">모든 글</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>

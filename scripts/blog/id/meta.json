@@ -1,0 +1,136 @@
+{
+  "ui": {
+    "openReader": "Buka pembaca",
+    "home": "Pageturn",
+    "blog": "Blog",
+    "breadcrumb": "Jejak navigasi",
+    "byline": "Oleh Pageturn",
+    "minRead": "{n} menit baca",
+    "guides": "Panduan untuk topik ini",
+    "related": "Artikel terkait",
+    "allPosts": "Semua artikel",
+    "languages": "Baca dalam"
+  },
+  "blog": {
+    "name": "Blog Pageturn",
+    "title": "Blog Pageturn — Format E-book, Membaca, dan Konversi",
+    "heading": "Blog Pageturn",
+    "description": "Panduan praktis tentang format e-book, file Kindle, DjVu, FB2 dan komik, buku domain publik gratis, membaca offline, dan konversi.",
+    "lead": "Jawaban lugas untuk pertanyaan yang sering muncul soal e-book: apa beda tiap format, cara membuka format yang tidak umum, tempat mencari buku gratis yang legal, dan cara tetap membaca saat offline.",
+    "closing": "Pageturn adalah pembaca e-book gratis yang berjalan di browser Anda. File Anda tetap berada di perangkat Anda."
+  },
+  "guides": {
+    "/about/": "Tentang Pageturn",
+    "/azw3-reader/": "Pembaca AZW3",
+    "/azw3-to-epub/": "Konversi AZW3 ke EPUB",
+    "/cbr-to-pdf/": "Konversi CBR ke PDF",
+    "/cbz-cbr-comic-reader/": "Pembaca komik CBZ/CBR",
+    "/cbz-to-pdf/": "Konversi CBZ ke PDF",
+    "/convert/": "Semua konverter e-book",
+    "/djvu-reader/": "Pembaca DjVu",
+    "/djvu-to-pdf/": "Konversi DjVu ke PDF",
+    "/djvu-to-txt/": "Konversi DjVu ke TXT",
+    "/embed-ebook-reader/": "Buka buku dari tautan",
+    "/epub-reader/": "Pembaca EPUB",
+    "/epub-to-pdf/": "Konversi EPUB ke PDF",
+    "/fb2-reader/": "Pembaca FB2",
+    "/fb2-to-epub/": "Konversi FB2 ke EPUB",
+    "/fbz-to-epub/": "Konversi FBZ ke EPUB",
+    "/how-to-open-mobi-files/": "Cara membuka file MOBI",
+    "/install-ebook-app/": "Pasang dan buka dengan",
+    "/mobi-reader/": "Pembaca MOBI",
+    "/mobi-to-epub/": "Konversi MOBI ke EPUB",
+    "/mobi-to-pdf/": "Konversi MOBI ke PDF",
+    "/pdf-to-txt/": "Konversi PDF ke TXT"
+  },
+  "posts": {
+    "fix-broken-characters-in-ebooks": {
+      "slug": "perbaiki-huruf-rusak-di-ebook",
+      "title": "Perbaiki Huruf Ceko dan Polandia yang Rusak di E-book",
+      "description": "Mengapa ž, š, ť atau ś tampil sebagai kotak atau simbol salah di MOBI dan PDF lama, cara Pageturn memperbaikinya otomatis, dan cara menyimpan EPUB bersih.",
+      "summary": "Kotak, tanda tanya, atau simbol nyasar sebagai ganti huruf Eropa Tengah berasal dari tertukarnya code page, bukan file yang rusak. Apa penyebabnya, apa yang diperbaiki Pageturn secara otomatis, dan cara menyimpan salinan bersih.",
+      "ctaLabel": "Buka konverter",
+      "ctaText": "Buka buku di Pageturn dan hurufnya diperbaiki; konversikan ke EPUB untuk menyimpan salinan yang bersih."
+    },
+    "read-kindle-books-without-a-kindle": {
+      "slug": "baca-buku-kindle-tanpa-kindle",
+      "title": "Cara Membaca Buku Kindle Tanpa Perangkat Kindle",
+      "description": "Buka e-book Kindle MOBI, AZW, dan AZW3 di laptop, ponsel, atau tablet tanpa Kindle, dan ketahui file Kindle mana yang bisa dibuka pembaca di browser.",
+      "summary": "File MOBI, AZW, dan AZW3 bisa dibuka tanpa perangkat Kindle. Berikut yang bisa dibaca di mana saja, yang terkunci di Amazon, dan cara tercepat untuk memulai.",
+      "ctaLabel": "Buka file Kindle",
+      "ctaText": "Punya file MOBI atau AZW3? Letakkan di Pageturn dan mulai membaca dalam hitungan detik."
+    },
+    "epub-vs-mobi-vs-azw3": {
+      "slug": "perbedaan-epub-mobi-azw3",
+      "title": "EPUB vs MOBI vs AZW3: Penjelasan Format E-book",
+      "description": "Apa itu EPUB, MOBI, dan AZW3, asalnya, perangkat yang membacanya, dan format mana yang sebaiknya dipakai untuk menyimpan e-book Anda sekarang.",
+      "summary": "Tiga format mencakup sebagian besar e-book yang akan Anda temui. Sejarah singkat tiap format, kelebihannya, dan mana yang sebaiknya dipilih jika Anda bisa memilih.",
+      "ctaLabel": "Buka e-book",
+      "ctaText": "Pageturn membaca EPUB, MOBI, dan AZW3 dalam satu pembaca yang sama, jadi format tidak sepenting yang Anda kira."
+    },
+    "convert-mobi-to-epub-free": {
+      "slug": "konversi-mobi-ke-epub-gratis",
+      "title": "Cara Mengonversi MOBI ke EPUB Secara Gratis",
+      "description": "Ubah e-book MOBI atau AZW3 menjadi EPUB secara gratis, di browser tanpa mengunggah. Langkah demi langkah, beserta yang ikut terbawa dan yang tidak.",
+      "summary": "Cara langkah demi langkah mengubah buku MOBI dan AZW3 menjadi EPUB di browser, apa yang tetap utuh, dan apa yang dilakukan jika file tidak bisa dikonversi.",
+      "ctaLabel": "Konversi MOBI ke EPUB",
+      "ctaText": "Konverter terbuka dengan MOBI ke EPUB sudah dipilih. Pilih berkas dan simpan hasilnya."
+    },
+    "read-djvu-files-on-a-phone": {
+      "slug": "membuka-file-djvu-di-hp",
+      "title": "Cara Membaca File DjVu di Ponsel",
+      "description": "Buka pindaian DjVu di Android atau iPhone lewat browser, tanpa memasang aplikasi. Apa itu DjVu, mengapa ponsel kesulitan, dan cara membacanya nyaman.",
+      "summary": "DjVu bagus untuk buku hasil pindai tetapi merepotkan di ponsel. Cara membukanya di browser seluler, membacanya dengan nyaman di layar kecil, dan mengubahnya menjadi PDF atau teks.",
+      "ctaLabel": "Buka file DjVu",
+      "ctaText": "Buka Pageturn di browser ponsel Anda dan pilih file DjVu. Tanpa toko aplikasi, tanpa plugin."
+    },
+    "what-is-an-fb2-file": {
+      "slug": "apa-itu-file-fb2",
+      "title": "Apa Itu File FB2 dan Bagaimana Cara Membukanya?",
+      "description": "FB2 (FictionBook) dijelaskan: asal formatnya, bedanya dengan EPUB, apa itu FBZ, dan cara membuka atau mengonversi buku FB2 secara gratis.",
+      "summary": "FB2 adalah format e-book berbasis XML yang umum di Eropa Timur dan jarang ditemui di tempat lain. Apa isi file FB2, dan cara membaca atau mengonversinya.",
+      "ctaLabel": "Buka file FB2",
+      "ctaText": "Pageturn langsung membuka file .fb2 dan .fbz, lengkap dengan gambar dan catatan kaki."
+    },
+    "read-comics-cbz-cbr-in-the-browser": {
+      "slug": "baca-komik-cbz-cbr-di-browser",
+      "title": "Cara Membaca Komik CBZ dan CBR di Browser",
+      "description": "Baca arsip komik CBZ dan CBR di browser pada perangkat apa pun. Apa itu formatnya, bagaimana urutan halaman ditentukan, dan cara mengubahnya ke PDF.",
+      "summary": "CBZ dan CBR hanyalah arsip berisi gambar halaman. Cara membacanya di browser tanpa memasang aplikasi komik, dan apa yang perlu diperiksa jika urutan halaman salah.",
+      "ctaLabel": "Buka komik",
+      "ctaText": "Letakkan file .cbz atau .cbr di Pageturn dan file itu terbuka sebagai buku yang bisa Anda balik halamannya."
+    },
+    "free-public-domain-ebooks": {
+      "slug": "ebook-gratis-domain-publik",
+      "title": "Tempat Mencari E-book Domain Publik Gratis yang Legal",
+      "description": "Tempat mengunduh e-book domain publik gratis dan legal: Project Gutenberg, Standard Ebooks, dan Wikisource, format yang tersedia, dan cara membacanya.",
+      "summary": "Ribuan karya klasik bisa diunduh dan disimpan secara gratis. Tiga tempat terbaik untuk mencarinya, apa yang membedakan masing-masing, dan cara membuka hasil unduhan.",
+      "ctaLabel": "Baca Alice in Wonderland",
+      "ctaText": "Pageturn menyertakan satu karya klasik domain publik. Buka Alice's Adventures in Wonderland dan cobalah pembacanya."
+    },
+    "install-an-ebook-reader-app": {
+      "slug": "pasang-pembaca-ebook-sebagai-aplikasi",
+      "title": "Pasang Pembaca E-book sebagai Aplikasi dan Buka dengan",
+      "description": "Pasang pembaca e-book web sebagai aplikasi di Windows, macOS, Linux, Android, atau iPhone, dan buka buku dari file manager lewat Buka dengan.",
+      "summary": "Aplikasi web bisa hadir di menu Start atau Dock dan membuka e-book dari file manager. Cara memasangnya di tiap sistem, dan di mana Buka dengan berfungsi atau tidak.",
+      "ctaLabel": "Buka Pageturn untuk memasangnya",
+      "ctaText": "Buka Pageturn di Chrome, Edge, atau Brave dan tekan ikon pasang di bilah alamat."
+    },
+    "read-ebooks-offline": {
+      "slug": "baca-ebook-offline",
+      "title": "Cara Membaca E-book Offline di Browser Anda",
+      "description": "Tetap membaca e-book di pesawat atau tanpa sinyal. Cara kerja pembaca e-book di browser saat offline, data yang tersimpan, dan yang butuh koneksi.",
+      "summary": "Pembaca di browser bisa bekerja tanpa koneksi sama sekali. Yang perlu disiapkan sebelum offline, tempat buku Anda disimpan, dan beberapa fitur yang masih butuh internet.",
+      "ctaLabel": "Buka pembaca",
+      "ctaText": "Buka Pageturn sekali saat online, tambahkan buku Anda, dan semuanya siap dibawa bepergian."
+    },
+    "print-an-ebook-as-pdf": {
+      "slug": "cetak-ebook-atau-simpan-sebagai-pdf",
+      "title": "Cara Mencetak E-book atau Menyimpannya sebagai PDF",
+      "description": "Cetak e-book EPUB, MOBI, AZW3, atau FB2, atau simpan sebagai PDF yang rapi lewat dialog cetak browser. Gratis, tanpa unggah, langkah demi langkah.",
+      "summary": "File e-book tidak dibuat untuk kertas, tetapi browser bisa menatanya menjadi halaman yang rapi. Cara mencetak buku atau menyimpannya sebagai PDF, dan cara mendapatkan hasil yang bagus.",
+      "ctaLabel": "Buat PDF dari e-book",
+      "ctaText": "Konverter terbuka dengan EPUB ke PDF sudah dipilih. Format e-book lain juga bisa dipakai."
+    }
+  }
+}

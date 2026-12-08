@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arreglar letras rotas en libros electrónicos</title>
+    <meta
+      name="description"
+      content="Por qué ž, š, ť o ś salen como cuadros o símbolos raros en MOBI y PDF antiguos, cómo lo repara Pageturn y cómo guardar un EPUB limpio."
+    />
+    <link
+      rel="canonical"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="sk"
+      href="https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="de"
+      href="https://pageturn-ebook-reader.vercel.app/de/blog/kaputte-buchstaben-in-ebooks-reparieren/"
+    />
+    <link
+      rel="alternate"
+      hreflang="fr"
+      href="https://pageturn-ebook-reader.vercel.app/fr/blog/reparer-lettres-cassees-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <link
+      rel="alternate"
+      hreflang="it"
+      href="https://pageturn-ebook-reader.vercel.app/it/blog/correggere-caratteri-errati-negli-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pt"
+      href="https://pageturn-ebook-reader.vercel.app/pt/blog/corrigir-letras-quebradas-em-ebooks/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://pageturn-ebook-reader.vercel.app/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/"
+    />
+    <link
+      rel="alternate"
+      hreflang="nl"
+      href="https://pageturn-ebook-reader.vercel.app/nl/blog/kapotte-letters-in-ebooks-herstellen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="uk"
+      href="https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://pageturn-ebook-reader.vercel.app/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/"
+    />
+    <link
+      rel="alternate"
+      hreflang="tr"
+      href="https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ar"
+      href="https://pageturn-ebook-reader.vercel.app/ar/blog/islah-huruf-talifa-kutub/"
+    />
+    <link
+      rel="alternate"
+      hreflang="hi"
+      href="https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-mein-toote-akshar-theek-karen/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-moji-bake-naoshikata/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-kkaejin-geulja-bogu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh"
+      href="https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/"
+    />
+    <link
+      rel="alternate"
+      hreflang="id"
+      href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="es" />
+    <meta property="og:title" content="Arreglar letras rotas en libros electrónicos" />
+    <meta
+      property="og:description"
+      content="Por qué ž, š, ť o ś salen como cuadros o símbolos raros en MOBI y PDF antiguos, cómo lo repara Pageturn y cómo guardar un EPUB limpio."
+    />
+    <meta
+      property="og:url"
+      content="https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+    />
+    <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arreglar letras rotas en libros electrónicos" />
+    <meta
+      name="twitter:description"
+      content="Por qué ž, š, ť o ś salen como cuadros o símbolos raros en MOBI y PDF antiguos, cómo lo repara Pageturn y cómo guardar un EPUB limpio."
+    />
+    <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
+    <link rel="stylesheet" href="/seo.css" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": "Arreglar letras rotas en libros electrónicos",
+          "description": "Por qué ž, š, ť o ś salen como cuadros o símbolos raros en MOBI y PDF antiguos, cómo lo repara Pageturn y cómo guardar un EPUB limpio.",
+          "datePublished": "2026-12-07",
+          "dateModified": "2026-12-07",
+          "author": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://pageturn-ebook-reader.vercel.app/icon-512.png" }
+          },
+          "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
+          "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/",
+          "url": "https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/",
+          "wordCount": 1920,
+          "inLanguage": "es",
+          "isPartOf": {
+            "@type": "Blog",
+            "name": "Blog de Pageturn",
+            "url": "https://pageturn-ebook-reader.vercel.app/es/blog/"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://pageturn-ebook-reader.vercel.app/es/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Arreglar letras rotas en libros electrónicos",
+              "item": "https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/"
+            }
+          ]
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Abrir el lector</a>
+    </header>
+    <main>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Pageturn</a> › <a href="/es/blog/">Blog</a> ›
+        <span aria-current="page">Arreglar letras rotas en libros electrónicos</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Leer en">
+        <span>Leer en:</span>
+        <ul>
+          <li><a href="/blog/fix-broken-characters-in-ebooks/" hreflang="en" lang="en">English</a></li>
+          <li>
+            <a href="/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/" hreflang="cs" lang="cs">Čeština</a>
+          </li>
+          <li><a href="/sk/blog/pokazena-diakritika-v-e-knihach/" hreflang="sk" lang="sk">Slovenčina</a></li>
+          <li>
+            <a href="/de/blog/kaputte-buchstaben-in-ebooks-reparieren/" hreflang="de" lang="de">Deutsch</a>
+          </li>
+          <li><a href="/fr/blog/reparer-lettres-cassees-ebooks/" hreflang="fr" lang="fr">Français</a></li>
+          <li><span aria-current="true">Español</span></li>
+          <li>
+            <a href="/it/blog/correggere-caratteri-errati-negli-ebook/" hreflang="it" lang="it">Italiano</a>
+          </li>
+          <li>
+            <a href="/pt/blog/corrigir-letras-quebradas-em-ebooks/" hreflang="pt" lang="pt">Português</a>
+          </li>
+          <li>
+            <a href="/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/" hreflang="pl" lang="pl">Polski</a>
+          </li>
+          <li>
+            <a href="/nl/blog/kapotte-letters-in-ebooks-herstellen/" hreflang="nl" lang="nl">Nederlands</a>
+          </li>
+          <li>
+            <a href="/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/" hreflang="uk" lang="uk"
+              >Українська</a
+            >
+          </li>
+          <li>
+            <a href="/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/" hreflang="ru" lang="ru">Русский</a>
+          </li>
+          <li><a href="/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/ar/blog/islah-huruf-talifa-kutub/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/hi/blog/ebook-mein-toote-akshar-theek-karen/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/ja/blog/denshi-shoseki-moji-bake-naoshikata/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/blog/jeonjachaek-kkaejin-geulja-bogu/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh/blog/xiufu-dianzishu-luanma/" hreflang="zh" lang="zh">简体中文</a></li>
+          <li>
+            <a href="/id/blog/perbaiki-huruf-rusak-di-ebook/" hreflang="id" lang="id">Bahasa Indonesia</a>
+          </li>
+        </ul>
+      </nav>
+      <article>
+        <h1>Arreglar letras rotas en libros electrónicos</h1>
+        <p class="post-meta">
+          Por Pageturn · <time datetime="2026-12-07">7 de diciembre de 2026</time> · 9 min de lectura
+        </p>
+        <p class="lead">
+          Cuadros, signos de interrogación o símbolos sueltos en lugar de letras acentuadas vienen de una
+          confusión de páginas de códigos, no de un archivo dañado. Qué la causa, qué repara Pageturn solo y
+          cómo guardar una copia limpia.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Abre el libro en Pageturn y las letras se reparan; conviértelo a EPUB para conservar una copia
+            limpia.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Abrir el conversor</a></p>
+        </aside>
+        <h2>El síntoma</h2>
+        <p>
+          Abres un libro electrónico checo, eslovaco, polaco o húngaro y casi todo el texto está bien, pero
+          algunas letras no. En lugar de ž, š, ť o ś ves un cuadro vacío, un signo de interrogación, nada en
+          absoluto o un símbolo equivocado como ¯ o ·. En un PDF las páginas pueden verse perfectas, pero el
+          texto que copias de ellas o las palabras que buscas salen deformados: «sta¯ec» en lugar de «stařec»,
+          «ryb·¯» en lugar de «rybář». En otros libros palabras enteras se ven como «Å¾ena» o «Ã©tÃ©», o cada
+          č y ř aparece como è y ø.
+        </p>
+        <p>
+          El archivo no está dañado. Las letras están ahí, pero se escribieron con una tabla de caracteres y
+          se leyeron con otra. Una vez que sabes qué confusión ha ocurrido, se puede deshacer con exactitud.
+        </p>
+
+        <h2>Por qué ocurre: las páginas de códigos</h2>
+        <p>
+          Antes de que Unicode se generalizara, los ordenadores guardaban el texto con un byte por letra, y
+          cada región tenía su propia tabla con el significado de esos bytes. Windows usaba Windows-1252 para
+          los idiomas de Europa occidental y Windows-1250 para los de Europa central. El mismo byte puede
+          significar letras distintas en cada una: 0xE8 es č en Windows-1250 pero è en Windows-1252, 0xF8 es ř
+          en una y ø en la otra, y 0x8D es Ť en Windows-1250 mientras que Windows-1252 lo deja vacío.
+        </p>
+        <p>
+          Los problemas empiezan cuando el texto de un archivo se generó con una tabla y el archivo declara
+          otra, o lo convierte una herramienta que adivina mal. En los libros electrónicos son habituales dos
+          casos.
+        </p>
+
+        <h2>Caso 1: MOBI antiguos y otros libros con caracteres de control</h2>
+        <p>
+          Algunos archivos MOBI, sobre todo los más antiguos convertidos a partir de fuentes checas o polacas,
+          declaran su texto como UTF-8 o Latin-1 pero contienen algunos bytes que en realidad eran
+          Windows-1250. Cuando uno de esos bytes se lee como Latin-1, se convierte en un carácter de control
+          invisible del rango U+0080 a U+009F, conocido como controles C1. Los lectores los muestran como
+          cuadros, signos de interrogación o nada, así que «žena» pasa a ser «ena» con un hueco y «Šťastný»
+          pierde dos de sus letras.
+        </p>
+        <p>
+          Hay un dato útil escondido aquí: los caracteres de control C1 nunca aparecen en un texto real. Si un
+          libro los contiene, es seguro que algo ha ido mal, y es posible deducir qué letra debía ser cada
+          uno.
+        </p>
+        <h3>Qué hace Pageturn</h3>
+        <p>
+          Cada vez que se abre un libro de texto adaptable (MOBI, AZW, AZW3, EPUB, FB2, texto sin formato o
+          HTML), Pageturn busca caracteres de control C1 en el texto, el título y el autor. Si no hay ninguno,
+          el libro se deja exactamente como está. Si hay alguno, cada uno se convierte de nuevo en el byte que
+          era originalmente y se decodifica con la página de códigos correcta:
+        </p>
+        <ul>
+          <li>
+            Windows-1250 cuando el idioma del libro es checo, eslovaco, polaco, húngaro, croata, esloveno,
+            bosnio, rumano, albanés o serbio en alfabeto latino;
+          </li>
+          <li>
+            Windows-1250 también cuando el texto contiene un byte que solo existe en esa tabla (los de Ť, Ź y
+            ť), lo que delata la página de códigos aunque el libro no declare ningún idioma;
+          </li>
+          <li>
+            Windows-1252 en los demás casos, que repara el mismo fallo en libros de Europa occidental
+            (comillas tipográficas, rayas, €).
+          </li>
+        </ul>
+        <p>
+          Los capítulos, el índice, el título y el autor se reparan, así que la búsqueda y la biblioteca
+          también muestran las letras correctas. No hay ningún aviso previo ni nada que activar; la reparación
+          se hace antes de mostrar la primera página.
+        </p>
+        <p>
+          Los archivos de texto sin formato reciben una comprobación más. Un archivo .txt no declara ninguna
+          codificación, así que Pageturn prueba primero UTF-8 y, si los bytes no son UTF-8 válido, elige entre
+          Windows-1250 y Windows-1252 según cuál produzca más letras acentuadas reales.
+        </p>
+
+        <h2>Caso 2: PDF con la capa de texto rota</h2>
+        <p>
+          Un PDF guarda el dibujo de cada glifo por separado de la información sobre qué carácter es. El
+          dibujo es lo que ves, así que la página se ve bien. La información del carácter, una tabla dentro de
+          la fuente llamada mapa ToUnicode, es lo que usan copiar, buscar y exportar el texto. Si el programa
+          que creó el PDF escribió mal esa tabla, la página se ve bien y el texto que hay detrás es
+          incorrecto.
+        </p>
+        <p>
+          Un caso típico es un PDF checo cuyo texto sale como bytes de Windows-1250 interpretados como
+          caracteres Mac Roman, que es como «ř» se convierte en «¯» y «á» en «·». Otro es el de los acentos
+          guardados como marcas sueltas después de la letra, de modo que «č» llega como «c» seguida de un
+          caron suelto.
+        </p>
+        <h3>Qué hace Pageturn</h3>
+        <p>
+          Cuando se abre un PDF, Pageturn toma una muestra del texto de unas cuantas páginas repartidas por el
+          documento. Si la muestra está llena de símbolos que rara vez aparecen en un texto real, prueba tres
+          reparaciones: releer cada carácter como un byte Mac Roman y decodificarlo como Windows-1250, hacer
+          lo mismo desde Windows-1252 y unir las marcas de acento sueltas a la letra que las precede. Solo se
+          aplica una reparación si produce un texto checo, eslovaco, polaco o alemán claramente mejor que el
+          original.
+        </p>
+        <p>
+          Cuando eso ocurre, aparece un aviso en la parte superior de la página que dice que el texto se ha
+          reparado, con un botón Mantener el original. Púlsalo para ver de nuevo el texto propio del PDF; el
+          mismo aviso ofrecerá entonces Reparar texto para volver a activar la reparación. Tu elección se
+          recuerda para ese PDF. La reparación se aplica a la búsqueda, al texto que seleccionas y copias, y a
+          exportaciones como TXT, Markdown y EPUB. Las imágenes de las páginas nunca se modifican, porque ya
+          estaban bien.
+        </p>
+
+        <h2>Caso 3: texto leído con la tabla equivocada</h2>
+        <p>Otras dos confusiones convierten letras en otras letras en lugar de en caracteres de control:</p>
+        <ul>
+          <li>
+            <strong>UTF-8 leído como Windows-1252.</strong> Una letra UTF-8 como ž son dos bytes. Leída byte a
+            byte con la tabla occidental, se convierte en dos caracteres, «Å¾», y é se convierte en «Ã©». Si
+            después se guardó de nuevo el libro, esos pares son lo que ahora contiene.
+          </li>
+          <li>
+            <strong>Windows-1250 leído como Windows-1252.</strong> Cada byte centroeuropeo cae en una letra
+            occidental: č se muestra como è, ř como ø, ě como ì, ů como ù, ł como ³ y ą como ¹. «Příběh» se
+            convierte en «Pøíbìh».
+          </li>
+        </ul>
+        <p>
+          Los libros rusos sufren lo mismo cuando el texto en Windows-1251 o KOI8-R se lee con la tabla
+          occidental: «привет» se convierte en «ïðèâåò» o «ÐÒÉ×ÅÔ».
+        </p>
+        <h3>Qué hace Pageturn</h3>
+        <p>
+          Cuando se abre un libro de texto adaptable, Pageturn examina todo su texto en busca de estos
+          patrones. Un par UTF-8 solo se convierte de nuevo en su letra cuando sus bytes forman realmente
+          UTF-8 válido, así que una «Ã» aislada se queda como está. Una letra occidental solo se vuelve a leer
+          como Windows-1250 cuando eso da muchas más letras checas, eslovacas o polacas, y el idioma del libro
+          decide el grado de seguridad de Pageturn:
+        </p>
+        <ul>
+          <li>
+            Cuando los indicios son claros (muchos pares mal leídos, o un libro checo, eslovaco, polaco,
+            húngaro o de otro idioma centroeuropeo lleno de è, ø y ì), el texto se repara antes de mostrar la
+            primera página. Un aviso en la parte superior lo indica y tiene un botón Mantener el original.
+          </li>
+          <li>
+            Cuando los indicios son más débiles, por ejemplo un libro sin idioma que contiene ì y ø, el libro
+            se abre tal cual y el aviso ofrece Reparar texto. Pageturn recuerda tu elección para ese libro.
+          </li>
+          <li>
+            Los libros en francés, danés, italiano y otros idiomas occidentales conservan sus è, ø y à: un
+            libro en esos idiomas nunca se vuelve a leer como Windows-1250.
+          </li>
+        </ul>
+        <p>
+          Igual que con las otras reparaciones, se corrigen los capítulos, el índice, el título y el autor, de
+          modo que la búsqueda, el copiado y las exportaciones ven las letras correctas.
+        </p>
+
+        <h2>Tus propias reglas de corrección</h2>
+        <p>
+          Cuando un libro tiene una confusión que ninguna de estas reparaciones conoce, pulsa «Reparar texto»
+          en la barra superior del lector y escribe tus propias reglas: buscar «è», reemplazar por «č», o una
+          expresión regular para patrones completos. El panel muestra las coincidencias del capítulo actual
+          antes y después, aplica las reglas a todo el libro y las guarda en tu dispositivo, para que vuelvan
+          a aplicarse cada vez que se abra ese libro (o, si quieres, cualquier libro en su idioma). Puedes
+          exportarlas como archivo JSON, y «Enviar a Pageturn» nos las envía como una issue de GitHub, para
+          que una corrección que sirve para un libro pueda convertirse en una sugerencia integrada para todos.
+          No se envía texto del libro salvo que tú mismo añadas un fragmento corto.
+        </p>
+
+        <h2>Cómo arreglar un libro, paso a paso</h2>
+        <ol>
+          <li>Abre Pageturn y elige el libro con Abrir un libro, o arrastra el archivo a la página.</li>
+          <li>
+            Léelo. En MOBI, EPUB, FB2, TXT y archivos similares las letras se reparan automáticamente, o el
+            aviso de la parte superior ofrece Reparar texto cuando Pageturn no está seguro. En un PDF,
+            comprueba que el aviso diga que el texto se ha reparado y déjalo activado.
+          </li>
+          <li>
+            Si quieres un archivo corregido para conservarlo o leerlo en otro sitio, pulsa Exportar en la
+            barra superior del lector y elige EPUB, o usa el conversor. El archivo nuevo contiene las letras
+            reparadas, así que cualquier app de lectura las muestra correctamente.
+          </li>
+        </ol>
+        <p>
+          El conversor que se abre con el botón de esta página empieza con MOBI a EPUB seleccionado, que es el
+          caso más habitual. También puedes elegir allí un archivo en cualquier otro formato.
+        </p>
+
+        <h2>Lo que esto no arregla</h2>
+        <p>Ser precisos con los límites ahorra tiempo:</p>
+        <ul>
+          <li>
+            <strong>Letras que se perdieron.</strong> Si un conversor sustituyó letras desconocidas por signos
+            de interrogación, cuadros vacíos o el signo de sustitución �, las letras originales han
+            desaparecido del archivo y ningún lector puede recuperarlas. Pageturn deja esos caracteres como
+            están.
+          </li>
+          <li>
+            <strong>Texto deformado más de una vez.</strong> Cada reparación deshace una confusión. Un libro
+            que pasó dos veces por la tabla equivocada, por ejemplo «Ã…Â¾» en lugar de ž, no se repara.
+          </li>
+          <li>
+            <strong>Otras páginas de códigos antiguas.</strong> Las tablas de DOS como la página de códigos
+            852 y las confusiones menos comunes no se reconocen.
+          </li>
+          <li>
+            <strong>Casos dudosos que se dejan sin tocar.</strong> Cuando nada en el libro ni en su idioma
+            apunta a un texto centroeuropeo, Pageturn no adivina. Si las letras siguen viéndose mal, el
+            Reparar texto del aviso es la forma de probar la reparación.
+          </li>
+          <li>
+            <strong>PDF escaneados sin texto.</strong> Un escaneo solo tiene imágenes; no hay capa de texto
+            que reparar. Antes necesita OCR.
+          </li>
+          <li>
+            <strong>Fuentes que faltan.</strong> Si una letra se ve como un cuadro solo en la vista del libro,
+            prueba otra fuente en los ajustes de Texto. En raras ocasiones, la fuente que pide un libro no
+            tiene letras centroeuropeas.
+          </li>
+        </ul>
+
+        <h2>Resumen</h2>
+        <p>
+          Los cuadros y símbolos equivocados en libros electrónicos checos, eslovacos, polacos o húngaros
+          suelen venir de una confusión de páginas de códigos, no de un archivo dañado. Pageturn repara los
+          caracteres de control, los pares del tipo «Å¾» y las letras è en lugar de č en los libros de texto
+          adaptable, pregunta primero cuando no está seguro y ofrece una reparación reversible para los PDF
+          con la capa de texto rota. Las letras que ya se sustituyeron por signos de interrogación o cuadros
+          no se pueden recuperar. Exporta después el libro como EPUB y tendrás una copia limpia que se lee
+          correctamente en todas partes. Para más información sobre la conversión, consulta
+          <a href="/es/blog/convertir-mobi-a-epub-gratis/">convertir MOBI a EPUB</a>.
+        </p>
+        <aside class="cta-box">
+          <p>
+            Pageturn es un lector de libros electrónicos gratuito que funciona en tu navegador. Tus archivos
+            se quedan en tu dispositivo.
+          </p>
+          <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Abrir el conversor</a></p>
+        </aside>
+      </article>
+      <h2>Guías sobre este tema</h2>
+      <ul>
+        <li><a href="/mobi-to-epub/">Convertir MOBI a EPUB</a></li>
+        <li><a href="/pdf-to-txt/">Convertir PDF a TXT</a></li>
+        <li><a href="/mobi-reader/">Lector de MOBI</a></li>
+      </ul>
+      <h2>Artículos relacionados</h2>
+      <ul class="post-list related">
+        <li>
+          <a href="/es/blog/convertir-mobi-a-epub-gratis/">Cómo convertir MOBI a EPUB gratis</a>
+          <p>
+            Una forma paso a paso de convertir libros MOBI y AZW3 a EPUB en el navegador, qué sobrevive a la
+            conversión y qué hacer cuando un archivo no se convierte.
+          </p>
+        </li>
+        <li>
+          <a href="/es/blog/epub-mobi-azw3-diferencias/">EPUB, MOBI y AZW3: diferencias entre formatos</a>
+          <p>
+            Tres formatos cubren casi todos los libros electrónicos que te encontrarás. Una breve historia de
+            cada uno, en qué destacan y cuál elegir cuando puedes decidir.
+          </p>
+        </li>
+        <li>
+          <a href="/es/blog/que-es-un-archivo-fb2/">Qué es un archivo FB2 y cómo se abre</a>
+          <p>
+            FB2 es un formato de libro electrónico en XML muy común en Europa del Este y raro en el resto del
+            mundo. Qué hay dentro de un archivo FB2 y cómo leerlo o convertirlo.
+          </p>
+        </li>
+      </ul>
+      <p><a href="/es/blog/">Todos los artículos</a></p>
+    </main>
+    <footer class="site-footer">
+      <nav aria-label="Pageturn guides">
+        <a href="/mobi-reader/">MOBI reader</a>
+        <a href="/epub-reader/">EPUB reader</a>
+        <a href="/azw3-reader/">AZW3 reader</a>
+        <a href="/pdf-reader/">PDF reader</a>
+        <a href="/djvu-reader/">DjVu reader</a>
+        <a href="/fb2-reader/">FB2 reader</a>
+        <a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a>
+        <a href="/how-to-open-mobi-files/">How to open MOBI files</a>
+        <a href="/embed-ebook-reader/">Embed and share links</a>
+        <a href="/install-ebook-app/">Install and open with</a>
+        <a href="/convert/">E-book converter</a>
+        <a href="/blog/">Blog</a>
+        <a href="/about/">About</a>
+      </nav>
+      <p>
+        Made with ♥ by <a href="https://github.com/G0razd">G0razd</a> ·
+        <a href="https://github.com/G0razd/pageturn">Source on GitHub</a> ·
+        <a
+          href="https://github.com/G0razd/pageturn/issues/new?labels=enhancement&amp;title=Feature%20request%3A%20"
+          >Request a feature</a
+        >
+      </p>
+      <p>Pageturn is free and open source (MIT). Files never leave your device.</p>
+    </footer>
+  </body>
+</html>
