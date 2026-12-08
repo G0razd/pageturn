@@ -1,0 +1,14 @@
+{
+  "format": "pageturn-text-rules",
+  "version": 1,
+  "name": "Old typography: long s and ligatures",
+  "language": "",
+  "rules": [
+    { "find": "ſ", "replace": "s", "regex": false, "caseSensitive": true },
+    { "find": "ﬁ", "replace": "fi", "regex": false, "caseSensitive": true },
+    { "find": "ﬂ", "replace": "fl", "regex": false, "caseSensitive": true },
+    { "find": "ﬀ", "replace": "ff", "regex": false, "caseSensitive": true },
+    { "find": "ﬃ", "replace": "ffi", "regex": false, "caseSensitive": true },
+    { "find": "ﬄ", "replace": "ffl", "regex": false, "caseSensitive": true }
+  ]
+}
