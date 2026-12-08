@@ -79,7 +79,7 @@
           "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
           "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
           "url": "https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/",
-          "wordCount": 1271,
+          "wordCount": 1637,
           "inLanguage": "en",
           "isPartOf": {
             "@type": "Blog",
@@ -135,7 +135,7 @@
       </nav>
       <article>
         <h1>Fix Broken Czech and Polish Letters in E-books</h1>
-        <p class="post-meta">By Pageturn · <time datetime="2026-12-07">7 December 2026</time> · 6 min read</p>
+        <p class="post-meta">By Pageturn · <time datetime="2026-12-07">7 December 2026</time> · 7 min read</p>
         <p class="lead">
           Boxes, question marks or stray symbols instead of Central European letters come from a code page
           mix-up, not a damaged file. What causes it, what Pageturn repairs automatically, and how to save a
@@ -152,7 +152,8 @@
           You open a Czech, Slovak, Polish or Hungarian e-book and most of the text is fine, but some letters
           are not. Instead of ž, š, ť or ś you see an empty box, a question mark, nothing at all, or a wrong
           symbol such as ¯ or ·. In a PDF the pages may look perfect, yet text you copy out of them, or the
-          words you search for, come out garbled: "sta¯ec" instead of "stařec", "ryb·¯" instead of "rybář".
+          words you search for, come out garbled: "sta¯ec" instead of "stařec", "ryb·¯" instead of "rybář". In
+          other books whole words look like "Å¾ena" or "Ã©tÃ©", or every č and ř shows as è and ø.
         </p>
         <p>
           The file is not damaged. The letters are there, but they were written down with one character table
@@ -245,12 +246,57 @@
           are never changed, because they were already right.
         </p>
 
+        <h2>Case 3: text read with the wrong table</h2>
+        <p>Two more mix-ups turn letters into other letters rather than into control characters:</p>
+        <ul>
+          <li>
+            <strong>UTF-8 read as Windows-1252.</strong> A UTF-8 letter such as ž is two bytes. Read one byte
+            at a time with the Western table, it becomes two characters, "Å¾", and é becomes "Ã©". If the book
+            was then saved again, those pairs are what it now contains.
+          </li>
+          <li>
+            <strong>Windows-1250 read as Windows-1252.</strong> Each Central European byte lands on a Western
+            letter: č shows as è, ř as ø, ě as ì, ů as ù, ł as ³ and ą as ¹. "Příběh" turns into "Pøíbìh".
+          </li>
+        </ul>
+        <p>
+          Russian books suffer the same way when Windows-1251 or KOI8-R text is read with the Western table:
+          "привет" becomes "ïðèâåò" or "ÐÒÉ×ÅÔ".
+        </p>
+        <h3>What Pageturn does</h3>
+        <p>
+          When a reflowable book opens, Pageturn looks at its whole text for these patterns. A UTF-8 pair is
+          only turned back into its letter when its bytes really form valid UTF-8, so a lone "Ã" stays as it
+          is. A Western letter is only re-read as Windows-1250 when that gives many more Czech, Slovak or
+          Polish letters, and the book language decides how sure Pageturn is:
+        </p>
+        <ul>
+          <li>
+            When the signs are clear (many misread pairs, or a Czech, Slovak, Polish, Hungarian or other
+            Central European book full of è, ø and ì), the text is repaired before the first page is shown. A
+            notice at the top says so and has a Keep original button.
+          </li>
+          <li>
+            When the signs are weaker, for example a book with no language that contains ì and ø, the book
+            opens as it is and the notice offers Fix text. Pageturn remembers your choice for that book.
+          </li>
+          <li>
+            French, Danish, Italian and other Western books keep their è, ø and à: a book in those languages
+            is never re-read as Windows-1250.
+          </li>
+        </ul>
+        <p>
+          As with the other repairs, the chapters, table of contents, title and author are fixed, so search,
+          copying and exports see the right letters.
+        </p>
+
         <h2>How to fix a book, step by step</h2>
         <ol>
           <li>Open Pageturn and choose the book with Open a book, or drag the file onto the page.</li>
           <li>
-            Read it. For MOBI, EPUB, FB2, TXT and similar files the letters are repaired automatically. For a
-            PDF, check that the notice says the text was repaired, and leave it on.
+            Read it. For MOBI, EPUB, FB2, TXT and similar files the letters are repaired automatically, or the
+            notice at the top offers Fix text when Pageturn is not sure. For a PDF, check that the notice says
+            the text was repaired, and leave it on.
           </li>
           <li>
             If you want a corrected file to keep or to read elsewhere, press Export in the reader's top bar
@@ -267,20 +313,22 @@
         <p>Being precise about the limits saves time:</p>
         <ul>
           <li>
-            <strong>Text that was saved twice in the wrong encoding.</strong> When UTF-8 text is read as
-            Windows-1252 and saved again, ž becomes "Å¾" and é becomes "Ã©". Those are ordinary printable
-            characters, not control characters, so the C1 repair leaves them alone. Such files need a fix at
-            the source.
-          </li>
-          <li>
-            <strong>Letters that turned into other letters.</strong> Only the bytes 0x80 to 0x9F become
-            control characters. The rest of a Central European table, for example č, ř, ě or ő, lands on
-            ordinary Western letters such as è, ø, ì or õ when read with the wrong table. Those look like real
-            letters, so they cannot be told apart from correct text and are not changed.
-          </li>
-          <li>
             <strong>Letters that were lost.</strong> If a converter replaced unknown letters with question
-            marks, the original letters are gone from the file and no reader can bring them back.
+            marks, empty boxes or the replacement sign �, the original letters are gone from the file and no
+            reader can bring them back. Pageturn leaves those characters as they are.
+          </li>
+          <li>
+            <strong>Text that was garbled more than once.</strong> Each repair undoes one mix-up. A book that
+            went through the wrong table twice, for example "Ã…Â¾" for ž, is not repaired.
+          </li>
+          <li>
+            <strong>Other old code pages.</strong> DOS tables such as code page 852 and less common mix-ups
+            are not recognised.
+          </li>
+          <li>
+            <strong>Uncertain cases left untouched.</strong> When nothing in the book or its language points
+            to a Central European text, Pageturn does not guess. If letters still look wrong, the notice's Fix
+            text is the way to try the repair.
           </li>
           <li>
             <strong>Scanned PDFs without text.</strong> A scan has only images; there is no text layer to
@@ -295,9 +343,11 @@
         <h2>Summary</h2>
         <p>
           Boxes and wrong symbols in Czech, Slovak, Polish or Hungarian e-books usually come from a code page
-          mix-up, not a damaged file. Pageturn repairs the control-character case in reflowable books
-          automatically and offers a reversible fix for PDFs with a broken text layer. Export the book as EPUB
-          afterwards and you have a clean copy that reads correctly everywhere. For more on converting, see
+          mix-up, not a damaged file. Pageturn repairs control characters, "Å¾"-style pairs and è-for-č
+          letters in reflowable books, asks first when it is not sure, and offers a reversible fix for PDFs
+          with a broken text layer. Letters already replaced by question marks or boxes cannot be recovered.
+          Export the book as EPUB afterwards and you have a clean copy that reads correctly everywhere. For
+          more on converting, see
           <a href="/blog/convert-mobi-to-epub-free/">converting MOBI to EPUB</a>.
         </p>
         <aside class="cta-box">

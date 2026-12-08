@@ -79,7 +79,7 @@
           "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
           "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/",
           "url": "https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/",
-          "wordCount": 1142,
+          "wordCount": 1471,
           "inLanguage": "sk",
           "isPartOf": {
             "@type": "Blog",
@@ -136,7 +136,7 @@
       <article>
         <h1>Pokazená diakritika v e-knihách: ako ju opraviť</h1>
         <p class="post-meta">
-          Pageturn · <time datetime="2026-12-07">7. decembra 2026</time> · 5 min čítania
+          Pageturn · <time datetime="2026-12-07">7. decembra 2026</time> · 7 min čítania
         </p>
         <p class="lead">
           Štvorčeky, otázniky alebo zatúlané symboly namiesto stredoeurópskych písmen spôsobuje zámena
@@ -153,7 +153,8 @@
           písmená nie. Namiesto ž, š, ť alebo ś vidíte prázdny štvorček, otáznik, nič alebo nesprávny symbol,
           napríklad ¯ či ·. V PDF môžu strany vyzerať bezchybne, a predsa text, ktorý z nich skopírujete,
           alebo slová, ktoré hľadáte, vyjdú skomolené: „sta¯ec“ namiesto českého „stařec“ či „ryb·r“ namiesto
-          „rybár“.
+          „rybár“. V iných knihách vyzerajú celé slová ako „Å¾ena“ alebo „Ã©tÃ©“, prípadne sa každé č a ľ
+          zobrazuje ako è a ¾.
         </p>
         <p>
           Súbor nie je poškodený. Písmená v ňom sú, len boli zapísané podľa jednej tabuľky znakov a prečítané
@@ -244,12 +245,59 @@
           strán sa nikdy nemenia, pretože tie boli správne už predtým.
         </p>
 
+        <h2>Prípad 3: text prečítaný podľa nesprávnej tabuľky</h2>
+        <p>Ďalšie dve zámeny nemenia písmená na riadiace znaky, ale na iné písmená:</p>
+        <ul>
+          <li>
+            <strong>UTF-8 prečítané ako Windows-1252.</strong> Písmeno ž zaberá v UTF-8 dva bajty. Keď sa
+            čítajú po jednom podľa západnej tabuľky, vzniknú z neho dva znaky „Å¾“ a z é „Ã©“. Ak sa kniha
+            potom znova uložila, obsahuje už práve tieto dvojice.
+          </li>
+          <li>
+            <strong>Windows-1250 prečítané ako Windows-1252.</strong> Každý stredoeurópsky bajt padne na
+            západné písmeno: č sa zobrazí ako è, ľ ako ¾, ô zostane ô, ŕ ako à, ř ako ø a ě ako ì. Z „človek
+            ľahko“ sa stane „èlovek ¾ahko“.
+          </li>
+        </ul>
+        <p>
+          Rovnako dopadnú ruské knihy, keď sa text vo Windows-1251 alebo KOI8-R prečíta podľa západnej
+          tabuľky: z „привет“ je „ïðèâåò“ alebo „ÐÒÉ×ÅÔ“.
+        </p>
+        <h3>Čo urobí Pageturn</h3>
+        <p>
+          Pri otvorení knihy s prispôsobivým textom Pageturn tieto vzory hľadá v celom texte. Dvojicu z UTF-8
+          vráti na písmeno len vtedy, keď jej bajty naozaj tvoria platné UTF-8, takže samotné „Ã“ zostane.
+          Západné písmeno prečíta znova ako Windows-1250 len vtedy, keď z toho vznikne výrazne viac
+          slovenských, českých alebo poľských písmen, a jazyk knihy rozhoduje, nakoľko si je Pageturn istý:
+        </p>
+        <ul>
+          <li>
+            Keď sú znaky jasné (veľa chybných dvojíc, alebo slovenská, česká, poľská, maďarská či iná
+            stredoeurópska kniha plná è, ¾ a ì), text sa opraví ešte pred zobrazením prvej strany. Upozornenie
+            hore to oznámi a ponúkne tlačidlo „Ponechať pôvodný“.
+          </li>
+          <li>
+            Keď sú znaky slabšie, napríklad pri knihe bez uvedeného jazyka, ktorá obsahuje ì a ø, kniha sa
+            otvorí tak, ako je, a upozornenie ponúkne „Opraviť text“. Pageturn si vašu voľbu pre túto knihu
+            zapamätá.
+          </li>
+          <li>
+            Francúzske, dánske, talianske a iné západné knihy si svoje è, ø a à ponechajú: kniha v týchto
+            jazykoch sa ako Windows-1250 nikdy znova nečíta.
+          </li>
+        </ul>
+        <p>
+          Rovnako ako pri ostatných opravách sa opravia kapitoly, obsah, názov aj autor, takže vyhľadávanie,
+          kopírovanie aj exporty pracujú so správnymi písmenami.
+        </p>
+
         <h2>Ako opraviť knihu krok za krokom</h2>
         <ol>
           <li>Otvorte Pageturn a vyberte knihu tlačidlom „Otvoriť knihu“ alebo súbor presuňte na stránku.</li>
           <li>
-            Čítajte. Pri súboroch MOBI, EPUB, FB2, TXT a podobných sa písmená opravia automaticky. Pri PDF
-            skontrolujte, či upozornenie hovorí, že text bol opravený, a opravu nechajte zapnutú.
+            Čítajte. Pri súboroch MOBI, EPUB, FB2, TXT a podobných sa písmená opravia automaticky, alebo
+            upozornenie hore ponúkne „Opraviť text“, keď si Pageturn nie je istý. Pri PDF skontrolujte, či
+            upozornenie hovorí, že text bol opravený, a opravu nechajte zapnutú.
           </li>
           <li>
             Ak chcete opravený súbor, ktorý si necháte alebo budete čítať inde, stlačte v hornej lište čítačky
@@ -266,19 +314,22 @@
         <p>Presne vedieť, kde sú hranice, ušetrí čas:</p>
         <ul>
           <li>
-            <strong>Text, ktorý bol dvakrát uložený v nesprávnom kódovaní.</strong> Keď sa text v UTF-8
-            prečíta ako Windows-1252 a znova uloží, z ž sa stane „Å¾“ a z é „Ã©“. To sú bežné tlačiteľné
-            znaky, nie riadiace, takže ich oprava znakov C1 nechá tak. Takéto súbory treba opraviť pri zdroji.
-          </li>
-          <li>
-            <strong>Písmená, ktoré sa zmenili na iné písmená.</strong> Na riadiace znaky sa menia len bajty
-            0x80 až 0x9F. Zvyšok stredoeurópskej tabuľky, napríklad č, ř, ě alebo ő, pri čítaní podľa
-            nesprávnej tabuľky padne na bežné západné písmená ako è, ø, ì alebo õ. Tie vyzerajú ako skutočné
-            písmená, takže sa nedajú odlíšiť od správneho textu a nemenia sa.
-          </li>
-          <li>
             <strong>Písmená, ktoré sa stratili.</strong> Ak prevodník nahradil neznáme písmená otáznikmi,
-            pôvodné písmená zo súboru zmizli a žiadna čítačka ich nevráti.
+            prázdnymi štvorčekmi alebo náhradným znakom �, pôvodné písmená zo súboru zmizli a žiadna čítačka
+            ich nevráti. Pageturn tieto znaky nechá tak.
+          </li>
+          <li>
+            <strong>Text pokazený viac ako raz.</strong> Každá oprava vracia jednu zámenu. Kniha, ktorá prešla
+            nesprávnou tabuľkou dvakrát, napríklad „Ã…Â¾“ namiesto ž, sa neopraví.
+          </li>
+          <li>
+            <strong>Iné staré kódové stránky.</strong> Tabuľky z DOS-u, ako kódová stránka 852, a menej časté
+            zámeny Pageturn nerozpozná.
+          </li>
+          <li>
+            <strong>Neisté prípady zostanú bez zmeny.</strong> Keď nič v knihe ani jej jazyk neukazuje na
+            stredoeurópsky text, Pageturn nehádá. Ak písmená stále vyzerajú zle, opravu skúsite tlačidlom
+            „Opraviť text“ v upozornení.
           </li>
           <li>
             <strong>Naskenované PDF bez textu.</strong> Sken obsahuje len obrázky; nie je v ňom textová
@@ -295,9 +346,10 @@
         <p>
           Štvorčeky a nesprávne symboly v slovenských, českých, poľských či maďarských e-knihách zvyčajne
           spôsobuje zámena kódových stránok, nie poškodený súbor. Pageturn v knihách s prispôsobivým textom
-          automaticky opraví prípad s riadiacimi znakmi a pri PDF s pokazenou textovou vrstvou ponúkne opravu,
-          ktorú môžete vrátiť. Potom knihu exportujte ako EPUB a máte čistú kópiu, ktorá sa všade číta
-          správne. Viac o prevode nájdete v článku
+          opraví riadiace znaky, dvojice typu „Å¾“ aj è namiesto č, keď si nie je istý, najprv sa opýta, a pri
+          PDF s pokazenou textovou vrstvou ponúkne opravu, ktorú môžete vrátiť. Písmená, ktoré už nahradili
+          otázniky alebo štvorčeky, sa vrátiť nedajú. Potom knihu exportujte ako EPUB a máte čistú kópiu,
+          ktorá sa všade číta správne. Viac o prevode nájdete v článku
           <a href="/sk/blog/prevod-mobi-na-epub-zadarmo/">prevod MOBI na EPUB</a>.
         </p>
         <aside class="cta-box">

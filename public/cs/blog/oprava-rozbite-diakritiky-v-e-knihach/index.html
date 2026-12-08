@@ -79,7 +79,7 @@
           "image": "https://pageturn-ebook-reader.vercel.app/og-image.png",
           "mainEntityOfPage": "https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/",
           "url": "https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/",
-          "wordCount": 1142,
+          "wordCount": 1465,
           "inLanguage": "cs",
           "isPartOf": {
             "@type": "Blog",
@@ -133,7 +133,7 @@
       </nav>
       <article>
         <h1>Jak opravit rozbitou češtinu a polštinu v e-knihách</h1>
-        <p class="post-meta">Pageturn · <time datetime="2026-12-07">7. prosince 2026</time> · 5 min čtení</p>
+        <p class="post-meta">Pageturn · <time datetime="2026-12-07">7. prosince 2026</time> · 7 min čtení</p>
         <p class="lead">
           Čtverečky, otazníky nebo podivné symboly místo středoevropských písmen způsobuje záměna kódových
           stránek, ne poškozený soubor. Co za tím je, co Pageturn opraví sám a jak uložit čistou kopii.
@@ -150,7 +150,8 @@
           některá písmena ne. Místo ž, š, ť nebo ś vidíte prázdný čtvereček, otazník, vůbec nic, nebo
           nesmyslný symbol jako ¯ či ·. U PDF mohou stránky vypadat bezvadně, a přesto text, který z nich
           zkopírujete, nebo slova, která v nich hledáte, vycházejí zkomolená: „sta¯ec“ místo „stařec“, „ryb·¯“
-          místo „rybář“.
+          místo „rybář“. V jiných knihách vypadají celá slova jako „Å¾ena“ nebo „Ã©tÃ©“, případně se každé č a
+          ř zobrazuje jako è a ø.
         </p>
         <p>
           Soubor přitom poškozený není. Písmena v něm jsou, jen byla zapsána podle jedné znakové tabulky a
@@ -241,14 +242,61 @@
           nikdy nemění, protože ty byly v pořádku od začátku.
         </p>
 
+        <h2>Případ 3: text přečtený podle špatné tabulky</h2>
+        <p>Další dvě záměny nemění písmena na řídicí znaky, ale na jiná písmena:</p>
+        <ul>
+          <li>
+            <strong>UTF-8 přečtené jako Windows-1252.</strong> Písmeno ž zabírá v UTF-8 dva bajty. Když se
+            čtou po jednom podle západní tabulky, vzniknou z něj dva znaky „Å¾“ a z é „Ã©“. Pokud se kniha pak
+            znovu uložila, obsahuje už právě tyto dvojice.
+          </li>
+          <li>
+            <strong>Windows-1250 přečtené jako Windows-1252.</strong> Každý středoevropský bajt padne na
+            západní písmeno: č se zobrazí jako è, ř jako ø, ě jako ì, ů jako ù, ł jako ³ a ą jako ¹. Z
+            „Příběh“ se stane „Pøíbìh“.
+          </li>
+        </ul>
+        <p>
+          Stejně dopadají ruské knihy, když se text ve Windows-1251 nebo KOI8-R přečte podle západní tabulky:
+          z „привет“ je „ïðèâåò“ nebo „ÐÒÉ×ÅÔ“.
+        </p>
+        <h3>Co udělá Pageturn</h3>
+        <p>
+          Při otevření knihy s přizpůsobivým textem Pageturn tyto vzory hledá v celém textu. Dvojici z UTF-8
+          vrátí na písmeno jen tehdy, když její bajty opravdu tvoří platné UTF-8, takže samotné „Ã“ zůstane.
+          Západní písmeno přečte znovu jako Windows-1250 jen tehdy, když z toho vznikne výrazně víc českých,
+          slovenských nebo polských písmen, a jazyk knihy rozhoduje, jak si je Pageturn jistý:
+        </p>
+        <ul>
+          <li>
+            Když jsou znaky jasné (hodně chybných dvojic, nebo česká, slovenská, polská, maďarská či jiná
+            středoevropská kniha plná è, ø a ì), text se opraví ještě před zobrazením první stránky.
+            Upozornění nahoře to oznámí a nabídne tlačítko Ponechat původní.
+          </li>
+          <li>
+            Když jsou znaky slabší, například u knihy bez uvedeného jazyka, která obsahuje ì a ø, kniha se
+            otevře tak, jak je, a upozornění nabídne Opravit text. Pageturn si vaši volbu pro tuto knihu
+            zapamatuje.
+          </li>
+          <li>
+            Francouzské, dánské, italské a jiné západní knihy si svá è, ø a à ponechají: kniha v těchto
+            jazycích se jako Windows-1250 nikdy znovu nečte.
+          </li>
+        </ul>
+        <p>
+          Stejně jako u ostatních oprav se opraví kapitoly, obsah, název i autor, takže hledání, kopírování i
+          exporty pracují se správnými písmeny.
+        </p>
+
         <h2>Jak knihu opravit krok za krokem</h2>
         <ol>
           <li>
             Otevřete Pageturn a vyberte knihu tlačítkem Otevřít knihu, nebo soubor přetáhněte na stránku.
           </li>
           <li>
-            Čtěte. U souborů MOBI, EPUB, FB2, TXT a podobných se písmena opraví automaticky. U PDF
-            zkontrolujte, že upozornění hlásí opravený text, a opravu nechte zapnutou.
+            Čtěte. U souborů MOBI, EPUB, FB2, TXT a podobných se písmena opraví automaticky, nebo upozornění
+            nahoře nabídne Opravit text, když si Pageturn není jistý. U PDF zkontrolujte, že upozornění hlásí
+            opravený text, a opravu nechte zapnutou.
           </li>
           <li>
             Pokud chcete opravený soubor uložit nebo číst jinde, stiskněte v horní liště čtečky Exportovat a
@@ -265,19 +313,22 @@
         <p>Když znáte přesné hranice, ušetříte si čas:</p>
         <ul>
           <li>
-            <strong>Text, který byl dvakrát uložen ve špatném kódování.</strong> Když se text v UTF-8 přečte
-            jako Windows-1252 a znovu uloží, změní se ž na „Å¾“ a é na „Ã©“. To jsou běžné tisknutelné znaky,
-            ne řídicí, takže je oprava znaků C1 nechá být. Takové soubory je potřeba opravit u zdroje.
-          </li>
-          <li>
-            <strong>Písmena, která se změnila v jiná písmena.</strong> Na řídicí znaky se mění jen bajty 0x80
-            až 0x9F. Zbytek středoevropské tabulky, například č, ř, ě nebo ő, se při čtení podle špatné
-            tabulky promění v běžná západní písmena jako è, ø, ì nebo õ. Ta vypadají jako skutečná písmena,
-            nedají se proto odlišit od správného textu a nemění se.
-          </li>
-          <li>
             <strong>Písmena, která se ztratila.</strong> Pokud převodník nahradil neznámá písmena otazníky,
-            původní písmena v souboru už nejsou a žádná čtečka je nevrátí.
+            prázdnými čtverečky nebo náhradním znakem �, původní písmena v souboru už nejsou a žádná čtečka je
+            nevrátí. Pageturn tyto znaky nechá být.
+          </li>
+          <li>
+            <strong>Text pokažený víc než jednou.</strong> Každá oprava vrací jednu záměnu. Kniha, která
+            prošla špatnou tabulkou dvakrát, například „Ã…Â¾“ místo ž, se neopraví.
+          </li>
+          <li>
+            <strong>Jiné staré kódové stránky.</strong> Tabulky z DOSu, jako kódová stránka 852, a méně časté
+            záměny Pageturn nerozpozná.
+          </li>
+          <li>
+            <strong>Nejisté případy zůstanou beze změny.</strong> Když nic v knize ani její jazyk neukazuje na
+            středoevropský text, Pageturn nehádá. Pokud písmena stále vypadají špatně, opravu zkusíte
+            tlačítkem Opravit text v upozornění.
           </li>
           <li>
             <strong>Naskenovaná PDF bez textu.</strong> Sken obsahuje jen obrázky; není tam žádná textová
@@ -294,9 +345,10 @@
         <p>
           Čtverečky a nesmyslné symboly v českých, slovenských, polských nebo maďarských e-knihách obvykle
           způsobuje záměna kódových stránek, ne poškozený soubor. Pageturn u knih s přizpůsobivým textem
-          automaticky opraví případ s řídicími znaky a u PDF s poškozenou textovou vrstvou nabídne opravu,
-          kterou lze vrátit. Knihu pak exportujte jako EPUB a máte čistou kopii, která se všude zobrazí
-          správně. Více o převodech najdete v článku
+          opraví řídicí znaky, dvojice typu „Å¾“ i è místo č, když si není jistý, nejdřív se zeptá, a u PDF s
+          poškozenou textovou vrstvou nabídne opravu, kterou lze vrátit. Písmena, která už nahradily otazníky
+          nebo čtverečky, se vrátit nedají. Knihu pak exportujte jako EPUB a máte čistou kopii, která se všude
+          zobrazí správně. Více o převodech najdete v článku
           <a href="/cs/blog/prevod-mobi-do-epub-zdarma/">převod MOBI do EPUB</a>.
         </p>
         <aside class="cta-box">
