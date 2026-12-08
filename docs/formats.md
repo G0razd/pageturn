@@ -71,6 +71,30 @@ Tests: `test/word.test.ts` (synthetic DOCX, ODT, RTF and DOC built in the test).
 
 Some MOBI files say UTF-8 but carry a few Windows code page bytes that were read as Latin-1, so letters such as ž, š, ť, Š and Ž arrive as the C1 controls U+0080–U+009F (the Czech "Komu zvoní hrana" MOBI is one). C1 controls never appear in real text, so `openBook` repairs every reflow book before splitting, with no prompt: each control is decoded as the byte it was in Windows-1250 when the book language is Central European (cs, sk, pl, hu, hr, sl, bs, ro, sq) or the text holds a 1250-only byte (0x8D, 0x8F, 0x9D), else in Windows-1252. Chapter html, text and titles, TOC labels, title and author are repaired; a book with no C1 controls is returned as is.
 
+## Repairing misread encodings (`encodingRepair.ts`)
+
+`openBook` runs `repairBookEncoding` on every reflow book after `splitLargeChapters`, so both variants have the same
+chapters. `detectEncodingRepair(sample, language)` (pure) looks at title, author and all chapter text and returns
+`{ repair, confident }` or `null`:
+
+- `utf8`: UTF-8 bytes read as Windows-1252 ("Å¾" for ž, "Ã©" for é). Each character maps back to its byte through
+  the `TextDecoder` reverse table (`textEncoding.ts#reverseTable`), Latin-1 for the rest (0x81, 0x8D, 0x8F, 0x90,
+  0x9D); a lead + continuation run is replaced only if it decodes as strict UTF-8. Confident at 3 or more
+  sequences that outnumber the other non-ASCII letters, else borderline.
+- `windows-1250`: Windows-1250 read as Windows-1252 (è→č, ø→ř, ì→ě). Needs at least 5 more Central European
+  letters after the re-read, and 0.5% of all letters. Confident when the book language is Central European
+  (`c1Repair.ts#isCentralEuropean`); for any other or no language only borderline, and only with 2 or more
+  distinct signature letters (ì ø ³ ¹ ¾), so French, Danish and Italian text is left alone.
+- `windows-1251` / `koi8-r`: Russian read as Windows-1252. Only when the language is Cyrillic or unset and at least
+  half of 20+ letters are in À–ÿ; the one giving more common Russian letters wins. Always confident.
+
+No CP852: `TextDecoder` has no table for it. The C1 repair still runs on both variants; a verdict whose result
+equals the C1-repaired text is dropped, so a C1-only book opens silently as before. Otherwise the book gets
+`textFix` (`TextFixControl<EncodingRepair>`): on by default when confident, off when borderline, the choice kept per
+book (`format:title:author:chapters`) in `pageturn-text-fix`. `setEnabled` swaps title, author, chapters and TOC
+on the same book object; the reader shows `TextFixNotice` (book wording) and remounts the stage. Tests:
+`test/encodingRepair.test.ts`.
+
 ## Splitting big chapters (`splitChapters.ts`)
 
 `openBook` passes every reflow book through `splitLargeChapters`: a chapter over 32 000 characters of HTML is cut

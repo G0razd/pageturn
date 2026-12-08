@@ -1,11 +1,26 @@
 import { useT } from "../i18n/I18nProvider.tsx";
 import { ReaderNotice } from "./ReaderNotice.tsx";
 
-export function TextFixNotice({ enabled, onChange }: { enabled: boolean; onChange(enabled: boolean): void }) {
+export function TextFixNotice({
+  paged,
+  enabled,
+  onChange,
+}: {
+  paged: boolean;
+  enabled: boolean;
+  onChange(enabled: boolean): void;
+}) {
   const t = useT();
+  const message = paged
+    ? enabled
+      ? "textFix.fixed"
+      : "textFix.broken"
+    : enabled
+      ? "textFix.bookFixed"
+      : "textFix.bookBroken";
   return (
     <ReaderNotice>
-      <span>{enabled ? t("textFix.fixed") : t("textFix.broken")}</span>
+      <span>{t(message)}</span>
       <button className="pt-button secondary" onClick={() => onChange(!enabled)}>
         {enabled ? t("textFix.keep") : t("textFix.fix")}
       </button>

@@ -182,6 +182,9 @@ export const sk: Messages = {
     "Kódovanie textu v tomto PDF vyzeralo poškodene, preto bol text opravený na kopírovanie a vyhľadávanie.",
   "textFix.broken":
     "Kódovanie textu v tomto PDF vyzerá poškodene, takže skopírovaný text môže obsahovať chybné znaky.",
+  "textFix.bookFixed": "Niektoré znaky v tejto knihe boli rozsypané, preto bol text opravený.",
+  "textFix.bookBroken":
+    "Niektoré znaky v tejto knihe vyzerajú rozsypane. Oprava môže vrátiť správne písmená.",
   "textFix.keep": "Ponechať pôvodný",
   "textFix.fix": "Opraviť text",
 

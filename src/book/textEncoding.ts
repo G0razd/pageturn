@@ -18,7 +18,7 @@ const MIN_ODD_SYMBOLS = 5;
 
 const reverseTables = new Map<string, Map<string, number>>();
 
-function reverseTable(label: string): Map<string, number> {
+export function reverseTable(label: string): Map<string, number> {
   let table = reverseTables.get(label);
   if (!table) {
     table = new Map();

@@ -161,6 +161,9 @@ export const en = {
 
   "textFix.fixed": "This PDF's text encoding looked broken, so its text was repaired for copying and search.",
   "textFix.broken": "This PDF's text encoding looks broken, so copied text may have wrong characters.",
+  "textFix.bookFixed": "Some characters in this book were garbled, so its text was repaired.",
+  "textFix.bookBroken":
+    "Some characters in this book look garbled. Fixing them may restore the right letters.",
   "textFix.keep": "Keep original",
   "textFix.fix": "Fix text",
 

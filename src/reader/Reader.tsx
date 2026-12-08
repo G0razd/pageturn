@@ -62,7 +62,7 @@ export function Reader({
   const [query, setQuery] = useState("");
   const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
-  const textFix = book.kind === "paged" ? book.textFix : undefined;
+  const textFix = book.textFix;
   const [textFixOn, setTextFixOn] = useState(textFix?.isEnabled() ?? false);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
@@ -78,7 +78,7 @@ export function Reader({
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
 
-  const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book]);
+  const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book, textFixOn]);
   const unitLabel = useCallback(
     (unit: number) =>
       book.kind === "paged"
@@ -347,6 +347,7 @@ export function Reader({
         )}
         {textFix && (
           <TextFixNotice
+            paged={book.kind === "paged"}
             enabled={textFixOn}
             onChange={(enabled) => {
               textFix.setEnabled(enabled);

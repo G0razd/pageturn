@@ -164,6 +164,9 @@ export const fr: Messages = {
     "L’encodage du texte de ce PDF semblait défectueux, le texte a donc été réparé pour la copie et la recherche.",
   "textFix.broken":
     "L’encodage du texte de ce PDF semble défectueux, le texte copié peut donc contenir des caractères erronés.",
+  "textFix.bookFixed": "Certains caractères de ce livre étaient illisibles, le texte a donc été réparé.",
+  "textFix.bookBroken":
+    "Certains caractères de ce livre semblent illisibles. Les réparer peut rétablir les bonnes lettres.",
   "textFix.keep": "Garder l’original",
   "textFix.fix": "Réparer le texte",
 

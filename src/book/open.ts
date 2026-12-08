@@ -1,6 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import type { Book } from "./types.ts";
-import { repairC1Book } from "./c1Repair.ts";
+import { repairBookEncoding } from "./encodingRepair.ts";
 import { splitLargeChapters } from "./splitChapters.ts";
 
 type BookFormat =
@@ -122,7 +122,7 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
 
 export async function openBook(file: Blob, name: string): Promise<Book> {
   const book = await openFormat(file, name);
-  return book.kind === "reflow" ? splitLargeChapters(repairC1Book(book)) : book;
+  return book.kind === "reflow" ? repairBookEncoding(splitLargeChapters(book)) : book;
 }
 
 async function openFormat(file: Blob, name: string): Promise<Book> {

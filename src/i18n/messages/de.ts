@@ -163,6 +163,9 @@ export const de: Messages = {
     "Die Textkodierung dieser PDF wirkte fehlerhaft, deshalb wurde der Text für Kopieren und Suche repariert.",
   "textFix.broken":
     "Die Textkodierung dieser PDF wirkt fehlerhaft, daher können kopierte Texte falsche Zeichen enthalten.",
+  "textFix.bookFixed": "Einige Zeichen in diesem Buch waren verstümmelt, daher wurde der Text repariert.",
+  "textFix.bookBroken":
+    "Einige Zeichen in diesem Buch wirken verstümmelt. Eine Reparatur kann die richtigen Buchstaben wiederherstellen.",
   "textFix.keep": "Original beibehalten",
   "textFix.fix": "Text reparieren",
 

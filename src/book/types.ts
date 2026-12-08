@@ -1,3 +1,4 @@
+import type { EncodingRepair } from "./encodingRepair.ts";
 import type { TextFix } from "./textEncoding.ts";
 
 export interface Target {
@@ -31,11 +32,12 @@ export interface ReflowBook extends BookMeta {
   notice?: string;
   chapters: Chapter[];
   toc: TocItem[];
+  textFix?: TextFixControl<EncodingRepair>;
   destroy(): void;
 }
 
-export interface TextFixControl {
-  fix: TextFix;
+export interface TextFixControl<Fix = TextFix> {
+  fix: Fix;
   isEnabled(): boolean;
   setEnabled(enabled: boolean): void;
 }

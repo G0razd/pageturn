@@ -163,6 +163,9 @@ export const es: Messages = {
     "La codificación del texto de este PDF parecía dañada, así que se reparó el texto para copiar y buscar.",
   "textFix.broken":
     "La codificación del texto de este PDF parece dañada, por lo que el texto copiado puede tener caracteres incorrectos.",
+  "textFix.bookFixed": "Algunos caracteres de este libro estaban dañados, así que se reparó el texto.",
+  "textFix.bookBroken":
+    "Algunos caracteres de este libro parecen dañados. Repararlos puede recuperar las letras correctas.",
   "textFix.keep": "Mantener el original",
   "textFix.fix": "Reparar texto",
 

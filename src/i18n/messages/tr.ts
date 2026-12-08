@@ -162,6 +162,9 @@ export const tr: Messages = {
     "Bu PDF’in metin kodlaması bozuk görünüyordu, bu yüzden metin kopyalama ve arama için onarıldı.",
   "textFix.broken":
     "Bu PDF’in metin kodlaması bozuk görünüyor, bu yüzden kopyalanan metinde yanlış karakterler olabilir.",
+  "textFix.bookFixed": "Bu kitaptaki bazı karakterler bozuktu, bu yüzden metin onarıldı.",
+  "textFix.bookBroken":
+    "Bu kitaptaki bazı karakterler bozuk görünüyor. Onarmak doğru harfleri geri getirebilir.",
   "textFix.keep": "Orijinali koru",
   "textFix.fix": "Metni düzelt",
 

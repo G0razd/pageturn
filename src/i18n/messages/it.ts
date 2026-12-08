@@ -162,6 +162,9 @@ export const it: Messages = {
     "La codifica del testo di questo PDF sembrava difettosa, quindi il testo è stato riparato per la copia e la ricerca.",
   "textFix.broken":
     "La codifica del testo di questo PDF sembra difettosa, quindi il testo copiato potrebbe contenere caratteri errati.",
+  "textFix.bookFixed": "Alcuni caratteri di questo libro erano corrotti, quindi il testo è stato riparato.",
+  "textFix.bookBroken":
+    "Alcuni caratteri di questo libro sembrano corrotti. Ripararli può ripristinare le lettere giuste.",
   "textFix.keep": "Mantieni l’originale",
   "textFix.fix": "Ripara il testo",
 

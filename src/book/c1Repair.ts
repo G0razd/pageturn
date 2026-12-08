@@ -13,8 +13,12 @@ export function hasC1(text: string): boolean {
   return C1.test(text);
 }
 
+export function isCentralEuropean(language?: string): boolean {
+  return !!language && CENTRAL_EUROPEAN.test(language);
+}
+
 export function pickCodepage(text: string, language?: string): C1Codepage {
-  if (language && CENTRAL_EUROPEAN.test(language)) return "windows-1250";
+  if (isCentralEuropean(language)) return "windows-1250";
   return ONLY_IN_1250.some((char) => text.includes(char)) ? "windows-1250" : "windows-1252";
 }
 
@@ -23,11 +27,7 @@ export function repairC1(text: string, codepage: C1Codepage): string {
   return text.replace(C1, (char) => decoder.decode(new Uint8Array([char.charCodeAt(0)])));
 }
 
-export function repairC1Book(book: ReflowBook): ReflowBook {
-  const sample = book.chapters.map((chapter) => chapter.text).join("");
-  if (!hasC1(sample) && !hasC1(book.title) && !hasC1(book.author)) return book;
-  const codepage = pickCodepage(sample, book.language);
-  const fix = (text: string) => (hasC1(text) ? repairC1(text, codepage) : text);
+export function mapBookText(book: ReflowBook, fix: (text: string) => string): ReflowBook {
   const fixToc = (items: TocItem[]): TocItem[] =>
     items.map((item) => ({ ...item, label: fix(item.label), children: fixToc(item.children) }));
   return {
@@ -41,4 +41,11 @@ export function repairC1Book(book: ReflowBook): ReflowBook {
     })),
     toc: fixToc(book.toc),
   };
+}
+
+export function repairC1Book(book: ReflowBook): ReflowBook {
+  const sample = book.chapters.map((chapter) => chapter.text).join("");
+  if (!hasC1(sample) && !hasC1(book.title) && !hasC1(book.author)) return book;
+  const codepage = pickCodepage(sample, book.language);
+  return mapBookText(book, (text) => (hasC1(text) ? repairC1(text, codepage) : text));
 }

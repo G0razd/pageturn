@@ -162,6 +162,9 @@ export const pt: Messages = {
     "A codificação do texto deste PDF parecia corrompida, então o texto foi corrigido para cópia e busca.",
   "textFix.broken":
     "A codificação do texto deste PDF parece corrompida, então o texto copiado pode ter caracteres errados.",
+  "textFix.bookFixed": "Alguns caracteres deste livro estavam corrompidos, então o texto foi reparado.",
+  "textFix.bookBroken":
+    "Alguns caracteres deste livro parecem corrompidos. Repará-los pode restaurar as letras certas.",
   "textFix.keep": "Manter o original",
   "textFix.fix": "Corrigir texto",
 

@@ -162,6 +162,9 @@ export const nl: Messages = {
     "De tekstcodering van deze PDF leek beschadigd, daarom is de tekst hersteld voor kopiëren en zoeken.",
   "textFix.broken":
     "De tekstcodering van deze PDF lijkt beschadigd, dus gekopieerde tekst kan verkeerde tekens bevatten.",
+  "textFix.bookFixed": "Sommige tekens in dit boek waren verminkt, dus de tekst is hersteld.",
+  "textFix.bookBroken":
+    "Sommige tekens in dit boek lijken verminkt. Herstellen kan de juiste letters terugbrengen.",
   "textFix.keep": "Origineel behouden",
   "textFix.fix": "Tekst herstellen",
 

@@ -13,7 +13,7 @@ beforeEach(() => {
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
-  act(() => root.render(<TextFixNotice enabled={false} onChange={() => undefined} />));
+  act(() => root.render(<TextFixNotice paged enabled={false} onChange={() => undefined} />));
 });
 
 afterEach(() => {
@@ -42,5 +42,10 @@ describe("TextFixNotice", () => {
     const close = host.querySelectorAll("button")[1]!;
     act(() => close.click());
     expect(notice()).toBeNull();
+  });
+
+  it("names the book, not the PDF, for a reflowable book", () => {
+    act(() => root.render(<TextFixNotice paged={false} enabled onChange={() => undefined} />));
+    expect(notice()?.textContent).toContain("Some characters in this book were garbled");
   });
 });

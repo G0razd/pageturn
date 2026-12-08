@@ -163,6 +163,9 @@ export const id: Messages = {
     "Pengodean teks PDF ini tampak rusak, sehingga teksnya diperbaiki untuk penyalinan dan pencarian.",
   "textFix.broken":
     "Pengodean teks PDF ini tampak rusak, sehingga teks yang disalin mungkin berisi karakter yang salah.",
+  "textFix.bookFixed": "Beberapa karakter dalam buku ini rusak, jadi teksnya telah diperbaiki.",
+  "textFix.bookBroken":
+    "Beberapa karakter dalam buku ini tampak rusak. Memperbaikinya dapat mengembalikan huruf yang benar.",
   "textFix.keep": "Pertahankan asli",
   "textFix.fix": "Perbaiki teks",
 

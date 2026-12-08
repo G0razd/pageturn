@@ -182,6 +182,8 @@ export const cs: Messages = {
     "Kódování textu v tomto PDF vypadalo poškozeně, proto byl text opraven pro kopírování a vyhledávání.",
   "textFix.broken":
     "Kódování textu v tomto PDF vypadá poškozeně, takže zkopírovaný text může obsahovat chybné znaky.",
+  "textFix.bookFixed": "Některé znaky v této knize byly rozsypané, proto byl text opraven.",
+  "textFix.bookBroken": "Některé znaky v této knize vypadají rozsypaně. Oprava může vrátit správná písmena.",
   "textFix.keep": "Ponechat původní",
   "textFix.fix": "Opravit text",
 

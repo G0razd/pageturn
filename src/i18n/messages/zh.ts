@@ -155,6 +155,8 @@ export const zh: Messages = {
 
   "textFix.fixed": "此 PDF 的文本编码似乎已损坏，因此已修复文本，以便复制和搜索。",
   "textFix.broken": "此 PDF 的文本编码似乎已损坏，复制的文字可能出现错误字符。",
+  "textFix.bookFixed": "本书中的部分字符出现乱码，已修复文本。",
+  "textFix.bookBroken": "本书中的部分字符似乎是乱码。修复后可能恢复正确的字母。",
   "textFix.keep": "保留原文",
   "textFix.fix": "修复文本",
 

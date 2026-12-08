@@ -157,6 +157,8 @@ export const ko: Messages = {
 
   "textFix.fixed": "이 PDF의 텍스트 인코딩이 깨진 것 같아 복사와 검색을 위해 텍스트를 복구했습니다.",
   "textFix.broken": "이 PDF의 텍스트 인코딩이 깨진 것 같아 복사한 텍스트에 잘못된 문자가 있을 수 있습니다.",
+  "textFix.bookFixed": "이 책의 일부 문자가 깨져 있어 텍스트를 복구했습니다.",
+  "textFix.bookBroken": "이 책의 일부 문자가 깨진 것 같습니다. 복구하면 올바른 글자가 돌아올 수 있습니다.",
   "textFix.keep": "원본 유지",
   "textFix.fix": "텍스트 복구",
 

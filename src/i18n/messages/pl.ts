@@ -181,6 +181,9 @@ export const pl: Messages = {
     "Kodowanie tekstu w tym PDF-ie wyglądało na uszkodzone, więc tekst naprawiono na potrzeby kopiowania i wyszukiwania.",
   "textFix.broken":
     "Kodowanie tekstu w tym PDF-ie wygląda na uszkodzone, więc skopiowany tekst może zawierać błędne znaki.",
+  "textFix.bookFixed": "Niektóre znaki w tej książce były zniekształcone, więc tekst został naprawiony.",
+  "textFix.bookBroken":
+    "Niektóre znaki w tej książce wyglądają na zniekształcone. Naprawa może przywrócić właściwe litery.",
   "textFix.keep": "Zachowaj oryginał",
   "textFix.fix": "Napraw tekst",
 
