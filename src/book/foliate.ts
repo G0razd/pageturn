@@ -1,9 +1,10 @@
 import type { FoliateBook, FoliateMetadata, FoliateText, FoliateTocItem } from "foliate-js/mobi.js";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
-import { sanitizeHtml, scopeCss } from "./sanitize.ts";
+import { sanitizeHtml, scopeColors, scopeCss } from "./sanitize.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 
 const BOOK_SCOPE = ".book-content";
+const PAGE_SCOPE = ":is(.pt-book-area, .pt-scroll)";
 
 const parser = () => new DOMParser();
 
@@ -44,7 +45,7 @@ async function collectCss(docs: (Document | null)[]): Promise<string> {
       parts.push(text);
     }
   }
-  return scopeCss(parts.join("\n"), BOOK_SCOPE);
+  return parts.join("\n");
 }
 
 class AnchorRegistry {
@@ -142,7 +143,7 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   };
   await walkToc(book.toc);
 
-  const css = await collectCss(docs);
+  const publisherCss = await collectCss(docs);
 
   const finalTarget = (resolved: { unit: number; element: Element | null }): Target =>
     resolved.element ? { unit: resolved.unit, anchor: resolved.element.id } : { unit: resolved.unit };
@@ -214,7 +215,8 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
     author: authorsOf(metadata),
     language: languageOf(metadata),
     coverUrl,
-    css,
+    css: scopeCss(publisherCss, BOOK_SCOPE),
+    colorCss: scopeColors(publisherCss, BOOK_SCOPE, PAGE_SCOPE),
     chapters,
     toc,
     destroy() {

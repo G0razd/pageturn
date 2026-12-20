@@ -24,7 +24,7 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
   const book = view === "book";
   switch (tab) {
     case "theme":
-      return ["theme", "cleanTitles"];
+      return reflow ? ["theme", "bookColors", "cleanTitles"] : ["theme", "cleanTitles"];
     case "text":
       return reflow ? ["font", "lineHeight", "justify", "hyphenate"] : [];
     case "spacing":

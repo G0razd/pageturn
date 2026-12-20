@@ -11,6 +11,7 @@ import {
 
 const base: ReaderSettings = {
   theme: "light",
+  bookColors: "auto",
   font: "serif",
   scale: 1,
   lineHeight: 1.6,
@@ -57,6 +58,7 @@ describe("typographyKey", () => {
     const changed = {
       ...base,
       theme: "black",
+      bookColors: "publisher",
       pageTurn: "none",
       performance: "light",
       columnWidth: 70,
@@ -133,6 +135,18 @@ describe("migrateSettings", () => {
       bookCase: false,
       cleanTitles: false,
     });
+  });
+
+  it("keeps a known book colours choice", () => {
+    expect(migrateSettings({ bookColors: "publisher" }).bookColors).toBe("publisher");
+    expect(migrateSettings({ bookColors: "theme" }).bookColors).toBe("theme");
+  });
+
+  it("sets book colours to Auto for settings stored before them or an unknown value", () => {
+    expect(migrateSettings({ theme: "dark" }).bookColors).toBe("auto");
+    expect(migrateSettings({ bookColors: "rainbow" }).bookColors).toBe("auto");
+    expect(migrateSettings({ bookColors: null }).bookColors).toBe("auto");
+    expect(DEFAULT_SETTINGS.bookColors).toBe("auto");
   });
 
   it("falls back to Auto for a missing or unknown page turn", () => {

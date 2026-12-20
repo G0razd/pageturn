@@ -25,7 +25,8 @@ already rewritten to blob URLs. We then:
 4. Collect the book CSS (linked blobs and `<style>`) and **scope** it under `.book-content`
    (`sanitize.ts#scopeCss`). `html`/`body`/`:root` selectors map to the scope. Layout-breaking properties (position,
    columns) and theming properties (color, background, font-family, line-height) are dropped so the reader's themes
-   and settings win. The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
+   and settings win; the dropped colours are kept apart in `colorCss` (`scopeColors`) for "Keep publisher colours"
+   (`reader.md`, "Book colours"). The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
    it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
    the blocks inside, because the page columns always run from left to right.
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and

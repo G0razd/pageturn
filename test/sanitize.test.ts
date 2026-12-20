@@ -1,5 +1,12 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { blockDirection, keepsProperty, scopeSelectors } from "../src/book/sanitize.ts";
+import {
+  blockDirection,
+  keepsProperty,
+  overridableColors,
+  pageColors,
+  scopeSelectors,
+} from "../src/book/sanitize.ts";
 
 describe("scopeSelectors", () => {
   it("maps the root elements onto the scope", () => {
@@ -37,6 +44,29 @@ describe("keepsProperty", () => {
   it("keeps the text style of the root and never the book's own columns", () => {
     expect(keepsProperty("text-align", true)).toBe(true);
     expect(keepsProperty("column-count", false)).toBe(false);
+  });
+});
+
+describe("book colours", () => {
+  it("keeps colours out of the layout stylesheet", () => {
+    for (const property of ["color", "background-color", "background-image", "-webkit-text-fill-color"])
+      expect(keepsProperty(property, false)).toBe(false);
+    expect(keepsProperty("border-top-color", false)).toBe(true);
+  });
+
+  it("turns the book's page colours into the page variables", () => {
+    expect(pageColors("rgb(0, 0, 0)", "white")).toBe("--paper: white; --ink: rgb(0, 0, 0);");
+    expect(pageColors("navy", "")).toBe("--ink: navy;");
+    expect(pageColors("", "")).toBe("");
+  });
+
+  it("reads a reset page colour as black on white", () => {
+    expect(pageColors("initial", "transparent")).toBe("--paper: #fff; --ink: #000;");
+  });
+
+  it("lets the reader override important inline colours only", () => {
+    const html = overridableColors('<p style="color: red !important; margin-top: 1px !important">x</p>');
+    expect(html).toBe('<p style="color: red; margin-top: 1px !important;">x</p>');
   });
 });
 

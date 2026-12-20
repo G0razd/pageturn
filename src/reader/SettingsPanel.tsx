@@ -166,6 +166,19 @@ function SettingControl({
           onChange={(bookCase) => onChange({ bookCase })}
         />
       );
+    case "bookColors":
+      return (
+        <Segmented
+          label={t("setting.bookColors")}
+          value={settings.bookColors}
+          options={[
+            { value: "auto", label: t("option.auto") },
+            { value: "publisher", label: t("bookColors.publisher") },
+            { value: "theme", label: t("bookColors.theme") },
+          ]}
+          onChange={(bookColors) => onChange({ bookColors })}
+        />
+      );
     case "cleanTitles":
       return (
         <Toggle

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
+import type { BookColors } from "./bookColors.ts";
 import { scrollColumnWidth, type GeometryOptions, type SpreadMode } from "./layout.ts";
 
 export type Theme = "light" | "sepia" | "dark" | "black" | "contrast";
@@ -8,6 +9,7 @@ export type FontFamily = "serif" | "sans" | "book" | "dyslexia" | "mono" | "publ
 
 export interface ReaderSettings {
   theme: Theme;
+  bookColors: BookColors;
   font: FontFamily;
   scale: number;
   lineHeight: number;
@@ -40,6 +42,7 @@ const prefersDark = () => {
 
 export const DEFAULT_SETTINGS: ReaderSettings = {
   theme: prefersDark() ? "dark" : "light",
+  bookColors: "auto",
   font: "serif",
   scale: 1,
   lineHeight: 1.6,
@@ -62,6 +65,8 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
 
 const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
 
+const BOOK_COLORS: readonly unknown[] = ["auto", "publisher", "theme"] satisfies BookColors[];
+
 const SCALE_STEP = 0.1;
 const MIN_SCALE = 0.7;
 const MAX_SCALE = 2;
@@ -75,6 +80,7 @@ export function migrateSettings(stored: Record<string, unknown> | null): ReaderS
   const settings = { ...DEFAULT_SETTINGS, ...stored } as ReaderSettings;
   for (const key of BOOK_TOGGLES)
     if (typeof settings[key] !== "boolean") settings[key] = DEFAULT_SETTINGS[key];
+  if (!BOOK_COLORS.includes(settings.bookColors)) settings.bookColors = DEFAULT_SETTINGS.bookColors;
   const turn: unknown = stored?.pageTurn;
   if (turn === "flip") return { ...settings, pageTurn: "book3d" };
   if (typeof turn !== "string" || !PAGE_TURNS.includes(turn))

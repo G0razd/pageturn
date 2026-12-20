@@ -33,6 +33,7 @@ import { ReaderNotice } from "./ReaderNotice.tsx";
 import { TextFixNotice } from "./TextFixNotice.tsx";
 import { geometryOptions, typographyKey, typographyStyle, useSettings } from "./settings.ts";
 import { TocPanel } from "./TocPanel.tsx";
+import { useBookColors } from "./useBookColors.ts";
 import { useFullscreen } from "./useFullscreen.ts";
 import type { Highlight, ViewHandle, ViewPosition } from "./view.ts";
 
@@ -68,6 +69,9 @@ export function Reader({
   const textFix = book.textFix;
   const [textFixOn, setTextFixOn] = useState(textFix?.isEnabled() ?? false);
   const textRules = useTextRules(book, bookId);
+  const textVersion = `${textFixOn}-${textRules.version}`;
+  const root = useRef<HTMLDivElement>(null);
+  const colorCss = useBookColors(book, settings, textVersion, root);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
@@ -336,10 +340,12 @@ export function Reader({
   return (
     <div
       className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}`}
+      ref={root}
       onCopy={copyAsPlainText}
       style={style}
     >
       {book.kind === "reflow" && <style>{book.css}</style>}
+      {colorCss && <style>{colorCss}</style>}
       <header className="pt-topbar">
         <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
           <Icon name="back" />
@@ -362,7 +368,7 @@ export function Reader({
 
       <main
         className="pt-stage"
-        key={`${settings.view}-${textFixOn}-${textRules.version}`}
+        key={`${settings.view}-${textVersion}`}
         onClick={(event) => {
           if (
             !focus ||

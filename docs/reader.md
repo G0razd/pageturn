@@ -147,13 +147,13 @@ tabs show for reflow vs paged books and book vs scroll view live in the pure `se
 the tabs (`pinnedSettings`), so it is two taps away from the page. The bottom sheet is at most 70 % of the screen high
 and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 
-| Tab     | Settings                                                                                                                         |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); clean up titles                        |
-| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation |
-| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                  |
-| Page    | book view: page width, pages shown auto/one/two, book case; scroll view: column width 30 em-full                                 |
-| Motion  | page turn auto/curl/3D book/slide/none, parallax tilt (book view), performance auto/smooth/light                                 |
+| Tab     | Settings                                                                                                                                                   |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); book colours auto/publisher/theme (reflow only); clean up titles |
+| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                           |
+| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                                            |
+| Page    | book view: page width, pages shown auto/one/two, book case; scroll view: column width 30 em-full                                                           |
+| Motion  | page turn auto/curl/3D book/slide/none, parallax tilt (book view), performance auto/smooth/light                                                           |
 
 Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page falls back to the display font).
 `typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
@@ -172,6 +172,28 @@ Three on/off switches, all on by default (`migrateSettings` fills a missing or n
   (`cleanFileName`, extension kept). Hyphens, `+` and dots only split a title that looks like a file name (no spaces,
   an underscore or two separators); decimals stay. Stored metadata is never changed (`test/displayTitle.test.ts`).
   The landing hero book ignores all three.
+
+## Book colours (`contrast.ts`, `bookColors.ts`, `useBookColors.ts`)
+
+A book can hard-code colours that clash with the theme: Project Gutenberg's R.U.R. has `#efefef` boxes in inline
+styles, so the light text of Night stood on light grey. `useBookColors` returns a stylesheet that `Reader` renders after
+the book's own CSS. Setting `bookColors`:
+
+- **Auto** (default): colours in the book's stylesheets are dropped when the book opens (`scopeCss`); inline colours
+  (`style`, `bgcolor`, `color`) stay while they can be read. `unreadableUnits` measures each chapter that has inline
+  colours (`hasOwnColors`) in a hidden copy without pictures: text under 3:1 (`MIN_CONTRAST`) against its own
+  background, text over a background picture and colours it cannot parse (`color()`, `lab()`) count as unreadable.
+  Those chapters get `themeColorsCss`: theme text, no backgrounds, links in `--pt-link`, pictures and SVG untouched.
+  It is measured again when the theme or the text changes; nothing is paginated again.
+- **Keep publisher colours**: inline colours stay and the stylesheet colours come back from `ReflowBook.colorCss`
+  (`scopeColors`, where the colours of `html` and `body` become `--paper` and `--ink` of the view). A book that sets any
+  colour gets a white page with black text under its own rules, as other readers do, whatever the theme. No repair runs.
+- **Always theme colours**: `themeColorsCss` for the whole book.
+
+`sanitizeHtml` removes `!important` from inline colours, since nothing could override them. `--pt-link` is the colour of
+links on the page per theme, at least 3:1 on its paper. Opacity is not measured. Export and print do not use any of this.
+
+Tests: `test/{bookColors,sanitize,settings}.test.ts`; the CSS itself needs a browser.
 
 ## Focus and fullscreen
 

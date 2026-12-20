@@ -4,12 +4,15 @@ const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[
 const ROOT_SELECTOR = /^(?:html|body|:root)(?=$|[\s.#[:>+~])/i;
 const ROOT_TOKEN = /^(?:html|body|:root)(?:[.#[:][^\s>+~]*)?/i;
 const DROPPED_PROPERTIES =
-  /^(?:columns|column-.*|position|top|left|right|bottom|z-index|color|background.*|font-family|line-height)$/i;
+  /^(?:columns|column-.*|position|top|left|right|bottom|z-index|font-family|line-height)$/i;
+const COLOR_PROPERTIES = /^(?:color|background.*|-webkit-text-fill-color)$/i;
+const IMPORTANT_STYLE = /\sstyle="[^"]*!\s*important/i;
+const UNSET_COLOR = /^(?:transparent|initial|inherit|unset|revert|revert-layer|rgba\(0, 0, 0, 0\))$/i;
 const ROOT_DROPPED_PROPERTIES =
   /^(?:width|height|(?:min|max)-(?:width|height)|margin.*|padding.*|border.*|display|float|overflow.*|transform|font-size|direction)$/i;
 
 export function sanitizeHtml(html: string): string {
-  return DOMPurify.sanitize(html, {
+  const clean = DOMPurify.sanitize(html, {
     ALLOWED_URI_REGEXP: ALLOWED_URI,
     FORBID_TAGS: [
       "style",
@@ -28,6 +31,17 @@ export function sanitizeHtml(html: string): string {
     ],
     ADD_ATTR: ["target", "epub:type"],
   });
+  return IMPORTANT_STYLE.test(clean) ? overridableColors(clean) : clean;
+}
+
+export function overridableColors(html: string): string {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  for (const { style } of Array.from(template.content.querySelectorAll<HTMLElement>("[style]")))
+    for (const property of Array.from(style))
+      if (style.getPropertyPriority(property) && COLOR_PROPERTIES.test(property))
+        style.setProperty(property, style.getPropertyValue(property));
+  return template.innerHTML;
 }
 
 function scopeSelector(selector: string, scope: string): string {
@@ -46,12 +60,15 @@ export function scopeSelectors(list: string, scope: string): { inner: string[]; 
 }
 
 export function keepsProperty(property: string, root: boolean): boolean {
-  return !DROPPED_PROPERTIES.test(property) && !(root && ROOT_DROPPED_PROPERTIES.test(property));
+  return (
+    !DROPPED_PROPERTIES.test(property) &&
+    !COLOR_PROPERTIES.test(property) &&
+    !(root && ROOT_DROPPED_PROPERTIES.test(property))
+  );
 }
 
-function keptStyle(style: CSSStyleDeclaration, root: boolean): string {
-  for (const property of Array.from(style))
-    if (!keepsProperty(property, root)) style.removeProperty(property);
+function keptStyle(style: CSSStyleDeclaration, keeps: (property: string) => boolean): string {
+  for (const property of Array.from(style)) if (!keeps(property)) style.removeProperty(property);
   return style.cssText;
 }
 
@@ -59,34 +76,67 @@ export function blockDirection(scope: string, direction: string): string {
   return `:where(${scope} > :not([dir])) { direction: ${direction} }`;
 }
 
-function scopeRules(rules: CSSRuleList, scope: string): string {
+type WriteRule = (rule: CSSStyleRule | CSSFontFaceRule) => string[];
+
+function writeRules(rules: CSSRuleList, write: WriteRule): string {
   const out: string[] = [];
   for (const rule of Array.from(rules)) {
-    if (rule instanceof CSSStyleRule) {
-      const { inner, root } = scopeSelectors(rule.selectorText, scope);
-      const innerStyle = keptStyle(rule.style, false);
-      if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
-      if (root && rule.style.direction) out.push(blockDirection(scope, rule.style.direction));
-      const rootStyle = root && keptStyle(rule.style, true);
-      if (rootStyle) out.push(`${scope} { ${rootStyle} }`);
+    if (rule instanceof CSSStyleRule || rule instanceof CSSFontFaceRule) {
+      out.push(...write(rule));
     } else if (rule instanceof CSSMediaRule) {
-      const inner = scopeRules(rule.cssRules, scope);
+      const inner = writeRules(rule.cssRules, write);
       if (inner) out.push(`@media ${rule.conditionText} { ${inner} }`);
-    } else if (rule instanceof CSSFontFaceRule) {
-      out.push(rule.cssText);
     }
   }
   return out.join("\n");
 }
 
-export function scopeCss(css: string, scope: string): string {
+const layoutRule =
+  (scope: string): WriteRule =>
+  (rule) => {
+    if (rule instanceof CSSFontFaceRule) return [rule.cssText];
+    const { inner, root } = scopeSelectors(rule.selectorText, scope);
+    const out: string[] = [];
+    const innerStyle = keptStyle(rule.style, (property) => keepsProperty(property, false));
+    if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
+    if (root && rule.style.direction) out.push(blockDirection(scope, rule.style.direction));
+    const rootStyle = root && keptStyle(rule.style, (property) => keepsProperty(property, true));
+    if (rootStyle) out.push(`${scope} { ${rootStyle} }`);
+    return out;
+  };
+
+const colorRule =
+  (scope: string, page: string): WriteRule =>
+  (rule) => {
+    if (rule instanceof CSSFontFaceRule) return [];
+    const { inner, root } = scopeSelectors(rule.selectorText, scope);
+    const out: string[] = [];
+    const pageStyle = root ? pageColors(rule.style.color, rule.style.backgroundColor) : "";
+    if (pageStyle) out.push(`${page} { ${pageStyle} }`);
+    const innerStyle = keptStyle(rule.style, (property) => COLOR_PROPERTIES.test(property));
+    if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
+    return out;
+  };
+
+export function pageColors(ink: string, paper: string): string {
+  const declare = (name: string, value: string, initial: string) =>
+    value ? [`${name}: ${UNSET_COLOR.test(value) ? initial : value};`] : [];
+  return [...declare("--paper", paper, "#fff"), ...declare("--ink", ink, "#000")].join(" ");
+}
+
+function rewriteCss(css: string, write: WriteRule): string {
   if (!css.trim()) return "";
   try {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css.replace(/@import[^;]*;/gi, ""));
-    return scopeRules(sheet.cssRules, scope);
+    return writeRules(sheet.cssRules, write);
   } catch (error) {
     console.warn("Book stylesheet ignored", error);
     return "";
   }
 }
+
+export const scopeCss = (css: string, scope: string) => rewriteCss(css, layoutRule(scope));
+
+export const scopeColors = (css: string, scope: string, page: string) =>
+  rewriteCss(css, colorRule(scope, page));

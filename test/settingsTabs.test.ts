@@ -49,6 +49,11 @@ describe("tabSettings", () => {
     expect(tabSettings("theme", pagedScroll)).toEqual(["theme", "cleanTitles"]);
   });
 
+  it("offers book colours only for reflow books, which carry their own", () => {
+    expect(tabSettings("theme", reflowBook)).toEqual(["theme", "bookColors", "cleanTitles"]);
+    expect(tabSettings("theme", pagedBook)).toEqual(["theme", "cleanTitles"]);
+  });
+
   it("offers page turn only in the book view", () => {
     expect(tabSettings("motion", pagedBook)).toEqual(["pageTurn", "parallax", "performance"]);
     expect(tabSettings("motion", reflowScroll)).toEqual(["performance"]);
@@ -78,6 +83,7 @@ describe("stepTab", () => {
 describe("tabResetPatch", () => {
   const defaults = {
     theme: "light",
+    bookColors: "auto",
     font: "serif",
     scale: 1,
     lineHeight: 1.6,
