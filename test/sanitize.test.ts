@@ -5,6 +5,7 @@ import {
   keepsProperty,
   overridableColors,
   pageColors,
+  resolveVariables,
   scopeSelectors,
 } from "../src/book/sanitize.ts";
 
@@ -62,6 +63,19 @@ describe("book colours", () => {
 
   it("reads a reset page colour as black on white", () => {
     expect(pageColors("initial", "transparent")).toBe("--paper: #fff; --ink: #000;");
+  });
+
+  it("follows the book's own variables to a colour", () => {
+    const variables = new Map([
+      ["--fg", "var(--slate, red)"],
+      ["--slate", "#223344"],
+      ["--loop", "var(--loop)"],
+    ]);
+    expect(resolveVariables("var(--fg)", variables)).toBe("#223344");
+    expect(resolveVariables("var(--missing, navy)", variables)).toBe("navy");
+    expect(resolveVariables("var(--missing)", variables)).toBe("initial");
+    expect(resolveVariables("var(--loop)", variables)).toBe("initial");
+    expect(resolveVariables("teal", variables)).toBe("teal");
   });
 
   it("lets the reader override important inline colours only", () => {

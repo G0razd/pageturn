@@ -890,7 +890,6 @@ html[dir="rtl"] .pt-text-fix-notice {
   font-family: var(--pt-font);
   font-size: var(--pt-font-size);
   line-height: var(--pt-line);
-  color: var(--ink);
   text-align: var(--pt-align);
   word-spacing: var(--pt-word, 0);
   hyphens: var(--pt-hyphens, auto);
@@ -1031,6 +1030,7 @@ html[dir="rtl"] .pt-text-fix-notice {
   overscroll-behavior: contain;
   scroll-behavior: auto;
   background: var(--paper);
+  color: var(--ink);
 }
 
 .pt-scroll > .pt-scroll-article {

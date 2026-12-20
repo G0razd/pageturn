@@ -39,11 +39,11 @@ const hasText = (element: Element) =>
 export function hasUnreadableText(
   element: Element,
   page: { ink: Rgba | null; backdrop: Rgba | null },
-  styleOf: (element: Element) => TextStyle = computedStyleOf,
+  styleOf: (element: Element, context: string) => TextStyle,
 ): boolean {
   let { ink, backdrop } = page;
   if (element.matches(COLORED)) {
-    const style = styleOf(element);
+    const style = styleOf(element, `${ink}/${backdrop}`);
     if (style.hidden) return false;
     ink = parseColor(style.ink);
     backdrop = backdropOf(style, backdrop);
@@ -52,15 +52,32 @@ export function hasUnreadableText(
   return Array.from(element.children).some((child) => hasUnreadableText(child, { ink, backdrop }, styleOf));
 }
 
+const STYLE_ATTRIBUTES = ["style", "class", "bgcolor", "color", "background"];
+
+function cachedStyles(): (element: Element, context: string) => TextStyle {
+  const styles = new Map<string, TextStyle>();
+  return (element, context) => {
+    const own = STYLE_ATTRIBUTES.map((name) => element.getAttribute(name));
+    const key = JSON.stringify([context, element.tagName, own]);
+    const known = styles.get(key) ?? computedStyleOf(element);
+    styles.set(key, known);
+    return known;
+  };
+}
+
 export function unreadableUnits(chapters: Chapter[], reader: HTMLElement): number[] {
   const units = chapters.flatMap((chapter, unit) => (hasOwnColors(chapter.html) ? [unit] : []));
   if (!units.length) return [];
+  const sheet = document.createElement("div");
+  sheet.hidden = true;
+  sheet.style.color = "var(--ink)";
+  sheet.style.backgroundColor = "var(--paper)";
   const page = document.createElement("div");
   page.className = "book-content";
-  page.hidden = true;
-  page.style.backgroundColor = "var(--paper)";
-  reader.append(page);
-  const style = computedStyleOf(page);
+  sheet.append(page);
+  reader.append(sheet);
+  const style = computedStyleOf(sheet);
+  const styleOf = cachedStyles();
   const colors = { ink: parseColor(style.ink), backdrop: parseColor(style.background) };
   const unreadable = units.filter((unit) => {
     const template = document.createElement("template");
@@ -68,9 +85,9 @@ export function unreadableUnits(chapters: Chapter[], reader: HTMLElement): numbe
     for (const media of Array.from(template.content.querySelectorAll("img, svg, video, audio")))
       media.remove();
     page.replaceChildren(template.content);
-    return Array.from(page.children).some((child) => hasUnreadableText(child, colors));
+    return Array.from(page.children).some((child) => hasUnreadableText(child, colors, styleOf));
   });
-  page.remove();
+  sheet.remove();
   return unreadable;
 }
 

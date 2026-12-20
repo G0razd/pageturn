@@ -191,7 +191,8 @@ the book's own CSS. Setting `bookColors`:
 - **Always theme colours**: `themeColorsCss` for the whole book.
 
 `sanitizeHtml` removes `!important` from inline colours, since nothing could override them. `--pt-link` is the colour of
-links on the page per theme, at least 3:1 on its paper. Opacity is not measured. Export and print do not use any of this.
+links on the page per theme, at least 3:1 on its paper. Not covered: opacity, text
+drawn in SVG, colours inside `@layer` or `@supports`, and `body.<class>` rules, which count as `body`. Export and print do not use any of this.
 
 Tests: `test/{bookColors,sanitize,settings}.test.ts`; the CSS itself needs a browser.
 

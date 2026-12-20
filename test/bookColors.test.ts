@@ -121,6 +121,21 @@ describe("hasUnreadableText", () => {
 });
 
 describe("unreadableUnits", () => {
+  it("measures the same box again when it inherits another text colour", () => {
+    const reader = document.createElement("div");
+    document.body.append(reader);
+    const box = '<i style="background-color: rgb(0, 0, 0)">word</i>';
+    const html = ["rgb(255, 255, 255)", "rgb(10, 10, 10)"].map(
+      (ink) => `<p style="color: ${ink}">${box}</p>`,
+    );
+    expect(
+      unreadableUnits(
+        html.map((part) => ({ html: part, text: "", title: "" })),
+        reader,
+      ),
+    ).toEqual([1]);
+  });
+
   it("names only the chapters with unreadable text and leaves nothing behind", () => {
     const reader = document.createElement("div");
     document.body.append(reader);

@@ -6,6 +6,8 @@ const ROOT_TOKEN = /^(?:html|body|:root)(?:[.#[:][^\s>+~]*)?/i;
 const DROPPED_PROPERTIES =
   /^(?:columns|column-.*|position|top|left|right|bottom|z-index|font-family|line-height)$/i;
 const COLOR_PROPERTIES = /^(?:color|background.*|-webkit-text-fill-color)$/i;
+const VARIABLE = /var\(\s*(--[^\s,()]+)\s*(?:,([^()]*))?\)/;
+const MAX_VARIABLE_DEPTH = 16;
 const IMPORTANT_STYLE = /\sstyle="[^"]*!\s*important/i;
 const UNSET_COLOR = /^(?:transparent|initial|inherit|unset|revert|revert-layer|rgba\(0, 0, 0, 0\))$/i;
 const ROOT_DROPPED_PROPERTIES =
@@ -106,17 +108,42 @@ const layoutRule =
   };
 
 const colorRule =
-  (scope: string, page: string): WriteRule =>
+  (scope: string, page: string, variables: Map<string, string>): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [];
     const { inner, root } = scopeSelectors(rule.selectorText, scope);
     const out: string[] = [];
-    const pageStyle = root ? pageColors(rule.style.color, rule.style.backgroundColor) : "";
+    const pageStyle = root
+      ? pageColors(
+          resolveVariables(rule.style.color, variables),
+          resolveVariables(rule.style.backgroundColor, variables),
+        )
+      : "";
     if (pageStyle) out.push(`${page} { ${pageStyle} }`);
     const innerStyle = keptStyle(rule.style, (property) => COLOR_PROPERTIES.test(property));
     if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
     return out;
   };
+
+export function resolveVariables(value: string, variables: Map<string, string>): string {
+  let resolved = value;
+  for (let depth = 0; depth < MAX_VARIABLE_DEPTH && VARIABLE.test(resolved); depth++)
+    resolved = resolved.replace(
+      VARIABLE,
+      (_, name: string, fallback = "initial") => variables.get(name) ?? fallback,
+    );
+  return VARIABLE.test(resolved) ? "initial" : resolved.trim();
+}
+
+function pageVariables(rules: CSSRuleList): Map<string, string> {
+  const variables = new Map<string, string>();
+  for (const rule of Array.from(rules)) {
+    if (!(rule instanceof CSSStyleRule) || !scopeSelectors(rule.selectorText, "").root) continue;
+    for (const property of Array.from(rule.style))
+      if (property.startsWith("--")) variables.set(property, rule.style.getPropertyValue(property).trim());
+  }
+  return variables;
+}
 
 export function pageColors(ink: string, paper: string): string {
   const declare = (name: string, value: string, initial: string) =>
@@ -124,19 +151,19 @@ export function pageColors(ink: string, paper: string): string {
   return [...declare("--paper", paper, "#fff"), ...declare("--ink", ink, "#000")].join(" ");
 }
 
-function rewriteCss(css: string, write: WriteRule): string {
+function rewriteCss(css: string, writer: (rules: CSSRuleList) => WriteRule): string {
   if (!css.trim()) return "";
   try {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css.replace(/@import[^;]*;/gi, ""));
-    return writeRules(sheet.cssRules, write);
+    return writeRules(sheet.cssRules, writer(sheet.cssRules));
   } catch (error) {
     console.warn("Book stylesheet ignored", error);
     return "";
   }
 }
 
-export const scopeCss = (css: string, scope: string) => rewriteCss(css, layoutRule(scope));
+export const scopeCss = (css: string, scope: string) => rewriteCss(css, () => layoutRule(scope));
 
 export const scopeColors = (css: string, scope: string, page: string) =>
-  rewriteCss(css, colorRule(scope, page));
+  rewriteCss(css, (rules) => colorRule(scope, page, pageVariables(rules)));
