@@ -56,6 +56,7 @@ export function applyRulesToBook(base: BookText, rules: readonly TextRule[]): Bo
     title: fix(base.title),
     author: fix(base.author),
     chapters: base.chapters.map((chapter) => ({
+      ...chapter,
       ...applyRulesToHtml(chapter.html, compiled),
       title: fix(chapter.title),
     })),

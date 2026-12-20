@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { splitHtml, splitLargeChapters } from "../src/book/splitChapters.ts";
+import { splitHtml, splitLargeChapters, startsWithHeading } from "../src/book/splitChapters.ts";
 import type { ReflowBook } from "../src/book/types.ts";
 
 const paragraphs = (from: number, to: number, id?: string) =>
@@ -42,7 +42,48 @@ describe("splitHtml", () => {
   });
 });
 
+describe("startsWithHeading", () => {
+  const starts = (html: string) => {
+    const root = document.createElement("div");
+    root.innerHTML = html;
+    return startsWithHeading(root);
+  };
+
+  it("finds a heading behind wrappers and empty elements", () => {
+    expect(starts("<h2>II</h2><p>a</p>")).toBe(true);
+    expect(starts('<div class="body"><a id="x"></a><section><h2>II</h2><p>a</p></section></div>')).toBe(true);
+    expect(starts('<p class="chapter-title">II</p><p>a</p>')).toBe(true);
+  });
+
+  it("does not take running text for a heading", () => {
+    expect(starts("<p>text</p><h2>II</h2>")).toBe(false);
+    expect(starts(`<div class="chapter"><p>${"long text ".repeat(12)}</p></div>`)).toBe(false);
+  });
+});
+
 describe("splitLargeChapters", () => {
+  it("marks the parts that go on in the middle of a chapter", () => {
+    const big = `${paragraphs(0, 20)}<h2>Next</h2>${paragraphs(20, 40)}`;
+    const { chapters } = splitLargeChapters(book(["<p>a</p>", big, "<p>end</p>"]), 1000, 400);
+    expect(chapters.map((chapter) => [chapter.text.slice(0, 13), chapter.continued ?? false])).toEqual([
+      ["", false],
+      ["Paragraph 000", false],
+      ["Paragraph 012", true],
+      ["Paragraph 024", true],
+      ["Paragraph 036", true],
+      ["", false],
+    ]);
+  });
+
+  it("starts a new page for a part that opens with a heading", () => {
+    const big = `${paragraphs(0, 12)}<h2>Next</h2>${paragraphs(12, 20)}`;
+    const { chapters } = splitLargeChapters(book([big]), 500, 380);
+    expect(chapters.map((chapter) => [chapter.text.slice(0, 4), chapter.continued ?? false])).toEqual([
+      ["Para", false],
+      ["Next", false],
+    ]);
+  });
+
   it("leaves a book with small chapters untouched", () => {
     const small = book(["<p>a</p>", "<p>b</p>", "<p>c</p>"]);
     expect(splitLargeChapters(small, 1000, 500)).toBe(small);

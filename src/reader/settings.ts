@@ -62,6 +62,13 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
 
 const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
 
+const SCALE_STEP = 0.1;
+const MIN_SCALE = 0.7;
+const MAX_SCALE = 2;
+
+export const stepScale = (scale: number, direction: 1 | -1) =>
+  Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(scale + SCALE_STEP * direction).toFixed(2)));
+
 const BOOK_TOGGLES = ["parallax", "bookCase", "cleanTitles"] as const;
 
 export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {
@@ -114,11 +121,15 @@ export const typographyKey = (settings: ReaderSettings) =>
     settings.spreadMode,
   ].join("|");
 
+const ROOT_FONT_PX = 16;
+const textSizeRem = (scale: number) => 1.06 * scale;
+
 export const geometryOptions = (settings: ReaderSettings): GeometryOptions => ({
   marginX: settings.marginX,
   marginY: settings.marginY,
   pageWidth: settings.pageWidth,
   spreadMode: settings.spreadMode,
+  fontSize: textSizeRem(settings.scale) * ROOT_FONT_PX,
 });
 
 const FONT_STACKS: Record<FontFamily, string> = {
@@ -133,7 +144,7 @@ const FONT_STACKS: Record<FontFamily, string> = {
 export function typographyStyle(settings: ReaderSettings): Record<string, string> {
   return {
     "--pt-font": FONT_STACKS[settings.font],
-    "--pt-font-size": `${(1.06 * settings.scale).toFixed(3)}rem`,
+    "--pt-font-size": `${textSizeRem(settings.scale).toFixed(3)}rem`,
     "--pt-line": String(settings.lineHeight),
     "--pt-align": settings.justify ? "justify" : "start",
     "--pt-hyphens": settings.hyphenate ? "auto" : "manual",

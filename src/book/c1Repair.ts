@@ -35,6 +35,7 @@ export function mapBookText(book: ReflowBook, fix: (text: string) => string): Re
     title: fix(book.title),
     author: fix(book.author),
     chapters: book.chapters.map((chapter) => ({
+      ...chapter,
       html: fix(chapter.html),
       text: fix(chapter.text),
       title: fix(chapter.title),

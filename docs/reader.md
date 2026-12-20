@@ -9,7 +9,8 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 | paged     | `PagedBookView` (canvases, `FlipBook`)   | `PagedScrollView`  |
 
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
-keeps it.
+keeps it. `positionSaver.ts` writes it 600 ms after a turn, and
+at once when the page is hidden or the reader closes.
 
 ## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 
@@ -64,21 +65,38 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
 ## Pagination (`paginator.ts`, `layout.ts`)
 
 `pageGeometry(width, height, options)` picks the page size from the free area. Options (all from settings):
-`marginX`, `marginY` (page padding, px), `pageWidth` (max page width in px; 1200 means "fill") and `spreadMode`.
-Without options it keeps the old automatic values (a phone screen, under 600 px, is always one full page).
+`marginX`, `marginY` (page padding, px), `pageWidth` (max page width in px; 1200 means "fill"), `spreadMode` and
+`fontSize` (px). Without options it keeps the automatic values.
 
-- Spread (`isSpread`): `auto` when the area is at least 900 px wide and wider than 1.15 × its height; `single`
-  never; `double` from 640 px up. Never on a phone.
-- Below "fill" the page is `min(0.7 × height, pageWidth, slot)` wide, height capped at 1100 px. At "fill" the
-  page takes its whole slot (half the width in a spread) and the height cap is gone.
-- `pdfPageSize` (PDF and DjVu) takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max width, "none" at 70 em) and
-  `pdfScrollWidth` (23 px per em) turn the scroll-view column width into sizes.
-  Each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content width, fixed
-  height). The column count gives its page count, after fonts and images have settled. `PageMap` turns
-  `(unit, page)` into a global page index, with the cover at index 0 and an end page last. A page renders a clone of
-  the chapter's columns shifted by `page × (width + gap)`.
-  Anchors and search hits find their page by measuring the element or `Range` in the measure box (`columnAt`).
-  Running heads come from the last heading on or before the page.
+- **Spread** (`isSpread`): `auto` when the area is at least 900 px wide and wider than 1.15 × its height; `single`
+  never; `double` from 640 px up; never under 600 px. An area under 480 px high and up to 960 px wide (a phone held sideways) is a
+  spread from 640 px up. A spread whose lines would hold under 28 characters (`charsPerLine`) becomes one page.
+- **Size**: below "fill" the page is `min(0.7 × height, pageWidth, slot)` wide, at least 420 px where the slot allows,
+  height capped at 1100 px. The page takes its whole slot at "fill" and on a phone.
+- **Phones** (`isPhoneStage`: under 600 px wide, or held sideways): `stageInset` gives the desk 0 or 6 px
+  (24 px elsewhere, less where that would turn the window into a phone), and
+  `phoneMargins` scales the saved margins (sides × 0.65, top and bottom × 0.65, or × 0.42 on a short screen), so the
+  default holds 35 to 45 characters on a line at 390 px. The saved setting never changes and its slider still works.
+  Without 28 px above the text (`hasRunningHeads`) the running head and page number are left out.
+- **Resizing** (`useLayoutSize`, `relayoutNeeded`): on a touch screen the browser's address bar sliding in and out
+  (same width, up to 120 px of height) only scales the page (`--pt-fit`); anything else lays the book out again.
+- **Other sizes**: `pdfPageSize` (PDF and DjVu) takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max
+  width, "none" at 70 em) and `pdfScrollWidth` (23 px per em) turn the scroll-view column width into sizes.
+- **Measuring**: each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content
+  width, fixed height), and the column count gives its page count after fonts and images have settled. `PageMap`
+  turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. A page renders a
+  clone of the chapter's columns shifted by `page × (width + gap)`. Anchors and search hits find their page by
+  measuring the element or `Range` in the measure box (`columnAt`). Running heads come from the last heading on or
+  before the page.
+- **Fonts** (`bookFonts.ts`): the web fonts are split by `unicode-range`, so `document.fonts.ready` says nothing about
+  a file no text has asked for yet. `loadBookFonts` asks for the upright and italic faces with the book's own
+  characters and waits up to 3 s; when they come later, `ReflowBookView` paginates once more (`fontEpoch`). Without
+  it the same book had a different page count from one load to the next.
+- **Cut chapters** (`Chapter.continued`, see `formats.md`): a part that goes on mid-chapter starts on the last page of
+  the part before it. `continuationOffset` gives the height to skip (`.pt-offset`, never more than a page),
+  `PageMap.refs(index)` lists every part drawn on a page, and `.pt-viewport` stacks them.
+
+Tests: `test/{layout,bookFonts}.test.ts`.
 
 ## Search
 
@@ -125,7 +143,9 @@ Tests: `test/textRules.test.ts` (rules, HTML text nodes, book layer, JSON, issue
 Saved in `localStorage` (`pageturn-settings`). `SettingsPanel` is a tabbed popover (bottom sheet under 640 px) with
 WAI-ARIA tabs (arrow keys, Home/End); the last tab is remembered in `pageturn-settings-tab`. Tab grouping and which
 tabs show for reflow vs paged books and book vs scroll view live in the pure `settingsTabs.ts`
-(`test/settingsTabs.test.ts`); each tab has a "Reset to defaults" button (`DEFAULT_SETTINGS`). Styles: `settings.css`.
+(`test/settingsTabs.test.ts`); each tab has a "Reset to defaults" button (`DEFAULT_SETTINGS`). Text size stays above
+the tabs (`pinnedSettings`), so it is two taps away from the page. The bottom sheet is at most 70 % of the screen high
+and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 
 | Tab     | Settings                                                                                                                         |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -139,7 +159,7 @@ Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page
 `typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
 paragraph and word spacing, margins, page width, spread mode); a change re-paginates the book view after a 220 ms
 debounce so dragging a slider paginates once. Theme, page turn, performance and column width do not re-paginate.
-Margins also pad the scroll column (`--pt-margin-x/y`); column width is `--pt-column`.
+Margins also pad the scroll column (`--pt-margin-x/y`, × 0.65 under 640 px); column width is `--pt-column`.
 
 Three on/off switches, all on by default (`migrateSettings` fills a missing or non-boolean value with the default):
 

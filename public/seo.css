@@ -216,3 +216,7 @@ h3 {
   margin: 0.25rem 0 0;
   color: var(--muted);
 }
+
+pre {
+  overflow-x: auto;
+}

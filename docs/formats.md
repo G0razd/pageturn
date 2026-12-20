@@ -25,7 +25,9 @@ already rewritten to blob URLs. We then:
 4. Collect the book CSS (linked blobs and `<style>`) and **scope** it under `.book-content`
    (`sanitize.ts#scopeCss`). `html`/`body`/`:root` selectors map to the scope. Layout-breaking properties (position,
    columns) and theming properties (color, background, font-family, line-height) are dropped so the reader's themes
-   and settings win.
+   and settings win. The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
+   it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
+   the blocks inside, because the page columns always run from left to right.
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and
    styles are removed.
 
@@ -99,7 +101,8 @@ on the same book object; the reader shows `TextFixNotice` (book wording) and rem
 
 `openBook` passes every reflow book through `splitLargeChapters`: a chapter over 32 000 characters of HTML is cut
 into parts of about 16 000 at block boundaries, descending into wrapper `div`/`section`s (the wrapper is cloned
-around each part, its id kept on the first only). Parts keep the chapter's title. TOC targets and `data-unit` links
+around each part, its id kept on the first only). Parts keep the chapter's title; one that does not open with a heading
+(`startsWithHeading`) is marked `continued`, so the pages run on without a break. TOC targets and `data-unit` links
 move to the part that holds their anchor, later units shift. Every book page lays out its whole unit as columns,
 so a MOBI that is one 1.3 MB section made every page lay out the entire book; parts keep a page turn to one small
 layout. Tests: `test/splitChapters.test.ts`.

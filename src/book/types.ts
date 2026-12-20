@@ -23,6 +23,7 @@ export interface Chapter {
   html: string;
   text: string;
   title: string;
+  continued?: boolean;
 }
 
 export interface ReflowBook extends BookMeta {

@@ -3,17 +3,22 @@ import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
 import type { PageSource } from "./bookEngine.ts";
 import type { PageTurn } from "../perf/policy.ts";
-import { pageGeometry, type GeometryOptions } from "./layout.ts";
+import {
+  isPhoneStage,
+  pageGeometry,
+  phoneMargins,
+  stageInset,
+  trackLocation,
+  type GeometryOptions,
+} from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";
 import { highlightRanges, textRange } from "./textRange.ts";
 import { useDebounced } from "./useDebounced.ts";
-import { useElementSize } from "./useElementSize.ts";
+import { useLayoutSize } from "./useLayoutSize.ts";
 import { internalLink, type Highlight, type ViewHandle, type ViewPosition } from "./view.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import { runningHeads } from "../book/runningHeads.ts";
 
-const STAGE_MARGIN_X = 24;
-const STAGE_MARGIN_Y = 24;
 const LAYOUT_SETTLE_MS = 220;
 
 type Phase =
@@ -44,7 +49,7 @@ export function ReflowBookView({
   ref?: Ref<ViewHandle>;
 }) {
   const area = useRef<HTMLDivElement>(null);
-  const size = useElementSize(area);
+  const { layout: size, fit } = useLayoutSize(area);
   const flip = useRef<FlipBookHandle>(null);
   const location = useRef(initial);
   const pending = useRef<NavRequest | null>(null);
@@ -55,21 +60,26 @@ export function ReflowBookView({
   geometryRef.current = geometryOptions;
   const lightRef = useRef(light);
   lightRef.current = light;
+  const [fontEpoch, setFontEpoch] = useState(0);
   const settledTypography = useDebounced(typography, LAYOUT_SETTLE_MS);
 
-  const compact = (size?.width ?? 1000) < 600;
+  const compact = size ? isPhoneStage(size.width, size.height) : false;
 
   useEffect(() => {
     const host = area.current;
     if (!size || !host) return;
     let cancelled = false;
-    const marginX = compact ? 0 : STAGE_MARGIN_X;
-    const marginY = compact ? 0 : STAGE_MARGIN_Y;
-    const geometry = pageGeometry(size.width - marginX * 2, size.height - marginY * 2, geometryRef.current);
+    const inset = stageInset(size.width, size.height);
+    const width = size.width - inset * 2;
+    const height = size.height - inset * 2;
+    const geometry = pageGeometry(width, height, phoneMargins(geometryRef.current, width, height));
     const paginator = new Paginator(book, geometry, host, lightRef.current);
     setState({ phase: "layout", done: 0 });
     void (async () => {
-      await document.fonts.ready;
+      const fonts = await paginator.loadFonts();
+      void fonts.late.then((arrived) => {
+        if (arrived && !cancelled) setFontEpoch((epoch) => epoch + 1);
+      });
       const finished = await paginator.paginate(
         () => cancelled,
         (done) => setState({ phase: "layout", done }),
@@ -88,7 +98,7 @@ export function ReflowBookView({
       cancelled = true;
       paginator.destroy();
     };
-  }, [book, size, settledTypography, compact]);
+  }, [book, size, settledTypography, compact, fontEpoch]);
 
   const paintHighlight = () => {
     const current = highlightRef.current;
@@ -100,8 +110,10 @@ export function ReflowBookView({
     const index = flip.current.current();
     const ranges: Range[] = [];
     for (const page of [index - 1, index, index + 1]) {
-      const columns = flip.current.pageElement(page)?.querySelector<HTMLElement>(".pt-columns");
-      if (!columns || Number(columns.dataset.unit) !== current.unit) continue;
+      const columns = flip.current
+        .pageElement(page)
+        ?.querySelector<HTMLElement>(`.pt-columns[data-unit="${current.unit}"]`);
+      if (!columns) continue;
       const range = textRange(columns, current.start, current.end);
       if (range) ranges.push(range);
     }
@@ -111,8 +123,7 @@ export function ReflowBookView({
   const onFlip = (index: number) => {
     if (state.phase !== "ready") return;
     const { map } = state.paginator;
-    const loc = map.location(index);
-    if (index > 0 && index < map.total) location.current = loc;
+    if (index > 0 && index < map.total) location.current = trackLocation(map, location.current, index);
     onPosition({
       location: location.current,
       page: index,
@@ -158,7 +169,7 @@ export function ReflowBookView({
   }));
 
   return (
-    <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area}>
+    <div className={`pt-book-area${compact ? " compact" : ""}`} ref={area} style={fit}>
       {state.phase === "layout" && <LayoutProgress done={state.done} total={book.chapters.length} />}
       {state.phase === "ready" && (
         <FlipBook

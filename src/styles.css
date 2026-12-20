@@ -47,6 +47,11 @@ body,
   min-height: 100%;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -800,10 +805,14 @@ html[dir="rtl"] .pt-text-fix-notice {
 
 .pt-book-area {
   position: absolute;
-  inset: 0;
+  inset: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   display: grid;
   place-items: center;
   overflow: hidden;
+}
+
+.pt-book-area > .book3d {
+  scale: var(--pt-fit, 1);
 }
 
 .flip-page {
@@ -852,7 +861,21 @@ html[dir="rtl"] .pt-text-fix-notice {
 }
 
 .pt-viewport {
+  display: grid;
   overflow: hidden;
+}
+
+.pt-viewport > .pt-columns {
+  grid-area: 1 / 1;
+}
+
+.pt-continued,
+.pt-continued > .pt-offset {
+  pointer-events: none;
+}
+
+.pt-continued > * {
+  pointer-events: auto;
 }
 
 .pt-columns {
@@ -1007,7 +1030,7 @@ html[dir="rtl"] .pt-text-fix-notice {
   background: var(--paper);
 }
 
-.pt-scroll-article {
+.pt-scroll > .pt-scroll-article {
   max-width: var(--pt-column, 40rem);
   margin: 0 auto;
   padding: var(--pt-margin-y, 48px) var(--pt-margin-x, 24px) 40vh;
@@ -1018,7 +1041,7 @@ html[dir="rtl"] .pt-text-fix-notice {
   contain-intrinsic-size: auto 2400px;
 }
 
-.pt-scroll-chapter + .pt-scroll-chapter::before {
+.pt-scroll-chapter + .pt-scroll-chapter:not(.continued)::before {
   content: "❦";
   display: block;
   text-align: center;
@@ -1055,7 +1078,9 @@ html[dir="rtl"] .pt-text-fix-notice {
 }
 
 .pt-where {
+  flex: none;
   min-width: 7.5em;
+  white-space: nowrap;
   text-align: end;
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
@@ -1065,6 +1090,7 @@ html[dir="rtl"] .pt-text-fix-notice {
 .pt-progress {
   flex: 1;
   appearance: none;
+  margin: 0;
   height: 22px;
   background: transparent;
   cursor: pointer;
@@ -1156,11 +1182,13 @@ html[dir="rtl"] .pt-text-fix-notice {
 
 .pt-drawer-left {
   left: 0;
+  padding-left: env(safe-area-inset-left);
   transform: translateX(-104%);
 }
 
 .pt-drawer-right {
   right: 0;
+  padding-right: env(safe-area-inset-right);
   transform: translateX(104%);
 }
 
@@ -1181,7 +1209,7 @@ html[dir="rtl"] .pt-text-fix-notice {
 .pt-drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 0 12px 24px;
+  padding: 0 12px max(24px, env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
 
@@ -1462,9 +1490,48 @@ html[dir="rtl"] .pt-text-fix-notice {
   transition: transform 80ms linear;
 }
 
+@media (pointer: coarse), (max-width: 640px) {
+  .pt-icon-button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .pt-toc-item,
+  .pt-view-switch button,
+  .pt-more-menu .pt-view-switch button {
+    min-height: 44px;
+  }
+
+  .pt-topbar .pt-view-switch {
+    padding-block: 0;
+  }
+
+  .pt-progress {
+    height: 44px;
+  }
+
+  .pt-bottombar {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 640px) {
   .pt-view-switch span {
     display: none;
+  }
+
+  .pt-topbar {
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-bottom: 4px;
+    padding-left: max(6px, env(safe-area-inset-left));
+    padding-right: max(6px, env(safe-area-inset-right));
+  }
+
+  .pt-bottombar {
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
   }
 
   .pt-view-switch button {
@@ -1473,12 +1540,15 @@ html[dir="rtl"] .pt-text-fix-notice {
 
   .pt-topbar {
     gap: 2px;
-    padding-left: 6px;
-    padding-right: 6px;
   }
 
   .pt-where {
     min-width: 0;
+  }
+
+  .pt-scroll > .pt-scroll-article {
+    padding-top: calc(var(--pt-margin-y, 48px) * 0.65);
+    padding-inline: calc(var(--pt-margin-x, 24px) * 0.65);
   }
 }
 
@@ -1543,5 +1613,25 @@ html[dir="rtl"] .pt-text-fix-notice {
     width: 100%;
     opacity: 0.45;
     animation: none;
+  }
+}
+
+@media (max-height: 480px) {
+  .pt-topbar {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: 0;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+
+  .pt-title span {
+    display: none;
+  }
+
+  .pt-bottombar {
+    padding-top: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
   }
 }

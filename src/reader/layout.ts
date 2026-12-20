@@ -15,7 +15,17 @@ export interface PageGeometry {
 const MIN_SPREAD_WIDTH = 900;
 const MIN_DOUBLE_WIDTH = 640;
 const COMPACT_WIDTH = 600;
+const SHORT_HEIGHT = 480;
+const SHORT_WIDTH = 960;
+const PHONE_MARGIN_SCALE = 0.65;
+const SHORT_MARGIN_SCALE = 0.42;
+const RUNNING_HEAD_ROOM = 28;
+const STAGE_INSET = 24;
+const SHORT_STAGE_INSET = 6;
 const PAGE_RATIO = 0.7;
+const MIN_PAGE_WIDTH = 420;
+const MIN_SPREAD_CHARS = 28;
+const CHAR_WIDTH_EM = 0.5;
 const MAX_PAGE_HEIGHT = 1100;
 const PDF_PX_PER_EM = 23;
 export const PAGE_WIDTH_FILL = 1200;
@@ -28,6 +38,43 @@ export interface GeometryOptions {
   marginY?: number;
   pageWidth?: number;
   spreadMode?: SpreadMode;
+  fontSize?: number;
+}
+
+export interface Stage {
+  width: number;
+  height: number;
+  viewportHeight: number;
+}
+
+export const charsPerLine = (contentWidth: number, fontSize: number) =>
+  Math.round(contentWidth / (fontSize * CHAR_WIDTH_EM));
+
+const isSideways = (width: number, height: number) => height < SHORT_HEIGHT && width <= SHORT_WIDTH;
+
+export const isPhoneStage = (width: number, height: number) =>
+  width < COMPACT_WIDTH || isSideways(width, height);
+
+export function phoneMargins(options: GeometryOptions, width: number, height: number): GeometryOptions {
+  if (!isPhoneStage(width, height)) return options;
+  const scaled = (margin: number | undefined, scale: number) =>
+    margin === undefined ? undefined : Math.round(margin * scale);
+  return {
+    ...options,
+    marginX: scaled(options.marginX, PHONE_MARGIN_SCALE),
+    marginY: scaled(options.marginY, isSideways(width, height) ? SHORT_MARGIN_SCALE : PHONE_MARGIN_SCALE),
+  };
+}
+
+export const hasRunningHeads = (geometry: Pick<PageGeometry, "padTop">) =>
+  geometry.padTop >= RUNNING_HEAD_ROOM;
+
+export function stageInset(width: number, height: number): number {
+  if (width < COMPACT_WIDTH) return 0;
+  if (isSideways(width, height)) return SHORT_STAGE_INSET;
+  let inset = STAGE_INSET;
+  while (inset > 0 && isPhoneStage(width - inset * 2, height - inset * 2)) inset--;
+  return inset;
 }
 
 export function isSpread(
@@ -36,7 +83,8 @@ export function isSpread(
   mode: SpreadMode = "auto",
 ): boolean {
   if (availableWidth < COMPACT_WIDTH || mode === "single") return false;
-  if (mode === "double") return availableWidth >= MIN_DOUBLE_WIDTH;
+  if (mode === "double" || isSideways(availableWidth, availableHeight))
+    return availableWidth >= MIN_DOUBLE_WIDTH;
   return availableWidth >= MIN_SPREAD_WIDTH && availableWidth > availableHeight * 1.15;
 }
 
@@ -45,37 +93,45 @@ export function pageGeometry(
   availableHeight: number,
   options: GeometryOptions = {},
 ): PageGeometry {
+  const geometry = sizePage(
+    availableWidth,
+    availableHeight,
+    options,
+    isSpread(availableWidth, availableHeight, options.spreadMode),
+  );
+  const cramped =
+    options.fontSize !== undefined &&
+    charsPerLine(geometry.contentWidth, options.fontSize) < MIN_SPREAD_CHARS;
+  return geometry.spread && cramped ? sizePage(availableWidth, availableHeight, options, false) : geometry;
+}
+
+function sizePage(
+  availableWidth: number,
+  availableHeight: number,
+  options: GeometryOptions,
+  spread: boolean,
+): PageGeometry {
   const compact = availableWidth < COMPACT_WIDTH;
-  const spread = isSpread(availableWidth, availableHeight, options.spreadMode);
   const fill = options.pageWidth !== undefined && options.pageWidth >= PAGE_WIDTH_FILL;
   const widthLimit = options.pageWidth !== undefined && !fill ? options.pageWidth : Infinity;
-  const slot = spread ? availableWidth / 2 : availableWidth;
-  let pageHeight: number;
-  let pageWidth: number;
-  if (compact) {
-    pageWidth = Math.min(availableWidth, widthLimit);
-    pageHeight = availableHeight;
-  } else if (fill) {
-    pageHeight = availableHeight;
-    pageWidth = slot;
-  } else {
-    pageHeight = Math.min(availableHeight, MAX_PAGE_HEIGHT);
-    pageWidth = Math.min(pageHeight * PAGE_RATIO, widthLimit, slot);
-  }
-  pageWidth = Math.floor(pageWidth);
-  pageHeight = Math.floor(pageHeight);
+  const slot = Math.min(spread ? availableWidth / 2 : availableWidth, widthLimit);
+  const wholeStage = compact || fill || isSideways(availableWidth, availableHeight);
+  const height = wholeStage ? availableHeight : Math.min(availableHeight, MAX_PAGE_HEIGHT);
+  const pageHeight = Math.floor(height);
+  const pageWidth = Math.floor(
+    wholeStage ? slot : Math.min(Math.max(height * PAGE_RATIO, MIN_PAGE_WIDTH), slot),
+  );
   const padX = options.marginX ?? (compact ? 22 : Math.round(Math.max(32, pageWidth * 0.09)));
-  const padTop = options.marginY ?? (compact ? 40 : 52);
-  const padBottom = options.marginY ?? (compact ? 40 : 52);
+  const padY = options.marginY ?? (compact ? 40 : 52);
   return {
     pageWidth,
     pageHeight,
     spread,
     padX,
-    padTop,
-    padBottom,
+    padTop: padY,
+    padBottom: padY,
     contentWidth: pageWidth - padX * 2,
-    contentHeight: pageHeight - padTop - padBottom,
+    contentHeight: pageHeight - padY * 2,
     gap: padX * 2,
   };
 }
@@ -96,6 +152,15 @@ export function columnAt(offsetLeft: number, columnWidth: number, gap: number): 
   return Math.max(0, Math.floor((offsetLeft + 2) / (columnWidth + gap)));
 }
 
+export function continuationOffset(
+  usedHeight: number,
+  marginAfter: number,
+  marginBefore: number,
+  pageHeight: number,
+): number {
+  return Math.min(pageHeight, usedHeight + Math.max(marginAfter, marginBefore) - marginBefore);
+}
+
 export interface PageRef {
   unit: number;
   page: number;
@@ -107,13 +172,13 @@ export class PageMap {
   readonly starts: number[];
   readonly total: number;
 
-  constructor(counts: number[], leading: number) {
+  constructor(counts: number[], leading: number, continued: readonly boolean[] = []) {
     this.counts = counts;
     this.leading = leading;
     let next = leading;
-    this.starts = counts.map((count) => {
-      const start = next;
-      next += count;
+    this.starts = counts.map((count, unit) => {
+      const start = continued[unit] && unit > 0 ? next - 1 : next;
+      next = start + count;
       return start;
     });
     this.total = next;
@@ -129,6 +194,18 @@ export class PageMap {
       else high = middle - 1;
     }
     return { unit: low, page: index - this.starts[low]! };
+  }
+
+  refs(index: number): PageRef[] {
+    const last = this.ref(index);
+    if (!last) return [];
+    const refs = [last];
+    for (let unit = last.unit - 1; unit >= 0; unit--) {
+      const page = index - this.starts[unit]!;
+      if (page >= this.counts[unit]!) break;
+      refs.unshift({ unit, page });
+    }
+    return refs;
   }
 
   index(unit: number, page: number): number {
@@ -165,4 +242,25 @@ export function pdfPageSize(
     pageHeight = pageWidth / aspect;
   }
   return { pageWidth: Math.floor(pageWidth), pageHeight: Math.floor(pageHeight), spread };
+}
+
+const URL_BAR_JITTER = 120;
+
+export function relayoutNeeded(laidOut: Stage, next: Stage, touch: boolean): boolean {
+  if (laidOut.width !== next.width) return true;
+  if (laidOut.height === next.height) return false;
+  const barsChanged =
+    Math.abs(laidOut.viewportHeight - laidOut.height - (next.viewportHeight - next.height)) > 1;
+  return !touch || barsChanged || Math.abs(laidOut.height - next.height) > URL_BAR_JITTER;
+}
+
+export function fitScale(
+  laidOut: Pick<Stage, "width" | "height">,
+  next: Pick<Stage, "width" | "height">,
+): number {
+  return Math.min(1, next.width / laidOut.width, next.height / laidOut.height);
+}
+
+export function trackLocation(map: PageMap, anchor: Location, index: number): Location {
+  return map.indexOf(anchor) === index ? anchor : map.location(index);
 }

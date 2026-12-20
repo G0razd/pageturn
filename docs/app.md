@@ -64,7 +64,9 @@
   `test/shelf.test.ts`. `ui/SiteFooter.tsx` (feature request, credit, source) closes both views.
 - **PWA** (`vite.config.ts`): vite-plugin-pwa `generateSW` precaches the app, including the pdf.js worker, and
   caches Google Fonts and the sample book at runtime. `file_handlers` plus `launchQueue` (`pwa.ts`) let an
-  installed app open every picker format from the OS (Open with).
+  installed app open every picker format from the OS (Open with). A new version never reloads an open book
+  (`registerType: "prompt"`, `src/pwaUpdate.ts`, `test/pwaUpdate.test.ts`): it waits until the reader comes back to the
+  library. Hiding the app does not trigger it, because on a phone the file picker hides it too.
 - **File types and icons** (`src/fileTypes.ts`): one table drives the manifest, one `file_handlers` entry per
   type so each gets its own icon (`public/file-icons/<id>.{svg,png,ico}`, not precached). The OS picks the
   default app; Pageturn only becomes the default for a type that had none, so Word documents, ZIP, RAR, TXT and HTML keep theirs (Pageturn is only offered under Open with: nothing in the manifest claims a default, and the icon script only fills Pageturn's own ProgIDs, never an extension's default value or UserChoice).

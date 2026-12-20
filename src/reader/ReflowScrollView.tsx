@@ -133,7 +133,7 @@ export function ReflowScrollView({
             key={unit}
             id={`c${unit}`}
             data-unit={unit}
-            className="pt-scroll-chapter"
+            className={`pt-scroll-chapter${chapter.continued ? " continued" : ""}`}
             dangerouslySetInnerHTML={{ __html: chapter.html }}
           />
         ))}

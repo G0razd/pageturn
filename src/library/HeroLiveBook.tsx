@@ -47,6 +47,7 @@ export function HeroLiveBook({
   const [book, setBook] = useState<ReflowBook | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
   const [closed, setClosed] = useState(true);
+  const [fontEpoch, setFontEpoch] = useState(0);
   const spread = size ? size.width > size.height : null;
 
   useImperativeHandle(
@@ -81,7 +82,10 @@ export function HeroLiveBook({
     let cancelled = false;
     const paginator = new Paginator(book, heroGeometry(spread), host);
     void (async () => {
-      await document.fonts.ready;
+      const fonts = await paginator.loadFonts();
+      void fonts.late.then((arrived) => {
+        if (arrived && !cancelled) setFontEpoch((epoch) => epoch + 1);
+      });
       const finished = await paginator.paginate(
         () => cancelled,
         () => undefined,
@@ -100,7 +104,7 @@ export function HeroLiveBook({
       cancelled = true;
       paginator.destroy();
     };
-  }, [book, spread]);
+  }, [book, spread, fontEpoch]);
 
   useEffect(() => {
     if (ready) onReadyRef.current();

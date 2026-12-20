@@ -26,6 +26,7 @@ import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
 import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
+import { positionSaver } from "./positionSaver.ts";
 import { SearchPanel } from "./SearchPanel.tsx";
 import { SettingsPanel } from "./SettingsPanel.tsx";
 import { ReaderNotice } from "./ReaderNotice.tsx";
@@ -36,8 +37,6 @@ import { useFullscreen } from "./useFullscreen.ts";
 import type { Highlight, ViewHandle, ViewPosition } from "./view.ts";
 
 type Panel = "toc" | "search" | "export" | "fixText" | "settings" | null;
-
-const SAVE_DELAY_MS = 600;
 
 export function Reader({
   book,
@@ -99,18 +98,29 @@ export function Reader({
     [book],
   );
 
-  useEffect(() => {
-    const timer = setTimeout(
-      () => onProgressRef.current(position.location, position.fraction),
-      SAVE_DELAY_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [position]);
+  const [saver] = useState(() =>
+    positionSaver<ViewPosition>((next) => onProgressRef.current(next.location, next.fraction)),
+  );
 
-  const onPosition = useCallback((next: ViewPosition) => {
-    latest.current = next.location;
-    setPosition(next);
-  }, []);
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") saver.flush();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      saver.flush();
+    };
+  }, [saver]);
+
+  const onPosition = useCallback(
+    (next: ViewPosition) => {
+      latest.current = next.location;
+      saver.report(next);
+      setPosition(next);
+    },
+    [saver],
+  );
 
   const closeOnSmall = () => {
     if (window.innerWidth < 900) setPanel(null);

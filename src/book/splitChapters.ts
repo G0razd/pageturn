@@ -1,3 +1,4 @@
+import { HEADING_SELECTOR, headingText } from "./headings.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 
 const SPLIT_ABOVE = 32_000;
@@ -49,6 +50,16 @@ function splitChildren(container: Element, partSize: number): string[] {
   return parts;
 }
 
+export function startsWithHeading(root: Element): boolean {
+  for (let node: Element | undefined = root; node; node = firstFilledChild(node))
+    if (node !== root && node.matches(HEADING_SELECTOR) && headingText(node)) return true;
+  return false;
+}
+
+function firstFilledChild(node: Element): Element | undefined {
+  return Array.from(node.children).find((child) => child.textContent?.trim() || child.matches("img, svg"));
+}
+
 export function splitLargeChapters(
   book: ReflowBook,
   splitAbove = SPLIT_ABOVE,
@@ -64,12 +75,17 @@ export function splitLargeChapters(
       parted.push(chapter);
       continue;
     }
-    for (const html of splitHtml(chapter.html, partSize)) {
+    for (const [part, html] of splitHtml(chapter.html, partSize).entries()) {
       const holder = document.createElement("div");
       holder.innerHTML = html;
       for (const element of Array.from(holder.querySelectorAll("[id]")))
         anchors.set(element.id, parted.length);
-      parted.push({ html, text: holder.textContent ?? "", title: chapter.title });
+      parted.push({
+        html,
+        text: holder.textContent ?? "",
+        title: chapter.title,
+        ...(part > 0 && !startsWithHeading(holder) && { continued: true }),
+      });
     }
   }
 

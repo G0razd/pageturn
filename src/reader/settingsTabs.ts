@@ -26,7 +26,7 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
     case "theme":
       return ["theme", "cleanTitles"];
     case "text":
-      return reflow ? ["scale", "font", "lineHeight", "justify", "hyphenate"] : [];
+      return reflow ? ["font", "lineHeight", "justify", "hyphenate"] : [];
     case "spacing":
       return reflow ? ["paragraphSpacing", "wordSpacing", "marginX", "marginY"] : [];
     case "page":
@@ -35,6 +35,8 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
       return book ? ["pageTurn", "parallax", "performance"] : ["performance"];
   }
 }
+
+export const pinnedSettings = ({ reflow }: TabContext): SettingKey[] => (reflow ? ["scale"] : []);
 
 export const visibleTabs = (context: TabContext): SettingsTab[] =>
   TAB_ORDER.filter((tab) => tabSettings(tab, context).length > 0);
@@ -47,7 +49,8 @@ export function tabResetPatch(
   context: TabContext,
   defaults: ReaderSettings,
 ): Partial<ReaderSettings> {
-  return Object.fromEntries(tabSettings(tab, context).map((key) => [key, defaults[key]]));
+  const keys = [...(tab === "text" ? pinnedSettings(context) : []), ...tabSettings(tab, context)];
+  return Object.fromEntries(keys.map((key) => [key, defaults[key]]));
 }
 
 export const stepTab = (visible: SettingsTab[], current: SettingsTab, step: number): SettingsTab =>

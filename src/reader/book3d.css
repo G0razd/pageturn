@@ -139,11 +139,11 @@
 }
 
 .book3d-spread .book3d-left > .flip-page {
-  background-image: linear-gradient(to left, var(--spine), transparent 6%);
+  background-image: linear-gradient(to left, var(--spine), transparent min(6%, var(--page-pad, 6%)));
 }
 
 .book3d-spread .book3d-right > .flip-page {
-  background-image: linear-gradient(to right, var(--spine), transparent 6%);
+  background-image: linear-gradient(to right, var(--spine), transparent min(6%, var(--page-pad, 6%)));
 }
 
 .book3d-spread .book3d-hard > .flip-page {
