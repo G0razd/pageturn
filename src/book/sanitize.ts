@@ -1,4 +1,5 @@
 import DOMPurify from "dompurify";
+import { unwrapLayoutTables } from "./layoutTables.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
 const ROOT_SELECTOR = /^(?:html|body|:root)(?=$|[\s.#[:>+~])/i;
@@ -33,7 +34,8 @@ export function sanitizeHtml(html: string): string {
     ],
     ADD_ATTR: ["target", "epub:type"],
   });
-  return IMPORTANT_STYLE.test(clean) ? overridableColors(clean) : clean;
+  const unwrapped = unwrapLayoutTables(clean);
+  return IMPORTANT_STYLE.test(unwrapped) ? overridableColors(unwrapped) : unwrapped;
 }
 
 export function overridableColors(html: string): string {

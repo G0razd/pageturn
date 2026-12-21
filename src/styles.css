@@ -954,6 +954,20 @@ html[dir="rtl"] .pt-text-fix-notice {
   max-width: 100%;
 }
 
+.book-content .pt-unwrapped-row {
+  display: flex;
+  gap: 0.75em;
+}
+
+.book-content .pt-unwrapped-cell {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.book-content .pt-unwrapped-cell:first-child:not(:only-child) {
+  flex: 0 0 22%;
+}
+
 .book-content blockquote {
   margin: 0.8em 0 0.8em 1.2em;
 }
