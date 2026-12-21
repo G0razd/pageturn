@@ -22,6 +22,32 @@ describe("allowedUrl", () => {
     expect(allowedUrl("https://user:pass@example.com/a.epub")).toBeNull();
   });
 
+  it("refuses known pirate-library hosts on any domain ending", () => {
+    for (const host of [
+      "annas-archive.org",
+      "www.annas-archive.se",
+      "libgen.is",
+      "download.libgen.li",
+      "z-lib.io",
+      "sci-hub.se",
+      "library.lol",
+      "cdn.library.lol",
+    ])
+      expect(allowedUrl(`https://${host}/book.epub`), host).toBeNull();
+  });
+
+  it("does not refuse hosts that only look like a pirate library", () => {
+    for (const host of [
+      "mylibgen.example.com",
+      "library.com",
+      "lol.example.com",
+      "mylibrary.lol",
+      "anna.example.org",
+      "openlibrary.org",
+    ])
+      expect(allowedUrl(`https://${host}/book.epub`)?.hostname, host).toBe(host);
+  });
+
   it("refuses local and internal host names", () => {
     for (const host of [
       "localhost",
