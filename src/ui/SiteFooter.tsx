@@ -54,7 +54,7 @@ export function SiteFooter() {
         <a href={blogHref(locale)}>{t("footer.blog")}</a>
         {SUPPORT_PAGE && (
           <>
-            {" � "}
+            {" · "}
             <a href="/support/">{t("footer.support")}</a>
           </>
         )}
