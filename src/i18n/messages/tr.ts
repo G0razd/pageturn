@@ -21,6 +21,7 @@ export const tr: Messages = {
   "footer.madeWithEnd": " · ",
   "footer.source": "GitHub’da kaynak kodu",
   "footer.blog": "Blog",
+  "footer.support": "Pageturn'e destek ol",
   "lookup.define": "Tanımla",
   "lookup.explain": "Açıkla",
   "lookup.copy": "Kopyala",

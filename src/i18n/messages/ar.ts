@@ -21,6 +21,7 @@ export const ar: Messages = {
   "footer.madeWithEnd": " بواسطة ",
   "footer.source": "الشيفرة المصدرية على GitHub",
   "footer.blog": "المدونة",
+  "footer.support": "ادعم Pageturn",
   "lookup.define": "تعريف",
   "lookup.explain": "شرح",
   "lookup.copy": "نسخ",

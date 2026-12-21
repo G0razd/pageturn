@@ -21,6 +21,7 @@ export const ko: Messages = {
   "footer.madeWithEnd": " · ",
   "footer.source": "GitHub 소스 코드",
   "footer.blog": "블로그",
+  "footer.support": "Pageturn 후원하기",
   "lookup.define": "정의",
   "lookup.explain": "설명",
   "lookup.copy": "복사",

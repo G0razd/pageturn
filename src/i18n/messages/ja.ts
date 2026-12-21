@@ -21,6 +21,7 @@ export const ja: Messages = {
   "footer.madeWithEnd": " · ",
   "footer.source": "GitHub のソースコード",
   "footer.blog": "ブログ",
+  "footer.support": "Pageturn を応援する",
   "lookup.define": "意味",
   "lookup.explain": "解説",
   "lookup.copy": "コピー",

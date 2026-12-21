@@ -21,6 +21,7 @@ export const en = {
   "footer.madeWithEnd": " by ",
   "footer.source": "Source on GitHub",
   "footer.blog": "Blog",
+  "footer.support": "Support Pageturn",
   "lookup.define": "Define",
   "lookup.explain": "Explain",
   "lookup.copy": "Copy",
