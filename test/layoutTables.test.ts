@@ -77,6 +77,18 @@ describe("unwrapLayoutTables", () => {
     expect(root.textContent).toContain("Curtain");
   });
 
+  it("lays cells side by side only in rows with more than one cell", () => {
+    const root = fragment(unwrapLayoutTables(play(40)));
+    expect(root.querySelectorAll(".pt-unwrapped-columns")).toHaveLength(40);
+    expect(root.querySelector("#outer .pt-unwrapped-row")?.className).toBe("pt-unwrapped-row");
+  });
+
+  it("drops inline flex sizing from cells", () => {
+    const html = play(40).replace("<td>The", '<td style="flex: none; color: red">The');
+    const cell = fragment(unwrapLayoutTables(html)).querySelector('[style*="red"]');
+    expect(cell?.getAttribute("style")).toBe("color: red;");
+  });
+
   it("leaves a short table in a long chapter exactly as it was", () => {
     const html = `<p>${speech.repeat(40)}</p><table><tr><td>a</td><td>b</td></tr></table>`;
     expect(unwrapLayoutTables(html)).toBe(html);

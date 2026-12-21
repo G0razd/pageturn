@@ -15,7 +15,7 @@ const ROOT_DROPPED_PROPERTIES =
   /^(?:width|height|(?:min|max)-(?:width|height)|margin.*|padding.*|border.*|display|float|overflow.*|transform|font-size|direction)$/i;
 
 export function sanitizeHtml(html: string): string {
-  const clean = DOMPurify.sanitize(html, {
+  const clean = DOMPurify.sanitize(unwrapLayoutTables(html), {
     ALLOWED_URI_REGEXP: ALLOWED_URI,
     FORBID_TAGS: [
       "style",
@@ -34,8 +34,7 @@ export function sanitizeHtml(html: string): string {
     ],
     ADD_ATTR: ["target", "epub:type"],
   });
-  const unwrapped = unwrapLayoutTables(clean);
-  return IMPORTANT_STYLE.test(unwrapped) ? overridableColors(unwrapped) : unwrapped;
+  return IMPORTANT_STYLE.test(clean) ? overridableColors(clean) : clean;
 }
 
 export function overridableColors(html: string): string {

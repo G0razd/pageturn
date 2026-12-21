@@ -2,12 +2,13 @@ const LAYOUT_SHARE = 0.8;
 const LAYOUT_MIN_CHARACTERS = 4_000;
 const KEPT_ATTRIBUTES = new Set(["id", "class", "style", "lang", "dir", "title", "xml:lang"]);
 const DROPPED_PROPERTIES =
-  /^(?:(?:min-|max-)?(?:width|height)|border-spacing|table-layout|display|float|position)$/i;
+  /^(?:(?:min-|max-)?(?:width|height)|border-spacing|table-layout|display|float|position|flex|flex-.*|order)$/i;
 const SECTIONS = new Set(["THEAD", "TBODY", "TFOOT"]);
 
 export const UNWRAPPED_TABLE_CSS = `
 .pt-unwrapped-table, .pt-unwrapped-group, .pt-unwrapped-caption { display: block !important; }
-.pt-unwrapped-row { display: flex !important; gap: 0.75em; }
+.pt-unwrapped-row { display: block !important; }
+.pt-unwrapped-columns { display: flex !important; gap: 0.75em; }
 .pt-unwrapped-cell { display: block !important; flex: 1 1 0; min-width: 0; }
 .pt-unwrapped-cell:first-child:not(:only-child) { flex: 0 0 22%; }
 `;
@@ -39,6 +40,7 @@ function movedInto(source: Element, className: string): HTMLDivElement {
 
 function unwrapRow(row: HTMLTableRowElement): HTMLDivElement {
   const block = blockFrom(row, "pt-unwrapped-row");
+  if (row.cells.length > 1) block.classList.add("pt-unwrapped-columns");
   for (const cell of Array.from(row.cells)) block.append(movedInto(cell, "pt-unwrapped-cell"), " ");
   return block;
 }
