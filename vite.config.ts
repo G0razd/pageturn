@@ -6,7 +6,7 @@ import { withVisitCounter } from "./src/features/visitCounter.ts";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
 
 const SEO_PAGE_PATH =
-  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|convert|blog|[a-z]{2}\/blog|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
+  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|support|convert|blog|[a-z]{2}\/blog|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
 
 const DESCRIPTION =
   "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
@@ -16,10 +16,20 @@ const visitCounter = (enabled: boolean): Plugin => ({
   transformIndexHtml: (html) => withVisitCounter(html, enabled),
 });
 
+const flag = (mode: string, name: string) => featureOn(loadEnv(mode, ".", "VITE_")[name]);
+
 export default defineConfig(({ mode }) => ({
+  build: {
+    rollupOptions: {
+      input: {
+        main: "index.html",
+        ...(flag(mode, "VITE_SUPPORT_PAGE") ? { support: "support/index.html" } : {}),
+      },
+    },
+  },
   plugins: [
     react(),
-    visitCounter(featureOn(loadEnv(mode, ".", "VITE_").VITE_VISIT_COUNTER)),
+    visitCounter(flag(mode, "VITE_VISIT_COUNTER")),
     VitePWA({
       registerType: "prompt",
       includeAssets: ["icon.svg", "apple-touch-icon.png", "og-image.png"],

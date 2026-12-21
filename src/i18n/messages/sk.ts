@@ -21,6 +21,7 @@ export const sk: Messages = {
   "footer.madeWithEnd": " od ",
   "footer.source": "Zdrojový kód na GitHub",
   "footer.blog": "Blog",
+  "footer.support": "Podporiť Pageturn",
   "lookup.define": "Definícia",
   "lookup.explain": "Vysvetliť",
   "lookup.copy": "Kopírovať",

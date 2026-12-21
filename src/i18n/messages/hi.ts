@@ -21,6 +21,7 @@ export const hi: Messages = {
   "footer.madeWithEnd": " · ",
   "footer.source": "GitHub पर सोर्स कोड",
   "footer.blog": "ब्लॉग",
+  "footer.support": "Pageturn को सपोर्ट करें",
   "lookup.define": "परिभाषा",
   "lookup.explain": "समझाएँ",
   "lookup.copy": "कॉपी करें",

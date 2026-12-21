@@ -1,3 +1,4 @@
+import { featureOn } from "../features/flags.ts";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 
 const REPOSITORY = "https://github.com/G0razd/pageturn";
@@ -26,6 +27,8 @@ export const blogHref = (locale: string) => (BLOG_LOCALES.has(locale) ? `/${loca
 
 const FEATURE_REQUEST = `${REPOSITORY}/issues/new?labels=enhancement&title=Feature%20request%3A%20`;
 
+const SUPPORT_PAGE = featureOn(import.meta.env.VITE_SUPPORT_PAGE);
+
 export function SiteFooter() {
   const t = useT();
   const { locale } = useLocale();
@@ -49,6 +52,12 @@ export function SiteFooter() {
         </a>
         {" · "}
         <a href={blogHref(locale)}>{t("footer.blog")}</a>
+        {SUPPORT_PAGE && (
+          <>
+            {" � "}
+            <a href="/support/">{t("footer.support")}</a>
+          </>
+        )}
       </p>
     </footer>
   );

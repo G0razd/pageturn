@@ -21,6 +21,7 @@ export const id: Messages = {
   "footer.madeWithEnd": " oleh ",
   "footer.source": "Kode sumber di GitHub",
   "footer.blog": "Blog",
+  "footer.support": "Dukung Pageturn",
   "lookup.define": "Definisi",
   "lookup.explain": "Jelaskan",
   "lookup.copy": "Salin",

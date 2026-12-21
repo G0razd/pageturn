@@ -21,6 +21,7 @@ export const nl: Messages = {
   "footer.madeWithEnd": " door ",
   "footer.source": "Broncode op GitHub",
   "footer.blog": "Blog",
+  "footer.support": "Pageturn steunen",
   "lookup.define": "Definieer",
   "lookup.explain": "Uitleggen",
   "lookup.copy": "Kopiëren",

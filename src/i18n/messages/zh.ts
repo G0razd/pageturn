@@ -21,6 +21,7 @@ export const zh: Messages = {
   "footer.madeWithEnd": " 制作，作者 ",
   "footer.source": "GitHub 上的源代码",
   "footer.blog": "博客",
+  "footer.support": "支持 Pageturn",
   "lookup.define": "释义",
   "lookup.explain": "解释",
   "lookup.copy": "复制",

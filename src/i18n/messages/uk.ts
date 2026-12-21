@@ -21,6 +21,7 @@ export const uk: Messages = {
   "footer.madeWithEnd": " від ",
   "footer.source": "Вихідний код на GitHub",
   "footer.blog": "Блог",
+  "footer.support": "Підтримати Pageturn",
   "lookup.define": "Визначити",
   "lookup.explain": "Пояснити",
   "lookup.copy": "Копіювати",
