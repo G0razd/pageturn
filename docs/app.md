@@ -159,8 +159,9 @@ Preview on one branch to show a PR. With a flag off its code is not in the build
   `vite.config.ts` only when the flag is on, `noindex`, script in `src/support/main.ts`) and shows a "Support
   Pageturn" link in the app footer. The page walks a visitor through a placeholder payment (`support/payment.ts`:
   amounts, the fake account `CZ00 0000 0000 0000 0000 0000`, a variable symbol, the QR-payment text with a Copy
-  button; no QR image, no money moves) and a "sync across devices is coming" email sign-up (`support/signup.ts`
-  rules, `support/signupHandler.ts`). The sign-up posts to the edge function `api/sync-signup.ts`, which reads
+  button; no QR image, no money moves) and a "sync across devices is coming" email sign-up (`support/signup.ts`:
+  `signupError` and `handleSignup`, with no imports, because Vercel type-checks what `api/` imports and a `.ts`
+  import there fails the deploy). The sign-up posts to the edge function `api/sync-signup.ts`, which reads
   `VITE_SUPPORT_PAGE` at request time and keeps addresses in an in-memory set (the test store), so they live only in
   that preview instance and are lost on redeploy. Set the flag on a Vercel Preview branch to see it; on the live site
   there is no `/support/` and the endpoint answers 404 and stores nothing. Tests: `test/support.test.ts`.

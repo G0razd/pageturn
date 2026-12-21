@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseAmount, paymentDetails, spayd, supportReference } from "../src/support/payment.ts";
-import { signupError } from "../src/support/signup.ts";
-import { handleSignup } from "../src/support/signupHandler.ts";
+import { handleSignup, signupError } from "../src/support/signup.ts";
 
 describe("parseAmount", () => {
   it("accepts whole amounts in range, with spaces and a Kč suffix", () => {

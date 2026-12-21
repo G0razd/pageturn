@@ -1,5 +1,5 @@
 import { featureOn } from "../src/features/flags";
-import { handleSignup } from "../src/support/signupHandler";
+import { handleSignup } from "../src/support/signup";
 
 export const config = { runtime: "edge" };
 
