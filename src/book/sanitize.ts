@@ -1,4 +1,5 @@
 import DOMPurify from "dompurify";
+import { unwrapLayoutTables } from "./layoutTables.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
 const ROOT_SELECTOR = /^(?:html|body|:root)(?=$|[\s.#[:>+~])/i;
@@ -14,7 +15,7 @@ const ROOT_DROPPED_PROPERTIES =
   /^(?:width|height|(?:min|max)-(?:width|height)|margin.*|padding.*|border.*|display|float|overflow.*|transform|font-size|direction)$/i;
 
 export function sanitizeHtml(html: string): string {
-  const clean = DOMPurify.sanitize(html, {
+  const clean = DOMPurify.sanitize(unwrapLayoutTables(html), {
     ALLOWED_URI_REGEXP: ALLOWED_URI,
     FORBID_TAGS: [
       "style",

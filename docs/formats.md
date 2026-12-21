@@ -29,8 +29,16 @@ already rewritten to blob URLs. We then:
    (`reader.md`, "Book colours"). The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
    it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
    the blocks inside, because the page columns always run from left to right.
-5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and
-   styles are removed.
+5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and styles
+   are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
+   more) becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`), so DOMPurify vets the final markup: rows are
+   `div.pt-unwrapped-row` (flex, cells side by side, only when a row has more than one cell) and cells
+   `div.pt-unwrapped-cell` (a space after each cell and a line break after each row keep the words apart for search),
+   row groups and captions become blocks, and ids, classes and colours are kept while fixed sizes, `display`,
+   `float`, `position` and `flex` are dropped. `UNWRAPPED_TABLE_CSS` styles them in the reader, print and HTML
+   export. A table cannot break across page columns, so R.U.R. (Gutenberg 13083), a play in one 1,797-row table,
+   showed 3,085 of its 21,884 words. A body with no such table comes out unchanged. A real data table that large
+   loses its column spans.
 
 A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets index into it, and `textRange`
 maps them back to a DOM `Range` over the same HTML.
