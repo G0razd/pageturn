@@ -1,6 +1,8 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { featureOn } from "./src/features/flags.ts";
+import { withVisitCounter } from "./src/features/visitCounter.ts";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
 
 const SEO_PAGE_PATH =
@@ -9,9 +11,15 @@ const SEO_PAGE_PATH =
 const DESCRIPTION =
   "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
 
-export default defineConfig({
+const visitCounter = (enabled: boolean): Plugin => ({
+  name: "pageturn-visit-counter",
+  transformIndexHtml: (html) => withVisitCounter(html, enabled),
+});
+
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    visitCounter(featureOn(loadEnv(mode, ".", "VITE_").VITE_VISIT_COUNTER)),
     VitePWA({
       registerType: "prompt",
       includeAssets: ["icon.svg", "apple-touch-icon.png", "og-image.png"],
@@ -75,4 +83,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
