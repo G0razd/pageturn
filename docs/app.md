@@ -143,6 +143,19 @@
   - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, add the code to
     `BLOG_LOCALES`, run the tests.
 
+## Feature flags and visit counts
+
+Flags are build-time environment variables, on only for the exact value `on` (`features/flags.ts#featureOn`). Set
+them in the Vercel project (Settings → Environment Variables), for Production only after the maintainer's yes, or for
+Preview on one branch to show a PR. With a flag off its code is not in the build at all.
+
+- `VITE_VISIT_COUNTER=on` adds Vercel Web Analytics to the app page (`index.html`, the landing page and the reader)
+  through the `pageturn-visit-counter` plugin in `vite.config.ts` (`features/visitCounter.ts#withVisitCounter`). It sets
+  no cookies and stores no personal data; it counts page views and unique visitors per day from a hashed request. The
+  static guide and blog pages are not counted; their readers are counted once they open the app. The project's Web
+  Analytics must be enabled once (Vercel → `pageturn-ebook-reader` → Analytics → Enable), and the numbers are read
+  there. Tests: `test/features.test.ts`.
+
 ## Languages
 
 The UI speaks 19 languages: en, cs, sk, de, fr, es, it, pt (Brazilian wording), pl, nl, uk, ru, tr, ar (right to
