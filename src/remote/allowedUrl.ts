@@ -12,11 +12,21 @@ const PIRATE_LIBRARY_NAMES = new Set([
   "b-ok",
   "booksc",
   "singlelogin",
+  "libgenesis",
+  "welib",
+  "3lib",
+  "bookzz",
+  "bookfi",
+  "pdfdrive",
+  "oceanofpdf",
 ]);
 const PIRATE_LIBRARY_DOMAINS = ["library.lol"];
 
+const pirateLabel = (label: string) =>
+  PIRATE_LIBRARY_NAMES.has(label) || [...PIRATE_LIBRARY_NAMES].some((name) => label.startsWith(`${name}-`));
+
 const pirateLibrary = (host: string) =>
-  host.split(".").some((label) => PIRATE_LIBRARY_NAMES.has(label)) ||
+  host.split(".").some(pirateLabel) ||
   PIRATE_LIBRARY_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`));
 
 export const parseHttpUrl = (raw: string): URL | null => {

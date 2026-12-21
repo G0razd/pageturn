@@ -32,8 +32,15 @@ describe("allowedUrl", () => {
       "sci-hub.se",
       "library.lol",
       "cdn.library.lol",
+      "zlibrary-global.se",
+      "libgen-mirror.xyz",
+      "oceanofpdf.com",
     ])
       expect(allowedUrl(`https://${host}/book.epub`), host).toBeNull();
+  });
+
+  it("refuses a pirate-library host written in capitals, with a port or a trailing dot", () => {
+    expect(allowedUrl("https://LIBGEN.IS.:443/book.epub")).toBeNull();
   });
 
   it("does not refuse hosts that only look like a pirate library", () => {
@@ -42,6 +49,7 @@ describe("allowedUrl", () => {
       "library.com",
       "lol.example.com",
       "mylibrary.lol",
+      "libgenx.example.com",
       "anna.example.org",
       "openlibrary.org",
     ])
