@@ -15,7 +15,7 @@ function playRows(count: number): string {
 
 function play(rows: number): string {
   return (
-    `<p>Title</p><table id="outer" style="width: 650px; background-color: #EFEFEF"><caption>Cast</caption><tr><td>` +
+    `<p>Title</p><table id="outer" style="display: inline-table; width: 650px; background-color: #EFEFEF"><caption>Cast</caption><tr><td>` +
     `<table width="600"><tbody>${playRows(rows)}</tbody></table></td></tr></table>`
   );
 }
@@ -48,19 +48,33 @@ describe("unwrapLayoutTables", () => {
     expect(root.querySelectorAll(".pt-unwrapped-row")).toHaveLength(41);
     expect(root.querySelectorAll(".pt-unwrapped-cell")).toHaveLength(81);
     expect(Array.from(root.querySelectorAll(".pt-unwrapped-row")).at(-1)?.textContent).toBe(
-      `Speaker 39${speech}`,
+      `Speaker 39 ${speech} `,
     );
   });
 
-  it("keeps ids and colours but drops the table's fixed sizes", () => {
+  it("keeps ids and colours but drops the table's fixed sizes and display", () => {
     const outer = fragment(unwrapLayoutTables(play(40))).querySelector("#outer") as HTMLElement;
     expect(outer.tagName).toBe("DIV");
-    expect(outer.textContent?.startsWith("CastSpeaker 0")).toBe(true);
+    expect(outer.textContent?.startsWith("Cast\nSpeaker 0 The robots")).toBe(true);
     expect(outer.getAttribute("style")).toBe("background-color: rgb(239, 239, 239);");
     const cell = fragment(unwrapLayoutTables(play(40))).querySelector(
       ".pt-unwrapped-cell .pt-unwrapped-cell",
     );
     expect(cell?.getAttribute("style")).toBe("vertical-align: top;");
+  });
+
+  it("keeps ids on row groups and the text of every caption, heading row and footer", () => {
+    const rows = playRows(40);
+    const html =
+      `<table><caption>First</caption><thead id="cast"><tr><th>Who</th><th>Says</th></tr></thead>` +
+      `<tbody id="act-1">${rows}</tbody><tfoot><tr><td>Curtain</td></tr></tfoot><caption>Second</caption></table>`;
+    const root = fragment(unwrapLayoutTables(html));
+    expect(root.querySelector("#cast")?.textContent).toBe("Who Says \n");
+    expect(root.querySelector("#act-1 .pt-unwrapped-row")?.textContent).toBe(`Speaker 0 ${speech} `);
+    expect(
+      Array.from(root.querySelectorAll(".pt-unwrapped-caption"), (caption) => caption.textContent),
+    ).toEqual(["First", "Second"]);
+    expect(root.textContent).toContain("Curtain");
   });
 
   it("leaves a short table in a long chapter exactly as it was", () => {

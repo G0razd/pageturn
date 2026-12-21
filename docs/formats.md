@@ -32,9 +32,11 @@ already rewritten to blob URLs. We then:
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and
    styles are removed. A layout table (one that holds at least 80% of the body's text and 4,000 characters or more)
    becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`): rows are `div.pt-unwrapped-row` flex rows and cells
-   `div.pt-unwrapped-cell`, with ids, classes and colours kept and fixed sizes dropped. A table cannot break across
-   page columns, so R.U.R. (Gutenberg 13083), a play in one 1,797-row table, showed 3,085 of its 21,884 words. A body
-   with no such table comes out unchanged.
+   `div.pt-unwrapped-cell` (a space after each cell and a line break after each row keep the words apart for search),
+   row groups and captions become blocks, and ids, classes and colours are kept while fixed sizes, `display`, `float`
+   and `position` are dropped. `UNWRAPPED_TABLE_CSS` styles them in the reader, print and HTML export. A table cannot
+   break across page columns, so R.U.R. (Gutenberg 13083), a play in one 1,797-row table, showed 3,085 of its 21,884
+   words. A body with no such table comes out unchanged. A real data table that large loses its column spans.
 
 A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets index into it, and `textRange`
 maps them back to a DOM `Range` over the same HTML.

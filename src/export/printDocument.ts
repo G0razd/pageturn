@@ -1,4 +1,5 @@
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
+import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { escapeHtml } from "./escape.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { pageGeometry, type PageGeometry, type PrintOptions, type PrintSetup } from "./printOptions.ts";
@@ -186,6 +187,7 @@ body { font-family: ${font}; }
 .book-content figure { break-inside: avoid; }
 .book-content br + br + br { display: none; }
 .book-content table { border-collapse: collapse; max-width: 100%; }
+${UNWRAPPED_TABLE_CSS}
 .book-content blockquote { margin: 0.8em 0 0.8em 1.2em; }
 .book-content a { color: inherit; text-decoration: none; }
 .pt-print-section { break-before: page; }

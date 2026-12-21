@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { shownTitle } from "../book/displayTitle.ts";
+import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { runningHeads } from "../book/runningHeads.ts";
 import { unitCount, type Book, type Location, type Target } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
@@ -344,7 +345,7 @@ export function Reader({
       onCopy={copyAsPlainText}
       style={style}
     >
-      {book.kind === "reflow" && <style>{book.css}</style>}
+      {book.kind === "reflow" && <style>{`${UNWRAPPED_TABLE_CSS}${book.css}`}</style>}
       {colorCss && <style>{colorCss}</style>}
       <header className="pt-topbar">
         <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
