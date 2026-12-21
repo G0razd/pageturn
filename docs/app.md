@@ -87,7 +87,9 @@
   refused, over 100 MB, a web page instead of a book, interrupted.
 - **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): validation lives in `remote/allowedUrl.ts`. Only
   http/https, no credentials, no `localhost`, single-label, `.local`, `.localhost`, `.internal` hosts, and no
-  private, loopback, link-local, CGNAT or multicast IPv4/IPv6 literals (IPv4-mapped IPv6 included). Redirects are
+  private, loopback, link-local, CGNAT or multicast IPv4/IPv6 literals (IPv4-mapped IPv6 included). Known pirate
+  libraries are refused whatever the domain ending: a host label that is a name in `PIRATE_LIBRARY_NAMES` or starts
+  with that name and a hyphen (`zlibrary-global.se`), or a host in `PIRATE_LIBRARY_DOMAINS`; add a new mirror there. Redirects are
   followed manually, at most 5, each hop re-checked. The body is streamed with a 100 MB cap (Content-Length check
   plus a counting `TransformStream`, which resets the connection past the cap). Content-Type, Content-Length and
   Content-Disposition pass through; `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=3600`.

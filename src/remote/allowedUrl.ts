@@ -1,6 +1,33 @@
 export const MAX_REMOTE_BYTES = 100 * 1024 * 1024;
 
 const BLOCKED_SUFFIXES = [".local", ".localhost", ".internal", ".localdomain", ".home.arpa"];
+const PIRATE_LIBRARY_NAMES = new Set([
+  "annas-archive",
+  "libgen",
+  "z-lib",
+  "zlibrary",
+  "z-library",
+  "sci-hub",
+  "1lib",
+  "b-ok",
+  "booksc",
+  "singlelogin",
+  "libgenesis",
+  "welib",
+  "3lib",
+  "bookzz",
+  "bookfi",
+  "pdfdrive",
+  "oceanofpdf",
+]);
+const PIRATE_LIBRARY_DOMAINS = ["library.lol"];
+
+const pirateLabel = (label: string) =>
+  PIRATE_LIBRARY_NAMES.has(label) || [...PIRATE_LIBRARY_NAMES].some((name) => label.startsWith(`${name}-`));
+
+const pirateLibrary = (host: string) =>
+  host.split(".").some(pirateLabel) ||
+  PIRATE_LIBRARY_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`));
 
 export const parseHttpUrl = (raw: string): URL | null => {
   try {
@@ -59,5 +86,6 @@ export function allowedUrl(raw: string): URL | null {
   if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) return privateIPv4(host) ? null : url;
   if (!host.includes(".")) return null;
   if (BLOCKED_SUFFIXES.some((suffix) => host.endsWith(suffix))) return null;
+  if (pirateLibrary(host)) return null;
   return url;
 }
