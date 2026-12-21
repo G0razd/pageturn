@@ -16,7 +16,7 @@ export type PaymentDetails = {
 };
 
 export function parseAmount(input: string): number | null {
-  const match = /^(\d+)(?:\s*Kč)?$/.exec(input.trim());
+  const match = /^(\d+)(?:\s*Kč)?$/i.exec(input.trim());
   if (!match) return null;
   const amount = Number(match[1]);
   return amount >= MIN_AMOUNT && amount <= MAX_AMOUNT ? amount : null;

@@ -32,10 +32,15 @@ function showStep(step: HTMLElement, announcement: string) {
   step.querySelector("h2")?.focus();
 }
 
+function clearAmountError() {
+  amountError.textContent = "";
+  customInput.removeAttribute("aria-invalid");
+}
+
 function chooseAmount(amount: number) {
   chosenAmount = amount;
   customInput.value = "";
-  amountError.textContent = "";
+  clearAmountError();
   for (const button of presets.querySelectorAll("button"))
     button.setAttribute("aria-pressed", String(Number(button.dataset.amount) === amount));
 }
@@ -53,7 +58,7 @@ for (const amount of PRESET_AMOUNTS) {
 
 customInput.addEventListener("input", () => {
   chosenAmount = null;
-  amountError.textContent = "";
+  clearAmountError();
   for (const button of presets.querySelectorAll("button")) button.setAttribute("aria-pressed", "false");
 });
 
@@ -65,10 +70,13 @@ function addDetail(label: string, value: string) {
   detailsList.append(term, description);
 }
 
-byId("amount-continue").addEventListener("click", () => {
+byId("amount-form").addEventListener("submit", (event) => {
+  event.preventDefault();
   const amount = chosenAmount ?? parseAmount(customInput.value);
   if (amount === null) {
     amountError.textContent = `Choose an amount, or enter a whole number from ${MIN_AMOUNT} to ${MAX_AMOUNT.toLocaleString("en")}.`;
+    customInput.setAttribute("aria-invalid", "true");
+    customInput.focus();
     return;
   }
   const details = paymentDetails(amount, supportReference(new Date()));
@@ -98,31 +106,46 @@ byId("transfer-sent").addEventListener("click", () => showStep(thanksStep, "Step
 
 const signupForm = byId<HTMLFormElement>("signup-form");
 const signupStatus = byId("signup-status");
-const SIGNUP_MESSAGES: Record<string, string> = {
-  email: "Enter a valid email address.",
-  consent: "Tick the box to confirm you want one launch email.",
+const signupEmail = byId<HTMLInputElement>("signup-email");
+const signupConsent = byId<HTMLInputElement>("signup-consent");
+const signupSubmit = byId<HTMLButtonElement>("signup-submit");
+const SIGNUP_FIELDS: Record<string, { field: HTMLInputElement; message: string }> = {
+  email: { field: signupEmail, message: "Enter a valid email address." },
+  consent: { field: signupConsent, message: "Tick the box to confirm you want one launch email." },
 };
 
-signupForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  signupStatus.textContent = "";
-  const email = byId<HTMLInputElement>("signup-email").value;
-  const consent = byId<HTMLInputElement>("signup-consent").checked;
+async function sendSignup(): Promise<string | null> {
   try {
     const response = await fetch("/api/sync-signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, consent }),
+      body: JSON.stringify({ email: signupEmail.value, consent: signupConsent.checked }),
     });
-    if (response.status === 201) {
-      signupStatus.textContent =
-        "Thank you. In this test build your address is kept only in temporary memory.";
-      signupForm.reset();
-      return;
-    }
+    if (response.status === 201) return null;
     const body = (await response.json().catch(() => ({}))) as { error?: string };
-    signupStatus.textContent = SIGNUP_MESSAGES[body.error ?? ""] ?? "Sign-up is not available right now.";
+    return body.error ?? "unavailable";
   } catch {
-    signupStatus.textContent = "Sign-up is not available right now.";
+    return "unavailable";
+  }
+}
+
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (signupSubmit.disabled) return;
+  signupSubmit.disabled = true;
+  signupStatus.textContent = "";
+  for (const { field } of Object.values(SIGNUP_FIELDS)) field.removeAttribute("aria-invalid");
+  const error = await sendSignup();
+  signupSubmit.disabled = false;
+  if (error === null) {
+    signupStatus.textContent = "Thank you. In this test build your address is kept only in temporary memory.";
+    signupForm.reset();
+    return;
+  }
+  const invalid = SIGNUP_FIELDS[error];
+  signupStatus.textContent = invalid?.message ?? "Sign-up is not available right now.";
+  if (invalid) {
+    invalid.field.setAttribute("aria-invalid", "true");
+    invalid.field.focus();
   }
 });

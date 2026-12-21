@@ -7,7 +7,9 @@ const sources = import.meta.glob<string>(
 
 describe("source encoding", () => {
   it("reads some source files", () => {
-    expect(Object.keys(sources).length).toBeGreaterThan(50);
+    expect(Object.keys(sources).length).toBeGreaterThan(150);
+    expect(Object.keys(sources)).toContain("../support/index.html");
+    expect(Object.keys(sources)).toContain("../src/ui/SiteFooter.tsx");
   });
 
   it("has no replacement character left by a broken encoding", () => {

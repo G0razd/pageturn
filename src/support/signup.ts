@@ -21,7 +21,7 @@ const json = (status: number, body: unknown) =>
 async function readBody(request: Request): Promise<{ email: unknown; consent: unknown } | null> {
   try {
     const body: unknown = await request.json();
-    if (typeof body !== "object" || body === null) return null;
+    if (typeof body !== "object") return null;
     return body as { email: unknown; consent: unknown };
   } catch {
     return null;

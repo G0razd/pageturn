@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAmount, paymentDetails, spayd, supportReference } from "../src/support/payment.ts";
+import { formatIban, parseAmount, paymentDetails, spayd, supportReference } from "../src/support/payment.ts";
 import { handleSignup, signupError } from "../src/support/signup.ts";
 
 describe("parseAmount", () => {
@@ -7,6 +7,8 @@ describe("parseAmount", () => {
     expect(parseAmount("150")).toBe(150);
     expect(parseAmount(" 150 ")).toBe(150);
     expect(parseAmount("150 Kč")).toBe(150);
+    expect(parseAmount("150 kč")).toBe(150);
+    expect(parseAmount("0050")).toBe(50);
     expect(parseAmount("20")).toBe(20);
     expect(parseAmount("10000")).toBe(10000);
   });
@@ -14,6 +16,14 @@ describe("parseAmount", () => {
   it("rejects decimals, zero, negatives, out of range and empty input", () => {
     for (const input of ["", "  ", "0", "-50", "19", "10001", "12.5", "150.5", "150,5", "abc", "1e3"])
       expect(parseAmount(input), input).toBeNull();
+  });
+});
+
+describe("formatIban", () => {
+  it("groups by four with no trailing space", () => {
+    expect(formatIban("CZ0000000000000000000000")).toBe("CZ00 0000 0000 0000 0000 0000");
+    expect(formatIban("CZ6508000000192000145399")).toBe("CZ65 0800 0000 1920 0014 5399");
+    expect(formatIban("AB12345")).toBe("AB12 345");
   });
 });
 
@@ -49,6 +59,7 @@ describe("payment details", () => {
 describe("signupError", () => {
   it("accepts a trimmed email with consent", () => {
     expect(signupError({ email: " a@b.cz ", consent: true })).toBeNull();
+    expect(signupError({ email: `${"a".repeat(249)}@b.cz`, consent: true })).toBeNull();
   });
 
   it("flags a bad email first, then missing consent", () => {
@@ -93,9 +104,11 @@ describe("handleSignup", () => {
     const noConsent = await handleSignup(post(JSON.stringify({ email: "a@b.cz" })), true, store);
     expect(noConsent.status).toBe(400);
     expect(await noConsent.json()).toEqual({ error: "consent" });
-    const badBody = await handleSignup(post("not json"), true, store);
-    expect(badBody.status).toBe(400);
-    expect(await badBody.json()).toEqual({ error: "body" });
+    for (const body of ["not json", "null", "5"]) {
+      const badBody = await handleSignup(post(body), true, store);
+      expect(badBody.status, body).toBe(400);
+      expect(await badBody.json()).toEqual({ error: "body" });
+    }
     expect(store.added).toEqual([]);
   });
 
