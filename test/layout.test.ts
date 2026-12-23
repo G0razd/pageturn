@@ -305,6 +305,33 @@ describe("continued units", () => {
     expect(map.indexOf({ unit: 1, progress: 0 })).toBe(3);
   });
 
+  it("gives a blank unit no page and opens it on the next one with content", () => {
+    const gaps = new PageMap([2, 0, 3, 0], 1);
+    expect(gaps.starts).toEqual([1, 3, 3, 6]);
+    expect(gaps.total).toBe(6);
+    expect(gaps.index(1, 0)).toBe(3);
+    expect(gaps.indexOf({ unit: 1, progress: 0.5 })).toBe(3);
+    expect(gaps.index(3, 0)).toBe(5);
+    expect(gaps.location(3)).toEqual({ unit: 2, progress: 0 });
+    expect(gaps.refs(3)).toEqual([{ unit: 2, page: 0 }]);
+  });
+
+  it("shares a page across a blank unit in the middle of a cut chapter", () => {
+    const gaps = new PageMap([2, 0, 2], 1, [false, true, true]);
+    expect(gaps.starts).toEqual([1, 2, 2]);
+    expect(gaps.total).toBe(4);
+    expect(gaps.refs(2)).toEqual([
+      { unit: 0, page: 1 },
+      { unit: 2, page: 0 },
+    ]);
+  });
+
+  it("ends a cut chapter on its last page with content when the final part is blank", () => {
+    const gaps = new PageMap([2, 0], 1, [false, true]);
+    expect(gaps.total).toBe(3);
+    expect(gaps.location(2)).toEqual({ unit: 0, progress: 0.5 });
+  });
+
   it("puts the next block one collapsed margin below the last one", () => {
     expect(continuationOffset(200, 12, 0, 600)).toBe(212);
     expect(continuationOffset(200, 12, 20, 600)).toBe(200);

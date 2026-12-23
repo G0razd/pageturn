@@ -178,7 +178,7 @@ export class PageMap {
     let next = leading;
     this.starts = counts.map((count, unit) => {
       const start = continued[unit] && unit > 0 ? next - 1 : next;
-      next = start + count;
+      next = Math.max(next, start + count);
       return start;
     });
     this.total = next;
@@ -193,6 +193,7 @@ export class PageMap {
       if (this.starts[middle]! <= index) low = middle;
       else high = middle - 1;
     }
+    while (this.counts[low] === 0) low--;
     return { unit: low, page: index - this.starts[low]! };
   }
 
@@ -201,6 +202,7 @@ export class PageMap {
     if (!last) return [];
     const refs = [last];
     for (let unit = last.unit - 1; unit >= 0; unit--) {
+      if (this.counts[unit] === 0) continue;
       const page = index - this.starts[unit]!;
       if (page >= this.counts[unit]!) break;
       refs.unshift({ unit, page });
@@ -210,7 +212,8 @@ export class PageMap {
 
   index(unit: number, page: number): number {
     const count = this.counts[unit] ?? 1;
-    return (this.starts[unit] ?? this.leading) + Math.min(Math.max(0, page), count - 1);
+    const start = this.starts[unit] ?? this.leading;
+    return Math.min(start + Math.min(Math.max(0, page), Math.max(0, count - 1)), this.total - 1);
   }
 
   location(index: number): Location {
