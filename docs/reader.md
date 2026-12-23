@@ -95,8 +95,16 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
 - **Cut chapters** (`Chapter.continued`, see `formats.md`): a part that goes on mid-chapter starts on the last page of
   the part before it. `continuationOffset` gives the height to skip (`.pt-offset`, never more than a page),
   `PageMap.refs(index)` lists every part drawn on a page, and `.pt-viewport` stacks them.
+- **No blank pages** (`blankPages.ts`): after a unit is measured, `inkedColumns` marks the columns that hold visible
+  text, a picture, a background picture or generated text. `keptColumns` drops the rest, so forced breaks, empty
+  spacers, runs of `<br>`, trailing columns and blank files give no page. A column with nothing but a separator line
+  (`hr`, a border) counts as blank. A unit can have 0 pages; `PageMap` then opens it on the next page with content.
+  `Paginator.columnOfPage` turns a page back into its column and `pageOfColumn` turns a measured column into its page,
+  so TOC links, search hits and saved positions follow. The first column of a cut chapter's next part always stays,
+  since it shares its page with the part before. PDF and DjVu keep every page, because their page numbers are the
+  printed ones.
 
-Tests: `test/{layout,bookFonts}.test.ts`.
+Tests: `test/{layout,blankPages,bookFonts}.test.ts`.
 
 ## Search
 

@@ -2,6 +2,7 @@ import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
 import type { ReflowBook } from "../book/types.ts";
 import { charactersOf, loadBookFonts, type FontLoad } from "./bookFonts.ts";
+import { inkedColumns, keptColumns, pageOfColumn } from "./blankPages.ts";
 import { textRange } from "./textRange.ts";
 import {
   PageMap,
@@ -64,11 +65,17 @@ function lastContentRect(columns: HTMLElement): DOMRect | undefined {
   return undefined;
 }
 
+interface UnitEnd {
+  height: number;
+  margin: number;
+}
+
 export class Paginator {
   private readonly measure: HTMLDivElement;
   private readonly columns: HTMLDivElement;
   private loaded = -1;
   private offsets: number[] = [];
+  private kept: number[][] = [];
   counts: number[] = [];
   headings: [page: number, text: string][][] = [];
   map: PageMap = new PageMap([], 1);
@@ -113,12 +120,17 @@ export class Paginator {
     return this.offsets[unit] ?? 0;
   }
 
-  private endOfUnit(): { page: number; height: number; margin: number } {
+  columnOfPage(unit: number, page: number): number {
+    return this.kept[unit]?.[page] ?? page;
+  }
+
+  private endOfUnit(lastColumn: number): UnitEnd {
     const origin = this.columns.getBoundingClientRect();
     const rect = lastContentRect(this.columns);
+    if (!rect || this.columnOf(rect, origin) !== lastColumn)
+      return { height: this.geometry.contentHeight, margin: 0 };
     return {
-      page: this.columnOf(rect, origin),
-      height: rect ? rect.bottom - origin.top : 0,
+      height: rect.bottom - origin.top,
       margin: edgeMargin(this.columns.lastElementChild, "Bottom"),
     };
   }
@@ -126,24 +138,33 @@ export class Paginator {
   async paginate(isCancelled: () => boolean, onProgress: (done: number) => void): Promise<boolean> {
     const counts: number[] = [];
     const headings: [number, string][][] = [];
-    const continued = this.book.chapters.map((chapter) => chapter.continued === true);
-    let end = { page: 0, height: 0, margin: 0 };
+    const kept: number[][] = [];
+    const continued: boolean[] = [];
+    let end: UnitEnd | null = null;
     this.offsets = [];
     for (let unit = 0; unit < this.book.chapters.length; unit++) {
       if (isCancelled()) return false;
       await this.load(unit);
-      if (continued[unit]) {
+      const follows: UnitEnd | null = this.book.chapters[unit]!.continued ? end : null;
+      continued.push(follows !== null);
+      if (follows) {
         const before = edgeMargin(this.columns.firstElementChild, "Top");
-        const offset = continuationOffset(end.height, end.margin, before, this.geometry.contentHeight);
+        const offset = continuationOffset(
+          follows.height,
+          follows.margin,
+          before,
+          this.geometry.contentHeight,
+        );
         this.offsets[unit] = offset;
         addOffset(this.columns, offset);
       }
-      let pages = columnCount(this.columns.scrollWidth, this.geometry.contentWidth, this.geometry.gap);
-      if (continued[unit + 1]) {
-        end = this.endOfUnit();
-        pages = end.page + 1;
-      }
-      counts.push(pages);
+      const columns = columnCount(this.columns.scrollWidth, this.geometry.contentWidth, this.geometry.gap);
+      const filled = keptColumns(inkedColumns(this.columns, this.geometry, columns), follows !== null);
+      const lastColumn = filled.at(-1);
+      if (lastColumn === undefined) end = follows;
+      else end = this.book.chapters[unit + 1]?.continued ? this.endOfUnit(lastColumn) : null;
+      kept.push(filled);
+      counts.push(filled.length);
       const origin = this.columns.getBoundingClientRect();
       const found = Array.from(this.columns.querySelectorAll(HEADING_SELECTOR)).map((heading) => ({
         text: headingText(heading),
@@ -151,7 +172,7 @@ export class Paginator {
       }));
       headings.push(
         found.flatMap(({ text, rect }): [number, string][] =>
-          text ? [[this.columnOf(rect, origin), text]] : [],
+          text ? [[pageOfColumn(filled, this.columnOf(rect, origin)), text]] : [],
         ),
       );
       if (unit % this.yieldEvery === this.yieldEvery - 1) {
@@ -159,6 +180,7 @@ export class Paginator {
         await new Promise((resolve) => setTimeout(resolve));
       }
     }
+    this.kept = kept;
     this.counts = counts;
     this.headings = headings;
     this.map = new PageMap(counts, 1, continued);
@@ -170,17 +192,21 @@ export class Paginator {
     return columnAt(rect.left - origin.left, this.geometry.contentWidth, this.geometry.gap);
   }
 
+  private pageAt(unit: number, rect: DOMRect | undefined): number {
+    return this.map.index(unit, pageOfColumn(this.kept[unit] ?? [], this.columnOf(rect)));
+  }
+
   async pageOfAnchor(unit: number, anchor: string): Promise<number> {
     await this.load(unit);
     const element = this.columns.querySelector(`#${CSS.escape(anchor)}`);
     const rect = element?.getClientRects()[0] ?? element?.getBoundingClientRect();
-    return this.map.index(unit, this.columnOf(rect));
+    return this.pageAt(unit, rect);
   }
 
   async pageOfText(unit: number, start: number, end: number): Promise<number> {
     await this.load(unit);
     const range = textRange(this.columns, start, end);
-    return this.map.index(unit, this.columnOf(range?.getClientRects()[0]));
+    return this.pageAt(unit, range?.getClientRects()[0]);
   }
 
   headAt(index: number, fallback: string[]): string {
@@ -269,7 +295,7 @@ function unitColumns(book: ReflowBook, paginator: Paginator, { unit, page }: Pag
   columns.dataset.unit = String(unit);
   if (book.language) columns.lang = book.language;
   applyColumns(columns, geometry);
-  columns.style.transform = `translateX(${-page * (geometry.contentWidth + geometry.gap)}px)`;
+  columns.style.transform = `translateX(${-paginator.columnOfPage(unit, page) * (geometry.contentWidth + geometry.gap)}px)`;
   columns.innerHTML = book.chapters[unit]!.html;
   const offset = paginator.offsetOf(unit);
   if (offset) addOffset(columns, offset);
