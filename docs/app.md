@@ -145,6 +145,9 @@
 
 ## Feature flags and visit counts
 
+Production has `VITE_VISIT_COUNTER=on` and `VITE_SUPPORT_PAGE=on` since 2026-12-23 (the maintainer's yes), with Web
+Analytics enabled; the support page still shows the placeholder account and its test banner.
+
 Flags are build-time environment variables, on only for the exact value `on` (`features/flags.ts#featureOn`). Set
 them in the Vercel project (Settings → Environment Variables), for Production only after the maintainer's yes, or for
 Preview on one branch to show a PR. With a flag off its code is not in the build at all.
