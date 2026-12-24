@@ -25,7 +25,7 @@ const host = (book: ReflowBook, extra: Partial<PluginHost> = {}): PluginHost => 
   unitLabel: String,
   navigate: () => undefined,
   openPanel: () => undefined,
-  refreshText: () => undefined,
+  changeText: () => undefined,
   ...extra,
 });
 
@@ -66,7 +66,7 @@ it("keeps decorations under the plugin's name until the book closes", () => {
   act(() => root.render(<Probe setup={setup} value={host(bookOf("Alice"))} />));
   act(() => reader.decorate("mark", [{ unit: 1, start: 2, end: 5 }]));
   const [[name, spans]] = Object.entries(result.decorations) as [[string, unknown]];
-  expect(name).toMatch(/^pt-\d+-notes-mark$/);
+  expect(name).toMatch(/^pt-\d+_notes_mark$/);
   expect(spans).toEqual([{ unit: 1, start: 2, end: 5 }]);
   expect(result.decorationRules).toBe(`::highlight(${name}) { color: red; }`);
   act(() => root.render(<Probe setup={setup} value={host(bookOf("Emma"))} />));

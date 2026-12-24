@@ -13,8 +13,7 @@ export const textFixPlugin: ReaderPlugin = {
           paged={book.kind === "paged"}
           enabled={textFix.isEnabled()}
           onChange={(enabled) => {
-            textFix.setEnabled(enabled);
-            reader.refreshText();
+            reader.changeText(() => textFix.setEnabled(enabled));
           }}
         />
       ),

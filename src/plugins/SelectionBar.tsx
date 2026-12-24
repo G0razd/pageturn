@@ -138,14 +138,17 @@ export function SelectionBar({
       return;
     }
     if (!snapshot || event.ctrlKey || event.metaKey || event.altKey) return;
-    const action = actions.find((item) => item.shortcut === event.key.toLowerCase());
-    if (action && canRun(action)) run(action);
+    const action = actions.find((item) => item.shortcut?.toLowerCase() === event.key.toLowerCase());
+    if (!action || !canRun(action)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    run(action);
   };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => onKeyRef.current(event);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, []);
 
   useLayoutEffect(() => {
@@ -162,8 +165,6 @@ export function SelectionBar({
     );
     setPosition({ left: placed.left, top: placed.top });
   }, [snapshot]);
-
-  if (!actions.length) return null;
 
   const cardStyle: CSSProperties | undefined =
     request && window.innerWidth >= PHONE_WIDTH

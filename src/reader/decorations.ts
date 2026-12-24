@@ -8,7 +8,11 @@ export function decorationRanges(
   rootsOf: (unit: number) => Iterable<Element>,
 ): Range[] {
   const byUnit = new Map<number, TextSpan[]>();
-  for (const span of spans) byUnit.set(span.unit, [...(byUnit.get(span.unit) ?? []), span]);
+  for (const span of spans) {
+    const inUnit = byUnit.get(span.unit);
+    if (inUnit) inUnit.push(span);
+    else byUnit.set(span.unit, [span]);
+  }
   return Array.from(byUnit).flatMap(([unit, inUnit]) =>
     Array.from(rootsOf(unit)).flatMap((root) => textRanges(root, inUnit)),
   );

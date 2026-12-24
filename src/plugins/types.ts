@@ -19,7 +19,7 @@ export interface PluginReader {
   navigate(request: NavRequest): void;
   openPanel(panel: string | null): void;
   decorate(name: string, spans: readonly TextSpan[]): void;
-  refreshText(): void;
+  changeText(change: () => void): void;
 }
 
 interface ToolbarButton {

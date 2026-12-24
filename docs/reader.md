@@ -143,7 +143,7 @@ find → replace rules for letters the automatic encoding repair (`book/encoding
   nodes only (a `<template>` walk, never tags or attributes), then chapter `text` is the new HTML `textContent`, so
   search offsets stay right. Titles, the author and TOC labels are fixed too. `useTextRules` keeps an unruled copy
   of the book, assigns the ruled text onto the book object and bumps a version that re-keys the stage, like the
-  encoding fix does. Toggling the encoding fix calls `rebase()`, which takes the new text as the base and reapplies.
+  encoding fix does. Toggling the encoding fix goes through `changeBase()`, which restores the unruled text, makes the change and reapplies the rules.
 - **Preview**: before/after snippets of the first matches in the current chapter and a per-rule count for the whole
   book, computed on the unruled base text.
 - **Saving** (`store.ts`): IndexedDB store `pageturn-text-rules`; a set is saved when the reader presses Apply (on)

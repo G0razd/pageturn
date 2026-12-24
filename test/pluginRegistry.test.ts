@@ -18,7 +18,8 @@ describe("activatePlugins", () => {
     const setup = vi.fn(() => ({}));
     const own = { ...reader };
     activatePlugins([{ id: "notes", setup }], () => own);
-    expect(setup.mock.calls).toEqual([[own]]);
+    expect(setup).toHaveBeenCalledTimes(1);
+    expect(setup.mock.lastCall?.at(0)).toBe(own);
   });
 
   it("refuses two plugins with one id", () => {
@@ -92,7 +93,15 @@ describe("decoration styles", () => {
       activate(plugin("notes", { decorations: { mark: "color: red;" } })),
       "pt-7",
     );
-    expect(styles).toEqual({ "pt-7-notes-mark": "color: red;" });
-    expect(decorationCss(styles)).toBe("::highlight(pt-7-notes-mark) { color: red; }");
+    expect(styles).toEqual({ "pt-7_notes_mark": "color: red;" });
+    expect(decorationCss(styles)).toBe("::highlight(pt-7_notes_mark) { color: red; }");
+  });
+
+  it("keeps two plugins apart when their names run together", () => {
+    const active = activate(
+      plugin("a", { decorations: { "b-c": "color: red;" } }),
+      plugin("a-b", { decorations: { c: "color: blue;" } }),
+    );
+    expect(Object.values(decorationStyles(active, "pt-1"))).toEqual(["color: red;", "color: blue;"]);
   });
 });

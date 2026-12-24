@@ -25,6 +25,7 @@ import { ActionButton, MoreMenu } from "./MoreMenu.tsx";
 import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
 import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
+import { isTextField } from "./textField.ts";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
@@ -164,8 +165,8 @@ export function Reader({
       closeOnSmall();
     },
     openPanel: setPanel,
-    refreshText: () => {
-      textRules.rebase();
+    changeText: (change) => {
+      textRules.changeBase(change);
       setTextRefreshes((count) => count + 1);
     },
   });
@@ -186,8 +187,7 @@ export function Reader({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return;
+      if (isTextField(event.target)) return;
       const shortcut = matchShortcut(
         active.flatMap(({ parts }) => parts.shortcuts ?? []),
         event,

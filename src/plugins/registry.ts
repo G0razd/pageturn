@@ -78,7 +78,7 @@ export function matchShortcut(
 }
 
 export const decorationName = (prefix: string, pluginId: string, name: string) =>
-  `${prefix}-${pluginId}-${name}`;
+  `${prefix}_${pluginId}_${name}`;
 
 export function decorationStyles(active: readonly ActivePlugin[], prefix: string): Record<string, string> {
   return Object.fromEntries(

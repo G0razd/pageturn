@@ -23,7 +23,7 @@ export interface PluginHost {
   unitLabel(unit: number): string;
   navigate(request: NavRequest): void;
   openPanel(panel: string | null): void;
-  refreshText(): void;
+  changeText(change: () => void): void;
 }
 
 let instances = 0;
@@ -51,7 +51,7 @@ export function usePlugins(
       openPanel: (panel) => latest.current.openPanel(panel && contributionKey(plugin.id, panel)),
       decorate: (name: string, spans: readonly TextSpan[]) =>
         setDecorations((previous) => ({ ...previous, [decorationName(prefix, plugin.id, name)]: spans })),
-      refreshText: () => latest.current.refreshText(),
+      changeText: (change) => latest.current.changeText(change),
     });
     return activatePlugins(plugins, readerFor);
   }, [book, bookId, ids, prefix]);
