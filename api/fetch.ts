@@ -3,12 +3,25 @@ import { MAX_REMOTE_BYTES, allowedUrl } from "../src/remote/allowedUrl";
 export const config = { runtime: "edge" };
 
 const MAX_REDIRECTS = 5;
-const PASSED_HEADERS = ["content-type", "content-disposition"];
+const DOWNLOAD_ONLY_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Content-Security-Policy": "sandbox; default-src 'none'",
+  "X-Content-Type-Options": "nosniff",
+};
+
+const asAttachment = (disposition: string | null) => {
+  const parameters = (disposition ?? "").replace(/^[^;=]*(?:;|$)/, "").trim();
+  return parameters ? `attachment; ${parameters}` : "attachment";
+};
 
 const fail = (status: number, message: string) =>
   new Response(message, {
     status,
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Access-Control-Allow-Origin": "*" },
+    headers: {
+      ...DOWNLOAD_ONLY_HEADERS,
+      "Content-Type": "text/plain; charset=utf-8",
+      "Content-Disposition": "attachment",
+    },
   });
 
 const resolve = (location: string, base: URL) => {
@@ -32,9 +45,10 @@ const limitBytes = (limit: number) => {
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "GET") return fail(405, "Only GET is supported.");
-  let target = allowedUrl(new URL(req.url).searchParams.get("url") ?? "");
-  if (!target) return fail(400, "This link is not allowed.");
+  const requested = allowedUrl(new URL(req.url).searchParams.get("url") ?? "");
+  if (!requested) return fail(400, "This link is not allowed.");
 
+  let target: URL = requested;
   let upstream: Response | null = null;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
     try {
@@ -63,14 +77,13 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   const headers = new Headers({
-    "Access-Control-Allow-Origin": "*",
+    ...DOWNLOAD_ONLY_HEADERS,
     "Access-Control-Expose-Headers": "Content-Length, Content-Disposition",
     "Cache-Control": "public, max-age=3600",
+    "Content-Disposition": asAttachment(upstream.headers.get("content-disposition")),
   });
-  for (const name of PASSED_HEADERS) {
-    const value = upstream.headers.get(name);
-    if (value) headers.set(name, value);
-  }
+  const contentType = upstream.headers.get("content-type");
+  if (contentType) headers.set("Content-Type", contentType);
   if (declared > 0 && !upstream.headers.get("content-encoding"))
     headers.set("Content-Length", String(declared));
   return new Response(upstream.body?.pipeThrough(limitBytes(MAX_REMOTE_BYTES)) ?? null, { headers });
