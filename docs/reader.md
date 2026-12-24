@@ -277,7 +277,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, invalid XML characters
   stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
 - **PDF** (`print.ts`, `printDocument.ts`, `printOptions.ts`): the book is printed from a hidden iframe (a blob URL
-  of one built HTML document), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
+  of one built HTML document, in a sandbox without scripts: `createPrintFrame`), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
   and `afterPrint(callback)` runs a callback then (or at once when nothing is printing). The document is a real book:
   a cover page (the cover image filling the page, `object-fit: contain`, margin 0), a title page, an optional contents
   page (links, no page numbers: no browser supports `target-counter`), then the text inside `.book-content` with the viewer's typography
@@ -289,6 +289,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   carries the book title (`bookHead`: subtitle after `/`, `|` or `: ` dropped) top left, and each section gets a
   named page (`page: pt-s<n>`) whose `@page pt-s<n>:right` rule carries its head top right; `@bottom-center` holds
   `counter(page)`. Cover and front pages are the named pages `pt-cover` and `pt-front` with every margin box off.
+  Book css goes into every `<style>` through `escape.ts#styleText`, in the HTML export too.
   Titles go into CSS through `cssString` (quotes, backslashes, controls and `<`/`>` escaped) and `shortHead` (60
   characters). `printSections` cuts each unit at its top-level chapter starts (the top heading level among the
   unit's direct children, h1 or h2, or `class="chapter"`; never before the first content; single wrapper elements

@@ -21,6 +21,7 @@ import {
   type PrintSetup,
 } from "../src/export/printOptions.ts";
 import { buildPreviewDocument, previewSectionIndex, previewSize } from "../src/export/printPreview.ts";
+import { createPrintFrame } from "../src/export/print.ts";
 import { DEFAULT_SETTINGS } from "../src/reader/settings.ts";
 
 const OPTIONS: PrintOptions = { paper: "a4", margins: "normal", header: true, footer: true, toc: true };
@@ -276,5 +277,24 @@ describe("reflowExportBook heads", () => {
       toc: [{ label: "Opening", target: { unit: 0 }, children: [] }],
     } as unknown as ReflowBook;
     expect(reflowExportBook(reflow).chapters.map((chapter) => chapter.head)).toEqual(["Opening", "Two"]);
+  });
+});
+
+describe("book css in the print document", () => {
+  const css = 'p::after { content: "</sty</stylele><i>x</i>" } @media (width < 600px) { p { margin: 0 } }';
+
+  it("stays inside the style element and keeps its meaning", () => {
+    for (const html of [
+      buildPrintDocument({ ...book, css }, SETUP, { contents: "Contents" }),
+      buildPreviewDocument({ ...book, css }, SETUP),
+    ]) {
+      expect(html.match(/<\/style/g)).toHaveLength(1);
+      expect(html).toContain('content: "<\\/sty<\\/stylele><i>x<\\/i>"');
+      expect(html).toContain("@media (width < 600px)");
+    }
+  });
+
+  it("is printed from a frame that cannot run scripts", () => {
+    expect(createPrintFrame().getAttribute("sandbox")).toBe("allow-same-origin allow-modals");
   });
 });
