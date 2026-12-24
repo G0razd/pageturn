@@ -32,6 +32,9 @@ export interface ReflowBook extends BookMeta {
   format: "mobi" | "azw3" | "epub" | "fb2" | "cbz" | "txt" | "html" | "docx" | "odt" | "rtf" | "doc";
   css: string;
   colorCss?: string;
+  fontCss?: string;
+  lineCss?: string;
+  textScale?: number;
   notice?: string;
   chapters: Chapter[];
   toc: TocItem[];

@@ -10,6 +10,7 @@ import {
 } from "../src/reader/settings.ts";
 
 const base: ReaderSettings = {
+  layout: "custom",
   theme: "light",
   bookColors: "auto",
   font: "serif",
@@ -35,6 +36,7 @@ const base: ReaderSettings = {
 describe("typographyKey", () => {
   it("changes with every setting that re-paginates", () => {
     const patches: Partial<ReaderSettings>[] = [
+      { layout: "original" },
       { font: "mono" },
       { scale: 1.2 },
       { lineHeight: 1.85 },
@@ -87,6 +89,11 @@ describe("typographyStyle", () => {
     expect(typographyStyle({ ...base, font: "publisher" })["--pt-font"]).toBe("inherit");
   });
 
+  it("leaves the line height to the book in Original only", () => {
+    expect(typographyStyle({ ...base, layout: "original" })["--pt-line"]).toBe("normal");
+    expect(typographyStyle(base)["--pt-line"]).toBe("1.6");
+  });
+
   it("lifts the column cap at full width", () => {
     expect(typographyStyle({ ...base, columnWidth: 70 })["--pt-column"]).toBe("none");
   });
@@ -117,24 +124,47 @@ describe("migrateSettings", () => {
     expect(migrateSettings({ pageTurn: "slide" }).pageTurn).toBe("slide");
   });
 
-  it("turns the book look toggles on for settings stored before them", () => {
-    expect(migrateSettings({ scale: 1.2 })).toMatchObject({
-      parallax: true,
-      bookCase: true,
+  it("starts a new reader in Original without the case and parallax", () => {
+    expect(migrateSettings(null)).toMatchObject({
+      layout: "original",
+      parallax: false,
+      bookCase: false,
       cleanTitles: true,
     });
-    expect(migrateSettings({ parallax: "yes", bookCase: 0 })).toMatchObject({
+  });
+
+  it("turns the old default case and parallax off once", () => {
+    expect(migrateSettings({ parallax: true, bookCase: true })).toMatchObject({
+      parallax: false,
+      bookCase: false,
+    });
+  });
+
+  it("keeps the case and parallax a reader turned on since", () => {
+    expect(migrateSettings({ layout: "original", parallax: true, bookCase: true })).toMatchObject({
       parallax: true,
       bookCase: true,
     });
   });
 
-  it("keeps the book look toggles a reader turned off", () => {
-    expect(migrateSettings({ parallax: false, bookCase: false, cleanTitles: false })).toMatchObject({
+  it("repairs broken toggles and keeps clean titles turned off", () => {
+    expect(migrateSettings({ layout: "fit", parallax: "yes", bookCase: 0, cleanTitles: 1 })).toMatchObject({
       parallax: false,
       bookCase: false,
-      cleanTitles: false,
+      cleanTitles: true,
     });
+    expect(migrateSettings({ cleanTitles: false }).cleanTitles).toBe(false);
+  });
+
+  it("puts readers who had changed the typography on Custom and the rest on Original", () => {
+    expect(migrateSettings({ scale: 1.2 })).toMatchObject({ layout: "custom", scale: 1.2 });
+    expect(migrateSettings({ spreadMode: "single" }).layout).toBe("custom");
+    expect(migrateSettings({ scale: 1, lineHeight: 1.6, theme: "dark" }).layout).toBe("original");
+  });
+
+  it("keeps a chosen layout and replaces an unknown one", () => {
+    expect(migrateSettings({ layout: "fit", scale: 1.2 }).layout).toBe("fit");
+    expect(migrateSettings({ layout: "poster" }).layout).toBe("original");
   });
 
   it("keeps a known book colours choice", () => {

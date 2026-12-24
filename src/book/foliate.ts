@@ -1,7 +1,7 @@
 import type { FoliateBook, FoliateMetadata, FoliateText, FoliateTocItem } from "foliate-js/mobi.js";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
-import { sanitizeHtml, scopeColors, scopeCss } from "./sanitize.ts";
+import { bookTextScale, sanitizeHtml, scopeColors, scopeCss, scopeFonts, scopeLines } from "./sanitize.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 
 const BOOK_SCOPE = ".book-content";
@@ -218,6 +218,9 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
     coverUrl,
     css: scopeCss(publisherCss, BOOK_SCOPE),
     colorCss: scopeColors(publisherCss, BOOK_SCOPE, PAGE_SCOPE),
+    fontCss: scopeFonts(publisherCss, BOOK_SCOPE),
+    lineCss: scopeLines(publisherCss, BOOK_SCOPE),
+    textScale: bookTextScale(publisherCss),
     chapters: await markCoverPage(chapters, cover),
     toc,
     destroy() {

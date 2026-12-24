@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { charactersOf, loadBookFonts } from "../src/reader/bookFonts.ts";
+import { charactersOf, embeddedFaces, loadBookFonts } from "../src/reader/bookFonts.ts";
 
 describe("charactersOf", () => {
   it("lists every character of the book once", () => {
@@ -7,7 +7,30 @@ describe("charactersOf", () => {
   });
 });
 
+describe("embeddedFaces", () => {
+  const face = (family: string) => ({ family, load: () => Promise.resolve({} as FontFace) });
+
+  it("picks the faces the book brings, quoted or not", () => {
+    const css =
+      '@font-face { font-family: "Fell Type"; src: url(a); }\n@font-face { src: url(b); font-family: Caslon; }';
+    const faces = [face("Literata"), face('"Fell Type"'), face("Caslon")];
+    expect(embeddedFaces(css, faces).map(({ family }) => family)).toEqual(['"Fell Type"', "Caslon"]);
+    expect(embeddedFaces("p { font-family: Literata; }", faces)).toEqual([]);
+  });
+});
+
 describe("loadBookFonts", () => {
+  it("waits for the fonts inside the book and survives a broken one", async () => {
+    const good = vi.fn(() => Promise.resolve());
+    const embedded = [
+      { load: good },
+      { load: () => Promise.reject(new Error("broken")) },
+    ] as unknown as FontFace[];
+    const none = () => Promise.resolve([]);
+    expect((await loadBookFonts("serif", "a", none, 1000, embedded)).inTime).toBe(true);
+    expect(good).toHaveBeenCalledTimes(1);
+  });
+
   it("asks for the upright and italic face with the letters of the book", async () => {
     const load = vi.fn(() => Promise.resolve(["face"]));
     const result = await loadBookFonts('"Literata", serif', "abž", load);

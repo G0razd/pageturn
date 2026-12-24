@@ -599,6 +599,7 @@ html[dir="rtl"] .pt-text-fix-notice {
 }
 
 .pt-reader.font-publisher .flip-page,
+.pt-reader.font-publisher .pt-measure,
 .pt-reader.font-publisher .pt-scroll-article {
   font-family: var(--display-font);
 }
@@ -898,7 +899,6 @@ html[dir="rtl"] .pt-text-fix-notice {
 }
 
 .book-content p {
-  margin: 0 0 var(--pt-para, 0.7em);
   orphans: 2;
   widows: 2;
 }
@@ -907,12 +907,19 @@ html[dir="rtl"] .pt-text-fix-notice {
 .book-content h2,
 .book-content h3,
 .book-content h4 {
+  break-after: avoid;
+}
+
+.book-content:where(:not(.layout-original *)) p {
+  margin: 0 0 var(--pt-para, 0.7em);
+}
+
+.book-content:where(:not(.layout-original *)) :is(h1, h2, h3, h4) {
   font-family: var(--pt-font);
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
   margin: 1.2em 0 0.8em;
-  break-after: avoid;
   hyphens: manual;
 }
 
@@ -954,7 +961,7 @@ html[dir="rtl"] .pt-text-fix-notice {
   max-width: 100%;
 }
 
-.book-content blockquote {
+.book-content:where(:not(.layout-original *)) blockquote {
   margin: 0.8em 0 0.8em 1.2em;
 }
 

@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import { unwrapLayoutTables } from "./layoutTables.ts";
+import { textScale } from "./textScale.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
 const ROOT_SELECTOR = /^(?:html|body|:root)(?=$|[\s.#[:>+~])/i;
@@ -148,6 +149,16 @@ const colorRule =
     return out;
   };
 
+const typeRule =
+  (scope: string, property: string): WriteRule =>
+  (rule) => {
+    if (rule instanceof CSSFontFaceRule) return [];
+    const { inner, root } = scopeSelectors(rule.selectorText, scope);
+    const selectors = root ? [...inner, scope] : inner;
+    const style = keptStyle(rule.style, (name) => name === property);
+    return selectors.length && style ? [`${selectors.join(", ")} { ${style} }`] : [];
+  };
+
 export function resolveVariables(value: string, variables: Map<string, string>): string {
   let resolved = value;
   for (let depth = 0; depth < MAX_VARIABLE_DEPTH && VARIABLE.test(resolved); depth++)
@@ -174,19 +185,54 @@ export function pageColors(ink: string, paper: string): string {
   return [...declare("--paper", paper, "#fff"), ...declare("--ink", ink, "#000")].join(" ");
 }
 
-function rewriteCss(css: string, writer: (rules: CSSRuleList) => WriteRule): string {
-  if (!css.trim()) return "";
+function parseCss(css: string): CSSRuleList | null {
+  if (!css.trim()) return null;
   try {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css.replace(/@import[^;]*;/gi, ""));
-    return writeRules(sheet.cssRules, writer(sheet.cssRules));
+    return sheet.cssRules;
   } catch (error) {
     console.warn("Book stylesheet ignored", error);
-    return "";
+    return null;
   }
+}
+
+function rewriteCss(css: string, writer: (rules: CSSRuleList) => WriteRule): string {
+  const rules = parseCss(css);
+  return rules ? writeRules(rules, writer(rules)) : "";
 }
 
 export const scopeCss = (css: string, scope: string) => rewriteCss(css, () => layoutRule(scope));
 
 export const scopeColors = (css: string, scope: string, page: string) =>
   rewriteCss(css, (rules) => colorRule(scope, page, pageVariables(rules)));
+
+export const scopeFonts = (css: string, scope: string) =>
+  rewriteCss(css, () => typeRule(scope, "font-family"));
+
+export const scopeLines = (css: string, scope: string) =>
+  rewriteCss(css, () => typeRule(scope, "line-height"));
+
+export type RootElement = "html" | "body";
+
+export function rootElement(selector: string): RootElement | null {
+  const last =
+    selector
+      .trim()
+      .split(/[\s>]+/)
+      .at(-1) ?? "";
+  if (scopeSelector(selector.trim(), "") !== "") return null;
+  return /^body/i.test(last) ? "body" : "html";
+}
+
+export function bookTextScale(css: string): number {
+  const sizes: Record<RootElement, string> = { html: "", body: "" };
+  for (const rule of Array.from(parseCss(css) ?? [])) {
+    if (!(rule instanceof CSSStyleRule) || !rule.style.fontSize) continue;
+    for (const selector of rule.selectorText.split(",")) {
+      const root = rootElement(selector);
+      if (root) sizes[root] = rule.style.fontSize;
+    }
+  }
+  return textScale(sizes.html, sizes.body);
+}

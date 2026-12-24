@@ -32,7 +32,14 @@ import { SearchPanel } from "./SearchPanel.tsx";
 import { SettingsPanel } from "./SettingsPanel.tsx";
 import { ReaderNotice } from "./ReaderNotice.tsx";
 import { TextFixNotice } from "./TextFixNotice.tsx";
-import { geometryOptions, typographyKey, typographyStyle, useSettings } from "./settings.ts";
+import { bookTypeCss, settingsPatch, shownSettings } from "./layoutMode.ts";
+import {
+  geometryOptions,
+  typographyKey,
+  typographyStyle,
+  useSettings,
+  type ReaderSettings,
+} from "./settings.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
 import { useFullscreen } from "./useFullscreen.ts";
@@ -60,7 +67,16 @@ export function Reader({
   embed?: boolean;
 }) {
   const t = useT();
-  const [settings, updateSettings] = useSettings();
+  const [saved, updateSettings] = useSettings();
+  const reflow = book.kind === "reflow";
+  const bookScale = reflow ? book.textScale : undefined;
+  const settings = useMemo(
+    () => (reflow ? shownSettings(saved, bookScale) : saved),
+    [reflow, saved, bookScale],
+  );
+  const changeSettings = (change: Partial<ReaderSettings>) =>
+    updateSettings(reflow ? settingsPatch(saved, change, bookScale) : change);
+  const typeCss = reflow ? bookTypeCss(book, settings) : "";
   const [panel, setPanel] = useState<Panel>(null);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
   const [highlight, setHighlight] = useState<Highlight | null>(null);
@@ -340,12 +356,13 @@ export function Reader({
 
   return (
     <div
-      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}`}
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}${reflow ? ` layout-${settings.layout}` : ""}`}
       ref={root}
       onCopy={copyAsPlainText}
       style={style}
     >
       {book.kind === "reflow" && <style>{`${UNWRAPPED_TABLE_CSS}${book.css}`}</style>}
+      {typeCss && <style>{typeCss}</style>}
       {colorCss && <style>{colorCss}</style>}
       <header className="pt-topbar">
         <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
@@ -364,7 +381,7 @@ export function Reader({
       </header>
 
       {panel === "settings" && (
-        <SettingsPanel settings={settings} reflow={book.kind === "reflow"} onChange={updateSettings} />
+        <SettingsPanel settings={settings} reflow={reflow} onChange={changeSettings} />
       )}
 
       <main

@@ -1,4 +1,5 @@
 import type { MessageKey } from "../i18n/messages/en.ts";
+import { isLayoutKey } from "./layoutMode.ts";
 import type { ReaderSettings } from "./settings.ts";
 
 export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion";
@@ -24,15 +25,21 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
   const book = view === "book";
   switch (tab) {
     case "theme":
-      return reflow ? ["theme", "bookColors", "cleanTitles"] : ["theme", "cleanTitles"];
+      return [
+        ...(reflow ? (["layout"] as const) : []),
+        "theme",
+        ...(book ? (["bookCase", "parallax"] as const) : []),
+        ...(reflow ? (["bookColors"] as const) : []),
+        "cleanTitles",
+      ];
     case "text":
       return reflow ? ["font", "lineHeight", "justify", "hyphenate"] : [];
     case "spacing":
       return reflow ? ["paragraphSpacing", "wordSpacing", "marginX", "marginY"] : [];
     case "page":
-      return book ? ["pageWidth", "spreadMode", "bookCase"] : ["columnWidth"];
+      return book ? ["pageWidth", "spreadMode"] : ["columnWidth"];
     case "motion":
-      return book ? ["pageTurn", "parallax", "performance"] : ["performance"];
+      return book ? ["pageTurn", "performance"] : ["performance"];
   }
 }
 
@@ -48,8 +55,11 @@ export function tabResetPatch(
   tab: SettingsTab,
   context: TabContext,
   defaults: ReaderSettings,
+  layout: ReaderSettings["layout"],
 ): Partial<ReaderSettings> {
-  const keys = [...(tab === "text" ? pinnedSettings(context) : []), ...tabSettings(tab, context)];
+  const keys = [...(tab === "text" ? pinnedSettings(context) : []), ...tabSettings(tab, context)].filter(
+    (key) => !context.reflow || layout === "custom" || !isLayoutKey(key),
+  );
   return Object.fromEntries(keys.map((key) => [key, defaults[key]]));
 }
 

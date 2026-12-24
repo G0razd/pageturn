@@ -15,7 +15,7 @@ export interface HeroLiveBookHandle {
   prev(): void;
 }
 
-const HERO_TYPOGRAPHY = typographyStyle(DEFAULT_SETTINGS) as CSSProperties;
+const HERO_TYPOGRAPHY = typographyStyle({ ...DEFAULT_SETTINGS, layout: "fit" }) as CSSProperties;
 
 interface Ready {
   source: PageSource;

@@ -81,6 +81,19 @@ function SettingControl({
   const pageWidthLabel = (value: number) => (value >= PAGE_WIDTH_FILL ? t("option.fill") : `${value}px`);
   const columnWidthLabel = (value: number) => (value >= COLUMN_WIDTH_FULL ? t("option.full") : `${value}em`);
   switch (name) {
+    case "layout":
+      return (
+        <Segmented
+          label={t("setting.layout")}
+          value={settings.layout}
+          options={[
+            { value: "original", label: t("layout.original") },
+            { value: "fit", label: t("layout.fit") },
+            { value: "custom", label: t("layout.custom") },
+          ]}
+          onChange={(layout) => onChange({ layout })}
+        />
+      );
     case "theme":
       return (
         <div className="pt-setting">
@@ -325,6 +338,11 @@ export function SettingsPanel({
     rememberTab(tab);
   };
 
+  const change = (patch: Partial<ReaderSettings>) => {
+    onChange(patch);
+    if (patch.layout === "custom") select("text");
+  };
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target =
       event.key === "ArrowRight"
@@ -372,7 +390,7 @@ export function SettingsPanel({
         aria-labelledby={`pt-settings-tab-${active}`}
       >
         {tabSettings(active, context).map((name) => (
-          <SettingControl key={name} name={name} settings={settings} onChange={onChange} />
+          <SettingControl key={name} name={name} settings={settings} onChange={change} />
         ))}
         {active === "theme" && (
           <label className="pt-setting pt-language-setting">
@@ -381,7 +399,10 @@ export function SettingsPanel({
           </label>
         )}
       </div>
-      <button className="pt-reset" onClick={() => onChange(tabResetPatch(active, context, DEFAULT_SETTINGS))}>
+      <button
+        className="pt-reset"
+        onClick={() => onChange(tabResetPatch(active, context, DEFAULT_SETTINGS, settings.layout))}
+      >
         {t("settings.reset")}
       </button>
     </div>

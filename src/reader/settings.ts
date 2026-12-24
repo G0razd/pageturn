@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
 import type { BookColors } from "./bookColors.ts";
+import { FIT_LAYOUT, LAYOUT_MODES, layoutBeforeModes, type LayoutMode } from "./layoutMode.ts";
 import { scrollColumnWidth, type GeometryOptions, type SpreadMode } from "./layout.ts";
 
 export type Theme = "light" | "sepia" | "dark" | "black" | "contrast";
@@ -8,6 +9,7 @@ type ViewMode = "book" | "scroll";
 export type FontFamily = "serif" | "sans" | "book" | "dyslexia" | "mono" | "publisher";
 
 export interface ReaderSettings {
+  layout: LayoutMode;
   theme: Theme;
   bookColors: BookColors;
   font: FontFamily;
@@ -41,23 +43,13 @@ const prefersDark = () => {
 };
 
 export const DEFAULT_SETTINGS: ReaderSettings = {
+  ...FIT_LAYOUT,
+  layout: "original",
   theme: prefersDark() ? "dark" : "light",
   bookColors: "auto",
-  font: "serif",
-  scale: 1,
-  lineHeight: 1.6,
-  justify: true,
-  hyphenate: true,
-  paragraphSpacing: 0.7,
-  wordSpacing: 0,
-  marginX: 28,
-  marginY: 48,
-  pageWidth: 760,
-  columnWidth: 40,
-  spreadMode: "auto",
   pageTurn: "auto",
-  parallax: true,
-  bookCase: true,
+  parallax: false,
+  bookCase: false,
   cleanTitles: true,
   performance: "auto",
   view: "book",
@@ -78,6 +70,11 @@ const BOOK_TOGGLES = ["parallax", "bookCase", "cleanTitles"] as const;
 
 export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {
   const settings = { ...DEFAULT_SETTINGS, ...stored } as ReaderSettings;
+  if (!LAYOUT_MODES.includes(stored?.layout)) {
+    settings.layout = layoutBeforeModes(stored);
+    settings.parallax = false;
+    settings.bookCase = false;
+  }
   for (const key of BOOK_TOGGLES)
     if (typeof settings[key] !== "boolean") settings[key] = DEFAULT_SETTINGS[key];
   if (!BOOK_COLORS.includes(settings.bookColors)) settings.bookColors = DEFAULT_SETTINGS.bookColors;
@@ -114,6 +111,7 @@ export function useSettings() {
 
 export const typographyKey = (settings: ReaderSettings) =>
   [
+    settings.layout,
     settings.font,
     settings.scale,
     settings.lineHeight,
@@ -151,7 +149,7 @@ export function typographyStyle(settings: ReaderSettings): Record<string, string
   return {
     "--pt-font": FONT_STACKS[settings.font],
     "--pt-font-size": `${textSizeRem(settings.scale).toFixed(3)}rem`,
-    "--pt-line": String(settings.lineHeight),
+    "--pt-line": settings.layout === "original" ? "normal" : String(settings.lineHeight),
     "--pt-align": settings.justify ? "justify" : "start",
     "--pt-hyphens": settings.hyphenate ? "auto" : "manual",
     "--pt-para": `${settings.paragraphSpacing}em`,
