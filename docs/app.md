@@ -91,9 +91,11 @@
   libraries are refused whatever the domain ending: a host label that is a name in `PIRATE_LIBRARY_NAMES` or starts
   with that name and a hyphen (`zlibrary-global.se`), or a host in `PIRATE_LIBRARY_DOMAINS`; add a new mirror there. Redirects are
   followed manually, at most 5, each hop re-checked. The body is streamed with a 100 MB cap (Content-Length check
-  plus a counting `TransformStream`, which resets the connection past the cap). Content-Type, Content-Length and
-  Content-Disposition pass through; `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=3600`.
-  Hosts that resolve to private addresses cannot be detected on the edge. Tests: `test/remote.test.ts`.
+  plus a counting `TransformStream`, which resets the connection past the cap). Content-Type and
+  Content-Length pass through; `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=3600`. Every answer,
+  errors included, is a download and never a page: `Content-Disposition: attachment` with the host's file name,
+  `Content-Security-Policy: sandbox; default-src 'none'` and `X-Content-Type-Options: nosniff`.
+  Hosts that resolve to private addresses cannot be detected on the edge. Tests: `test/{remote,fetchProxy}.test.ts`.
 - **Share** (`share/ShareMenu.tsx`): in the reader top bar. With a `sourceUrl` it offers Copy link (with `at=`),
   Share… (`navigator.share`) and an iframe embed code; a local file only gets a note that it cannot be shared.
   Tests: `test/share.test.ts`.
