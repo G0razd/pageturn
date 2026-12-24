@@ -210,7 +210,11 @@ describe("print options", () => {
   });
 
   it("clamps the reader line height for print", () => {
-    expect(printTypography({ ...DEFAULT_SETTINGS, lineHeight: 2.4 }).lineHeight).toBe(1.8);
+    expect(printTypography({ ...DEFAULT_SETTINGS, layout: "custom", lineHeight: 2.4 }).lineHeight).toBe(1.8);
+    expect(printTypography({ ...DEFAULT_SETTINGS, layout: "original", lineHeight: 2.4 })).toMatchObject({
+      lineHeight: 1.6,
+      justify: true,
+    });
   });
 });
 

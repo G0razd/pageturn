@@ -169,21 +169,50 @@ tabs show for reflow vs paged books and book vs scroll view live in the pure `se
 the tabs (`pinnedSettings`), so it is two taps away from the page. The bottom sheet is at most 70 % of the screen high
 and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 
-| Tab     | Settings                                                                                                                                                   |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Theme   | Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); book colours auto/publisher/theme (reflow only); clean up titles |
-| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                           |
-| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                                            |
-| Page    | book view: page width, pages shown auto/one/two, book case; scroll view: column width 30 em-full                                                           |
-| Motion  | page turn auto/curl/3D book/slide/none, parallax tilt (book view), performance auto/smooth/light                                                           |
+| Tab     | Settings                                                                                                                                                                                                                                      |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme   | layout Original/Fit/Custom (reflow only); Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); book case and parallax tilt (book view); book colours auto/publisher/theme (reflow only); clean up titles |
+| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                                                                                                              |
+| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                                                                                                                               |
+| Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                                                                                                                                         |
+| Motion  | page turn auto/curl/3D book/slide/none, performance auto/smooth/light                                                                                                                                                                         |
 
-Publisher sets `--pt-font: inherit`, so the book's own CSS fonts apply (the page falls back to the display font).
-`typographyKey` joins everything that changes the layout (font, size, line height, justify, hyphenation,
+### Layout modes (`layoutMode.ts`)
+
+`layout` decides which typography settings (the keys of `FIT_LAYOUT`: everything in Text, Spacing and Page) reach a
+reflow book. `shownSettings(saved, bookScale)` returns the settings the reader and the panel use; paged books take the
+saved ones as they are.
+
+- **Original** (default): the book's own look, only paginated. The stylesheet's `font-family` and `line-height`, which
+  the layout stylesheet leaves out, come back from `ReflowBook.fontCss` and `lineCss` (`bookTypeCss`), and the text
+  size starts at the size the book sets on `html` and `body` (`textScale`, `src/book/textScale.ts`, 70 to 200 %).
+  `layout-original` on `.pt-reader` switches off our rules for paragraphs, headings and block quotes in `styles.css`.
+  A book without a rule gets the browser's default and our serif. The page margins stay ours, because a book's `body`
+  margin would land on the page box.
+- **Fit**: our tuned layout (`FIT_LAYOUT`), whatever is saved.
+- **Custom**: the saved settings. Choosing it opens the Text tab.
+
+`settingsPatch` moves Original or Fit to Custom when a typography control changes, the text size buttons included. It
+starts from what is on the screen, so only the changed value differs (in Original also the line height, 1.4 instead of
+the book's). Choosing Custom itself brings the saved values back. "Reset to defaults" leaves typography alone outside
+Custom. Print follows Custom, else the Fit layout; the landing hero book always uses Fit.
+
+Settings saved before the modes have no `layout`: `migrateSettings` puts readers with a changed typography value on
+Custom and the rest on Original, and turns the old default book case and parallax off once.
+
+Tests: `test/{layoutMode,textScale,settings,settingsTabs}.test.ts`; `fontCss` and `lineCss` need a browser.
+
+### Typography and switches
+
+Publisher sets `--pt-font: inherit`, and `fontCss` applies, so the book's own fonts show (the page falls back to the display font). The paginator
+waits for the fonts embedded in the book before it measures (`embeddedFaces`).
+`typographyKey` joins everything that changes the layout (layout mode, font, size, line height, justify, hyphenation,
 paragraph and word spacing, margins, page width, spread mode); a change re-paginates the book view after a 220 ms
 debounce so dragging a slider paginates once. Theme, page turn, performance and column width do not re-paginate.
 Margins also pad the scroll column (`--pt-margin-x/y`, × 0.65 under 640 px); column width is `--pt-column`.
 
-Three on/off switches, all on by default (`migrateSettings` fills a missing or non-boolean value with the default):
+Three on/off switches (`migrateSettings` fills a missing or non-boolean value with the default). Clean up titles is on
+by default, the book case and parallax are off:
 
 - **Parallax tilt** (`parallax`): `BookEngine.setParallax` adds or removes the mouse tilt listeners; off clears
   `--tilt-x` / `--tilt-y`, so the book stays flat.

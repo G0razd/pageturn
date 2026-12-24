@@ -41,7 +41,7 @@ describe("tabSettings", () => {
   });
 
   it("switches page settings with the view", () => {
-    expect(tabSettings("page", reflowBook)).toEqual(["pageWidth", "spreadMode", "bookCase"]);
+    expect(tabSettings("page", reflowBook)).toEqual(["pageWidth", "spreadMode"]);
     expect(tabSettings("page", pagedScroll)).toEqual(["columnWidth"]);
   });
 
@@ -50,12 +50,23 @@ describe("tabSettings", () => {
   });
 
   it("offers book colours only for reflow books, which carry their own", () => {
-    expect(tabSettings("theme", reflowBook)).toEqual(["theme", "bookColors", "cleanTitles"]);
-    expect(tabSettings("theme", pagedBook)).toEqual(["theme", "cleanTitles"]);
+    expect(tabSettings("theme", reflowScroll)).toEqual(["layout", "theme", "bookColors", "cleanTitles"]);
+  });
+
+  it("puts the layout, the theme, the case and parallax first", () => {
+    expect(tabSettings("theme", reflowBook)).toEqual([
+      "layout",
+      "theme",
+      "bookCase",
+      "parallax",
+      "bookColors",
+      "cleanTitles",
+    ]);
+    expect(tabSettings("theme", pagedBook)).toEqual(["theme", "bookCase", "parallax", "cleanTitles"]);
   });
 
   it("offers page turn only in the book view", () => {
-    expect(tabSettings("motion", pagedBook)).toEqual(["pageTurn", "parallax", "performance"]);
+    expect(tabSettings("motion", pagedBook)).toEqual(["pageTurn", "performance"]);
     expect(tabSettings("motion", reflowScroll)).toEqual(["performance"]);
   });
 });
@@ -82,6 +93,7 @@ describe("stepTab", () => {
 
 describe("tabResetPatch", () => {
   const defaults = {
+    layout: "original",
     theme: "light",
     bookColors: "auto",
     font: "serif",
@@ -105,16 +117,27 @@ describe("tabResetPatch", () => {
   } satisfies ReaderSettings;
 
   it("resets only the settings of the tab", () => {
-    expect(tabResetPatch("motion", reflowScroll, defaults)).toEqual({ performance: "auto" });
-    expect(tabResetPatch("page", reflowBook, defaults)).toEqual({
+    expect(tabResetPatch("motion", reflowScroll, defaults, "original")).toEqual({ performance: "auto" });
+    expect(tabResetPatch("page", reflowBook, defaults, "custom")).toEqual({
       pageWidth: 760,
       spreadMode: "auto",
-      bookCase: true,
+    });
+  });
+
+  it("leaves the layout settings alone while Original or Fit decides them", () => {
+    expect(tabResetPatch("text", reflowBook, defaults, "original")).toEqual({});
+    expect(tabResetPatch("spacing", reflowBook, defaults, "fit")).toEqual({});
+  });
+
+  it("resets the page settings of a paged book in any layout", () => {
+    expect(tabResetPatch("page", pagedBook, defaults, "original")).toEqual({
+      pageWidth: 760,
+      spreadMode: "auto",
     });
   });
 
   it("resets the pinned text size with the text tab", () => {
-    expect(tabResetPatch("text", reflowBook, defaults)).toEqual({
+    expect(tabResetPatch("text", reflowBook, defaults, "custom")).toEqual({
       scale: 1,
       font: "serif",
       lineHeight: 1.6,

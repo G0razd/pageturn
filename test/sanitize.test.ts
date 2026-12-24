@@ -6,6 +6,7 @@ import {
   overridableColors,
   pageColors,
   resolveVariables,
+  rootElement,
   sanitizeHtml,
   scopeSelectors,
 } from "../src/book/sanitize.ts";
@@ -32,6 +33,16 @@ describe("scopeSelectors", () => {
   it("does not treat a class that starts with body as the root", () => {
     expect(scopeSelectors(".bodytext", ".s")).toEqual({ inner: [".s .bodytext"], root: false });
     expect(scopeSelectors("bodytext", ".s")).toEqual({ inner: [".s bodytext"], root: false });
+  });
+});
+
+describe("rootElement", () => {
+  it("tells the page elements from what is inside them", () => {
+    expect(rootElement("html")).toBe("html");
+    expect(rootElement(":root")).toBe("html");
+    expect(rootElement("html > body.calibre")).toBe("body");
+    expect(rootElement("body p")).toBeNull();
+    expect(rootElement(".body")).toBeNull();
   });
 });
 

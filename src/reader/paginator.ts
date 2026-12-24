@@ -2,7 +2,7 @@ import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
 import { headOnPage, pageHead, type PageHeading } from "../book/runningHeads.ts";
 import type { ReflowBook } from "../book/types.ts";
-import { charactersOf, loadBookFonts, type FontLoad } from "./bookFonts.ts";
+import { charactersOf, embeddedFaces, loadBookFonts, type FontLoad } from "./bookFonts.ts";
 import { inkedColumns, keptColumns, pageOfColumn } from "./blankPages.ts";
 import { textRange } from "./textRange.ts";
 import {
@@ -112,9 +112,12 @@ export class Paginator {
   }
 
   loadFonts(): Promise<FontLoad> {
-    const { title, chapters } = this.book;
+    const { title, chapters, css } = this.book;
     const characters = charactersOf([title, ...chapters.map((chapter) => chapter.text)]);
-    return loadBookFonts(getComputedStyle(this.columns).fontFamily, characters);
+    const style = getComputedStyle(this.columns);
+    const ownFonts = style.getPropertyValue("--pt-font").trim() === "inherit";
+    const embedded = ownFonts ? embeddedFaces(css, document.fonts) : [];
+    return loadBookFonts(style.fontFamily, characters, undefined, undefined, embedded);
   }
 
   offsetOf(unit: number): number {
