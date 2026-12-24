@@ -45,10 +45,18 @@
   (sk, uk, ru, tr, ar, hi, ko, id). A click opens the book through `openRemote` (Gutenberg sends no CORS header, so
   it goes through `/api/fetch`) and saves it with its `sourceUrl`; a book already saved from that URL opens from the
   library instead. "Hide" collapses the shelf to a "Show free books" button, remembered in `localStorage`
-  (`pageturn-free-books-hidden`). Every entry was checked (EPUB, cover and the live proxy all 200) before it was
-  added; a new one needs the same check: `pnpm check:free-books [lang] [--no-proxy]`
+  (`pageturn-free-books-hidden`).
+  Language chips (`catalog/LanguageChips.tsx`) choose which languages the shelf shows: "+ Add language" lists every
+  language with a data file (native name, book count), each chip has a close button while more than one is shown,
+  and two or more languages are grouped under their native names, the UI language first. The rules are pure
+  functions in `catalog/shelfLanguages.ts`; the choice is saved as a JSON array in `localStorage`
+  (`pageturn-free-books-languages`). Without a saved choice, or when the choice is back to the default single
+  language, nothing is stored and the shelf follows the UI language as above.
+  Every entry was checked (EPUB, cover and the live proxy all 200) before it was added; a new one needs the same
+  check: `pnpm check:free-books [lang] [--no-proxy]`
   (`scripts/check-free-books.mjs`) fetches the first bytes of each EPUB (must be a ZIP) and cover (must be an
-  image) and the EPUB through the live proxy, and exits 1 on any dead link. Tests: `test/freeBooks.test.ts`.
+  image) and the EPUB through the live proxy, and exits 1 on any dead link. Tests: `test/freeBooks.test.ts`,
+  `test/shelfLanguages.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
   settles. When IndexedDB fails (private mode), the book still opens from memory.

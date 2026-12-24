@@ -367,6 +367,9 @@ export const nl: Messages = {
   "home.allFormats": "Alle formaten",
   "catalog.title": "Gratis boeken in het Nederlands",
   "catalog.titleEnglish": "Gratis boeken in het Engels",
+  "catalog.titleAll": "Gratis boeken",
+  "catalog.addLanguage": "Taal toevoegen",
+  "catalog.removeLanguage": "{language} verwijderen",
   "catalog.note":
     "Klassiekers uit het publieke domein van Project Gutenberg. Open er een om te beginnen met lezen.",
   "catalog.hide": "Verbergen",

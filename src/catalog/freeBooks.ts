@@ -29,10 +29,16 @@ const FREE_BOOKS: Partial<Record<Locale, readonly FreeBook[]>> = Object.fromEntr
   }),
 );
 
+export const CATALOG_LANGUAGES: readonly Locale[] = LOCALES.map((locale) => locale.code).filter(
+  (code) => (FREE_BOOKS[code]?.length ?? 0) > 0,
+);
+
+export const booksIn = (language: Locale): readonly FreeBook[] => FREE_BOOKS[language] ?? [];
+
 export function freeBooksFor(locale: Locale): { language: Locale; books: readonly FreeBook[] } {
-  const own = FREE_BOOKS[locale] ?? [];
+  const own = booksIn(locale);
   if (own.length >= MIN_SHELF) return { language: locale, books: own };
-  return { language: DEFAULT_LOCALE, books: FREE_BOOKS[DEFAULT_LOCALE] ?? [] };
+  return { language: DEFAULT_LOCALE, books: booksIn(DEFAULT_LOCALE) };
 }
 
 const HIDDEN_KEY = "pageturn-free-books-hidden";
