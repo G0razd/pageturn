@@ -56,6 +56,11 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   (`stackDepth`), a floor shadow, and tilts toward the mouse (`--tilt-x` / `--tilt-y`, updated once per frame only
   while the mouse moves; no idle loop). It enters with a short 3D swing. Light mode, reduced motion and phones
   (compact) drop the board, edges, floor and tilt.
+- **Case colour** (`caseColor.ts`): the board takes the average colour of the cover picture (`averageColor`, a
+  32 × 32 canvas sample taken once per book). `fitCaseColor` darkens a pale average and lifts a near-black one, so the
+  case stands out from light and dark pages. It reaches the board as `PageSource.caseColor` → `--board`. Without a cover
+  picture, or when it cannot be read, and for PDF and DjVu, the board keeps the brown of `book3d.css`. On the landing
+  page the board is not pushed back in depth: Chromium painted it over the closed cover there.
 - **Pages in the DOM**: only the current spread is mounted at once; neighbours are prefetched one by one after a turn
   lands (`prefetchOrder`, nearest ahead first, 3 behind / 6 ahead, 1 / 2 in Light mode) and evicted beyond 14
   (6). Inactive pages are `visibility: hidden` (their descendants too, `!important`, because a book's scoped CSS can
@@ -86,8 +91,17 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   width, fixed height), and the column count gives its page count after fonts and images have settled. `PageMap`
   turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. A page renders a
   clone of the chapter's columns shifted by `page × (width + gap)`. Anchors and search hits find their page by
-  measuring the element or `Range` in the measure box (`columnAt`). Running heads come from the last heading on or
-  before the page.
+  measuring the element or `Range` in the measure box (`columnAt`). Running heads: see below.
+- **Running heads** (`book/runningHeads.ts`): `pageHead` puts the book title on the left page and the chapter on the
+  right one; a single page shows the chapter. The chapter is the last heading on or before the page (`headOnPage`,
+  carried through cut parts), else the unit's TOC label or title (`runningHeads`). Headings that name Project Gutenberg
+  (its title line and licence, `isWrapperHeading`) are never shown: those pages have the author on the right, or the
+  title when there is no author.
+- **No second cover** (`book/coverPage.ts`): when the first page with content is only a picture and its bytes are the
+  cover's, opening marks that chapter `repeatsCover` and the paginator gives it 0 pages. The chapter stays in the book, so
+  units, TOC targets and saved positions do not move; a position on it opens the first page after it. The scroll view
+  and exports still show it. Comics are not marked: their first picture is a page of the comic, and the closed cover can
+  crop it.
 - **Fonts** (`bookFonts.ts`): the web fonts are split by `unicode-range`, so `document.fonts.ready` says nothing about
   a file no text has asked for yet. `loadBookFonts` asks for the upright and italic faces with the book's own
   characters and waits up to 3 s; when they come later, `ReflowBookView` paginates once more (`fontEpoch`). Without
@@ -104,7 +118,7 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   since it shares its page with the part before. PDF and DjVu keep every page, because their page numbers are the
   printed ones.
 
-Tests: `test/{layout,blankPages,bookFonts}.test.ts`.
+Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads}.test.ts`.
 
 ## Search
 

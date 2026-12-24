@@ -590,7 +590,8 @@
 
 .pt-hero-book {
   --book-depth: 26px;
-  --cover-ink: #6b2417;
+  --cover-ink: #8c5843;
+  --cover-ink-dark: color-mix(in srgb, var(--cover-ink) 68%, #000);
   position: absolute;
   top: 3.66%;
   left: 26.33%;
@@ -656,6 +657,10 @@
 
 .pt-hero-live .book3d-enter {
   animation: none;
+}
+
+.pt-hero-live .book3d-board {
+  transform: none;
 }
 
 .pt-hero-controls {
@@ -773,7 +778,7 @@
   bottom: 0;
   left: calc(var(--book-depth) / -2);
   border-radius: 3px;
-  background: linear-gradient(to right, #4a170e, var(--cover-ink) 40%, #4a170e);
+  background: linear-gradient(to right, var(--cover-ink-dark), var(--cover-ink) 40%, var(--cover-ink-dark));
   transform: rotateY(-90deg);
 }
 

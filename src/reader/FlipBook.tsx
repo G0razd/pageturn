@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { useEffect, useImperativeHandle, useRef, type CSSProperties, type Ref } from "react";
 import { effectiveTurn, flipWindow, type PageTurn } from "../perf/policy.ts";
 import { BookEngine, type PageSource } from "./bookEngine.ts";
 import "./book3d.css";
@@ -74,11 +74,17 @@ export function FlipBook({
 
   useEffect(() => engine.current?.setParallax(parallax), [parallax]);
 
+  const style = {
+    width: source.spread ? source.width * 2 : source.width,
+    height: source.height,
+    "--board": source.caseColor,
+  } as CSSProperties;
+
   return (
     <div
       className={`book3d${source.spread ? " book3d-spread" : " book3d-single"}`}
       ref={host}
-      style={{ width: source.spread ? source.width * 2 : source.width, height: source.height }}
+      style={style}
     />
   );
 }

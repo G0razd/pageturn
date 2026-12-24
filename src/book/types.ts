@@ -24,6 +24,7 @@ export interface Chapter {
   text: string;
   title: string;
   continued?: boolean;
+  repeatsCover?: boolean;
 }
 
 export interface ReflowBook extends BookMeta {

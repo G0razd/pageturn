@@ -21,6 +21,7 @@ export interface PageSource {
   height: number;
   spread: boolean;
   startPage: number;
+  caseColor?: string;
   fill(index: number, element: HTMLElement): void | Promise<void>;
   clear?(index: number, element: HTMLElement): void;
   isHard?(index: number): boolean;
