@@ -21,8 +21,11 @@ function numbersFor(locale: Locale) {
   return format;
 }
 
-export function translateFor(locale: Locale, key: MessageKey, params: MessageParams = {}): string {
-  const entry: string | PluralForms = MESSAGES[locale][key];
+export function formatMessage(
+  locale: Locale,
+  entry: string | PluralForms,
+  params: MessageParams = {},
+): string {
   const template =
     typeof entry === "string" ? entry : (entry[rulesFor(locale).select(Number(params.count))] ?? entry.other);
   return template.replace(/\{(\w+)\}/g, (placeholder, name: string) => {
@@ -31,6 +34,9 @@ export function translateFor(locale: Locale, key: MessageKey, params: MessagePar
     return typeof value === "number" ? numbersFor(locale).format(value) : value;
   });
 }
+
+export const translateFor = (locale: Locale, key: MessageKey, params?: MessageParams): string =>
+  formatMessage(locale, MESSAGES[locale][key], params);
 
 let activeLocale: Locale = DEFAULT_LOCALE;
 

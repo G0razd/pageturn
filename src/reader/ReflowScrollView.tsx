@@ -1,20 +1,21 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
-import { highlightRanges, textRange } from "./textRange.ts";
-import { internalLink, type Highlight, type ViewHandle, type ViewPosition } from "./view.ts";
+import { paintDecorations, type Decorations } from "./decorations.ts";
+import { textRange } from "./textRange.ts";
+import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
 const TOP_OFFSET = 72;
 
 export function ReflowScrollView({
   book,
   initial,
-  highlight,
+  decorations,
   onPosition,
   ref,
 }: {
   book: ReflowBook;
   initial: Location;
-  highlight: Highlight | null;
+  decorations: Decorations;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
 }) {
@@ -107,15 +108,14 @@ export function ReflowScrollView({
     };
   }, [book]);
 
-  useEffect(() => {
-    if (!highlight) {
-      highlightRanges([]);
-      return;
-    }
-    const element = section(highlight.unit);
-    const range = element ? textRange(element, highlight.start, highlight.end) : null;
-    highlightRanges(range ? [range] : []);
-  }, [highlight]);
+  useEffect(
+    () =>
+      paintDecorations(decorations, (unit) => {
+        const element = section(unit);
+        return element ? [element] : [];
+      }),
+    [decorations],
+  );
 
   return (
     <div className="pt-scroll" ref={scroller}>

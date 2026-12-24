@@ -81,9 +81,15 @@ export interface Location {
   progress: number;
 }
 
+export interface TextSpan {
+  unit: number;
+  start: number;
+  end: number;
+}
+
 export type NavRequest =
   | { kind: "target"; target: Target }
   | { kind: "location"; location: Location }
-  | { kind: "text"; unit: number; start: number; end: number };
+  | ({ kind: "text" } & TextSpan);
 
 export const unitCount = (book: Book) => (book.kind === "paged" ? book.pageCount : book.chapters.length);

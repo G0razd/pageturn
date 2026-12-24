@@ -965,11 +965,6 @@ html[dir="rtl"] .pt-text-fix-notice {
   margin: 0.8em 0 0.8em 1.2em;
 }
 
-::highlight(pt-search) {
-  background-color: var(--pt-highlight);
-  color: inherit;
-}
-
 .pt-cover {
   height: 100%;
   display: grid;

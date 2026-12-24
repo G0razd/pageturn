@@ -123,8 +123,9 @@ Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads}.test
 ## Search
 
 `search.ts` folds text (lowercase, strips diacritics, collapses whitespace) and keeps a map back to source
-offsets. Hits carry the source `start`/`end`. The match is highlighted with the CSS Custom Highlight API
-(`::highlight(pt-search)`); browsers without it still navigate to the match.
+offsets. Hits carry the source `start`/`end`. Search is a plugin (`search/plugin.tsx`, see [plugins.md](plugins.md)): it
+adds the button, the drawer, `Ctrl+F` and the mark on the match. Browsers without the CSS Custom Highlight API still
+navigate to the match.
 **Open:** PDF hits jump to the page but are not highlighted (the text layer exists, see `formats.md`, but hits are not drawn on it).
 
 ## Fix text (`src/textRules/`)
@@ -258,8 +259,8 @@ uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is fals
 ## Define and explain (`src/lookup/`)
 
 Selecting text in the book view (`.flip-page`), the scroll view (`.pt-scroll-article`) or the PDF text layer (`.textLayer`)
-shows `SelectionBar` (mounted once in `Reader.tsx`) after the selection settles (220 ms, and after the pointer is
-released): Define, Explain, Copy. It sits above the selection, below when there is no room, and below on touch so it
+shows `plugins/SelectionBar.tsx` (mounted once in `Reader.tsx`) after the selection settles (220 ms, and after the
+pointer is released): Define, Explain (both from `lookup/plugin.tsx`, see [plugins.md](plugins.md)), Copy. It sits above the selection, below when there is no room, and below on touch so it
 stays clear of the native menu (`placeFloating`). It hides on collapse, scroll, resize, a new press and `Esc`;
 `D` / `E` run Define / Explain while it shows. Define needs at most 3 words (48 characters), Explain at most 8 (120).
 

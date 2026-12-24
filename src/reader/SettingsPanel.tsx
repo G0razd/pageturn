@@ -1,14 +1,16 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSelect } from "../i18n/LanguageSwitcher.tsx";
 import type { MessageKey } from "../i18n/messages/en.ts";
 import { formatPercent } from "../i18n/translate.ts";
 import type { PageTurn } from "../perf/policy.ts";
+import type { ActivePlugin } from "../plugins/registry.ts";
 import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL } from "./layout.ts";
 import { Segmented, Slider, Toggle } from "./SettingControls.tsx";
 import { DEFAULT_SETTINGS, stepScale, type FontFamily, type ReaderSettings, type Theme } from "./settings.ts";
 import { SettingsTabIcon } from "./SettingsTabIcons.tsx";
 import {
+  isSettingsTab,
   pinnedSettings,
   resolveTab,
   stepTab,
@@ -17,7 +19,6 @@ import {
   TAB_LABELS,
   visibleTabs,
   type SettingKey,
-  type SettingsTab,
 } from "./settingsTabs.ts";
 import "./settings.css";
 
@@ -52,6 +53,14 @@ const TURNS: { value: PageTurn; label: MessageKey }[] = [
   { value: "none", label: "turn.none" },
 ];
 
+interface PanelTab {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  settings: SettingKey[];
+  Content?: ComponentType;
+}
+
 function storedTab(): string | null {
   try {
     return localStorage.getItem(TAB_KEY);
@@ -60,7 +69,7 @@ function storedTab(): string | null {
   }
 }
 
-function rememberTab(tab: SettingsTab) {
+function rememberTab(tab: string) {
   try {
     localStorage.setItem(TAB_KEY, tab);
   } catch {
@@ -321,19 +330,35 @@ function SettingControl({
 export function SettingsPanel({
   settings,
   reflow,
+  plugins,
   onChange,
 }: {
   settings: ReaderSettings;
   reflow: boolean;
+  plugins: readonly ActivePlugin[];
   onChange(patch: Partial<ReaderSettings>): void;
 }) {
   const t = useT();
   const context = { reflow, view: settings.view };
-  const tabs = visibleTabs(context);
+  const tabs: PanelTab[] = [
+    ...visibleTabs(context).map((id) => ({
+      id,
+      label: t(TAB_LABELS[id]),
+      icon: <SettingsTabIcon tab={id} />,
+      settings: tabSettings(id, context),
+    })),
+    ...plugins.flatMap(({ id, reader, parts: { settingsTab } }) =>
+      settingsTab
+        ? [{ ...settingsTab, id: `plugin-${id}`, label: reader.t(settingsTab.label), settings: [] }]
+        : [],
+    ),
+  ];
+  const tabIds = tabs.map((tab) => tab.id);
   const [stored, setStored] = useState(storedTab);
-  const active = resolveTab(stored, tabs);
+  const active = resolveTab(stored, tabIds) ?? "theme";
+  const activeTab = tabs.find((tab) => tab.id === active);
 
-  const select = (tab: SettingsTab) => {
+  const select = (tab: string) => {
     setStored(tab);
     rememberTab(tab);
   };
@@ -346,13 +371,13 @@ export function SettingsPanel({
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const target =
       event.key === "ArrowRight"
-        ? stepTab(tabs, active, 1)
+        ? stepTab(tabIds, active, 1)
         : event.key === "ArrowLeft"
-          ? stepTab(tabs, active, -1)
+          ? stepTab(tabIds, active, -1)
           : event.key === "Home"
-            ? tabs[0]
+            ? tabIds[0]
             : event.key === "End"
-              ? tabs[tabs.length - 1]
+              ? tabIds[tabIds.length - 1]
               : null;
     if (!target) return;
     event.preventDefault();
@@ -366,19 +391,19 @@ export function SettingsPanel({
         <SettingControl key={name} name={name} settings={settings} onChange={onChange} />
       ))}
       <div className="pt-tabs" role="tablist" aria-label={t("settings.groups")} onKeyDown={onKeyDown}>
-        {tabs.map((tab) => (
+        {tabs.map(({ id, icon, label }) => (
           <button
-            key={tab}
-            id={`pt-settings-tab-${tab}`}
-            className={`pt-tab${tab === active ? " active" : ""}`}
+            key={id}
+            id={`pt-settings-tab-${id}`}
+            className={`pt-tab${id === active ? " active" : ""}`}
             role="tab"
-            aria-selected={tab === active}
+            aria-selected={id === active}
             aria-controls="pt-settings-panel"
-            tabIndex={tab === active ? 0 : -1}
-            onClick={() => select(tab)}
+            tabIndex={id === active ? 0 : -1}
+            onClick={() => select(id)}
           >
-            <SettingsTabIcon tab={tab} />
-            <span>{t(TAB_LABELS[tab])}</span>
+            {icon}
+            <span>{label}</span>
           </button>
         ))}
       </div>
@@ -389,7 +414,8 @@ export function SettingsPanel({
         role="tabpanel"
         aria-labelledby={`pt-settings-tab-${active}`}
       >
-        {tabSettings(active, context).map((name) => (
+        {activeTab?.Content && <activeTab.Content />}
+        {activeTab?.settings.map((name) => (
           <SettingControl key={name} name={name} settings={settings} onChange={change} />
         ))}
         {active === "theme" && (
@@ -399,12 +425,14 @@ export function SettingsPanel({
           </label>
         )}
       </div>
-      <button
-        className="pt-reset"
-        onClick={() => onChange(tabResetPatch(active, context, DEFAULT_SETTINGS, settings.layout))}
-      >
-        {t("settings.reset")}
-      </button>
+      {isSettingsTab(active) && (
+        <button
+          className="pt-reset"
+          onClick={() => onChange(tabResetPatch(active, context, DEFAULT_SETTINGS, settings.layout))}
+        >
+          {t("settings.reset")}
+        </button>
+      )}
     </div>
   );
 }

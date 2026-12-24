@@ -2,23 +2,6 @@ const DEFINE_MAX_WORDS = 3;
 const EXPLAIN_MAX_WORDS = 8;
 const DEFINE_MAX_CHARS = 48;
 const EXPLAIN_MAX_CHARS = 120;
-export const SELECTION_MAX_CHARS = 4000;
-
-export interface AnchorRect {
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-}
-
-export interface Size {
-  width: number;
-  height: number;
-}
-
-export function normalizeSelection(raw: string): string {
-  return raw.replace(/\s+/g, " ").trim();
-}
 
 export function wordCount(text: string): number {
   const trimmed = text.trim();
@@ -35,23 +18,4 @@ export function lookupAvailability(text: string): { define: boolean; explain: bo
 
 export function lookupTerm(text: string): string {
   return text.replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, "");
-}
-
-export function placeFloating(
-  anchor: AnchorRect,
-  size: Size,
-  viewport: Size,
-  prefer: "above" | "below",
-  gap = 10,
-  margin = 8,
-): { left: number; top: number } {
-  const above = anchor.top - size.height - gap;
-  const below = anchor.bottom + size.height + gap <= viewport.height - margin ? anchor.bottom + gap : null;
-  const fitsAbove = above >= margin;
-  let top: number;
-  if (prefer === "above") top = fitsAbove ? above : (below ?? margin);
-  else top = below ?? (fitsAbove ? above : margin);
-  const center = (anchor.left + anchor.right) / 2 - size.width / 2;
-  const left = Math.max(margin, Math.min(center, viewport.width - size.width - margin));
-  return { left, top };
 }

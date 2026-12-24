@@ -15,12 +15,6 @@ export interface ViewPosition {
   label?: string;
 }
 
-export interface Highlight {
-  unit: number;
-  start: number;
-  end: number;
-}
-
 export function internalLink(event: Event): { unit: number; anchor?: string } | null {
   const element = event.target instanceof Element ? event.target.closest("a[data-unit]") : null;
   if (!element) return null;

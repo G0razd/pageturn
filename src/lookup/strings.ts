@@ -1,27 +1,6 @@
 import { t } from "../i18n/translate.ts";
 
 export const lookupStrings = {
-  get define() {
-    return t("lookup.define");
-  },
-  get explain() {
-    return t("lookup.explain");
-  },
-  get copy() {
-    return t("lookup.copy");
-  },
-  get barLabel() {
-    return t("lookup.barLabel");
-  },
-  get defineLabel() {
-    return t("lookup.defineLabel");
-  },
-  get explainLabel() {
-    return t("lookup.explainLabel");
-  },
-  get copyLabel() {
-    return t("lookup.copyLabel");
-  },
   get close() {
     return t("lookup.close");
   },

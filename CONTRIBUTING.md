@@ -21,6 +21,7 @@ corepack pnpm dev        # http://localhost:5180
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | `src/book/`                    | Opening each format (sniffing, parsing, sanitising, table of contents)           |
 | `src/reader/`                  | The book view, the scroll view, panels and settings                              |
+| `src/plugins/`                 | The plugin API; search, Define/Explain and the text fix notice are plugins       |
 | `src/export/`, `src/convert/`  | Copy, export and the converter screen                                            |
 | `src/library/`, `src/catalog/` | The library, shelves and the free books shelf                                    |
 | `src/i18n/`                    | UI languages; `messages/en.ts` is the source of every string                     |
@@ -88,6 +89,12 @@ updated. Issues: use the forms under **New issue** (bug, feature, new language, 
    (`scripts/blog/<code>/`, see `docs/app.md`, Blog).
 
 To improve an existing translation, edit its `messages/<code>.ts` and run `corepack pnpm i18n:status <code>`.
+
+## Add a reader plugin
+
+A new reader feature with its own button, panel, selection action or text marks is a plugin, not more code in
+`Reader.tsx`. Read [docs/plugins.md](docs/plugins.md), start from its example, put the plugin beside its feature
+(`src/<feature>/plugin.tsx`) and add it to `BUILT_IN_PLUGINS` in `src/plugins/builtIn.ts`.
 
 ## Add a free book
 
