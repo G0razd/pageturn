@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { htmlToText } from "../src/lookup/text.ts";
-import { lookupAvailability, lookupTerm, placeFloating, wordCount } from "../src/lookup/selection.ts";
+import { lookupAvailability, lookupTerm, wordCount } from "../src/lookup/selection.ts";
+import { placeFloating } from "../src/plugins/selection.ts";
 
 describe("htmlToText", () => {
   it("strips tags and keeps the text", () => {

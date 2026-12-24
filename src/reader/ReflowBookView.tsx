@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
 import type { PageSource } from "./bookEngine.ts";
@@ -12,10 +12,10 @@ import {
   type GeometryOptions,
 } from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";
-import { highlightRanges, textRange } from "./textRange.ts";
+import { paintDecorations, type Decorations } from "./decorations.ts";
 import { useDebounced } from "./useDebounced.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
-import { internalLink, type Highlight, type ViewHandle, type ViewPosition } from "./view.ts";
+import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 import { bookCaseColor } from "./caseColor.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import { runningHeads } from "../book/runningHeads.ts";
@@ -34,7 +34,7 @@ export function ReflowBookView({
   light,
   parallax,
   initial,
-  highlight,
+  decorations,
   onPosition,
   ref,
 }: {
@@ -45,7 +45,7 @@ export function ReflowBookView({
   light: boolean;
   parallax: boolean;
   initial: Location;
-  highlight: Highlight | null;
+  decorations: Decorations;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
 }) {
@@ -54,9 +54,9 @@ export function ReflowBookView({
   const flip = useRef<FlipBookHandle>(null);
   const location = useRef(initial);
   const pending = useRef<NavRequest | null>(null);
-  const highlightRef = useRef(highlight);
+  const decorationsRef = useRef(decorations);
+  decorationsRef.current = decorations;
   const [state, setState] = useState<Phase>({ phase: "layout", done: 0 });
-  highlightRef.current = highlight;
   const geometryRef = useRef(geometryOptions);
   geometryRef.current = geometryOptions;
   const lightRef = useRef(light);
@@ -64,12 +64,24 @@ export function ReflowBookView({
   const [fontEpoch, setFontEpoch] = useState(0);
   const settledTypography = useDebounced(typography, LAYOUT_SETTLE_MS);
 
+  const paint = useCallback(() => {
+    paintDecorations(
+      decorationsRef.current,
+      (unit) => area.current?.querySelectorAll(`.flip-page .pt-columns[data-unit="${unit}"]`) ?? [],
+    );
+  }, []);
+
   const compact = size ? isPhoneStage(size.width, size.height) : false;
 
   useEffect(() => {
     const host = area.current;
     if (!size || !host) return;
     let cancelled = false;
+    let paintFrame = 0;
+    const paintSoon = () => {
+      cancelAnimationFrame(paintFrame);
+      paintFrame = requestAnimationFrame(paint);
+    };
     const inset = stageInset(size.width, size.height);
     const width = size.width - inset * 2;
     const height = size.height - inset * 2;
@@ -94,34 +106,16 @@ export function ReflowBookView({
         startPage: atStart(location.current) ? 0 : paginator.map.indexOf(location.current),
         chapterTitles,
         caseColor,
+        onFill: paintSoon,
       });
       setState({ phase: "ready", source, paginator, heads: chapterTitles });
     })();
     return () => {
       cancelled = true;
+      cancelAnimationFrame(paintFrame);
       paginator.destroy();
     };
   }, [book, size, settledTypography, compact, fontEpoch]);
-
-  const paintHighlight = () => {
-    const current = highlightRef.current;
-    if (state.phase !== "ready" || !flip.current) return;
-    if (!current) {
-      highlightRanges([]);
-      return;
-    }
-    const index = flip.current.current();
-    const ranges: Range[] = [];
-    for (const page of [index - 1, index, index + 1]) {
-      const columns = flip.current
-        .pageElement(page)
-        ?.querySelector<HTMLElement>(`.pt-columns[data-unit="${current.unit}"]`);
-      if (!columns) continue;
-      const range = textRange(columns, current.start, current.end);
-      if (range) ranges.push(range);
-    }
-    highlightRanges(ranges);
-  };
 
   const onFlip = (index: number) => {
     if (state.phase !== "ready") return;
@@ -134,7 +128,6 @@ export function ReflowBookView({
       fraction: state.source.count > 1 ? index / (state.source.count - 1) : 0,
       label: state.paginator.headAt(index, state.heads),
     });
-    paintHighlight();
   };
 
   const navigate = async (request: NavRequest) => {
@@ -160,7 +153,7 @@ export function ReflowBookView({
     void navigate(request);
   });
 
-  useEffect(paintHighlight, [highlight, state]);
+  useEffect(paint, [paint, decorations, state]);
 
   useImperativeHandle(ref, () => ({
     navigate: (request) => void navigate(request),

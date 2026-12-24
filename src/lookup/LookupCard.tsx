@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LOOKUP_LANGUAGES, type LookupLanguage } from "./language.ts";
 import type { LookupKind } from "./lookup.ts";
 import { lookupStrings } from "./strings.ts";
@@ -11,14 +11,12 @@ export function LookupCard({
   language,
   onLanguage,
   onClose,
-  style,
 }: {
   kind: LookupKind;
   text: string;
   language: LookupLanguage;
   onLanguage(language: LookupLanguage): void;
   onClose(): void;
-  style?: CSSProperties;
 }) {
   const [attempt, setAttempt] = useState(0);
   const state = useLookup(kind, text, language, attempt);
@@ -28,13 +26,11 @@ export function LookupCard({
 
   return (
     <div
-      className="pt-lookup-card"
+      className="pt-lookup"
       role="dialog"
       aria-label={lookupStrings.cardLabel(kind, text)}
       tabIndex={-1}
       ref={card}
-      style={style}
-      data-lookup-ui
     >
       <div className="pt-lookup-head">
         <select

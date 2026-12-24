@@ -48,8 +48,8 @@ export const pinnedSettings = ({ reflow }: TabContext): SettingKey[] => (reflow 
 export const visibleTabs = (context: TabContext): SettingsTab[] =>
   TAB_ORDER.filter((tab) => tabSettings(tab, context).length > 0);
 
-export const resolveTab = (stored: unknown, visible: SettingsTab[]): SettingsTab =>
-  visible.find((tab) => tab === stored) ?? visible[0] ?? "theme";
+export const resolveTab = <Tab extends string>(stored: unknown, visible: Tab[]): Tab | undefined =>
+  visible.find((tab) => tab === stored) ?? visible[0];
 
 export function tabResetPatch(
   tab: SettingsTab,
@@ -63,5 +63,7 @@ export function tabResetPatch(
   return Object.fromEntries(keys.map((key) => [key, defaults[key]]));
 }
 
-export const stepTab = (visible: SettingsTab[], current: SettingsTab, step: number): SettingsTab =>
+export const isSettingsTab = (tab: string): tab is SettingsTab => tab in TAB_LABELS;
+
+export const stepTab = <Tab extends string>(visible: Tab[], current: Tab, step: number): Tab =>
   visible[(visible.indexOf(current) + step + visible.length) % visible.length] ?? current;

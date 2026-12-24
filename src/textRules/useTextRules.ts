@@ -12,7 +12,7 @@ export interface TextRulesState {
   loaded: boolean;
   save(set: TextRuleSet): Promise<void>;
   remove(id: string): Promise<void>;
-  rebase(): void;
+  changeBase(change: () => void): void;
 }
 
 export function useTextRules(book: Book, bookId: string | undefined): TextRulesState {
@@ -76,11 +76,16 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     [update],
   );
 
-  const rebase = useCallback(() => {
-    if (!reflow) return;
-    base.current = bookText(reflow);
-    apply(latestSets.current);
-  }, [reflow, apply]);
+  const changeBase = useCallback(
+    (change: () => void) => {
+      if (reflow && base.current) Object.assign(reflow, base.current);
+      change();
+      if (!reflow) return;
+      base.current = bookText(reflow);
+      apply(latestSets.current);
+    },
+    [reflow, apply],
+  );
 
-  return { base: base.current, sets, version, loaded, save, remove, rebase };
+  return { base: base.current, sets, version, loaded, save, remove, changeBase };
 }

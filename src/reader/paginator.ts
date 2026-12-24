@@ -239,6 +239,7 @@ export interface ReflowSourceOptions {
   startPage: number;
   chapterTitles: string[];
   caseColor?: string;
+  onFill?(): void;
 }
 
 export function reflowSource({
@@ -247,6 +248,7 @@ export function reflowSource({
   startPage,
   chapterTitles,
   caseColor,
+  onFill,
 }: ReflowSourceOptions): PageSource {
   const { geometry, map } = paginator;
   const last = map.total;
@@ -301,6 +303,7 @@ export function reflowSource({
       if (hasRunningHeads(geometry)) frame.append(head, viewport, folio);
       else frame.append(viewport);
       element.replaceChildren(frame);
+      onFill?.();
     },
   };
 }

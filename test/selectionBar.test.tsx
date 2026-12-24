@@ -1,0 +1,99 @@
+// @vitest-environment jsdom
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { I18nProvider } from "../src/i18n/I18nProvider.tsx";
+import { activatePlugins } from "../src/plugins/registry.ts";
+import { SelectionBar } from "../src/plugins/SelectionBar.tsx";
+import type { PluginReader, SelectionAction, TextSelection } from "../src/plugins/types.ts";
+
+let root: Root;
+let reader: HTMLElement;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  Range.prototype.getBoundingClientRect = () => new DOMRect(10, 10, 50, 20);
+  document.body.innerHTML = `<div id="reader"><article class="pt-scroll-article">
+    <section class="pt-scroll-chapter" data-unit="3"><p>Mock <em>Turtle</em></p></section><section
+    class="pt-scroll-chapter" data-unit="4"><p>Lobster</p></section></article></div><div id="ui"></div>`;
+  reader = document.querySelector<HTMLElement>("#reader")!;
+  root = createRoot(document.querySelector("#ui")!);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+function show(selectionActions: SelectionAction[]) {
+  const active = activatePlugins(
+    [{ id: "notes", setup: () => ({ selectionActions }) }],
+    () => ({ t: (key: string) => key }) as PluginReader,
+  );
+  act(() =>
+    root.render(
+      <I18nProvider>
+        <SelectionBar plugins={active} reader={{ current: reader }} />
+      </I18nProvider>,
+    ),
+  );
+}
+
+function select(from: string, to: string) {
+  const range = document.createRange();
+  range.setStart(document.querySelector(from)!.firstChild!, 0);
+  const end = document.querySelector(to)!.firstChild!;
+  range.setEnd(end, end.nodeValue!.length);
+  act(() => {
+    getSelection()!.removeAllRanges();
+    getSelection()!.addRange(range);
+    document.dispatchEvent(new Event("selectionchange"));
+    vi.advanceTimersByTime(300);
+  });
+}
+
+const buttons = () =>
+  Array.from(document.querySelectorAll(".pt-selection-bar button"), (button) => button.textContent);
+
+const press = (key: string) =>
+  act(() => {
+    reader.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+  });
+
+it("offers Copy when no plugin has an action", () => {
+  show([]);
+  select("em", "em");
+  expect(buttons()).toEqual(["Copy"]);
+});
+
+it("runs an action by its key before the reader sees the key", () => {
+  const run = vi.fn<(selection: TextSelection) => void>();
+  const readerKey = vi.fn();
+  window.addEventListener("keydown", readerKey);
+  show([{ id: "mark", label: "Mark", shortcut: "F", run }]);
+  select("em", "em");
+  expect(buttons()).toEqual(["Mark", "Copy"]);
+  press("f");
+  expect(run.mock.calls).toEqual([[{ text: "Turtle", span: { unit: 3, start: 5, end: 11 } }]]);
+  expect(readerKey).not.toHaveBeenCalled();
+  press("f");
+  expect(readerKey).toHaveBeenCalledTimes(1);
+  expect(run).toHaveBeenCalledTimes(1);
+  window.removeEventListener("keydown", readerKey);
+});
+
+it("gives no span for a selection over two chapters, and leaves the key of an unavailable action", () => {
+  const run = vi.fn();
+  const readerKey = vi.fn();
+  window.addEventListener("keydown", readerKey);
+  show([{ id: "mark", label: "Mark", shortcut: "h", isAvailable: ({ span }) => span !== undefined, run }]);
+  select("em", '[data-unit="4"] p');
+  expect(document.querySelector<HTMLButtonElement>(".pt-selection-bar button")!.disabled).toBe(true);
+  press("h");
+  expect(run).not.toHaveBeenCalled();
+  expect(readerKey).toHaveBeenCalledTimes(1);
+  window.removeEventListener("keydown", readerKey);
+});
