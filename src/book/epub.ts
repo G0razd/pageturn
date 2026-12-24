@@ -1,5 +1,6 @@
 import { EPUB } from "foliate-js/epub.js";
 import { reflowBook } from "./foliate.ts";
+import { plainSvgLinks } from "./svgLinks.ts";
 import type { ReflowBook } from "./types.ts";
 import { unzipFile } from "./zip.ts";
 
@@ -10,7 +11,7 @@ export async function openEpub(file: Blob): Promise<ReflowBook> {
   const book = await new EPUB({
     loadText: (name) => {
       const bytes = entry(name);
-      return bytes ? decoder.decode(bytes) : null;
+      return bytes ? plainSvgLinks(decoder.decode(bytes)) : null;
     },
     loadBlob: (name) => {
       const bytes = entry(name);

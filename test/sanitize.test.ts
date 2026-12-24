@@ -6,6 +6,7 @@ import {
   overridableColors,
   pageColors,
   resolveVariables,
+  sanitizeHtml,
   scopeSelectors,
 } from "../src/book/sanitize.ts";
 
@@ -87,5 +88,39 @@ describe("book colours", () => {
 describe("blockDirection", () => {
   it("gives way to the blocks' own rules and dir attributes", () => {
     expect(blockDirection(".s", "rtl")).toBe(":where(.s > :not([dir])) { direction: rtl }");
+  });
+});
+
+describe("sanitizeHtml links", () => {
+  const svg = (content: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${content}</svg>`;
+
+  it("drops a link that opens a file of the book as a page", () => {
+    for (const link of [
+      svg('<a xlink:href="blob:https://x.test/1"><text>Go</text></a>'),
+      svg('<a href="blob:https://x.test/1"><text>Go</text></a>'),
+      svg('<a xlink:href=" BLOB:https://x.test/1"><text>Go</text></a>'),
+      svg('<a xlink:href="b&#10;lob:https://x.test/1"><text>Go</text></a>'),
+      svg('<a xlink:href="data:text/html,hi"><text>Go</text></a>'),
+      '<a href="blob:https://x.test/1">Go</a>',
+      '<a href="data:text/html,hi">Go</a>',
+    ]) {
+      const html = sanitizeHtml(link);
+      expect(html, link).toContain("Go");
+      expect(html, link).not.toMatch(/href/);
+    }
+  });
+
+  it("keeps pictures from the book's files", () => {
+    expect(sanitizeHtml(svg('<image xlink:href="blob:https://x.test/2"></image>'))).toContain(
+      'xlink:href="blob:https://x.test/2"',
+    );
+    expect(sanitizeHtml('<img src="blob:https://x.test/3">')).toBe('<img src="blob:https://x.test/3">');
+  });
+
+  it("keeps chapter and web links", () => {
+    const chapter = sanitizeHtml(svg('<a href="#c1" data-unit="1"><text>Go</text></a>'));
+    expect(chapter).toContain('<a href="#c1" data-unit="1">');
+    expect(sanitizeHtml('<a href="https://x.test/">Go</a>')).toBe('<a href="https://x.test/">Go</a>');
   });
 });

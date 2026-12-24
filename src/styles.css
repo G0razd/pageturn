@@ -945,7 +945,7 @@ html[dir="rtl"] .pt-text-fix-notice {
   text-underline-offset: 2px;
 }
 
-.pt-columns a * {
+.pt-columns a :not(svg a *) {
   pointer-events: none;
 }
 
