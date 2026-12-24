@@ -17,3 +17,5 @@ export function stripInvalidXml(text: string): string {
   }
   return result;
 }
+
+export const styleText = (css: string) => css.replaceAll("</", String.raw`<\/`);

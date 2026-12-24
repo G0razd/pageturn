@@ -54,6 +54,14 @@ describe("buildHtmlDocument", () => {
     expect(html).toContain('class="pt-cover"');
   });
 
+  it("keeps the book css inside the style element", async () => {
+    stubFetch();
+    const css = 'p::after { content: "</sty</stylele><i>x</i>" }';
+    const html = await buildHtmlDocument({ ...book, css });
+    expect(html.match(/<\/style/g)).toHaveLength(1);
+    expect(html).toContain('content: "<\\/sty<\\/stylele><i>x<\\/i>"');
+  });
+
   it("links the toc to the chapters", async () => {
     stubFetch();
     const html = await buildHtmlDocument(book);

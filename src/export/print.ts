@@ -40,15 +40,21 @@ async function settle(frameDocument: Document) {
   await Promise.race([Promise.all([...images, frameDocument.fonts?.ready]), timeout(FONT_WAIT_MS)]);
 }
 
-async function printHtml(html: string, signal?: AbortSignal) {
-  finish();
-  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+export function createPrintFrame(): HTMLIFrameElement {
   const frame = document.createElement("iframe");
+  frame.setAttribute("sandbox", "allow-same-origin allow-modals");
   frame.className = PRINT_FRAME_CLASS;
   frame.setAttribute("aria-hidden", "true");
   frame.tabIndex = -1;
   frame.style.cssText =
     "position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none;";
+  return frame;
+}
+
+async function printHtml(html: string, signal?: AbortSignal) {
+  finish();
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+  const frame = createPrintFrame();
   const current: ActivePrint = { frame, url, callbacks: [] };
   active = current;
   const loaded = new Promise<void>((resolve) =>

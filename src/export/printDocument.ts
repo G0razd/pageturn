@@ -1,6 +1,6 @@
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
-import { escapeHtml } from "./escape.ts";
+import { escapeHtml, styleText } from "./escape.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { pageGeometry, type PageGeometry, type PrintOptions, type PrintSetup } from "./printOptions.ts";
 
@@ -260,7 +260,7 @@ export function documentHead(book: ExportBook, css: string): string {
     '<meta charset="utf-8">',
     `<title>${escapeHtml(book.title)}</title>`,
     `<link rel="stylesheet" href="${FONT_STYLESHEET}">`,
-    `<style>${css.replace(/<\/style/gi, "")}</style>`,
+    `<style>${styleText(css)}</style>`,
     "</head>",
   ].join("\n");
 }

@@ -1,5 +1,5 @@
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
-import { escapeHtml } from "./escape.ts";
+import { escapeHtml, styleText } from "./escape.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { blobImageUrls, bytesToDataUrl, fetchImages, rewriteImageSources } from "./images.ts";
 
@@ -42,7 +42,7 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
         `<section class="pt-chapter" id="ch-${index}">\n${rewriteImageSources(chapter.html, resolve)}\n</section>`,
     )
     .join("\n");
-  const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${book.css}`.replace(/<\/style/gi, "");
+  const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${book.css}`;
   return [
     "<!DOCTYPE html>",
     `<html lang="${escapeHtml(book.language || "en")}">`,
@@ -50,7 +50,7 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     `<title>${escapeHtml(book.title)}</title>`,
-    `<style>${css}</style>`,
+    `<style>${styleText(css)}</style>`,
     "</head>",
     "<body>",
     `<h1 class="pt-title">${escapeHtml(book.title)}</h1>`,
