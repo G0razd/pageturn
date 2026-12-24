@@ -19,7 +19,9 @@ already rewritten to blob URLs. We then:
    section becomes one **unit** (a chapter).
 2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8, a path relative to the section in EPUB,
    made absolute with `section.resolveHref`) and every TOC entry to a target element.
-   Targets without an id get `pt<n>`.
+   Targets without an id get `pt<n>`. An EPUB's SVG links (`xlink:href`) become plain `href` links before foliate
+   reads the file (`svgLinks.ts#plainSvgLinks`), so they resolve the same way.
+   In book view only what a drawn link holds takes the tap, since an SVG link has no box of its own (`styles.css`).
 3. Prefix every id with `c<unit>-`, so ids stay unique when all chapters share one DOM (scroll view). Internal
    links become `href="#<id>" data-unit data-anchor`. External links open in a new tab.
 4. Collect the book CSS (linked blobs and `<style>`) and **scope** it under `.book-content`
@@ -29,8 +31,8 @@ already rewritten to blob URLs. We then:
    (`reader.md`, "Book colours"). The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
    it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
    the blocks inside, because the page columns always run from left to right.
-5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed, and scripts, forms, iframes and styles
-   are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
+5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed for pictures but dropped from links, and
+   scripts, forms, iframes and styles are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
    more) becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`), so DOMPurify vets the final markup: rows are
    `div.pt-unwrapped-row` (flex, cells side by side, only when a row has more than one cell) and cells
    `div.pt-unwrapped-cell` (a space after each cell and a line break after each row keep the words apart for search),

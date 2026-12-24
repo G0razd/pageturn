@@ -14,6 +14,28 @@ const UNSET_COLOR = /^(?:transparent|initial|inherit|unset|revert|revert-layer|r
 const ROOT_DROPPED_PROPERTIES =
   /^(?:width|height|(?:min|max)-(?:width|height)|margin.*|padding.*|border.*|display|float|overflow.*|transform|font-size|direction)$/i;
 
+const LINK_ATTRIBUTE = /^(?:xlink:)?href$/;
+const PICTURE_ELEMENTS = new Set(["image", "feimage"]);
+const FILE_PROTOCOLS = new Set(["blob:", "data:"]);
+
+function opensFile(url: string): boolean {
+  try {
+    return FILE_PROTOCOLS.has(new URL(url).protocol);
+  } catch {
+    return false;
+  }
+}
+
+if (DOMPurify.isSupported)
+  DOMPurify.addHook("uponSanitizeAttribute", (element, attribute) => {
+    if (
+      LINK_ATTRIBUTE.test(attribute.attrName) &&
+      !PICTURE_ELEMENTS.has(element.nodeName.toLowerCase()) &&
+      opensFile(attribute.attrValue)
+    )
+      attribute.keepAttr = false;
+  });
+
 export function sanitizeHtml(html: string): string {
   const clean = DOMPurify.sanitize(unwrapLayoutTables(html), {
     ALLOWED_URI_REGEXP: ALLOWED_URI,
