@@ -16,6 +16,7 @@ import { highlightRanges, textRange } from "./textRange.ts";
 import { useDebounced } from "./useDebounced.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
 import { internalLink, type Highlight, type ViewHandle, type ViewPosition } from "./view.ts";
+import { bookCaseColor } from "./caseColor.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import { runningHeads } from "../book/runningHeads.ts";
 
@@ -84,6 +85,7 @@ export function ReflowBookView({
         () => cancelled,
         (done) => setState({ phase: "layout", done }),
       );
+      const caseColor = await bookCaseColor(book);
       if (!finished || cancelled) return;
       const chapterTitles = runningHeads(book);
       const source = reflowSource({
@@ -91,6 +93,7 @@ export function ReflowBookView({
         paginator,
         startPage: atStart(location.current) ? 0 : paginator.map.indexOf(location.current),
         chapterTitles,
+        caseColor,
       });
       setState({ phase: "ready", source, paginator, heads: chapterTitles });
     })();

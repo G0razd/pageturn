@@ -4,6 +4,7 @@ import { runningHeads } from "../book/runningHeads.ts";
 import type { Location, ReflowBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle } from "../reader/FlipBook.tsx";
 import type { PageSource } from "../reader/bookEngine.ts";
+import { bookCaseColor } from "../reader/caseColor.ts";
 import { Paginator, reflowSource } from "../reader/paginator.ts";
 import { DEFAULT_SETTINGS, typographyStyle } from "../reader/settings.ts";
 import { useElementSize } from "../reader/useElementSize.ts";
@@ -90,6 +91,7 @@ export function HeroLiveBook({
         () => cancelled,
         () => undefined,
       );
+      const caseColor = await bookCaseColor(book);
       if (!finished || cancelled) return;
       const at = location.current;
       const source = reflowSource({
@@ -97,6 +99,7 @@ export function HeroLiveBook({
         paginator,
         startPage: at.unit === 0 && at.progress === 0 ? 0 : paginator.map.indexOf(at),
         chapterTitles: runningHeads(book),
+        caseColor,
       });
       setReady({ source, paginator });
     })();

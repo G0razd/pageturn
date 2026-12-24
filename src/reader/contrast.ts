@@ -21,7 +21,15 @@ function linear(channel: number): number {
   return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
 }
 
-const luminance = ([red, green, blue]: Rgba) =>
+const channelOf = (light: number) =>
+  255 * (light <= 0.0031308 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055);
+
+export function mapLight([red, green, blue, alpha]: Rgba, map: (light: number) => number): Rgba {
+  const change = (channel: number) => Math.round(channelOf(map(linear(channel))));
+  return [change(red), change(green), change(blue), alpha];
+}
+
+export const luminance = ([red, green, blue]: Rgba) =>
   0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
 
 export function contrastRatio(first: Rgba, second: Rgba): number {

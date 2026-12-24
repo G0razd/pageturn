@@ -8,6 +8,10 @@ export function headingText(element: Element): string | null {
   return text.length > 0 && text.length <= MAX_HEADING ? text : null;
 }
 
+const WRAPPER = /\bproject\s+gutenberg\b/i;
+
+export const isWrapperHeading = (label: string) => WRAPPER.test(label);
+
 const UNTITLED = /^Section \d+$/;
 
 export const untitledSection = (number: number) => `Section ${number}`;

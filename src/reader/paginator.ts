@@ -1,5 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
+import { headOnPage, pageHead, type PageHeading } from "../book/runningHeads.ts";
 import type { ReflowBook } from "../book/types.ts";
 import { charactersOf, loadBookFonts, type FontLoad } from "./bookFonts.ts";
 import { inkedColumns, keptColumns, pageOfColumn } from "./blankPages.ts";
@@ -77,7 +78,7 @@ export class Paginator {
   private offsets: number[] = [];
   private kept: number[][] = [];
   counts: number[] = [];
-  headings: [page: number, text: string][][] = [];
+  headings: PageHeading[][] = [];
   map: PageMap = new PageMap([], 1);
 
   private readonly book: ReflowBook;
@@ -137,13 +138,20 @@ export class Paginator {
 
   async paginate(isCancelled: () => boolean, onProgress: (done: number) => void): Promise<boolean> {
     const counts: number[] = [];
-    const headings: [number, string][][] = [];
+    const headings: PageHeading[][] = [];
     const kept: number[][] = [];
     const continued: boolean[] = [];
     let end: UnitEnd | null = null;
     this.offsets = [];
     for (let unit = 0; unit < this.book.chapters.length; unit++) {
       if (isCancelled()) return false;
+      if (this.book.chapters[unit]!.repeatsCover) {
+        kept.push([]);
+        counts.push(0);
+        headings.push([]);
+        continued.push(false);
+        continue;
+      }
       await this.load(unit);
       const follows: UnitEnd | null = this.book.chapters[unit]!.continued ? end : null;
       continued.push(follows !== null);
@@ -212,17 +220,9 @@ export class Paginator {
   headAt(index: number, fallback: string[]): string {
     const ref = this.map.ref(index);
     if (!ref) return this.book.title;
-    let head = this.headBefore(ref.unit) ?? fallback[ref.unit] ?? this.book.title;
-    for (const [page, text] of this.headings[ref.unit] ?? []) {
-      if (page > ref.page) break;
-      head = text;
-    }
-    return head;
-  }
-
-  private headBefore(unit: number): string | undefined {
-    if (!this.book.chapters[unit]?.continued) return undefined;
-    return this.headings[unit - 1]?.at(-1)?.[1] ?? this.headBefore(unit - 1);
+    const { title, chapters } = this.book;
+    const continued = chapters.map((chapter) => !!chapter.continued);
+    return headOnPage({ title, fallback, headings: this.headings, continued }, ref.unit, ref.page);
   }
 
   destroy() {
@@ -235,9 +235,16 @@ export interface ReflowSourceOptions {
   paginator: Paginator;
   startPage: number;
   chapterTitles: string[];
+  caseColor?: string;
 }
 
-export function reflowSource({ book, paginator, startPage, chapterTitles }: ReflowSourceOptions): PageSource {
+export function reflowSource({
+  book,
+  paginator,
+  startPage,
+  chapterTitles,
+  caseColor,
+}: ReflowSourceOptions): PageSource {
   const { geometry, map } = paginator;
   const last = map.total;
   const count = map.total + 1;
@@ -247,6 +254,7 @@ export function reflowSource({ book, paginator, startPage, chapterTitles }: Refl
     height: geometry.pageHeight,
     spread: geometry.spread,
     startPage,
+    caseColor,
     isHard: (index) => index === 0 || index === last,
     pageClass: (index) =>
       index === 0 ? "pt-cover-page" : index === last ? "pt-end-page" : index % 2 ? "pt-left" : "pt-right",
@@ -268,7 +276,13 @@ export function reflowSource({ book, paginator, startPage, chapterTitles }: Refl
 
       const head = document.createElement("header");
       head.className = "pt-running-head";
-      head.textContent = index % 2 && geometry.spread ? book.title : paginator.headAt(index, chapterTitles);
+      head.textContent = pageHead({
+        title: book.title,
+        author: book.author,
+        chapter: paginator.headAt(index, chapterTitles),
+        spread: geometry.spread,
+        left: index % 2 === 1,
+      });
 
       const viewport = document.createElement("div");
       viewport.className = "pt-viewport";
