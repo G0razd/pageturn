@@ -58,6 +58,14 @@ describe("links in an HTML book", () => {
     expect(follow(chapters, "go")).toEqual([1, true, "Two"]);
   });
 
+  it("stay in the chapter that holds the words of the place", async () => {
+    const chapters = await openPage(
+      '<p><a href="#end">go</a></p><div><p>End</p></div><a name="end">Last words</a><h2>Two</h2>',
+    );
+    expect(chapters[1]!.textContent).toBe("Two");
+    expect(chapters[0]!.querySelector("#c0-pt-end")!.textContent).toBe("Last words");
+  });
+
   it("stay plain text when the place does not exist, and open other sites in a new tab", async () => {
     const chapters = await openPage(
       '<p><a href="#nowhere">lost</a><a href="https://example.org/">out</a><a name="x" href="javascript:alert(1)">bad</a></p>',

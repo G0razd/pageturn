@@ -46,11 +46,17 @@ describe("decodeHtml", () => {
     ).toBe('<meta charset="iso-8859-2">škoda, žena, ľad');
   });
 
-  it("does not trust a page that says iso-8859-1 or utf-8 but holds Czech letters", () => {
-    const czech = ["p", 0xf8, 0xed, "li", 0x9a, " ", 0x9e, "lu", 0x9d, "ou", 0xe8, "k", 0xfd];
-    for (const charset of ["iso-8859-1", "utf-8"])
+  it("reads a mislabelled Slovak page with Western letters as Windows-1250", () => {
+    expect(decodeHtml(bytesOf('<meta charset="iso-8859-2">', 0x84, 0xbe, "ad, m", 0xf4, "j"))).toBe(
+      '<meta charset="iso-8859-2">„ľad, môj',
+    );
+  });
+
+  it("does not trust a page that says iso-8859-1, utf-8 or utf-16 but holds Czech letters", () => {
+    const czech = ["p", 0xf8, 0xed, "li", 0x9a, " ", 0x9e, "lut", 0xfd];
+    for (const charset of ["iso-8859-1", "utf-8", "utf-16"])
       expect(decodeHtml(bytesOf(`<meta charset="${charset}">`, ...czech))).toBe(
-        `<meta charset="${charset}">příliš žluťoučký`,
+        `<meta charset="${charset}">příliš žlutý`,
       );
   });
 
@@ -68,7 +74,9 @@ describe("decodeText", () => {
   });
 
   it("reads a stray Windows byte in a Western UTF-8 text as its Windows-1252 character", () => {
-    expect(decodeText(bytesOf("à la crème brûlée, l", 0x92, "été 😀"))).toBe("à la crème brûlée, l’été 😀");
+    expect(decodeText(bytesOf("à la crème brûlée, l", 0x92, "été, p", 0xe8, "re 😀"))).toBe(
+      "à la crème brûlée, l’été, père 😀",
+    );
   });
 
   it("reads UTF-16 with a byte order mark in both byte orders", () => {
