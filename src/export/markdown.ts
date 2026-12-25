@@ -1,4 +1,4 @@
-import { BLOCK_TAGS, SKIPPED_TAGS, parseBody } from "./dom.ts";
+import { BLOCK_TAGS, SKIPPED_TAGS, hasBlocks, isDataTable, parseBody, rawText, tableRows } from "./dom.ts";
 import { plainCopyText } from "../reader/copyText.ts";
 import type { ExportBook } from "./model.ts";
 
@@ -22,6 +22,22 @@ function wrap(content: string, mark: string): string {
   return `${lead}${mark}${core}${mark}${trail}`;
 }
 
+type Decorate = (content: string) => string;
+
+const plain: Decorate = (content) => content;
+
+function decorate(element: Element, content: string): string {
+  const tag = element.localName;
+  if (tag === "em" || tag === "i") return wrap(content, "*");
+  if (tag === "strong" || tag === "b") return wrap(content, "**");
+  if (tag === "a") {
+    const href = element.getAttribute("href") ?? "";
+    if (!/^(?:https?|mailto|tel):/i.test(href) || !content.trim()) return content;
+    return `[${content.trim()}](${href})`;
+  }
+  return content;
+}
+
 function inline(node: Node, context: Context): string {
   if (node.nodeType === Node.TEXT_NODE) {
     return (node.textContent ?? "").replace(/\s+/g, " ").replace(ESCAPED, "\\$1");
@@ -35,18 +51,15 @@ function inline(node: Node, context: Context): string {
     if (!name) return "";
     return `![${(node.getAttribute("alt") ?? "").replace(ESCAPED, "\\$1")}](${name})`;
   }
-  if (tag === "code") return `\`${node.textContent ?? ""}\``;
-  const content = Array.from(node.childNodes)
+  if (tag === "code") return `\`${rawText(node)}\``;
+  const content = decorate(node, inlineContent(node, context));
+  return BLOCK_TAGS.has(tag) ? ` ${content} ` : content;
+}
+
+function inlineContent(parent: Element, context: Context): string {
+  return Array.from(parent.childNodes)
     .map((child) => inline(child, context))
     .join("");
-  if (tag === "em" || tag === "i") return wrap(content, "*");
-  if (tag === "strong" || tag === "b") return wrap(content, "**");
-  if (tag === "a") {
-    const href = node.getAttribute("href") ?? "";
-    if (!/^(?:https?|mailto|tel):/i.test(href) || !content.trim()) return content;
-    return `[${content.trim()}](${href})`;
-  }
-  return content;
 }
 
 function paragraph(buffer: string): string {
@@ -57,65 +70,74 @@ function paragraph(buffer: string): string {
     .trim();
 }
 
-function list(node: Element, ordered: boolean, context: Context): string {
+function list(node: Element, ordered: boolean, context: Context, style: Decorate): string {
   const items = Array.from(node.children).filter((child) => child.localName === "li");
   return items
     .map((item, index) => {
       const marker = ordered ? `${index + 1}. ` : "- ";
-      const lines = blocks(item, context).join("\n").split("\n");
+      const lines = blocks(item, context, style).join("\n").split("\n");
       return lines.map((line, row) => (row === 0 ? marker : " ".repeat(marker.length)) + line).join("\n");
     })
     .join("\n");
 }
 
-function blocks(parent: Node, context: Context): string[] {
+function table(node: HTMLTableElement, context: Context, style: Decorate): string[] {
+  const caption = node.caption ? blocks(node.caption, context, style) : [];
+  const rows = tableRows(node, (cell) => style(inlineContent(cell, context)).replace(/\s+/g, " ").trim());
+  return [...caption, rows.map((row) => row.join(" | ")).join("  \n")];
+}
+
+function quote(text: string): string {
+  return text
+    .split("\n")
+    .map((line) => (line ? `> ${line}` : ">"))
+    .join("\n");
+}
+
+function block(node: Element, context: Context, style: Decorate): string[] {
+  const tag = node.localName;
+  const level = HEADING.exec(tag)?.[1];
+  if (level) {
+    const text = paragraph(style(inlineContent(node, context)));
+    return text ? [`${"#".repeat(Number(level))} ${text}`] : [];
+  }
+  if (tag === "ul" || tag === "ol") return [list(node, tag === "ol", context, style)];
+  if (tag === "pre") return [`\`\`\`\n${rawText(node).replace(/\n$/, "")}\n\`\`\``];
+  if (tag === "hr") return ["---"];
+  if (isDataTable(node)) return table(node, context, style);
+  const inner = blocks(node, context, style);
+  return tag === "blockquote" && inner.length ? [quote(inner.join("\n\n"))] : inner;
+}
+
+function blocks(root: Node, context: Context, rootStyle: Decorate = plain): string[] {
   const result: string[] = [];
   let buffer = "";
   const flush = () => {
-    const text = paragraph(buffer);
-    if (text) result.push(text);
+    result.push(paragraph(buffer));
     buffer = "";
   };
-  for (const node of Array.from(parent.childNodes)) {
-    if (!(node instanceof Element)) {
-      buffer += inline(node, context);
-      continue;
+  const walk = (parent: Node, style: Decorate) => {
+    let run = "";
+    const endRun = () => {
+      buffer += style(run);
+      run = "";
+    };
+    for (const node of Array.from(parent.childNodes)) {
+      if (!(node instanceof Element) || SKIPPED_TAGS.has(node.localName)) run += inline(node, context);
+      else if (BLOCK_TAGS.has(node.localName)) {
+        endRun();
+        flush();
+        result.push(...block(node, context, style));
+      } else if (hasBlocks(node)) {
+        endRun();
+        walk(node, (content) => style(decorate(node, content)));
+      } else run += inline(node, context);
     }
-    const tag = node.localName;
-    if (SKIPPED_TAGS.has(tag)) continue;
-    if (!BLOCK_TAGS.has(tag)) {
-      buffer += inline(node, context);
-      continue;
-    }
-    flush();
-    const level = HEADING.exec(tag)?.[1];
-    if (level) {
-      const text = paragraph(
-        Array.from(node.childNodes)
-          .map((child) => inline(child, context))
-          .join(""),
-      );
-      if (text) result.push(`${"#".repeat(Number(level))} ${text}`);
-    } else if (tag === "ul" || tag === "ol") {
-      const text = list(node, tag === "ol", context);
-      if (text) result.push(text);
-    } else if (tag === "blockquote") {
-      const text = blocks(node, context).join("\n\n");
-      if (text) {
-        result.push(
-          text
-            .split("\n")
-            .map((line) => (line ? `> ${line}` : ">"))
-            .join("\n"),
-        );
-      }
-    } else if (tag === "pre") {
-      result.push(`\`\`\`\n${(node.textContent ?? "").replace(/\n$/, "")}\n\`\`\``);
-    } else if (tag === "hr") result.push("---");
-    else result.push(...blocks(node, context));
-  }
+    endRun();
+  };
+  walk(root, rootStyle);
   flush();
-  return result;
+  return result.filter(Boolean);
 }
 
 export function htmlToMarkdown(html: string, options: MarkdownOptions = {}): string {

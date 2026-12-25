@@ -338,7 +338,8 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
 - **One model** (`model.ts`): a reflow book or a paged book plus its extracted page texts becomes an `ExportBook`
   (chapters as sanitized html, toc as chapter indexes). Paged books get one chapter per 20 pages of `<p>` blocks;
   the toc page maps to its chapter. Every format is built from that model, so a format never reads the book kind.
-- **Text** (`text.ts`): blocks come from the DOM (block elements, `br` as space), titles are headings, a blank line
+- **Text** (`text.ts`): blocks come from the DOM (block elements, also inside inline ones; `br` is a line break; a
+  table row is one line with a tab between cells, `|` in Markdown), titles are headings, a blank line
   separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
   `onProgress(done, total)` and throws on `signal` abort. **Markdown** (`markdown.ts`): headings, emphasis, links
   (only http, mailto, tel), nested lists, blockquotes, code; images are dropped unless `imageName` names them.

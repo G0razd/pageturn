@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
+import { parseRtf } from "../src/book/rtf.ts";
 import type { PagedBook } from "../src/book/types.ts";
 import { htmlToMarkdown } from "../src/export/markdown.ts";
 import { pagedExportBook } from "../src/export/model.ts";
@@ -17,10 +18,52 @@ const book: ExportBook = {
   ],
 };
 
+const textOf = (html: string, title = "") =>
+  bookToText({ title: "", author: "", css: "", toc: [], chapters: [{ title, html }] });
+
+const TABLE =
+  "<table><caption>People</caption><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td><p>John</p><p>Smith</p></td><td>42</td></tr><tr><td></td><td>7</td></tr></tbody></table>";
+
+const RTF_TABLE = String.raw`{\rtf1\ansi\pard Before\par\trowd\cellx1000\cellx2000\pard\intbl Name\cell Age\cell\row\trowd\cellx1000\cellx2000\pard\intbl John\cell 42\cell\row\pard After\par}`;
+
+const LINES_IN_ITALICS = "<p><i>First line<br/>second line</i></p>";
+const OLD_WRAPPERS = '<font size="3"><p>One</p><p>Two</p></font><center>Three<div>Four</div></center>Five';
+const STANZA = '<p class="stanza">Roses are red,<br>violets are blue.<br></p><p>Prose\nafter.</p>';
+
 describe("bookToText", () => {
+  it("keeps line breaks and paragraphs inside inline elements", () => {
+    expect(textOf(LINES_IN_ITALICS)).toBe("First line\nsecond line");
+    expect(textOf(OLD_WRAPPERS)).toBe("One\n\nTwo\n\nThree\n\nFour\n\nFive");
+    expect(textOf("<p>Hello <b>big</b> <i>world<p>Next</p></i></p>")).toBe("Hello big world\n\nNext");
+  });
+
+  it("keeps the verses of a stanza on their own lines", () => {
+    expect(textOf(STANZA)).toBe("Roses are red,\nviolets are blue.\n\nProse after.");
+    expect(textOf("<pre>one\n  two</pre>")).toBe("one\ntwo");
+  });
+
+  it("writes each table row as one line with tabs between the cells", () => {
+    expect(textOf(`<p>Before</p>${TABLE}<p>After</p>`)).toBe(
+      "Before\n\nPeople\n\nName\tAge\nJohn Smith\t42\n\t7\n\nAfter",
+    );
+    expect(textOf(parseRtf(RTF_TABLE).html)).toBe("Before\n\nName\tAge\nJohn\t42\n\nAfter");
+  });
+
+  it("reads a table with one column as ordinary paragraphs", () => {
+    expect(textOf("<table><tr><td><p>One</p><p>Two<br>lines</p></td></tr></table>")).toBe(
+      "One\n\nTwo\nlines",
+    );
+  });
+
+  it("does not repeat a title that the chapter breaks over two lines", () => {
+    expect(textOf("<h2>Chapter 1<br>\nThe Start</h2><p>Text</p>", "Chapter 1 The Start")).toBe(
+      "Chapter 1\nThe Start\n\nText",
+    );
+  });
+
   it("writes chapter titles as headings with a blank line between paragraphs", () => {
     expect(bookToText(book)).toBe(
-      "Test Book\n\nAnn Author\n\nOne\n\nFirst paragraph.\n\nSecond line.\n\nTwo\n\nLoose text\n\nInner",
+      "Test Book\n\nAnn Author\n\nOne\n\nFirst paragraph.\n\nSecond\nline.\n\nTwo\n\nLoose text\n\nInner",
     );
   });
 
@@ -30,6 +73,26 @@ describe("bookToText", () => {
 });
 
 describe("htmlToMarkdown", () => {
+  it("keeps line breaks and paragraphs inside inline elements", () => {
+    expect(htmlToMarkdown(LINES_IN_ITALICS)).toBe("*First line  \nsecond line*");
+    expect(htmlToMarkdown(OLD_WRAPPERS)).toBe("One\n\nTwo\n\nThree\n\nFour\n\nFive");
+    expect(htmlToMarkdown("<p>a <code>b<br>c</code></p>")).toBe("a `b  \nc`");
+    expect(htmlToMarkdown("<pre>one<br>two</pre>")).toBe("```\none\ntwo\n```");
+    expect(htmlToMarkdown("<h2><div>One</div><div>Two</div></h2>")).toBe("## One Two");
+  });
+
+  it("keeps emphasis and links around paragraphs", () => {
+    expect(htmlToMarkdown("<div>So <i>it is<p>One</p><p>Two</p></i></div>")).toBe(
+      "So *it is*\n\n*One*\n\n*Two*",
+    );
+    expect(htmlToMarkdown('<a href="https://x.test/"><div>Site</div></a>')).toBe("[Site](https://x.test/)");
+  });
+
+  it("writes each table row as one line with bars between the cells", () => {
+    expect(htmlToMarkdown(TABLE)).toBe("People\n\nName | Age  \nJohn Smith | 42  \n | 7");
+    expect(htmlToMarkdown(parseRtf(RTF_TABLE).html)).toBe("Before\n\nName | Age  \nJohn | 42\n\nAfter");
+  });
+
   it("converts headings and paragraphs", () => {
     expect(htmlToMarkdown("<h1>Big</h1><h3>Small</h3><p>Text</p>")).toBe("# Big\n\n### Small\n\nText");
   });
