@@ -153,6 +153,12 @@
   - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, add the code to
     `BLOG_LOCALES`, run the tests.
 
+## Deployment
+
+A push to `main` deploys production on Vercel. A push to any other branch deploys nothing (`git.deploymentEnabled` in
+`vercel.json`), because previews count towards the account's daily deployment limit. When a branch needs a preview, run
+`vercel deploy` from its checkout (once linked with `vercel link`); it prints the preview URL.
+
 ## Feature flags and visit counts
 
 Production has `VITE_VISIT_COUNTER=on` and `VITE_SUPPORT_PAGE=on` since 2026-12-23 (the maintainer's yes), with Web
@@ -160,7 +166,9 @@ Analytics enabled; the support page still shows the placeholder account and its 
 
 Flags are build-time environment variables, on only for the exact value `on` (`features/flags.ts#featureOn`). Set
 them in the Vercel project (Settings → Environment Variables), for Production only after the maintainer's yes, or for
-Preview on one branch to show a PR. With a flag off its code is not in the build at all.
+one hand-made preview to show a PR:
+`vercel deploy --build-env VITE_SUPPORT_PAGE=on --env VITE_SUPPORT_PAGE=on`. With a flag off its code is not in the
+build at all.
 
 - `VITE_VISIT_COUNTER=on` adds Vercel Web Analytics to the app page (`index.html`, the landing page and the reader)
   through the `pageturn-visit-counter` plugin in `vite.config.ts` (`features/visitCounter.ts#withVisitCounter`). It sets
@@ -176,7 +184,7 @@ Preview on one branch to show a PR. With a flag off its code is not in the build
   `signupError` and `handleSignup`, with no imports, because Vercel type-checks what `api/` imports and a `.ts`
   import there fails the deploy). The sign-up posts to the edge function `api/sync-signup.ts`, which reads
   `VITE_SUPPORT_PAGE` at request time and keeps addresses in an in-memory set (the test store), so they live only in
-  that preview instance and are lost on redeploy. Set the flag on a Vercel Preview branch to see it; on the live site
+  that preview instance and are lost on redeploy. Make a preview with the flag on (above) to see it; on the live site
   there is no `/support/` and the endpoint answers 404 and stores nothing. Tests: `test/support.test.ts`.
 
 ## Languages
