@@ -14,6 +14,8 @@ const SPACING_MARKS: Record<string, string> = {
   "¸": "̧",
 };
 const MARK_AFTER_LETTER = /([A-Za-z])[ˇ´¨˚¸]/g;
+const LEADING_MARKS = /^[ˇ´¨˚¸\p{M}]+/u;
+const ENDS_IN_LETTER = /\p{L}$/u;
 const MIN_ODD_SYMBOLS = 5;
 
 const reverseTables = new Map<string, Map<string, number>>();
@@ -61,6 +63,19 @@ function composeMarks(text: string): string {
 
 export function applyTextFix(text: string, fix: TextFix): string {
   return fix === "marks" ? composeMarks(text) : reinterpret(text, SOURCE_LABELS[fix]);
+}
+
+export function fixTextRuns(runs: readonly string[], fix: TextFix): string[] {
+  const joined: string[] = [];
+  let previous = -1;
+  for (const run of runs) {
+    const marks =
+      previous >= 0 && ENDS_IN_LETTER.test(joined[previous]!) ? (LEADING_MARKS.exec(run)?.[0] ?? "") : "";
+    if (marks) joined[previous] += marks;
+    joined.push(run.slice(marks.length));
+    if (joined.at(-1)) previous = joined.length - 1;
+  }
+  return joined.map((run) => applyTextFix(run, fix));
 }
 
 function oddSymbolCount(text: string): number {

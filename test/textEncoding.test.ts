@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyTextFix, detectTextFix } from "../src/book/textEncoding.ts";
+import { applyTextFix, detectTextFix, fixTextRuns } from "../src/book/textEncoding.ts";
 
 const MAC_ROMAN_CZECH =
   "ÑProË ne?î souhlasil sta¯ec. ÑJako ryb·¯ ryb·¯e.îSedÏli na Terase a†mnoho ryb·¯˘ si dÏlalo, û uchopilöÚ˘ru, ˝";
@@ -21,6 +21,20 @@ describe("applyTextFix", () => {
 
   it("joins spacing carons and acutes to the letter before them", () => {
     expect(applyTextFix("zˇaba, cˇesky´, rˇeka", "marks")).toBe("žaba, český, řeka");
+  });
+});
+
+describe("fixTextRuns", () => {
+  it("joins an accent that starts a run to the letter that ends the last run with text", () => {
+    expect(fixTextRuns(["c", "", "ˇesky", "´ jazyk"], "marks")).toEqual(["č", "", "eský", " jazyk"]);
+  });
+
+  it("leaves an accent alone when no letter stands before it", () => {
+    expect(fixTextRuns(["´a", "1", "´b"], "marks")).toEqual(["´a", "1", "´b"]);
+  });
+
+  it("repairs each run on its own", () => {
+    expect(fixTextRuns(["pøí", "bìh"], "windows-1252")).toEqual(["pří", "běh"]);
   });
 });
 

@@ -40,6 +40,30 @@ describe("textRange", () => {
   });
 });
 
+describe("textRange in a PDF text layer", () => {
+  const layer = (className: string) => {
+    const div = document.createElement("div");
+    div.className = className;
+    div.innerHTML = "<span>Down the</span><br><span>Rabbit</span><br><span>Hole</span>";
+    return div;
+  };
+
+  it("counts each line break as the newline the page text has there", () => {
+    const page = "Down the\nRabbit\nHole";
+    expect(page.indexOf("Hole")).toBe(16);
+    expect(textRange(layer("textLayer"), 16, 20)!.toString()).toBe("Hole");
+    expect(textRange(layer("textLayer"), 5, 15)!.toString()).toBe("theRabbit");
+  });
+
+  it("accepts a span that starts or ends on a line break", () => {
+    expect(textRange(layer("textLayer"), 8, 16)!.toString()).toBe("Rabbit");
+  });
+
+  it("does not count line breaks in a book chapter", () => {
+    expect(textRange(layer("book-content"), 14, 18)!.toString()).toBe("Hole");
+  });
+});
+
 describe("textRanges", () => {
   it("finds several spans, also overlapping ones, and skips those past the end", () => {
     const spans = [

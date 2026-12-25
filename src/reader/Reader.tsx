@@ -480,6 +480,7 @@ export function Reader({
         )}
         {book.kind === "paged" && settings.view === "book" && (
           <PagedBookView
+            decorations={decorations}
             book={book}
             geometry={geometry}
             turn={settings.pageTurn}
@@ -489,7 +490,13 @@ export function Reader({
           />
         )}
         {book.kind === "paged" && settings.view === "scroll" && (
-          <PagedScrollView book={book} columnWidth={settings.columnWidth} light={light} {...viewProps} />
+          <PagedScrollView
+            book={book}
+            columnWidth={settings.columnWidth}
+            light={light}
+            decorations={decorations}
+            {...viewProps}
+          />
         )}
       </main>
 

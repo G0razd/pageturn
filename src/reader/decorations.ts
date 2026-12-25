@@ -18,6 +18,9 @@ export function decorationRanges(
   );
 }
 
+export const textLayersOf = (host: Element | null, unit: number): Iterable<Element> =>
+  host?.querySelectorAll(`.textLayer[data-unit="${unit}"]`) ?? [];
+
 const supported = () => typeof CSS !== "undefined" && "highlights" in CSS;
 
 export function paintDecorations(decorations: Decorations, rootsOf: (unit: number) => Iterable<Element>) {
