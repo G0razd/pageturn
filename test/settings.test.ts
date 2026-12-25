@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  applyChange,
   DEFAULT_SETTINGS,
   geometryOptions,
   migrateSettings,
@@ -34,6 +35,7 @@ const base: ReaderSettings = {
   cleanTitles: true,
   performance: "auto",
   view: "book",
+  preset: null,
 };
 
 describe("typographyKey", () => {
@@ -203,6 +205,12 @@ describe("migrateSettings", () => {
     });
   });
 
+  it("remembers the preset in use and starts settings stored before presets without one", () => {
+    expect(migrateSettings({ version: 2, layout: "fit", preset: "a" }).preset).toBe("a");
+    expect(migrateSettings({ version: 2, layout: "fit" }).preset).toBeNull();
+    expect(migrateSettings({ version: 2, layout: "fit", preset: 4 }).preset).toBeNull();
+  });
+
   it("keeps a known book colours choice", () => {
     expect(migrateSettings({ bookColors: "publisher" }).bookColors).toBe("publisher");
     expect(migrateSettings({ bookColors: "theme" }).bookColors).toBe("theme");
@@ -238,6 +246,31 @@ describe("migrateSettings", () => {
     expect(migrateSettings(null).pageTurn).toBe("auto");
     expect(migrateSettings({ pageTurn: "wobble" }).pageTurn).toBe("auto");
     expect(DEFAULT_SETTINGS.pageTurn).toBe("auto");
+  });
+});
+
+describe("applyChange", () => {
+  const shown = { ...migrateSettings(null, false), view: "scroll" } as const;
+
+  it("keeps what another tab stored since this one opened", () => {
+    const stored = { ...shown, theme: "sepia", marginX: 40, view: "book" } as const;
+    const next = applyChange(shown, stored, { lineHeight: 1.4 });
+    expect(next.stored).toMatchObject({ theme: "sepia", marginX: 40, lineHeight: 1.4, view: "book" });
+    expect(next.shown).toMatchObject({ theme: "sepia", marginX: 40, lineHeight: 1.4 });
+  });
+
+  it("leaves this tab in its own view until the reader switches it", () => {
+    const stored = { ...shown, view: "book" } as const;
+    expect(applyChange(shown, stored, { lineHeight: 1.4 }).shown.view).toBe("scroll");
+    const switched = applyChange(stored, stored, { view: "scroll" });
+    expect(switched.shown.view).toBe("scroll");
+    expect(switched.stored.view).toBe("scroll");
+  });
+
+  it("works out a change from the stored settings", () => {
+    const stored = { ...shown, wordSpacing: 0.1 };
+    const next = applyChange(shown, stored, ({ wordSpacing }) => ({ wordSpacing: wordSpacing * 2 }));
+    expect(next.stored.wordSpacing).toBe(0.2);
   });
 });
 

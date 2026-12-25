@@ -17,12 +17,12 @@ const pagedScroll: TabContext = { reflow: false, view: "scroll" };
 
 describe("visibleTabs", () => {
   it("shows every tab for a reflow book", () => {
-    expect(visibleTabs(reflowBook)).toEqual(["theme", "text", "spacing", "page", "motion"]);
+    expect(visibleTabs(reflowBook)).toEqual(["theme", "text", "spacing", "page", "motion", "presets"]);
   });
 
   it("hides the text tabs for paged books", () => {
-    expect(visibleTabs(pagedBook)).toEqual(["theme", "page", "motion"]);
-    expect(visibleTabs(pagedScroll)).toEqual(["theme", "page", "motion"]);
+    expect(visibleTabs(pagedBook)).toEqual(["theme", "page", "motion", "presets"]);
+    expect(visibleTabs(pagedScroll)).toEqual(["theme", "page", "motion", "presets"]);
   });
 });
 
@@ -85,8 +85,8 @@ describe("resolveTab", () => {
 describe("stepTab", () => {
   it("wraps around both ways", () => {
     const tabs = visibleTabs(reflowBook);
-    expect(stepTab(tabs, "motion", 1)).toBe("theme");
-    expect(stepTab(tabs, "theme", -1)).toBe("motion");
+    expect(stepTab(tabs, "presets", 1)).toBe("theme");
+    expect(stepTab(tabs, "theme", -1)).toBe("presets");
     expect(stepTab(tabs, "text", 1)).toBe("spacing");
   });
 });
@@ -116,6 +116,7 @@ describe("tabResetPatch", () => {
     cleanTitles: true,
     performance: "auto",
     view: "scroll",
+    preset: null,
   } satisfies SavedSettings;
 
   it("resets only the settings of the tab", () => {

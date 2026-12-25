@@ -8,6 +8,7 @@ import type { ActivePlugin } from "../plugins/registry.ts";
 import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL, type MarginLimits } from "./layout.ts";
 import type { OwnColors } from "./ownColors.ts";
 import { OwnColorsControl } from "./OwnColorsControl.tsx";
+import { PresetsControl, type DeletedPreset } from "./PresetsControl.tsx";
 import { Segmented, Slider, Toggle } from "./SettingControls.tsx";
 import {
   DEFAULT_SETTINGS,
@@ -358,12 +359,14 @@ function SettingControl({
 
 export function SettingsPanel({
   settings,
+  saved,
   limits,
   reflow,
   plugins,
   onChange,
 }: {
   settings: ReaderSettings;
+  saved: SavedSettings;
   limits: MarginLimits;
   reflow: boolean;
   plugins: readonly ActivePlugin[];
@@ -386,6 +389,7 @@ export function SettingsPanel({
   ];
   const tabIds = tabs.map((tab) => tab.id);
   const [stored, setStored] = useState(storedTab);
+  const [deleted, setDeleted] = useState<DeletedPreset | null>(null);
   const active = resolveTab(stored, tabIds) ?? "theme";
   const activeTab = tabs.find((tab) => tab.id === active);
 
@@ -421,7 +425,12 @@ export function SettingsPanel({
       {pinnedSettings(context).map((name) => (
         <SettingControl key={name} name={name} settings={settings} limits={limits} onChange={onChange} />
       ))}
-      <div className="pt-tabs" role="tablist" aria-label={t("settings.groups")} onKeyDown={onKeyDown}>
+      <div
+        className={`pt-tabs${tabs.length === 4 ? " four" : ""}`}
+        role="tablist"
+        aria-label={t("settings.groups")}
+        onKeyDown={onKeyDown}
+      >
         {tabs.map(({ id, icon, label }) => (
           <button
             key={id}
@@ -449,6 +458,9 @@ export function SettingsPanel({
         {activeTab?.settings.map((name) => (
           <SettingControl key={name} name={name} settings={settings} limits={limits} onChange={change} />
         ))}
+        {active === "presets" && (
+          <PresetsControl saved={saved} deleted={deleted} onDeleted={setDeleted} onChange={onChange} />
+        )}
         {active === "theme" && (
           <label className="pt-setting pt-language-setting">
             <span className="pt-setting-label">{t("nav.language")}</span>
@@ -456,7 +468,7 @@ export function SettingsPanel({
           </label>
         )}
       </div>
-      {isSettingsTab(active) && (
+      {isSettingsTab(active) && active !== "presets" && (
         <button
           className="pt-reset"
           onClick={() => onChange(tabResetPatch(active, context, DEFAULT_SETTINGS, settings.layout))}

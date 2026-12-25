@@ -184,12 +184,14 @@ Tests: `test/textRules.test.ts` (rules, HTML text nodes, book layer, JSON, issue
 
 ## Settings (`settings.ts`)
 
-Saved in `localStorage` (`pageturn-settings`). `SettingsPanel` is a tabbed popover (bottom sheet under 640 px) with
-WAI-ARIA tabs (arrow keys, Home/End); the last tab is remembered in `pageturn-settings-tab`. Tab grouping and which
-tabs show for reflow vs paged books and book vs scroll view live in the pure `settingsTabs.ts`
-(`test/settingsTabs.test.ts`); each tab has a "Reset to defaults" button (`DEFAULT_SETTINGS`). Text size stays above
-the tabs (`pinnedSettings`), so it is two taps away from the page. The bottom sheet is at most 70 % of the screen high
-and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
+Saved in `localStorage` (`pageturn-settings`). A change is written on top of what is stored at that moment
+(`applyChange`), so two open tabs do not undo each other, and an open reader follows what another tab stores
+(`useStored.ts`); each tab keeps its own view until the reader switches it. `SettingsPanel` is a tabbed popover
+(bottom sheet under 640 px) with WAI-ARIA tabs (arrow keys, Home/End); the last tab is remembered in
+`pageturn-settings-tab`. Tab grouping and which tabs show for reflow vs paged books and book vs scroll view live in
+the pure `settingsTabs.ts` (`test/settingsTabs.test.ts`); each tab has a "Reset to defaults" button
+(`DEFAULT_SETTINGS`). Text size stays above the tabs (`pinnedSettings`), so it is two taps away from the page. The
+bottom sheet is at most 70 % of the screen high and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 
 | Tab     | Settings                                                                                                                                                                                                                                                                                                    |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -198,6 +200,18 @@ and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 | Spacing | (reflow only) paragraph spacing, word spacing, side margins 4-80 px, top/bottom margins 4-96 px, less where the page has no room                                                                                                                                                                            |
 | Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                                                                                                                                                                                                       |
 | Motion  | page turn auto/curl/3D book/slide/none, performance auto/smooth/light                                                                                                                                                                                                                                       |
+| Presets | named sets of settings: save, use, save the changes, rename, delete                                                                                                                                                                                                                                         |
+
+### Presets (`presets.ts`, `usePresets.ts`, `PresetsControl.tsx`)
+
+A preset is a name and a copy of every setting except the view and the performance, which belong to the device. The list
+is stored in `localStorage` (`pageturn-presets`) and follows changes made in another tab; `settings.preset` holds the id
+of the one in use. `presetChanged` compares the saved copy with the settings, so the list says when they differ and
+offers to save the changes. A taken name gets a number, a name has at most 40 characters, and a deleted preset can be
+put back until the panel closes. Automatic sizes are saved as `"auto"` and suit each screen; sizes set by hand are saved
+as set and only shown smaller where the page has no room (`withinLimits`), so a preset made on a wide screen is readable
+on a phone and is not altered there. Entries read from storage pass `storedPresets`, which repairs them with
+`migrateSettings`.
 
 ### Layout modes (`layoutMode.ts`)
 
@@ -222,7 +236,7 @@ Custom. Print follows Custom, else the Fit layout; the landing hero book always 
 Settings saved before the modes have no `layout`: `migrateSettings` puts readers with a changed typography value on
 Custom and the rest on Original, and turns the old default book case and parallax off once.
 
-Tests: `test/{layoutMode,textScale,settings,settingsTabs}.test.ts`; `fontCss` and `lineCss` need a browser.
+Tests: `test/{layoutMode,textScale,settings,settingsTabs,presets}.test.ts`; `fontCss` and `lineCss` need a browser.
 
 ### Typography and switches
 

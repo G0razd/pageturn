@@ -96,7 +96,7 @@ export function Reader({
   const limits = shownLimits(wanted, stageSize);
   const settings = withinLimits(wanted, limits);
   const changeSettings = (change: Partial<SavedSettings>) =>
-    updateSettings(reflow ? settingsPatch(saved, change, bookScale, screen) : change);
+    updateSettings(reflow ? (stored) => settingsPatch(stored, change, bookScale, screen) : change);
   const typeCss = reflow ? bookTypeCss(book, settings) : "";
   const [panel, setPanel] = useState<string | null>(null);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
@@ -413,6 +413,7 @@ export function Reader({
       {panel === "settings" && (
         <SettingsPanel
           settings={settings}
+          saved={saved}
           limits={limits}
           reflow={reflow}
           plugins={active}

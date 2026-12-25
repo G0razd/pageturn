@@ -2,9 +2,9 @@ import type { MessageKey } from "../i18n/messages/en.ts";
 import { isLayoutKey } from "./layoutMode.ts";
 import type { ReaderSettings, SavedSettings } from "./settings.ts";
 
-export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion";
+export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion" | "presets";
 
-export type SettingKey = Exclude<keyof ReaderSettings, "view" | "ownColors">;
+export type SettingKey = Exclude<keyof ReaderSettings, "view" | "ownColors" | "preset">;
 
 export interface TabContext {
   reflow: boolean;
@@ -17,9 +17,10 @@ export const TAB_LABELS: Record<SettingsTab, MessageKey> = {
   spacing: "tab.spacing",
   page: "tab.page",
   motion: "tab.motion",
+  presets: "tab.presets",
 };
 
-const TAB_ORDER: SettingsTab[] = ["theme", "text", "spacing", "page", "motion"];
+const TAB_ORDER: SettingsTab[] = ["theme", "text", "spacing", "page", "motion", "presets"];
 
 export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): SettingKey[] {
   const book = view === "book";
@@ -40,13 +41,15 @@ export function tabSettings(tab: SettingsTab, { reflow, view }: TabContext): Set
       return book ? ["pageWidth", "spreadMode"] : ["columnWidth"];
     case "motion":
       return book ? ["pageTurn", "performance"] : ["performance"];
+    case "presets":
+      return [];
   }
 }
 
 export const pinnedSettings = ({ reflow }: TabContext): SettingKey[] => (reflow ? ["scale"] : []);
 
 export const visibleTabs = (context: TabContext): SettingsTab[] =>
-  TAB_ORDER.filter((tab) => tabSettings(tab, context).length > 0);
+  TAB_ORDER.filter((tab) => tab === "presets" || tabSettings(tab, context).length > 0);
 
 export const resolveTab = <Tab extends string>(stored: unknown, visible: Tab[]): Tab | undefined =>
   visible.find((tab) => tab === stored) ?? visible[0];
