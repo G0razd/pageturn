@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "vite --port 5180",
     "build": "tsc -b && vite build",
+    "build:package": "vite build -c vite.lib.config.mjs && tsc -p tsconfig.lib.json",
     "preview": "vite preview --port 5181",
     "typecheck": "tsc -b",
     "test": "vitest run",

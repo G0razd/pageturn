@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.reader {
+  height: 640px;
+  margin: 24px 0;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+}

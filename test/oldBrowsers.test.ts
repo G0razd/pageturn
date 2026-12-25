@@ -30,7 +30,8 @@ trailer<</Size 4/Root 1 0 R>>
 const bookFile = (bytes: Uint8Array) =>
   ({ arrayBuffer: async () => new Uint8Array(bytes).buffer }) as unknown as Blob;
 
-const fileUrl = (path: string) => new URL(path.replace(/^\//, "../"), import.meta.url).href;
+const fileUrl = (path: string) =>
+  new URL(path.replace(/^\//, "../").replace(/[?].*$/, ""), import.meta.url).href;
 
 describe("a browser from before Safari 17.4", () => {
   const originals = MISSING_BEFORE_SAFARI_17_4.map(

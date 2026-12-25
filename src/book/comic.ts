@@ -14,7 +14,7 @@ const IMAGE_TYPES: Record<string, string> = {
 };
 
 const FULL_IMAGE_CSS =
-  ".book-content .pt-full-image { display: block; max-width: 100%; max-height: 100vh; margin: 0 auto; }";
+  ".book-content .pt-full-image { display: block; max-width: 100%; max-height: 100vh; max-height: 100cqh; margin: 0 auto; }";
 
 export const imageTypeOf = (name: string) =>
   IMAGE_TYPES[/\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ""];

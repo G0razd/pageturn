@@ -223,7 +223,7 @@ saved ones as they are.
 - **Original** (default): the book's own look, only paginated. The stylesheet's `font-family` and `line-height`, which
   the layout stylesheet leaves out, come back from `ReflowBook.fontCss` and `lineCss` (`bookTypeCss`), and the text
   size starts at the size the book sets on `html` and `body` (`textScale`, `src/book/textScale.ts`, 70 to 200 %).
-  `layout-original` on `.pt-reader` switches off our rules for paragraphs, headings and block quotes in `styles.css`.
+  `layout-original` on `.pt-reader` switches off our rules for paragraphs, headings and block quotes in `reader.css`.
   A book without a rule gets the browser's default and our serif. The page margins stay ours, because a book's `body`
   margin would land on the page box.
 - **Fit**: our tuned layout (`FIT_LAYOUT`), whatever is saved.
@@ -294,7 +294,8 @@ The Focus button (and the `F` key) hides the top and bottom bars (`.focus`, `.ba
 the whole viewport, so both book views re-measure. The bars return on a tap in the middle third of the stage
 (`isMiddleThird`), on mouse move to the top or bottom 48 px (`revealOnPointer`, released beyond 140 px) and on
 `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
-uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari).
+uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari). In another app's page
+(`contained`) the reader fills its box instead of the window: [package.md](package.md).
 
 ## Define and explain (`src/lookup/`)
 

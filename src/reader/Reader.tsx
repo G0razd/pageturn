@@ -19,7 +19,6 @@ import type { ReaderPlugin } from "../plugins/types.ts";
 import { usePlugins } from "../plugins/usePlugins.ts";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
-import { useViewportSize } from "../ui/useViewportSize.ts";
 import { ChromeIcon } from "./ChromeIcons.tsx";
 import { ActionButton, MoreMenu } from "./MoreMenu.tsx";
 import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
@@ -27,7 +26,8 @@ import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
 import { keyStep, pageStep } from "./pageKeys.ts";
-import { isMiddleThird, revealOnPointer } from "./immersive.ts";
+import { isMiddleThird, isOver, revealOnPointer } from "./immersive.ts";
+import { useKeyScope } from "./keyScope.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
 import { ReflowBookView } from "./ReflowBookView.tsx";
@@ -49,11 +49,14 @@ import {
 import { useElementSize } from "./useElementSize.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
+import { useBoxSize } from "./useBoxSize.ts";
 import { useFullscreen } from "./useFullscreen.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
-const hiddenActions = (states: Partial<Record<TopbarAction, boolean>>) =>
-  (Object.keys(states) as TopbarAction[]).filter((action) => states[action]);
+const hiddenActions = (
+  hide: readonly TopbarAction[],
+  states: Partial<Record<TopbarAction, boolean>>,
+): TopbarAction[] => [...hide, ...(Object.keys(states) as TopbarAction[]).filter((action) => states[action])];
 
 export function Reader({
   book,
@@ -64,16 +67,20 @@ export function Reader({
   source,
   originalFile,
   embed,
+  contained = false,
+  hide = [],
   plugins = BUILT_IN_PLUGINS,
 }: {
   book: Book;
   bookId?: string;
   initial: Location;
-  onBack(): void;
+  onBack?(): void;
   onProgress(location: Location, fraction: number): void;
   source?: { url: string };
   originalFile?: Blob;
   embed?: boolean;
+  contained?: boolean;
+  hide?: readonly TopbarAction[];
   plugins?: readonly ReaderPlugin[];
 }) {
   const t = useT();
@@ -85,14 +92,15 @@ export function Reader({
   const [textRefreshes, setTextRefreshes] = useState(0);
   const textRules = useTextRules(book, bookId);
   const textVersion = `${textRefreshes}-${textRules.version}`;
-  const viewport = useViewportSize();
-  const screen = useMemo(() => ({ ...viewport, view: saved.view }), [viewport, saved.view]);
+  const root = useRef<HTMLDivElement>(null);
+  const box = useBoxSize(root);
+  const screen = useMemo(() => ({ ...box, view: saved.view }), [box, saved.view]);
   const wanted = useMemo(
     () => (reflow ? shownSettings(saved, bookScale, screen) : resolveAuto(saved, screen)),
     [reflow, saved, bookScale, screen],
   );
   const stage = useRef<HTMLElement>(null);
-  const stageSize = useElementSize(stage, `${saved.view}-${textVersion}`) ?? viewport;
+  const stageSize = useElementSize(stage, `${saved.view}-${textVersion}`) ?? box;
   const limits = shownLimits(wanted, stageSize);
   const settings = withinLimits(wanted, limits);
   const changeSettings = (change: Partial<SavedSettings>) =>
@@ -102,11 +110,11 @@ export function Reader({
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
   const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
   const colorCss = useBookColors(book, settings, textVersion, root);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
-  const fullscreen = useFullscreen();
+  const fullscreen = useFullscreen(root, contained);
+  const hearsKey = useKeyScope(root, contained);
   const exporter = useExport();
   const formats = useMemo(
     () => exportFormats(book).filter((format) => format !== "pdf-original" || originalFile),
@@ -155,7 +163,7 @@ export function Reader({
   );
 
   const closeOnSmall = () => {
-    if (window.innerWidth < 900) setPanel(null);
+    if ((root.current?.clientWidth ?? 0) < 900) setPanel(null);
   };
 
   const goToTarget = (target: Target) => {
@@ -181,6 +189,7 @@ export function Reader({
     },
   });
   const pluginButtons = contributions(active, "toolbar");
+  const focusHidden = hide.includes("focus");
 
   const toggleFocus = useCallback(() => {
     setFocus((previous) => !previous);
@@ -189,15 +198,18 @@ export function Reader({
 
   useEffect(() => {
     if (!focus) return;
-    const onMove = (event: MouseEvent) =>
-      setPeek((shown) => revealOnPointer(event.clientY, window.innerHeight, shown));
+    const onMove = (event: MouseEvent) => {
+      const area = root.current?.getBoundingClientRect();
+      if (area && isOver(area, event.clientX, event.clientY))
+        setPeek((shown) => revealOnPointer(event.clientY - area.top, area.height, shown));
+    };
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
   }, [focus]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (isTextField(event.target)) return;
+      if (isTextField(event.target) || !hearsKey(event.target)) return;
       const shortcut = matchShortcut(
         active.flatMap(({ parts }) => parts.shortcuts ?? []),
         event,
@@ -207,7 +219,13 @@ export function Reader({
         shortcut.run();
         return;
       }
-      if (event.key.toLowerCase() === "f" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (
+        event.key.toLowerCase() === "f" &&
+        !focusHidden &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+      ) {
         toggleFocus();
         return;
       }
@@ -222,7 +240,7 @@ export function Reader({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [focus, panel, toggleFocus, active]);
+  }, [focus, panel, toggleFocus, active, hearsKey, focusHidden]);
 
   const viewProps = { initial: latest.current, onPosition, ref: view };
   const typography = typographyKey(wanted);
@@ -241,12 +259,12 @@ export function Reader({
           : t("reader.pageOf", { page: position.page ?? 0, total: position.pages - 2 })
         : percent;
 
-  const hidden = hiddenActions({
+  const hidden = hiddenActions(hide, {
     fullscreen: !fullscreen.supported,
     export: embed,
     fixText: embed || book.kind !== "reflow",
   });
-  const topbar = topbarLayout(viewport.width, topbarItems(hidden, pluginButtons));
+  const topbar = topbarLayout(box.width, topbarItems(hidden, pluginButtons));
   const togglePanel = (name: string) => setPanel(panel === name ? null : name);
 
   const renderCoreAction = (action: TopbarAction, labelled: boolean) => {
@@ -385,7 +403,7 @@ export function Reader({
 
   return (
     <div
-      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}${reflow ? ` layout-${settings.layout}` : ""}`}
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${contained ? " contained" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}${reflow ? ` layout-${settings.layout}` : ""}`}
       ref={root}
       onCopy={copyAsPlainText}
       style={style}
@@ -395,9 +413,11 @@ export function Reader({
       {colorCss && <style>{colorCss}</style>}
       {decorationRules && <style>{decorationRules}</style>}
       <header className="pt-topbar">
-        <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
-          <Icon name="back" />
-        </button>
+        {onBack && (
+          <button className="pt-icon-button" onClick={onBack} aria-label={t("reader.back")}>
+            <Icon name="back" />
+          </button>
+        )}
         <div className="pt-title">
           <strong>{title}</strong>
           {subtitle !== book.title && subtitle !== title && <span>{subtitle}</span>}
@@ -432,7 +452,9 @@ export function Reader({
             (event.target instanceof Element && event.target.closest("a"))
           )
             return;
-          if (isMiddleThird(event.clientX, window.innerWidth)) setPeek((shown) => !shown);
+          const { left } = event.currentTarget.getBoundingClientRect();
+          if (isMiddleThird(event.clientX - left, event.currentTarget.clientWidth))
+            setPeek((shown) => !shown);
         }}
       >
         {book.kind === "reflow" && book.notice && (
@@ -515,6 +537,7 @@ export function Reader({
         side="left"
         title={t("reader.contents")}
         closeLabel={t("reader.closeContents")}
+        hearsKey={hearsKey}
         onClose={() => setPanel(null)}
       >
         <TocPanel toc={book.toc} currentUnit={position.location.unit} onSelect={goToTarget} />
@@ -526,6 +549,7 @@ export function Reader({
           side={side}
           title={plugin.reader.t(title)}
           closeLabel={plugin.reader.t(closeLabel ?? "lookup.close")}
+          hearsKey={hearsKey}
           onClose={() => setPanel(null)}
         >
           <Content />
@@ -536,6 +560,7 @@ export function Reader({
         side="right"
         title={t("export.dialog")}
         closeLabel={t("export.close")}
+        hearsKey={hearsKey}
         onClose={() => setPanel(null)}
       >
         <ExportPanel
@@ -553,6 +578,7 @@ export function Reader({
           side="right"
           title={t("rules.dialog")}
           closeLabel={t("rules.close")}
+          hearsKey={hearsKey}
           onClose={() => setPanel(null)}
         >
           <TextRulesPanel

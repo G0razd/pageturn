@@ -3,8 +3,8 @@
   z-index: 30;
   top: calc(env(safe-area-inset-top) + 56px);
   right: 12px;
-  width: min(360px, calc(100vw - 24px));
-  max-height: calc(100dvh - 80px);
+  width: min(360px, calc(100cqw - 24px));
+  max-height: calc(100cqh - 80px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px 16px 14px;
@@ -36,8 +36,24 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.pt-sheet .pt-stepper button,
+.pt-sheet .pt-segmented button,
+.pt-sheet .pt-toggle,
+.pt-sheet input[type="range"],
+.pt-sheet select,
+.pt-sheet .pt-swatch,
+.pt-reset {
+  min-height: var(--pt-tap, auto);
+}
+
+.pt-sheet .pt-toggle input {
+  width: calc(var(--pt-tap, 40px) - 20px);
+  height: calc(var(--pt-tap, 40px) - 20px);
+}
+
 .pt-tab {
   min-width: 0;
+  min-height: var(--pt-tap, auto);
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -116,41 +132,14 @@
   }
 }
 
-@media (pointer: coarse), (max-width: 640px) {
-  .pt-tab {
-    min-height: 44px;
-  }
-
-  .pt-sheet .pt-stepper button,
-  .pt-sheet .pt-segmented button {
-    min-height: 44px;
-  }
-
-  .pt-sheet .pt-toggle {
-    min-height: 44px;
-  }
-
-  .pt-sheet .pt-toggle input {
-    width: 24px;
-    height: 24px;
-  }
-
-  .pt-sheet input[type="range"],
-  .pt-sheet select,
-  .pt-sheet .pt-swatch,
-  .pt-reset {
-    min-height: 44px;
-  }
-}
-
-@media (max-width: 640px) {
+@container pageturn (max-width: 640px) {
   .pt-sheet {
     top: auto;
     left: 0;
     right: 0;
     bottom: 0;
     width: auto;
-    max-height: 70dvh;
+    max-height: 70cqh;
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
     padding-bottom: max(14px, env(safe-area-inset-bottom));

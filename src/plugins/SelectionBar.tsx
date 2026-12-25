@@ -11,7 +11,13 @@ import { useT } from "../i18n/I18nProvider.tsx";
 import { plainCopyText } from "../reader/copyText.ts";
 import { offsetsIn } from "../reader/textRange.ts";
 import { contributions, type ActivePlugin } from "./registry.ts";
-import { SELECTION_MAX_CHARS, normalizeSelection, placeFloating, type AnchorRect } from "./selection.ts";
+import {
+  SELECTION_MAX_CHARS,
+  normalizeSelection,
+  placeFloating,
+  relativeTo,
+  type AnchorRect,
+} from "./selection.ts";
 import type { TextSelection } from "./types.ts";
 import "./selection.css";
 
@@ -27,6 +33,7 @@ type Action = ReturnType<typeof contributions<"selectionActions">>[number];
 interface Snapshot {
   selection: TextSelection;
   rect: AnchorRect;
+  area: { width: number; height: number };
 }
 
 function readSelection(reader: HTMLElement | null): Snapshot | null {
@@ -38,13 +45,15 @@ function readSelection(reader: HTMLElement | null): Snapshot | null {
   if (!element?.closest(HOST_SELECTOR) || !reader?.contains(element)) return null;
   const text = normalizeSelection(selection.toString());
   if (!text || text.length > SELECTION_MAX_CHARS) return null;
-  const { top, bottom, left, right, width, height } = range.getBoundingClientRect();
-  if (width === 0 && height === 0) return null;
+  const rect = range.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) return null;
+  const box = reader.getBoundingClientRect();
   const chapter = element.closest<HTMLElement>(UNIT_SELECTOR);
   const offsets = chapter && offsetsIn(chapter, range);
   return {
     selection: { text, span: offsets ? { unit: Number(chapter.dataset.unit), ...offsets } : undefined },
-    rect: { top, bottom, left, right },
+    rect: relativeTo(rect, box),
+    area: { width: box.width, height: box.height },
   };
 }
 
@@ -160,18 +169,18 @@ export function SelectionBar({
     const placed = placeFloating(
       snapshot.rect,
       { width, height },
-      { width: window.innerWidth, height: window.innerHeight },
+      snapshot.area,
       isCoarsePointer() ? "below" : "above",
     );
     setPosition({ left: placed.left, top: placed.top });
   }, [snapshot]);
 
   const cardStyle: CSSProperties | undefined =
-    request && window.innerWidth >= PHONE_WIDTH
+    request && request.area.width >= PHONE_WIDTH
       ? placeFloating(
           request.rect,
-          { width: Math.min(CARD_SIZE.width, window.innerWidth - 16), height: CARD_SIZE.height },
-          { width: window.innerWidth, height: window.innerHeight },
+          { width: Math.min(CARD_SIZE.width, request.area.width - 16), height: CARD_SIZE.height },
+          request.area,
           "below",
         )
       : undefined;

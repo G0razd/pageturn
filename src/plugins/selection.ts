@@ -12,6 +12,13 @@ interface Size {
   height: number;
 }
 
+export const relativeTo = (rect: AnchorRect, box: { top: number; left: number }): AnchorRect => ({
+  top: rect.top - box.top,
+  bottom: rect.bottom - box.top,
+  left: rect.left - box.left,
+  right: rect.right - box.left,
+});
+
 export function normalizeSelection(raw: string): string {
   return raw.replace(/\s+/g, " ").trim();
 }

@@ -39,7 +39,7 @@ already rewritten to blob URLs. We then:
    made absolute with `section.resolveHref`) and every TOC entry to a target element.
    Targets without an id get `pt<n>`. An EPUB's SVG links (`xlink:href`) become plain `href` links before foliate
    reads the file (`svgLinks.ts#plainSvgLinks`), so they resolve the same way.
-   In book view only what a drawn link holds takes the tap, since an SVG link has no box of its own (`styles.css`).
+   In book view only what a drawn link holds takes the tap, since an SVG link has no box of its own (`reader.css`).
 3. Prefix every id with `c<unit>-`, so ids stay unique when all chapters share one DOM (scroll view). Internal
    links become `href="#<id>" data-unit data-anchor`. External links open in a new tab.
 4. Collect the book CSS (linked blobs and `<style>`) and **scope** it under `.book-content`

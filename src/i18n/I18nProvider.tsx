@@ -9,6 +9,7 @@ type Translate = (key: MessageKey, params?: MessageParams) => string;
 
 interface I18n {
   locale: Locale;
+  fixed: boolean;
   setLocale(locale: Locale): void;
   t: Translate;
 }
@@ -17,6 +18,7 @@ const defaultTranslate: Translate = (key, params) => translateFor(DEFAULT_LOCALE
 
 const I18nContext = createContext<I18n>({
   locale: DEFAULT_LOCALE,
+  fixed: false,
   setLocale: () => undefined,
   t: defaultTranslate,
 });
@@ -37,17 +39,19 @@ function rememberLocale(locale: Locale) {
   }
 }
 
-const initialLocale = () =>
-  detectLocale(navigator.languages?.length ? navigator.languages : [navigator.language], storedLocale());
+function initialLocale() {
+  if (typeof navigator === "undefined") return DEFAULT_LOCALE;
+  return detectLocale(
+    navigator.languages?.length ? navigator.languages : [navigator.language],
+    storedLocale(),
+  );
+}
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState(initialLocale);
+export function I18nProvider({ locale: given, children }: { locale?: Locale; children: ReactNode }) {
+  const [chosen, setLocaleState] = useState(initialLocale);
+  const locale = given ?? chosen;
+  const fixed = given !== undefined;
   setActiveLocale(locale);
-
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.documentElement.dir = directionOf(locale);
-  }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
     rememberLocale(next);
@@ -55,8 +59,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<I18n>(
-    () => ({ locale, setLocale, t: (key, params) => translateFor(locale, key, params) }),
-    [locale, setLocale],
+    () => ({ locale, fixed, setLocale, t: (key, params) => translateFor(locale, key, params) }),
+    [locale, fixed, setLocale],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
@@ -65,6 +69,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 export const useT = () => useContext(I18nContext).t;
 
 export const useLocale = () => {
-  const { locale, setLocale } = useContext(I18nContext);
-  return { locale, setLocale };
+  const { locale, fixed, setLocale } = useContext(I18nContext);
+  return { locale, fixed, setLocale };
 };
+
+export function useDocumentLocale() {
+  const { locale } = useContext(I18nContext);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = directionOf(locale);
+  }, [locale]);
+}

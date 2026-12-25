@@ -6,3 +6,5 @@ dev-dist
 *.tsbuildinfo
 .env*
 .gate-*.log
+package/LICENSE
+*.tgz

@@ -85,7 +85,8 @@ plugin id throws when the book opens.
 
 ## What a plugin gets (`PluginReader`)
 
-- `book`, `bookId`: the open book, and its library id (none in an embed).
+- `book`, `bookId`: the open book, and its library id (none in an embed, the `bookId` prop in the
+  [React package](package.md), which exports these types and the built-in plugins).
 - `t(key, params)`: the plugin's own message in the reader's language, then its English one, then the reader's message
   with that key, then the key itself. `label` and `title` fields go through it too, so plain text also works there.
 - `position()`, `navigate(request)`, `unitLabel(unit)`: where the reader is, jump somewhere, the name of a chapter or

@@ -1,5 +1,5 @@
 .pt-selection-bar {
-  position: fixed;
+  position: absolute;
   z-index: 40;
   display: flex;
   gap: 2px;
@@ -43,10 +43,10 @@
 }
 
 .pt-selection-card {
-  position: fixed;
+  position: absolute;
   z-index: 41;
-  width: min(360px, calc(100vw - 16px));
-  max-height: min(60dvh, 460px);
+  width: min(360px, calc(100cqw - 16px));
+  max-height: min(60cqh, 460px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px 16px 14px;
@@ -57,13 +57,13 @@
   animation: pt-pop 200ms var(--ease-out) both;
 }
 
-@media (max-width: 639px) {
+@container pageturn (max-width: 639px) {
   .pt-selection-card {
     left: 0;
     right: 0;
     bottom: 0;
     width: auto;
-    max-height: 70dvh;
+    max-height: 70cqh;
     padding-bottom: calc(14px + env(safe-area-inset-bottom));
     border-radius: 16px 16px 0 0;
   }

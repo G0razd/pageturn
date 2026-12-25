@@ -25,6 +25,11 @@ Gates (CI runs the same): `pnpm lint`, `pnpm format:check`, `pnpm build`, `pnpm 
 
 How the code fits together: [docs/README.md](docs/README.md).
 
+## Use the reader in your own app
+
+The reader is also a React component, `pageturn-reader`: [docs/package.md](docs/package.md) has its props, and
+[examples/react](examples/react) a page that uses it.
+
 ## Contributing
 
 Contributions are welcome: code, translations and free books.

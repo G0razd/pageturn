@@ -7,6 +7,8 @@ export interface FetchedBook {
   name: string;
 }
 
+export type DownloadProxy = (url: string) => string;
+
 const tooLarge = () => new Error(t("error.tooLarge"));
 
 function httpErrorMessage(status: number) {
@@ -38,23 +40,26 @@ async function readBody(response: Response, onProgress: (loaded: number, total: 
   return new Blob(chunks);
 }
 
-async function request(url: string) {
+async function request(url: string, proxy?: DownloadProxy, signal?: AbortSignal) {
   try {
-    return await fetch(url);
-  } catch {
-    return fetch(`/api/fetch?url=${encodeURIComponent(url)}`);
+    return await fetch(url, { signal });
+  } catch (failure) {
+    if (!proxy) throw failure;
+    return fetch(proxy(url), { signal });
   }
 }
 
 export async function fetchBook(
   rawUrl: string,
   onProgress: (loaded: number, total: number | null) => void,
+  proxy?: DownloadProxy,
+  signal?: AbortSignal,
 ): Promise<FetchedBook> {
   const url = parseHttpUrl(rawUrl);
   if (!url) throw new Error(t("error.invalidLink"));
   let response: Response;
   try {
-    response = await request(url.href);
+    response = await request(url.href, proxy, signal);
   } catch (failure) {
     throw new Error(t("error.unreachable"), { cause: failure });
   }

@@ -52,6 +52,13 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     };
   }, [reflow, bookId, apply]);
 
+  useEffect(
+    () => () => {
+      if (reflow && base.current) Object.assign(reflow, base.current);
+    },
+    [reflow],
+  );
+
   const update = useCallback(
     (next: TextRuleSet[]) => {
       setSets(next);

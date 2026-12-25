@@ -22,7 +22,7 @@ export interface PluginReader {
   changeText(change: () => void): void;
 }
 
-interface ToolbarButton {
+export interface ToolbarButton {
   id: string;
   label: string;
   title?: string;
@@ -33,7 +33,7 @@ interface ToolbarButton {
   onClick?(): void;
 }
 
-interface PluginPanel {
+export interface PluginPanel {
   id: string;
   title: string;
   closeLabel?: string;
@@ -67,7 +67,7 @@ export interface PluginShortcut {
   run(): void;
 }
 
-interface PluginSettingsTab {
+export interface PluginSettingsTab {
   label: string;
   icon: ReactNode;
   Content: ComponentType;

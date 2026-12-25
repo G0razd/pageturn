@@ -6,6 +6,7 @@ export function Drawer({
   side,
   title,
   closeLabel,
+  hearsKey,
   onClose,
   children,
 }: {
@@ -13,17 +14,18 @@ export function Drawer({
   side: "left" | "right";
   title: string;
   closeLabel: string;
+  hearsKey(target: EventTarget | null): boolean;
   onClose(): void;
   children: ReactNode;
 }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape" && hearsKey(event.target)) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open, onClose, hearsKey]);
 
   return (
     <>

@@ -5,8 +5,9 @@ import {
   type PDFDocumentProxy,
   type PDFPageProxy,
 } from "pdfjs-dist/legacy/build/pdf.mjs";
-import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
+import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
 import { textLayerScale } from "../reader/textLayerScale.ts";
+import { assetUrl } from "./assets.ts";
 import { applyTextFix, detectTextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
 import type { PagedBook, TextFixControl, TocItem } from "./types.ts";
@@ -71,6 +72,7 @@ async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl |
 }
 
 export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> {
+  GlobalWorkerOptions.workerSrc = assetUrl("pdfWorker") ?? GlobalWorkerOptions.workerSrc;
   const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const { info } = (await pdf.getMetadata().catch(() => ({ info: {} }))) as {
     info: { Title?: string; Author?: string; Language?: string };

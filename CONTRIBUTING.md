@@ -22,6 +22,7 @@ corepack pnpm dev        # http://localhost:5180
 | `src/book/`                    | Opening each format (sniffing, parsing, sanitising, table of contents)           |
 | `src/reader/`                  | The book view, the scroll view, panels and settings                              |
 | `src/plugins/`                 | The plugin API; search, Define/Explain and the text fix notice are plugins       |
+| `src/package/`, `package/`     | The reader as a React package, with an app that uses it in `examples/react/`     |
 | `src/export/`, `src/convert/`  | Copy, export and the converter screen                                            |
 | `src/library/`, `src/catalog/` | The library, shelves and the free books shelf                                    |
 | `src/i18n/`                    | UI languages; `messages/en.ts` is the source of every string                     |
