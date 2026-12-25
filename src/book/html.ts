@@ -1,6 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import { headingText, untitledSection } from "./headings.ts";
-import { linkChapters, splitAtHeadings } from "./htmlBook.ts";
+import { keepPlaces, linkChapters, splitAtHeadings } from "./htmlBook.ts";
 import { sanitizeHtml } from "./sanitize.ts";
 import { decodeHtml } from "./text.ts";
 import type { Chapter, ReflowBook } from "./types.ts";
@@ -13,6 +13,7 @@ export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
     "text/html",
   );
   const title = doc.title.trim() || name.replace(/\.[^.]+$/, "") || "Untitled";
+  keepPlaces(doc.body, SPLIT_SELECTOR);
   const body = document.createElement("div");
   body.innerHTML = sanitizeHtml(doc.body.innerHTML);
   const pieces = splitAtHeadings(body, SPLIT_SELECTOR);

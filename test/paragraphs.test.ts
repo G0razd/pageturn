@@ -16,7 +16,13 @@ describe("a text with one paragraph per line", () => {
 
   it("knows lines of moderate length by how much they vary", () => {
     const medium = words("věta", 28);
-    expect(blocksOf(medium, "Ano.", "Ne.", "Možná.", medium)).toEqual([medium, "Ano.", "Ne.", "Možná.", medium]);
+    expect(blocksOf(medium, "Ano.", "Ne.", "Možná.", medium)).toEqual([
+      medium,
+      "Ano.",
+      "Ne.",
+      "Možná.",
+      medium,
+    ]);
   });
 
   it("counts a Chinese character as two", () => {

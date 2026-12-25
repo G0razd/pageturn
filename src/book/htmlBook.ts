@@ -37,6 +37,34 @@ export function splitAtHeadings(body: HTMLElement, selector: string): HTMLElemen
   );
 }
 
+const PLACE_PREFIX = "pt-";
+
+function headingAfter(anchor: Element, selector: string): Element | null {
+  if (anchor.textContent?.trim()) return null;
+  let next = anchor.nextSibling;
+  while (next && next.nodeType !== Node.ELEMENT_NODE && !next.textContent?.trim()) next = next.nextSibling;
+  return next instanceof Element && next.matches(selector) ? next : null;
+}
+
+export function keepPlaces(body: HTMLElement, headings: string) {
+  const places = new Map<string, string>();
+  for (const element of Array.from(body.querySelectorAll("[id]"))) {
+    const id = element.getAttribute("id")!;
+    if (!places.has(id)) places.set(id, PLACE_PREFIX + id);
+    element.setAttribute("id", PLACE_PREFIX + id);
+  }
+  for (const anchor of Array.from(body.querySelectorAll("a[name]"))) {
+    const name = anchor.getAttribute("name")!;
+    if (!anchor.hasAttribute("id")) anchor.setAttribute("id", PLACE_PREFIX + name);
+    if (!places.has(name)) places.set(name, anchor.getAttribute("id")!);
+    headingAfter(anchor, headings)?.prepend(anchor);
+  }
+  for (const link of Array.from(body.querySelectorAll('a[href^="#"]'))) {
+    const place = places.get(link.getAttribute("href")!.slice(1));
+    if (place) link.setAttribute("href", `#${place}`);
+  }
+}
+
 export function linkChapters(pieces: HTMLElement[]) {
   const owners = new Map<string, number>();
   pieces.forEach((piece, unit) => {

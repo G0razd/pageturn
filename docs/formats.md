@@ -176,7 +176,8 @@ HTML-escaped (`sectionHtml`). `txt.ts#textBook` turns the sections into a `Reflo
 
 One file is one book. The body goes through `sanitizeHtml` (styles are dropped), is cut into chapters at every `h1` /
 `h2` with DOM ranges, ids are prefixed per chapter and `#` links are rewired to `data-unit` / `data-anchor` like in
-`foliate.ts`. The title is `<title>`, else the file name. Relative images do not resolve (only `data:` and `blob:`).
+`foliate.ts`. Before that `htmlBook.ts#keepPlaces` gives each `<a name>` an `id` and prefixes every place with `pt-`, so the
+sanitizer keeps names such as `title`. The title is `<title>`, else the file name. Relative images do not resolve (only `data:` and `blob:`).
 
 ## Archives: ZIP, RAR, CBR (`archive.ts`, `zip.ts`, `rar.ts`)
 
