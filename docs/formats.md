@@ -225,7 +225,7 @@ from `TextDecoder`), `marks` joins spacing carons/acutes after a letter and NFC-
 exposes `PagedBook.textFix` (`fix`, `isEnabled`, `setEnabled`); when enabled, `pageText` and the text layer spans are
 fixed. The choice is kept per PDF fingerprint in `localStorage` (`pageturn-text-fix`, `textFixChoice.ts`), default on.
 `TextFixNotice` (top of the stage) says so and toggles Keep original / Fix text; toggling remounts the views.
-Both read the same repaired runs (`fixTextRuns`, which first moves an accent that starts a run to the letter before it),
+Both read the same repaired runs (`fixTextRuns`, which first moves an accent that starts a run to the letter before it on the same line),
 so search offsets fit the text layer.
 Tests: `test/textEncoding.test.ts`, `test/textLayerScale.test.ts`.
 
