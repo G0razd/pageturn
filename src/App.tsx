@@ -13,16 +13,19 @@ import {
   getEntry,
   listBooks,
   loadFile,
-  removeBook,
   saveBook,
   saveProgress,
   type LibraryEntry,
 } from "./library/store.ts";
+import { startPlace } from "./library/startPlace.ts";
 import { thumbnail } from "./library/thumbnail.ts";
+import { useRemovedBooks } from "./library/useRemovedBooks.ts";
+import { BUILT_IN_PLUGINS } from "./plugins/builtIn.ts";
 import { onLaunchFiles } from "./pwa.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
+import { placeOfferPlugin, type OfferedPlace } from "./reader/PlaceOffer.tsx";
 import { Reader } from "./reader/Reader.tsx";
 import { OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { Splash } from "./ui/Splash.tsx";
@@ -34,6 +37,7 @@ interface Reading {
   initial: Location;
   file: Blob;
   sourceUrl?: string;
+  offer?: OfferedPlace;
 }
 
 interface OpenOptions {
@@ -109,6 +113,8 @@ export function App() {
     };
   }, []);
 
+  const { removed, remove, bringBack, hold } = useRemovedBooks(refresh);
+
   useEffect(refresh, [refresh]);
 
   useEffect(() => {
@@ -121,27 +127,36 @@ export function App() {
     setBusy(t("app.opening", { name }));
     setDownloaded(null);
     setError(null);
+    let id = entryId(name, file.size);
+    if (!options.embed) bringBack((entry) => entry.id === id);
     try {
       const book = await openBook(file, name);
-      let id = entryId(name, file.size);
-      let initial: Location = { unit: 0, progress: 0 };
+      let saved: LibraryEntry | undefined;
       if (options.embed) {
-        setReading({ id, book, file, initial: options.at ?? initial, sourceUrl: options.sourceUrl });
+        setReading({
+          id,
+          book,
+          file,
+          initial: startPlace(undefined, options.at).start,
+          sourceUrl: options.sourceUrl,
+        });
         return;
       }
       try {
         const entry = await saveBook(file, name, book, await thumbnail(book), options.sourceUrl);
         id = entry.id;
-        initial = entry.location ?? initial;
+        saved = entry;
         rememberReturning();
       } catch {
         unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       }
+      const { start, other } = startPlace(saved, options.at);
       setReading({
         id,
         book,
         file,
-        initial: options.at ?? initial,
+        initial: start,
+        offer: other && { other, from: options.sourceUrl ? "link" : "preview" },
         sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
       });
       setRoute(id);
@@ -157,6 +172,7 @@ export function App() {
     async (url: string, at?: Location | null, embed?: boolean) => {
       setBusy(t("app.downloading"));
       setError(null);
+      if (!embed) bringBack((entry) => entry.sourceUrl === url);
       try {
         const { blob, name } = await fetchBook(url, (loaded, total) => {
           setBusy(describeProgress(loaded, total));
@@ -170,7 +186,7 @@ export function App() {
         setError(message(failure));
       }
     },
-    [openFile],
+    [openFile, bringBack],
   );
 
   const launched = useRef(false);
@@ -252,6 +268,7 @@ export function App() {
         }
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
+        plugins={reading.offer && [...BUILT_IN_PLUGINS, placeOfferPlugin(reading.offer)]}
       />
     );
   }
@@ -260,26 +277,30 @@ export function App() {
 
   if (!libraryLoaded || !splashDone) return <Splash />;
 
-  const view = startView(hash, books.length > 0 || isReturning());
+  const shelf = books.filter((entry) => !removed.some(({ id }) => id === entry.id));
+  const view = startView(hash, shelf.length > 0 || isReturning());
 
   return (
     <Library
       view={view}
-      books={books}
+      books={shelf}
       loaded={libraryLoaded}
       error={error}
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}
       onOpenUrl={(url) => void openRemote(url)}
       onOpenFree={(url) => {
-        const saved = books.find((entry) => entry.sourceUrl === url);
+        const saved = shelf.find((entry) => entry.sourceUrl === url);
         if (saved) window.location.hash = `#/read/${saved.id}`;
         else void openRemote(url);
       }}
       onOpenEntry={(entry) => {
         window.location.hash = `#/read/${entry.id}`;
       }}
-      onRemove={(entry) => void removeBook(entry.id).then(refresh)}
+      removed={removed}
+      onRemove={remove}
+      onRestore={({ id }) => bringBack((entry) => entry.id === id)}
+      onHoldRemoved={hold}
       onSample={(sample) => {
         if (sample) {
           void openFile(sample.file, SAMPLE.name, { at: sample.at });

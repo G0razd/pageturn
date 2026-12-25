@@ -873,3 +873,41 @@
   width: min(1148px, calc(100% - 32px));
   margin: 16px auto 0;
 }
+
+.pt-removed {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px;
+  max-height: 40vh;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.pt-removed-book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(100%, 560px);
+  box-sizing: border-box;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  pointer-events: auto;
+}
+
+.pt-removed span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-removed button {
+  flex: none;
+}

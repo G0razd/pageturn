@@ -1,0 +1,17 @@
+.pt-place-offer .pt-text-fix-notice {
+  top: auto;
+  bottom: 8px;
+  width: max-content;
+}
+
+@media (max-width: 600px) {
+  .pt-place-offer .pt-text-fix-notice {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+
+  .pt-place-offer .pt-text-fix-notice > span {
+    flex: 1 0 100%;
+  }
+}

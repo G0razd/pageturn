@@ -4,16 +4,24 @@ import { Icon } from "../ui/Icon.tsx";
 
 const VISIBLE_MS = 8000;
 
-export function ReaderNotice({ children }: { children: ReactNode }) {
+export function ReaderNotice({
+  children,
+  stays = false,
+  onClose,
+}: {
+  children: ReactNode;
+  stays?: boolean;
+  onClose?(): void;
+}) {
   const t = useT();
   const [shown, setShown] = useState(true);
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
-    if (!shown || held) return;
+    if (!shown || held || stays) return;
     const timer = window.setTimeout(() => setShown(false), VISIBLE_MS);
     return () => window.clearTimeout(timer);
-  }, [shown, held]);
+  }, [shown, held, stays]);
 
   if (!shown) return null;
   return (
@@ -26,7 +34,14 @@ export function ReaderNotice({ children }: { children: ReactNode }) {
       onBlur={() => setHeld(false)}
     >
       {children}
-      <button className="pt-icon-button" onClick={() => setShown(false)} aria-label={t("lookup.close")}>
+      <button
+        className="pt-icon-button"
+        onClick={() => {
+          setShown(false);
+          onClose?.();
+        }}
+        aria-label={t("lookup.close")}
+      >
         <Icon name="close" />
       </button>
     </div>
