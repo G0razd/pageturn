@@ -141,7 +141,8 @@ on the same book object; the reader shows `TextFixNotice` (book wording) and rem
 `openBook` passes every reflow book through `splitLargeChapters`: a chapter over 32 000 characters of HTML is cut
 into parts of about 16 000 at block boundaries, descending into wrapper `div`/`section`s (the wrapper is cloned
 around each part, its id kept on the first only). Parts keep the chapter's title; one that does not open with a heading
-(`startsWithHeading`) is marked `continued`, so the pages run on without a break. TOC targets and `data-unit` links
+(`startsWithHeading`) is marked `continued`, so the pages run on without a break. Every part after the first carries
+`joinDepth`, the number of wrappers it shares with the part before; exports undo the cut with `joinSplitChapters`. TOC targets and `data-unit` links
 move to the part that holds their anchor, later units shift. Every book page lays out its whole unit as columns,
 so a MOBI that is one 1.3 MB section made every page lay out the entire book; parts keep a page turn to one small
 layout. Tests: `test/splitChapters.test.ts`.

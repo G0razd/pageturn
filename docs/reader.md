@@ -342,7 +342,8 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
 
 - **One model** (`model.ts`): a reflow book or a paged book plus its extracted page texts becomes an `ExportBook`
   (chapters as sanitized html, toc as chapter indexes). Paged books get one chapter per 20 pages of `<p>` blocks;
-  the toc page maps to its chapter. Every format is built from that model, so a format never reads the book kind.
+  the toc page maps to its chapter. Chapters that `splitLargeChapters` cut for the reader are joined again
+  (`joinSplitChapters`), and the toc and `data-unit` links follow, so no format sees the cuts. Every format is built from that model, so a format never reads the book kind.
 - **Text** (`text.ts`): blocks come from the DOM (block elements, also inside inline ones; `br` is a line break; a
   table row is one line with a tab between cells, `|` in Markdown), titles are headings, a blank line
   separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
@@ -354,7 +355,8 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
 - **Links** (`links.ts`): `placeFinder` maps every id to the chapter that holds it, once per export. `rewriteLinks` and
   both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone
-  opens the start of its chapter; one with no chapter either loses its `href`.
+  opens the start of its chapter; one with no chapter either loses its `href`. Print does the same with `#<id>` or
+  `#pt-s<n>`, the first section of the chapter.
 - **PDF** (`print.ts`, `printDocument.ts`, `printOptions.ts`): the book is printed from a hidden iframe (a blob URL
   of one built HTML document, in a sandbox without scripts: `createPrintFrame`), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
   and `afterPrint(callback)` runs a callback then (or at once when nothing is printing). The document is a real book:
@@ -372,7 +374,9 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   Titles go into CSS through `cssString` (quotes, backslashes, controls and `<`/`>` escaped) and `shortHead` (60
   characters). `printSections` cuts each unit at its top-level chapter starts (the top heading level among the
   unit's direct children, h1 or h2, or `class="chapter"`; never before the first content; single wrapper elements
-  are kept around every part), because Gutenberg books hold the whole book in one unit. A section's head is its first
+  are kept around every part), because Gutenberg books hold the whole book in one unit. In a unit over 32 000
+  characters whose h1 is the only one in the book, that h1 is the book's title and the h2s are the chapters; headings
+  that directly follow the title stay on its page. A section's head is its first
   real heading (h1 to h4, then the viewer's `HEADING_SELECTOR`), else the unit's running head. The contents page
   (`printTocLines`) lists the sections that start with a heading (repeats and "Contents" entries dropped), and falls
   back to the book's toc when that has at least as many entries; every section has the id `pt-s<n>`. Options
@@ -411,7 +415,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/export{Formats,Text,Containers,Links,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/export{Formats,Text,Containers,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 

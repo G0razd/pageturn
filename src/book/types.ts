@@ -24,6 +24,7 @@ export interface Chapter {
   text: string;
   title: string;
   continued?: boolean;
+  joinDepth?: number;
   repeatsCover?: boolean;
 }
 

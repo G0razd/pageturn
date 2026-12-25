@@ -26,7 +26,7 @@ const book = (chapters: string[]): ReflowBook => ({
 
 describe("splitHtml", () => {
   it("cuts between top-level blocks near the part size", () => {
-    const parts = splitHtml(paragraphs(0, 10), 120);
+    const parts = splitHtml(paragraphs(0, 10), 120).map((part) => part.html);
     expect(parts).toHaveLength(4);
     expect(parts[0]).toBe(
       "<p>Paragraph 000 xxxxxxxxxx</p><p>Paragraph 001 xxxxxxxxxx</p><p>Paragraph 002 xxxxxxxxxx</p>",
@@ -35,7 +35,9 @@ describe("splitHtml", () => {
   });
 
   it("descends into a wrapper div and keeps its id on the first part only", () => {
-    const parts = splitHtml(`<div id="w" class="body">${paragraphs(0, 4)}</div>`, 120);
+    const parts = splitHtml(`<div id="w" class="body">${paragraphs(0, 4)}</div>`, 120).map(
+      (part) => part.html,
+    );
     expect(parts).toHaveLength(2);
     expect(parts[0]!.startsWith('<div id="w" class="body"><p>Paragraph 000')).toBe(true);
     expect(parts[1]!.startsWith('<div class="body"><p>Paragraph 003')).toBe(true);

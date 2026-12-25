@@ -148,6 +148,7 @@ describe("printTocLines", () => {
   it("keeps the book toc when the split finds no more entries", () => {
     const toc = {
       ...book,
+      chapters: [...book.chapters, { title: "Pool", html: "<p>Pool</p>" }],
       toc: [
         { label: "Table of Contents", chapter: 0, children: [] },
         { label: "Rabbit hole", chapter: 1, children: [] },

@@ -1,6 +1,9 @@
 import { HEADING_SELECTOR, headingText } from "../book/headings.ts";
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
+import { SPLIT_ABOVE } from "../book/splitChapters.ts";
+import { parseBody } from "./dom.ts";
 import { escapeHtml, styleText } from "./escape.ts";
+import { placeFinder, rewriteLinks, type LinkPlace } from "./links.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { pageGeometry, type PageGeometry, type PrintOptions, type PrintSetup } from "./printOptions.ts";
 
@@ -65,6 +68,9 @@ const hasContent = (nodes: Node[]) =>
       (node instanceof Element && (node.matches("img, svg") || !!node.querySelector("img, svg"))),
   );
 
+const withoutHeadings = (nodes: Node[]) =>
+  nodes.filter((node) => !(node instanceof Element && node.matches(TRUE_HEADINGS)));
+
 function firstHeading(nodes: Node[]): string | null {
   for (const node of nodes) {
     if (!(node instanceof Element)) continue;
@@ -109,15 +115,23 @@ function wrapNodes(nodes: Node[], wrappers: Element[]): string {
 export function printSections(book: ExportBook): PrintSection[] {
   const sections: PrintSection[] = [];
   let previous = bookHead(book.title);
+  const bodies = book.chapters.map((chapter) => parseBody(chapter.html));
+  const oneTitle = bodies.reduce((total, body) => total + body.querySelectorAll("h1").length, 0) === 1;
   book.chapters.forEach((chapter, index) => {
-    const body = new DOMParser().parseFromString(`<body>${chapter.html}</body>`, "text/html").body;
-    const { container, wrappers } = unwrap(body);
-    const level = Array.from(container.children).some((child) => child.matches("h1")) ? "h1" : "h2";
+    const { container, wrappers } = unwrap(bodies[index]!);
+    const hasTop = Array.from(container.children).some((child) => child.matches("h1"));
+    const holdsBook = hasTop && oneTitle && chapter.html.length > SPLIT_ABOVE;
+    const level = hasTop && !holdsBook ? "h1" : "h2";
     const start = `${level}, ${CHAPTER_CLASS}`;
     const groups: Node[][] = [[]];
     for (const node of Array.from(container.childNodes)) {
       const current = groups[groups.length - 1]!;
-      if (node instanceof Element && node.matches(start) && hasContent(current)) groups.push([node]);
+      if (
+        node instanceof Element &&
+        node.matches(start) &&
+        hasContent(holdsBook ? withoutHeadings(current) : current)
+      )
+        groups.push([node]);
       else current.push(node);
     }
     const unitHead = chapter.head ?? chapter.title;
@@ -210,7 +224,7 @@ function tocMarkup(lines: TocLine[], depth = 1): string {
   if (!lines.length || depth > TOC_DEPTH) return "";
   const entries = lines.map((line) => {
     const label = escapeHtml(line.label);
-    const link = line.href ? `<a href="${line.href}">${label}</a>` : label;
+    const link = line.href ? `<a href="${escapeHtml(line.href)}">${label}</a>` : label;
     return `<li>${link}${tocMarkup(line.children, depth + 1)}</li>`;
   });
   return `<ol>${entries.join("")}</ol>`;
@@ -218,6 +232,10 @@ function tocMarkup(lines: TocLine[], depth = 1): string {
 
 const countLines = (lines: TocLine[]): number =>
   lines.reduce((total, line) => total + 1 + countLines(line.children), 0);
+
+function sectionHref(sections: PrintSection[], { chapter, anchor }: LinkPlace): string {
+  return `#${anchor ?? sectionPage(sections.findIndex((section) => section.chapter === chapter))}`;
+}
 
 export function printTocLines(book: ExportBook, sections: PrintSection[], contents: string): TocLine[] {
   const isContents = (label: string) =>
@@ -227,14 +245,15 @@ export function printTocLines(book: ExportBook, sections: PrintSection[], conten
     if (!section.titled || isContents(section.head) || fromSections.at(-1)?.label === section.head) return;
     fromSections.push({ label: section.head, href: `#${sectionPage(index)}`, children: [] });
   });
-  const hrefOf = (chapter: number | null) => {
-    const index = chapter === null ? -1 : sections.findIndex((section) => section.chapter === chapter);
-    return index === -1 ? null : `#${sectionPage(index)}`;
+  const find = placeFinder(book.chapters);
+  const hrefOf = ({ chapter, anchor }: ExportTocItem) => {
+    const place = find(chapter, anchor);
+    return place && sectionHref(sections, place);
   };
   const fromBook = (items: ExportTocItem[]): TocLine[] =>
     items
       .filter((item) => !isContents(item.label))
-      .map((item) => ({ label: item.label, href: hrefOf(item.chapter), children: fromBook(item.children) }));
+      .map((item) => ({ label: item.label, href: hrefOf(item), children: fromBook(item.children) }));
   const bookLines = fromBook(tocWithFallback(book));
   return fromSections.length > countLines(bookLines) ? fromSections : bookLines;
 }
@@ -268,6 +287,7 @@ export function documentHead(book: ExportBook, css: string): string {
 export function buildPrintDocument(book: ExportBook, setup: PrintSetup, labels: PrintLabels): string {
   const geometry = pageGeometry(setup.options);
   const sections = printSections(book);
+  const find = placeFinder(book.chapters);
   const css = [
     printPageCss(
       setup.options,
@@ -286,7 +306,12 @@ export function buildPrintDocument(book: ExportBook, setup: PrintSetup, labels: 
     ...frontMatter(book),
     toc ? `<nav class="pt-print-front pt-print-toc"><h2>${escapeHtml(labels.contents)}</h2>${toc}</nav>` : "",
     '<div class="book-content">',
-    ...sections.map(sectionMarkup),
+    ...sections.map((section, index) =>
+      sectionMarkup(
+        { ...section, html: rewriteLinks(section.html, find, (place) => sectionHref(sections, place)) },
+        index,
+      ),
+    ),
     "</div>",
     "</body>",
     "</html>",

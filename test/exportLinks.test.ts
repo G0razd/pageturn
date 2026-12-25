@@ -62,15 +62,15 @@ describe("links in an exported EPUB", () => {
   it("point to the file and id of their target", async () => {
     const documents = await epubDocuments();
     expect(linksOf(documents.get("chapter-1.xhtml")!)).toEqual([
-      ["5", "chapter-5.xhtml#c2-note%205"],
-      ["6", "chapter-5.xhtml#c2-pozn%25%C3%A1"],
+      ["5", "chapter-3.xhtml#c2-note%205"],
+      ["6", "chapter-3.xhtml#c2-pozn%25%C3%A1"],
       ["7", null],
     ]);
-    expect(linksOf(documents.get("chapter-5.xhtml")!)).toEqual([
+    expect(linksOf(documents.get("chapter-3.xhtml")!)).toEqual([
       ["back", "chapter-1.xhtml#c0-start"],
-      ["tail", "chapter-4.xhtml#c1-tail"],
+      ["tail", "chapter-2.xhtml#c1-tail"],
     ]);
-    expect(linksOf(documents.get("chapter-6.xhtml")!)).toEqual([
+    expect(linksOf(documents.get("chapter-4.xhtml")!)).toEqual([
       ["second", "chapter-2.xhtml"],
       ["gone", null],
     ]);
@@ -78,9 +78,9 @@ describe("links in an exported EPUB", () => {
 
   it("list contents entries with their place inside the chapter", async () => {
     expect(linksOf((await epubDocuments()).get("nav.xhtml")!)).toEqual([
-      ["Tail", "chapter-4.xhtml#c1-tail"],
-      ["Notes", "chapter-5.xhtml"],
-      ["Lost", "chapter-5.xhtml"],
+      ["Tail", "chapter-2.xhtml#c1-tail"],
+      ["Notes", "chapter-3.xhtml"],
+      ["Lost", "chapter-3.xhtml"],
     ]);
   });
 
@@ -106,8 +106,8 @@ describe("links in an exported HTML file", () => {
     const document = new DOMParser().parseFromString(html, "text/html");
     expect(linksOf(document)).toEqual([
       ["Tail", "#c1-tail"],
-      ["Notes", "#ch-4"],
-      ["Lost", "#ch-4"],
+      ["Notes", "#ch-2"],
+      ["Lost", "#ch-2"],
       ["5", "#c2-note 5"],
       ["6", "#c2-pozn%á"],
       ["7", null],

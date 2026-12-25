@@ -1,4 +1,5 @@
 import { runningHeads } from "../book/runningHeads.ts";
+import { joinSplitChapters } from "../book/splitChapters.ts";
 import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
 import { escapeHtml } from "./escape.ts";
 
@@ -44,19 +45,19 @@ function pageParagraphs(text: string): string[] {
 }
 
 export function reflowExportBook(book: ReflowBook): ExportBook {
-  const count = book.chapters.length;
+  const { chapters, chapterOf } = joinSplitChapters(book.chapters);
   const heads = runningHeads(book);
   return {
     title: book.title,
     author: book.author,
     language: book.language,
     css: book.css,
-    chapters: book.chapters.map((chapter, index) => ({
-      title: chapter.title.trim() || String(index + 1),
-      html: chapter.html,
-      head: heads[index],
+    chapters: chapters.map(({ title, html, firstUnit }, index) => ({
+      title: title.trim() || String(index + 1),
+      html,
+      head: heads[firstUnit],
     })),
-    toc: mapToc(book.toc, (unit) => (unit >= 0 && unit < count ? unit : null)),
+    toc: mapToc(book.toc, (unit) => chapterOf[unit] ?? null),
     coverUrl: book.coverUrl,
   };
 }

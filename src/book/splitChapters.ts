@@ -1,14 +1,23 @@
 import { HEADING_SELECTOR, headingText } from "./headings.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 
-const SPLIT_ABOVE = 32_000;
+export const SPLIT_ABOVE = 32_000;
 const PART_SIZE = 16_000;
 const CONTAINERS = new Set(["DIV", "SECTION", "ARTICLE", "MAIN", "BLOCKQUOTE", "ASIDE"]);
 
-export function splitHtml(html: string, partSize = PART_SIZE): string[] {
+interface HtmlPart {
+  html: string;
+  joinDepth: number;
+}
+
+function elementOf(html: string): HTMLElement {
   const root = document.createElement("div");
   root.innerHTML = html;
-  return splitChildren(root, partSize).filter((part) => part.trim());
+  return root;
+}
+
+export function splitHtml(html: string, partSize = PART_SIZE): HtmlPart[] {
+  return splitChildren(elementOf(html), partSize).filter((part) => part.html.trim());
 }
 
 function htmlOf(node: Node): string {
@@ -19,11 +28,11 @@ function htmlOf(node: Node): string {
   return holder.innerHTML;
 }
 
-function splitChildren(container: Element, partSize: number): string[] {
-  const parts: string[] = [];
+function splitChildren(container: Element, partSize: number): HtmlPart[] {
+  const parts: HtmlPart[] = [];
   let current = "";
   const flush = () => {
-    if (current) parts.push(current);
+    if (current) parts.push({ html: current, joinDepth: 0 });
     current = "";
   };
   for (const child of Array.from(container.childNodes)) {
@@ -38,8 +47,8 @@ function splitChildren(container: Element, partSize: number): string[] {
       splitChildren(child, partSize).forEach((inner, index) => {
         const shell = child.cloneNode(false) as Element;
         if (index > 0) shell.removeAttribute("id");
-        shell.innerHTML = inner;
-        parts.push(shell.outerHTML);
+        shell.innerHTML = inner.html;
+        parts.push({ html: shell.outerHTML, joinDepth: index > 0 ? inner.joinDepth + 1 : 0 });
       });
       continue;
     }
@@ -75,15 +84,15 @@ export function splitLargeChapters(
       parted.push(chapter);
       continue;
     }
-    for (const [part, html] of splitHtml(chapter.html, partSize).entries()) {
-      const holder = document.createElement("div");
-      holder.innerHTML = html;
+    for (const [part, { html, joinDepth }] of splitHtml(chapter.html, partSize).entries()) {
+      const holder = elementOf(html);
       for (const element of Array.from(holder.querySelectorAll("[id]")))
         anchors.set(element.id, parted.length);
       parted.push({
         html,
         text: holder.textContent ?? "",
         title: chapter.title,
+        ...(part > 0 && { joinDepth }),
         ...(part > 0 && !startsWithHeading(holder) && { continued: true }),
       });
     }
@@ -101,8 +110,7 @@ export function splitLargeChapters(
 
   const chapters = parted.map((chapter) => {
     if (!chapter.html.includes("data-unit")) return chapter;
-    const holder = document.createElement("div");
-    holder.innerHTML = chapter.html;
+    const holder = elementOf(chapter.html);
     for (const link of Array.from(holder.querySelectorAll("a[data-unit]"))) {
       const anchor = link.getAttribute("data-anchor") ?? undefined;
       const unit = unitOf(Number(link.getAttribute("data-unit")), anchor);
@@ -113,4 +121,49 @@ export function splitLargeChapters(
   });
 
   return { ...book, chapters, toc: remapToc(book.toc) };
+}
+
+function appendPart(whole: Element, part: Chapter): void {
+  let target = whole;
+  let source: Element = elementOf(part.html);
+  for (let depth = part.joinDepth ?? 0; depth > 0; depth--) {
+    if (!target.lastElementChild || !source.firstElementChild) break;
+    target = target.lastElementChild;
+    source = source.firstElementChild;
+  }
+  target.append(...source.childNodes);
+}
+
+export interface JoinedChapter {
+  title: string;
+  html: string;
+  firstUnit: number;
+}
+
+export function joinSplitChapters(parts: Chapter[]): { chapters: JoinedChapter[]; chapterOf: number[] } {
+  const chapterOf: number[] = [];
+  const groups: Chapter[][] = [];
+  const firstUnits: number[] = [];
+  parts.forEach((part, unit) => {
+    if (part.joinDepth === undefined || !groups.length) {
+      groups.push([]);
+      firstUnits.push(unit);
+    }
+    groups.at(-1)!.push(part);
+    chapterOf.push(groups.length - 1);
+  });
+  const moved = groups.length < parts.length;
+  const chapters = groups.map((group, index) => {
+    const { title, html } = group[0]!;
+    const chapter = { title, html, firstUnit: firstUnits[index]! };
+    if (!moved || (group.length === 1 && !html.includes("data-unit"))) return chapter;
+    const whole = elementOf(html);
+    for (const part of group.slice(1)) appendPart(whole, part);
+    for (const link of Array.from(whole.querySelectorAll("a[data-unit]"))) {
+      const unit = Number(link.getAttribute("data-unit"));
+      link.setAttribute("data-unit", String(chapterOf[unit] ?? unit));
+    }
+    return { ...chapter, html: whole.innerHTML };
+  });
+  return { chapters, chapterOf };
 }
