@@ -1,8 +1,11 @@
 import { EPUB } from "foliate-js/epub.js";
 import { reflowBook } from "./foliate.ts";
+import { defineGroupBy } from "./groupBy.ts";
 import { plainSvgLinks } from "./svgLinks.ts";
 import type { ReflowBook } from "./types.ts";
 import { unzipFile } from "./zip.ts";
+
+defineGroupBy(Object, Map);
 
 export async function openEpub(file: Blob): Promise<ReflowBook> {
   const entries = await unzipFile(file);

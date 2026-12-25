@@ -16,6 +16,9 @@ describe("cleanTitle", () => {
 
   it("keeps decimals in a file-name title", () => {
     expect(cleanTitle("Guide_v2.5")).toBe("Guide v2.5");
+    expect(cleanTitle("Guide_v1.2.3.final")).toBe("Guide v1.2.3 final");
+    expect(cleanTitle("Part_1..5")).toBe("Part 1 5");
+    expect(cleanTitle("Part_1.")).toBe("Part 1");
   });
 
   it("keeps hyphens and dots of a written title", () => {

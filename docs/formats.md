@@ -8,6 +8,20 @@ NUL bytes → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!do
 `.htm`, `.xhtml` name with markup) or TXT (`.txt`, `.text` name only). Anything else is rejected. The format modules
 are lazy-loaded chunks (`ACCEPTED_EXTENSIONS` lists the extensions the file pickers offer).
 
+## Oldest supported browsers
+
+PDF needs Safari and iOS 16.4 or newer; EPUB also opens in Safari 16.0. Both were checked with the built app in WebKit
+16.4 and 16.0. Vite lowers syntax for old browsers but adds no missing functions, so two are covered here:
+
+- **PDF** imports pdf.js and its worker from `pdfjs-dist/legacy/build`, which bring `Promise.withResolvers` (Safari
+  17.4) and other missing functions. Library and worker must come from the same folder. Vite copies the worker as it is,
+  and its static class blocks set the 16.4 limit.
+- **EPUB** needs `Object.groupBy` and `Map.groupBy` (Safari 17.4) for foliate-js; `groupBy.ts#defineGroupBy` adds them
+  when they are missing.
+
+A lookbehind (`(?<=`, `(?<!`) in any pattern of the main script stops the whole app below Safari 16.4, so write the
+pattern without one. Tests: `test/oldBrowsers.test.ts`.
+
 ## MOBI / AZW3 / EPUB (`mobi.ts`, `epub.ts`, shared `foliate.ts`)
 
 foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). foliate-js `EPUB` reads EPUB 2/3 through a
@@ -179,7 +193,7 @@ or multi-volume RARs fail with the extractor's error.
 
 ## PDF (`src/book/pdf.ts`)
 
-pdf.js 4.10.38 (same version as vymenne-listy). Units are pages. The outline becomes the TOC, with destinations
+pdf.js 4.10.38, legacy build (same version as vymenne-listy). Units are pages. The outline becomes the TOC, with destinations
 resolved to page indexes. `pageText(i)` extracts and caches page text for search.
 
 Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `pageText(i)`, `pageAspect(i)` and

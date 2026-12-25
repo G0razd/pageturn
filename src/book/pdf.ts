@@ -4,8 +4,8 @@ import {
   TextLayer,
   type PDFDocumentProxy,
   type PDFPageProxy,
-} from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+} from "pdfjs-dist/legacy/build/pdf.mjs";
+import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
 import { textLayerScale } from "../reader/textLayerScale.ts";
 import { applyTextFix, detectTextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
