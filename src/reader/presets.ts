@@ -34,7 +34,10 @@ export interface Preset {
 export const MAX_NAME = 40;
 
 export const presetSettings = (saved: PresetSettings): PresetSettings =>
-  Object.fromEntries(PRESET_KEYS.map((key) => [key, saved[key]])) as unknown as PresetSettings;
+  ({
+    ...Object.fromEntries(PRESET_KEYS.map((key) => [key, saved[key]])),
+    ownColors: saved.theme === "own" ? saved.ownColors : null,
+  }) as unknown as PresetSettings;
 
 export const cleanName = (name: string) => name.replace(/\s+/g, " ").trim().slice(0, MAX_NAME).trim();
 
@@ -43,7 +46,10 @@ function freeName(presets: readonly Preset[], name: string, id: string): string 
     presets.filter((preset) => preset.id !== id).map((preset) => preset.name.toLowerCase()),
   );
   let free = name;
-  for (let number = 2; taken.has(free.toLowerCase()); number++) free = `${name} ${number}`;
+  for (let number = 2; taken.has(free.toLowerCase()); number++) {
+    const suffix = ` ${number}`;
+    free = name.slice(0, MAX_NAME - suffix.length).trim() + suffix;
+  }
   return free;
 }
 
@@ -76,10 +82,10 @@ export function restorePreset(presets: readonly Preset[], preset: Preset, index:
   return [...presets.slice(0, index), preset, ...presets.slice(index)];
 }
 
-export const applyPreset = ({ id, settings }: Preset): PresetSettings & { preset: string } => ({
-  ...settings,
-  preset: id,
-});
+export function applyPreset({ id, settings }: Preset): Partial<PresetSettings> & { preset: string } {
+  const { ownColors, ...look } = settings;
+  return { ...look, ...(ownColors && { ownColors }), preset: id };
+}
 
 export const presetChanged = (preset: Preset, saved: PresetSettings): boolean =>
   JSON.stringify(preset.settings) !== JSON.stringify(presetSettings(saved));

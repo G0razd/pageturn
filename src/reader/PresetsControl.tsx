@@ -71,6 +71,8 @@ export interface DeletedPreset {
   index: number;
 }
 
+const UNDO = "undo";
+
 export function PresetsControl({
   saved,
   deleted,
@@ -78,13 +80,14 @@ export function PresetsControl({
   onChange,
 }: {
   saved: SavedSettings;
-  deleted: DeletedPreset | null;
-  onDeleted(deleted: DeletedPreset | null): void;
+  deleted: DeletedPreset[];
+  onDeleted(deleted: DeletedPreset[]): void;
   onChange(patch: Partial<SavedSettings>): void;
 }) {
   const t = useT();
   const [presets, changePresets] = usePresets();
   const [renaming, setRenaming] = useState<string | null>(null);
+  const lastDeleted = deleted[deleted.length - 1];
   const focusNext = useRef<string | null>(null);
 
   const takeFocus = (id: string) => (button: HTMLButtonElement | null) => {
@@ -107,7 +110,7 @@ export function PresetsControl({
 
   return (
     <div className="pt-presets">
-      {presets.length === 0 && !deleted && <p className="pt-presets-intro">{t("presets.intro")}</p>}
+      {presets.length === 0 && !lastDeleted && <p className="pt-presets-intro">{t("presets.intro")}</p>}
       {presets.length > 0 && (
         <ul>
           {presets.map((preset, index) => {
@@ -153,7 +156,8 @@ export function PresetsControl({
                   title={t("presets.delete")}
                   onClick={() => {
                     changePresets((current) => deletePreset(current, preset.id));
-                    onDeleted({ preset, index });
+                    onDeleted([...deleted, { preset, index }]);
+                    focusNext.current = UNDO;
                   }}
                 >
                   <Icon name="trash" />
@@ -175,16 +179,15 @@ export function PresetsControl({
         </ul>
       )}
       <div role="status">
-        {deleted && (
+        {lastDeleted && (
           <p className="pt-presets-deleted">
-            <span>{t("presets.deleted", { name: deleted.preset.name })}</span>
+            <span>{t("presets.deleted", { name: lastDeleted.preset.name })}</span>
             <button
-              key={deleted.preset.id}
-              autoFocus
+              ref={takeFocus(UNDO)}
               onClick={() => {
-                focusNext.current = deleted.preset.id;
-                changePresets((current) => restorePreset(current, deleted.preset, deleted.index));
-                onDeleted(null);
+                focusNext.current = lastDeleted.preset.id;
+                changePresets((current) => restorePreset(current, lastDeleted.preset, lastDeleted.index));
+                onDeleted(deleted.slice(0, -1));
               }}
             >
               {t("presets.undo")}

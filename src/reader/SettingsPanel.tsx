@@ -389,7 +389,7 @@ export function SettingsPanel({
   ];
   const tabIds = tabs.map((tab) => tab.id);
   const [stored, setStored] = useState(storedTab);
-  const [deleted, setDeleted] = useState<DeletedPreset | null>(null);
+  const [deleted, setDeleted] = useState<DeletedPreset[]>([]);
   const active = resolveTab(stored, tabIds) ?? "theme";
   const activeTab = tabs.find((tab) => tab.id === active);
 

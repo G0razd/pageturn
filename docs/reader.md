@@ -204,14 +204,15 @@ bottom sheet is at most 70 % of the screen high and scrolls inside; touch target
 
 ### Presets (`presets.ts`, `usePresets.ts`, `PresetsControl.tsx`)
 
-A preset is a name and a copy of every setting except the view and the performance, which belong to the device. The list
-is stored in `localStorage` (`pageturn-presets`) and follows changes made in another tab; `settings.preset` holds the id
-of the one in use. `presetChanged` compares the saved copy with the settings, so the list says when they differ and
-offers to save the changes. A taken name gets a number, a name has at most 40 characters, and a deleted preset can be
-put back until the panel closes. Automatic sizes are saved as `"auto"` and suit each screen; sizes set by hand are saved
-as set and only shown smaller where the page has no room (`withinLimits`), so a preset made on a wide screen is readable
-on a phone and is not altered there. Entries read from storage pass `storedPresets`, which repairs them with
-`migrateSettings`.
+A preset is a name and a copy of every setting except the view and the performance, which belong to the device. The
+list is stored in `localStorage` (`pageturn-presets`) and follows changes made in another tab; `settings.preset` holds
+the id of the one in use. `presetChanged` compares the saved copy with the settings, so the list says when they differ
+and offers to save the changes. A taken name gets a number, a name has at most 40 characters, and deleted presets can
+be put back, the last one first, until the panel closes. A preset holds the reader's own colours only when it uses
+them, so applying another one keeps them. Automatic sizes are saved as `"auto"` and suit each screen; sizes set by
+hand are saved as set and only shown smaller where the page has no room (`withinLimits`), so a preset made on a wide
+screen is readable on a phone and is not altered there. Entries read from storage pass `storedPresets`, which repairs
+them with `migrateSettings`.
 
 ### Layout modes (`layoutMode.ts`)
 

@@ -67,6 +67,13 @@ describe("saving a preset", () => {
   });
 });
 
+describe("a long name that is taken", () => {
+  it("keeps its number within 40 characters", () => {
+    const long = addPreset([], "a", "x".repeat(40), plain);
+    expect(names(addPreset(long, "b", "x".repeat(40), plain))[1]).toBe(`${"x".repeat(38)} 2`);
+  });
+});
+
 describe("changing the list", () => {
   it("renames one preset, to its own name in another case too", () => {
     expect(names(renamePreset(two, "a", "Night"))).toEqual(["Night", "Plain"]);
@@ -96,6 +103,13 @@ describe("using a preset", () => {
     expect(read).toMatchObject({ preset: "a", theme: "own", marginX: 80, view: "book", performance: "auto" });
     expect(presetSettings(read)).toEqual(two[0]!.settings);
     expect(presetChanged(two[0]!, read)).toBe(false);
+  });
+
+  it("leaves the reader's own colours alone when it does not use them", () => {
+    const ownColors = { background: "#cfe8cf", text: "#102010" };
+    const applied: SavedSettings = { ...plain, ownColors, ...applyPreset(two[1]!) };
+    expect(applied.ownColors).toEqual({ background: "#cfe8cf", text: "#102010" });
+    expect(presetChanged(two[1]!, applied)).toBe(false);
   });
 
   it("counts a changed setting, not a changed view", () => {

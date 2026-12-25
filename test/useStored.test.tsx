@@ -25,11 +25,15 @@ function anotherTabStores(key: string, value: unknown) {
   act(() => void window.dispatchEvent(new StorageEvent("storage", { key })));
 }
 
-beforeEach(() => {
-  localStorage.clear();
+function open() {
   const root = createRoot(document.createElement("div"));
   act(() => root.render(<Tab />));
   unmount = () => act(() => root.unmount());
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  open();
 });
 
 afterEach(() => {
@@ -59,6 +63,19 @@ describe("useSettings", () => {
 });
 
 describe("usePresets", () => {
+  it("keeps a preset the browser could not store after the panel closes and opens", () => {
+    const full = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("full");
+    });
+    act(() => presets[1]((list) => addPreset(list, "a", "Kept", settings[0])));
+    unmount();
+    open();
+    expect(presets[0].map(({ name }) => name)).toEqual(["Kept"]);
+    full.mockRestore();
+    act(() => presets[1]((list) => list));
+    expect(stored("pageturn-presets")).toHaveLength(1);
+  });
+
   it("adds to the list another tab stored, even before this tab heard of it", () => {
     const other = addPreset([], "a", "Other tab", settings[0]);
     localStorage.setItem("pageturn-presets", JSON.stringify(other));

@@ -5,7 +5,10 @@ export interface StoredChange<T> {
   shown: T;
 }
 
+const unsaved = new Map<string, unknown>();
+
 function read<T>(key: string, parse: (value: unknown) => T, fallback: T): T {
+  if (unsaved.has(key)) return unsaved.get(key) as T;
   try {
     const stored = localStorage.getItem(key);
     return stored === null ? fallback : parse(JSON.parse(stored));
@@ -14,19 +17,18 @@ function read<T>(key: string, parse: (value: unknown) => T, fallback: T): T {
   }
 }
 
-function write(key: string, value: unknown): boolean {
+function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
-    return true;
+    unsaved.delete(key);
   } catch {
-    return false;
+    unsaved.set(key, value);
   }
 }
 
 export function useStored<T>(key: string, parse: (value: unknown) => T, follow: (shown: T, stored: T) => T) {
   const [value, setValue] = useState(() => read(key, parse, parse(null)));
   const latest = useRef(value);
-  const unsaved = useRef(false);
 
   const show = useCallback((next: T) => {
     latest.current = next;
@@ -36,7 +38,7 @@ export function useStored<T>(key: string, parse: (value: unknown) => T, follow: 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== key && event.key !== null) return;
-      unsaved.current = false;
+      unsaved.delete(key);
       show(follow(latest.current, read(key, parse, parse(null))));
     };
     window.addEventListener("storage", onStorage);
@@ -46,8 +48,8 @@ export function useStored<T>(key: string, parse: (value: unknown) => T, follow: 
   const change = useCallback(
     (edit: (shown: T, stored: T) => StoredChange<T>) => {
       const shown = latest.current;
-      const next = edit(shown, unsaved.current ? shown : read(key, parse, shown));
-      unsaved.current = !write(key, next.stored);
+      const next = edit(shown, read(key, parse, shown));
+      write(key, next.stored);
       show(next.shown);
     },
     [key, parse, show],
