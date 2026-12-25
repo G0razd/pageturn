@@ -198,7 +198,7 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
     (items ?? []).map((item) => {
       const resolved = tocTargets.get(item);
       return {
-        label: item.label.replace(/\s+/g, " ").trim() || "Untitled",
+        label: (item.label ?? "").replace(/\s+/g, " ").trim() || "Untitled",
         target: resolved ? finalTarget(resolved) : null,
         children: mapToc(item.subitems),
       };

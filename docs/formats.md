@@ -56,6 +56,8 @@ already rewritten to blob URLs. We then:
    showed 3,085 of its 21,884 words. A body with no such table comes out unchanged. A real data table that large
    loses its column spans.
 
+A contents entry without text (an empty link, a link that holds only a picture) is listed as "Untitled".
+
 A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets index into it, and `textRange`
 maps them back to a DOM `Range` over the same HTML.
 
