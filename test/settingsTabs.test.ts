@@ -96,6 +96,7 @@ describe("tabResetPatch", () => {
     version: 2,
     layout: "original",
     theme: "light",
+    ownColors: null,
     bookColors: "auto",
     font: "serif",
     scale: "auto",

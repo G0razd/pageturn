@@ -38,6 +38,7 @@ import { ReaderNotice } from "./ReaderNotice.tsx";
 import { bookTypeCss, resolveAuto, settingsPatch, shownSettings } from "./layoutMode.ts";
 import {
   geometryOptions,
+  themeStyle,
   typographyKey,
   typographyStyle,
   useSettings,
@@ -227,7 +228,7 @@ export function Reader({
   const typography = typographyKey(wanted);
   const geometry = useMemo(() => geometryOptions(wanted), [typography]);
   const barsHidden = focus && !peek && panel !== "settings";
-  const style = typographyStyle(settings) as CSSProperties;
+  const style = { ...typographyStyle(settings), ...themeStyle(settings) } as CSSProperties;
   const percent = formatPercent(scrub ?? position.fraction);
   const title = shownTitle(book.title, settings.cleanTitles);
   const subtitle = position.label ?? unitLabel(position.location.unit);

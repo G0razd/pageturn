@@ -1,10 +1,10 @@
 import { ProgressCard } from "../reader/LayoutProgress.tsx";
-import { useSettings } from "../reader/settings.ts";
+import { themeStyle, useSettings } from "../reader/settings.ts";
 
 export function OpeningScreen({ text, fraction = null }: { text: string; fraction?: number | null }) {
   const [settings] = useSettings();
   return (
-    <div className={`pt-reader pt-opening theme-${settings.theme}`}>
+    <div className={`pt-reader pt-opening theme-${settings.theme}`} style={themeStyle(settings)}>
       <header className="pt-topbar">
         <span className="pt-icon-button pt-opening-slot" aria-hidden="true" />
         <div className="pt-title">

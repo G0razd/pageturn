@@ -3,7 +3,9 @@ import {
   DEFAULT_SETTINGS,
   geometryOptions,
   migrateSettings,
+  ownTheme,
   stepScale,
+  themeStyle,
   typographyKey,
   typographyStyle,
   type ReaderSettings,
@@ -12,6 +14,7 @@ import {
 const base: ReaderSettings = {
   layout: "custom",
   theme: "light",
+  ownColors: null,
   bookColors: "auto",
   font: "serif",
   scale: 1,
@@ -212,10 +215,49 @@ describe("migrateSettings", () => {
     expect(DEFAULT_SETTINGS.bookColors).toBe("auto");
   });
 
+  it("brings the reader's own colours back and drops a broken pair", () => {
+    const ownColors = { background: "#cfe8cf", text: "#102010" };
+    expect(migrateSettings({ layout: "fit", theme: "own", ownColors })).toMatchObject({
+      theme: "own",
+      ownColors,
+    });
+    expect(migrateSettings({ layout: "fit", theme: "sepia", ownColors })).toMatchObject({
+      theme: "sepia",
+      ownColors,
+    });
+    expect(migrateSettings({ layout: "fit", theme: "own", ownColors: { background: "blue" } })).toMatchObject(
+      {
+        theme: "light",
+        ownColors: null,
+      },
+    );
+    expect(migrateSettings({ layout: "fit", theme: "neon" }).theme).toBe("light");
+  });
+
   it("falls back to Auto for a missing or unknown page turn", () => {
     expect(migrateSettings(null).pageTurn).toBe("auto");
     expect(migrateSettings({ pageTurn: "wobble" }).pageTurn).toBe("auto");
     expect(DEFAULT_SETTINGS.pageTurn).toBe("auto");
+  });
+});
+
+describe("own colours", () => {
+  it("start from the theme in use, then from the last pair", () => {
+    expect(ownTheme({ theme: "sepia", ownColors: null })).toEqual({
+      theme: "own",
+      ownColors: { background: "#f5ead3", text: "#3b2d1e" },
+    });
+    const ownColors = { background: "#cfe8cf", text: "#102010" };
+    expect(ownTheme({ theme: "dark", ownColors })).toEqual({ theme: "own", ownColors });
+  });
+
+  it("colour the reader only while they are chosen", () => {
+    const ownColors = { background: "#cfe8cf", text: "#102010" };
+    expect(themeStyle({ theme: "own", ownColors })).toMatchObject({
+      "--paper": "#cfe8cf",
+      "--ink": "#102010",
+    });
+    expect(themeStyle({ theme: "sepia", ownColors })).toEqual({});
   });
 });
 

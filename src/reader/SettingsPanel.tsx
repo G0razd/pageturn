@@ -6,6 +6,8 @@ import { formatPercent } from "../i18n/translate.ts";
 import type { PageTurn } from "../perf/policy.ts";
 import type { ActivePlugin } from "../plugins/registry.ts";
 import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL, type MarginLimits } from "./layout.ts";
+import type { OwnColors } from "./ownColors.ts";
+import { OwnColorsControl } from "./OwnColorsControl.tsx";
 import { Segmented, Slider, Toggle } from "./SettingControls.tsx";
 import {
   DEFAULT_SETTINGS,
@@ -13,7 +15,8 @@ import {
   type FontFamily,
   type ReaderSettings,
   type SavedSettings,
-  type Theme,
+  ownTheme,
+  type BuiltInTheme,
 } from "./settings.ts";
 import { SettingsTabIcon } from "./SettingsTabIcons.tsx";
 import {
@@ -32,9 +35,12 @@ import "./settings.css";
 const MARGIN_MIN = 4;
 const MARGIN_STEP = 2;
 
+const ownSwatch = (colors: OwnColors | null) =>
+  colors ? { background: colors.background, color: colors.text } : undefined;
+
 const TAB_KEY = "pageturn-settings-tab";
 
-const THEMES: { value: Theme; label: MessageKey }[] = [
+const THEMES: { value: BuiltInTheme; label: MessageKey }[] = [
   { value: "light", label: "theme.light" },
   { value: "sepia", label: "theme.sepia" },
   { value: "dark", label: "theme.dark" },
@@ -130,7 +136,18 @@ function SettingControl({
                 {t(theme.label)}
               </button>
             ))}
+            <button
+              className={`pt-swatch pt-swatch-own${settings.theme === "own" ? " active" : ""}`}
+              style={ownSwatch(settings.ownColors)}
+              onClick={() => onChange(ownTheme(settings))}
+              aria-pressed={settings.theme === "own"}
+            >
+              {t("theme.own")}
+            </button>
           </div>
+          {settings.theme === "own" && settings.ownColors && (
+            <OwnColorsControl colors={settings.ownColors} onChange={(ownColors) => onChange({ ownColors })} />
+          )}
         </div>
       );
     case "scale":

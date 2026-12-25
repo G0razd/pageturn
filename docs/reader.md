@@ -191,13 +191,13 @@ tabs show for reflow vs paged books and book vs scroll view live in the pure `se
 the tabs (`pinnedSettings`), so it is two taps away from the page. The bottom sheet is at most 70 % of the screen high
 and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 
-| Tab     | Settings                                                                                                                                                                                                                                      |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Theme   | layout Original/Fit/Custom (reflow only); Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); book case and parallax tilt (book view); book colours auto/publisher/theme (reflow only); clean up titles |
-| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                                                                                                              |
-| Spacing | (reflow only) paragraph spacing, word spacing, side margins 4-80 px, top/bottom margins 4-96 px, less where the page has no room                                                                                                              |
-| Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                                                                                                                                         |
-| Motion  | page turn auto/curl/3D book/slide/none, performance auto/smooth/light                                                                                                                                                                         |
+| Tab     | Settings                                                                                                                                                                                                                                                                                                    |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme   | layout Original/Fit/Custom (reflow only); Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white), My colours (a background and a text colour the reader picks); book case and parallax tilt (book view); book colours auto/publisher/theme (reflow only); clean up titles |
+| Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                                                                                                                                                                            |
+| Spacing | (reflow only) paragraph spacing, word spacing, side margins 4-80 px, top/bottom margins 4-96 px, less where the page has no room                                                                                                                                                                            |
+| Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                                                                                                                                                                                                       |
+| Motion  | page turn auto/curl/3D book/slide/none, performance auto/smooth/light                                                                                                                                                                                                                                       |
 
 ### Layout modes (`layoutMode.ts`)
 
@@ -261,13 +261,17 @@ the book's own CSS. Setting `bookColors`:
 - **Keep publisher colours**: inline colours stay and the stylesheet colours come back from `ReflowBook.colorCss`
   (`scopeColors`, where the colours of `html` and `body` become `--paper` and `--ink` of the view). A book that sets any
   colour gets a white page with black text under its own rules, as other readers do, whatever the theme. No repair runs.
+- **My colours** (`ownColors.ts`): `ownColorsStyle` makes every reader colour (page, bars, desk, links, controls) from
+  the picked background and text, set inline on `.pt-reader`. Under a contrast of 4.5 to 1 the panel warns and offers
+  black or white text, whichever stands out on that background; only the page shows such a pair, the bars and panels
+  already use the readable text, so the way back stays visible. It counts as a theme for the rules here.
 - **Always theme colours**: `themeColorsCss` for the whole book.
 
 `sanitizeHtml` removes `!important` from inline colours, since nothing could override them. `--pt-link` is the colour of
 links on the page per theme, at least 3:1 on its paper. Not covered: opacity, text
 drawn in SVG, colours inside `@layer` or `@supports`, and `body.<class>` rules, which count as `body`. Export and print do not use any of this.
 
-Tests: `test/{bookColors,sanitize,settings}.test.ts`; the CSS itself needs a browser.
+Tests: `test/{bookColors,ownColors,sanitize,settings}.test.ts`; the CSS itself needs a browser.
 
 ## Focus and fullscreen
 

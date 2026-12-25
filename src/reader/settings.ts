@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
 import type { BookColors } from "./bookColors.ts";
+import { ownColorsStyle, storedOwnColors, THEME_COLORS, type OwnColors } from "./ownColors.ts";
 import { AUTO, AUTO_KEYS, type Auto, type AutoKey } from "./autoLayout.ts";
 import {
   FIT_LAYOUT,
@@ -20,13 +21,15 @@ import {
   type SpreadMode,
 } from "./layout.ts";
 
-export type Theme = "light" | "sepia" | "dark" | "black" | "contrast";
+export type BuiltInTheme = keyof typeof THEME_COLORS;
+type Theme = BuiltInTheme | "own";
 type ViewMode = "book" | "scroll";
 export type FontFamily = "serif" | "sans" | "book" | "dyslexia" | "mono" | "publisher";
 
 export interface ReaderSettings {
   layout: LayoutMode;
   theme: Theme;
+  ownColors: OwnColors | null;
   bookColors: BookColors;
   font: FontFamily;
   scale: number;
@@ -68,6 +71,7 @@ export const DEFAULT_SETTINGS: SavedSettings = {
   ...FIT_LAYOUT,
   layout: "original",
   theme: prefersDark() ? "dark" : "light",
+  ownColors: null,
   bookColors: "auto",
   pageTurn: "auto",
   parallax: false,
@@ -122,6 +126,9 @@ export function migrateSettings(stored: Record<string, unknown> | null, phone = 
   }
   for (const key of BOOK_TOGGLES)
     if (typeof settings[key] !== "boolean") settings[key] = DEFAULT_SETTINGS[key];
+  settings.ownColors = storedOwnColors(stored?.ownColors);
+  if (settings.theme === "own" ? !settings.ownColors : !Object.hasOwn(THEME_COLORS, settings.theme))
+    settings.theme = DEFAULT_SETTINGS.theme;
   if (!BOOK_COLORS.includes(settings.bookColors)) settings.bookColors = DEFAULT_SETTINGS.bookColors;
   const turn: unknown = stored?.pageTurn;
   if (turn === "flip") return { ...settings, pageTurn: "book3d" };
@@ -206,6 +213,17 @@ const FONT_STACKS: Record<FontFamily, string> = {
   mono: 'ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace',
   publisher: "inherit",
 };
+
+export const themeStyle = ({ theme, ownColors }: Pick<ReaderSettings, "theme" | "ownColors">) =>
+  theme === "own" && ownColors ? ownColorsStyle(ownColors) : {};
+
+export const ownTheme = ({
+  theme,
+  ownColors,
+}: Pick<ReaderSettings, "theme" | "ownColors">): Pick<ReaderSettings, "theme" | "ownColors"> => ({
+  theme: "own",
+  ownColors: ownColors ?? THEME_COLORS[theme === "own" ? "light" : theme],
+});
 
 export function typographyStyle(settings: ReaderSettings): Record<string, string> {
   return {

@@ -4,7 +4,7 @@ import type { ReaderSettings, SavedSettings } from "./settings.ts";
 
 export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion";
 
-export type SettingKey = Exclude<keyof ReaderSettings, "view">;
+export type SettingKey = Exclude<keyof ReaderSettings, "view" | "ownColors">;
 
 export interface TabContext {
   reflow: boolean;
