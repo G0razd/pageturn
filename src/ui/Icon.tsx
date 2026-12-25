@@ -9,6 +9,7 @@ const ICONS = {
   type: "M4 18L9 6l5 12M5.8 14h6.4M15 18l3-7.5 3 7.5M15.8 16h4.4",
   upload: "M12 16V4M7 9l5-5 5 5M5 20h14",
   fix: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3M17 15l1.5 1.5L20 15l-1.5-1.5zM6 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z",
+  edit: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
   trash: "M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3",
   install: "M12 4v11M7 10l5 5 5-5M5 20h14",
   download: "M12 3v12M7 10l5 5 5-5M4 15v5h16v-5",

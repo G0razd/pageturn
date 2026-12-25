@@ -1,7 +1,8 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
 import type { BookColors } from "./bookColors.ts";
 import { ownColorsStyle, storedOwnColors, THEME_COLORS, type OwnColors } from "./ownColors.ts";
+import { useStored } from "./useStored.ts";
 import { AUTO, AUTO_KEYS, type Auto, type AutoKey } from "./autoLayout.ts";
 import {
   FIT_LAYOUT,
@@ -49,6 +50,7 @@ export interface ReaderSettings {
   cleanTitles: boolean;
   performance: PerformanceSetting;
   view: ViewMode;
+  preset: string | null;
 }
 
 const SETTINGS_VERSION = 2;
@@ -79,6 +81,7 @@ export const DEFAULT_SETTINGS: SavedSettings = {
   cleanTitles: true,
   performance: "auto",
   view: "book",
+  preset: null,
 };
 
 const PAGE_TURNS: readonly string[] = ["auto", "curl", "book3d", "slide", "none"] satisfies PageTurn[];
@@ -129,6 +132,7 @@ export function migrateSettings(stored: Record<string, unknown> | null, phone = 
   settings.ownColors = storedOwnColors(stored?.ownColors);
   if (settings.theme === "own" ? !settings.ownColors : !Object.hasOwn(THEME_COLORS, settings.theme))
     settings.theme = DEFAULT_SETTINGS.theme;
+  if (typeof settings.preset !== "string") settings.preset = null;
   if (!BOOK_COLORS.includes(settings.bookColors)) settings.bookColors = DEFAULT_SETTINGS.bookColors;
   const turn: unknown = stored?.pageTurn;
   if (turn === "flip") return { ...settings, pageTurn: "book3d" };
@@ -137,27 +141,27 @@ export function migrateSettings(stored: Record<string, unknown> | null, phone = 
   return settings;
 }
 
-function load(): SavedSettings {
-  try {
-    return migrateSettings(JSON.parse(localStorage.getItem(KEY) ?? "null") as Record<string, unknown> | null);
-  } catch {
-    return DEFAULT_SETTINGS;
-  }
+export type SettingsChange = Partial<SavedSettings> | ((stored: SavedSettings) => Partial<SavedSettings>);
+
+const parseSettings = (value: unknown) => migrateSettings(value as Record<string, unknown> | null);
+
+const keepView = (shown: SavedSettings, stored: SavedSettings): SavedSettings => ({
+  ...stored,
+  view: shown.view,
+});
+
+export function applyChange(shown: SavedSettings, stored: SavedSettings, change: SettingsChange) {
+  const patch = typeof change === "function" ? change(stored) : change;
+  const next: SavedSettings = { ...stored, ...patch };
+  return { stored: next, shown: patch.view ? next : keepView(shown, next) };
 }
 
 export function useSettings() {
-  const [settings, setSettings] = useState(load);
-  const update = useCallback((patch: Partial<SavedSettings>) => {
-    setSettings((previous) => {
-      const next = { ...previous, ...patch };
-      try {
-        localStorage.setItem(KEY, JSON.stringify(next));
-      } catch {
-        return next;
-      }
-      return next;
-    });
-  }, []);
+  const [settings, changeStored] = useStored(KEY, parseSettings, keepView);
+  const update = useCallback(
+    (change: SettingsChange) => changeStored((shown, stored) => applyChange(shown, stored, change)),
+    [changeStored],
+  );
   return [settings, update] as const;
 }
 

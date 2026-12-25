@@ -6,6 +6,7 @@ const PATHS: Record<SettingsTab, string> = {
   text: "M4 18L9 6l5 12M5.8 14h6.4M15 18l3-7.5 3 7.5M15.8 16h4.4",
   spacing: "M4 5h16M4 19h16M12 8v8M9 10l3-3 3 3M9 14l3 3 3-3",
   page: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4",
+  presets: "M6 4h12v16l-6-4-6 4z",
   motion: "M5 12h10M11 7l5 5-5 5M19 6v12",
 };
 
