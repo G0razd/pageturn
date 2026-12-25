@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { strToU8, zipSync } from "fflate";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { openEpub } from "../src/book/epub.ts";
 import type { ReflowBook, TocItem } from "../src/book/types.ts";
 
@@ -46,6 +46,20 @@ async function open(spine: Item[], files: Record<string, string>, toc = ""): Pro
 const texts = (book: ReflowBook) => book.chapters.map((chapter) => chapter.text);
 const labels = (items: TocItem[]) => items.map((item) => item.label);
 
+function refuseNetwork() {
+  const real = globalThis.fetch;
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", async (input: unknown) => {
+    const url = String(input);
+    if (url.startsWith("blob:")) return real(url);
+    asked.push(url);
+    throw new TypeError("Failed to fetch");
+  });
+  return asked;
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
 describe("a contents list with an entry that has no text", () => {
   it("opens, and calls the entry Untitled", async () => {
     const book = await open(
@@ -55,5 +69,42 @@ describe("a contents list with an entry that has no text", () => {
     );
     expect(labels(book.toc)).toEqual(["Untitled", "Untitled", "One"]);
     expect(texts(book)).toEqual(["The lantern burned."]);
+  });
+});
+
+describe("a chapter whose file name is encoded in the book", () => {
+  it.each([
+    ["Q%26A.xhtml", "Q&A.xhtml"],
+    ["one%2Ctwo.xhtml", "one,two.xhtml"],
+    ["one%2Btwo.xhtml", "one+two.xhtml"],
+    ["part%231.xhtml", "part#1.xhtml"],
+    ["a%20b%26c.xhtml", "a b&c.xhtml"],
+  ])("finds %s in the ZIP as %s", async (href, name) => {
+    const asked = refuseNetwork();
+    const book = await open([{ href }], { [name]: page("<p>The lantern burned.</p>") });
+    expect(texts(book)).toEqual(["The lantern burned."]);
+    expect(asked).toEqual([]);
+  });
+
+  it("finds a name that is encoded in the ZIP too", async () => {
+    const book = await open([{ href: "Q%26A.xhtml" }], { "Q%26A.xhtml": page("<p>Encoded twice.</p>") });
+    expect(texts(book)).toEqual(["Encoded twice."]);
+  });
+});
+
+describe("a chapter whose file is missing", () => {
+  const NOTE = "This chapter is missing from the file.";
+  const two = { "two.xhtml": page("<p>Morning came.</p>") };
+
+  it.each([
+    ["not in the ZIP", "one.xhtml", undefined, {}],
+    ["empty", "one.xhtml", undefined, { "one.xhtml": "" }],
+    ["named with a stray percent sign", "100%25.xhtml", undefined, {}],
+    ["of an old document type", "one.html", "text/x-oeb1-document", {}],
+  ])("shows a note when it is %s, without the network", async (_, href, type, files) => {
+    const asked = refuseNetwork();
+    const book = await open([{ href, type }, { href: "two.xhtml" }], { ...files, ...two });
+    expect(texts(book)).toEqual([NOTE, "Morning came."]);
+    expect(asked).toEqual([]);
   });
 });

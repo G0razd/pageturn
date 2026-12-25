@@ -335,6 +335,7 @@ export const cs: Messages = {
   "error.noFb2": "Tento archiv neobsahuje žádný soubor FB2.",
   "error.emptyHtml": "Tento soubor HTML je prázdný.",
   "error.emptyText": "Tento textový soubor je prázdný.",
+  "book.missingChapter": "Tato kapitola v souboru chybí.",
   "word.empty": "Tento dokument je prázdný.",
   "word.encrypted": "Tento dokument Wordu je chráněný heslem. Odeberte heslo ve Wordu a otevřete ho znovu.",
   "word.oldDoc":

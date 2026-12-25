@@ -307,6 +307,7 @@ export const ja: Messages = {
   "error.noFb2": "このアーカイブには FB2 ファイルが含まれていません。",
   "error.emptyHtml": "この HTML ファイルは空です。",
   "error.emptyText": "このテキストファイルは空です。",
+  "book.missingChapter": "この章はファイルに含まれていません。",
   "word.empty": "この文書は空です。",
   "word.encrypted":
     "この Word 文書はパスワードで保護されています。Word でパスワードを解除してから開き直してください。",

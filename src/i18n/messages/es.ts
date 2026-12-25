@@ -313,6 +313,7 @@ export const es: Messages = {
   "error.noFb2": "Este archivo comprimido no contiene ningún archivo FB2.",
   "error.emptyHtml": "Este archivo HTML está vacío.",
   "error.emptyText": "Este archivo de texto está vacío.",
+  "book.missingChapter": "Este capítulo falta en el archivo.",
   "word.empty": "Este documento está vacío.",
   "word.encrypted":
     "Este documento de Word está protegido con contraseña. Quita la contraseña en Word y vuelve a abrirlo.",

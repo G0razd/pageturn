@@ -339,6 +339,7 @@ export const ar: Messages = {
   "error.noFb2": "لا يحتوي هذا الأرشيف على ملف FB2.",
   "error.emptyHtml": "ملف HTML هذا فارغ.",
   "error.emptyText": "هذا الملف النصي فارغ.",
+  "book.missingChapter": "هذا الفصل غير موجود في الملف.",
   "word.empty": "هذا المستند فارغ.",
   "word.encrypted": "مستند Word هذا محمي بكلمة مرور. أزل كلمة المرور في Word ثم افتحه مرة أخرى.",
   "word.oldDoc": "هذا الملف من Word 95 أو إصدار أقدم. احفظه بتنسيق .docx في Word لفتحه هنا.",

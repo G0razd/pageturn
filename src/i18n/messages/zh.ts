@@ -299,6 +299,7 @@ export const zh: Messages = {
   "error.noFb2": "此压缩包中没有 FB2 文件。",
   "error.emptyHtml": "此 HTML 文件为空。",
   "error.emptyText": "此文本文件为空。",
+  "book.missingChapter": "文件中缺少这一章。",
   "word.empty": "此文档为空。",
   "word.encrypted": "此 Word 文档受密码保护。请在 Word 中删除密码后重新打开。",
   "word.oldDoc": "此文件来自 Word 95 或更早版本。请在 Word 中另存为 .docx 后在此打开。",

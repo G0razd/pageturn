@@ -312,6 +312,7 @@ export const pt: Messages = {
   "error.noFb2": "Este arquivo compactado não contém nenhum arquivo FB2.",
   "error.emptyHtml": "Este arquivo HTML está vazio.",
   "error.emptyText": "Este arquivo de texto está vazio.",
+  "book.missingChapter": "Este capítulo está faltando no arquivo.",
   "word.empty": "Este documento está vazio.",
   "word.encrypted":
     "Este documento do Word está protegido por senha. Remova a senha no Word e abra-o novamente.",

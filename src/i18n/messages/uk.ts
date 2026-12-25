@@ -336,6 +336,7 @@ export const uk: Messages = {
   "error.noFb2": "Цей архів не містить файлу FB2.",
   "error.emptyHtml": "Цей файл HTML порожній.",
   "error.emptyText": "Цей текстовий файл порожній.",
+  "book.missingChapter": "Цього розділу немає у файлі.",
   "word.empty": "Цей документ порожній.",
   "word.encrypted": "Цей документ Word захищено паролем. Зніміть пароль у Word і відкрийте його знову.",
   "word.oldDoc":

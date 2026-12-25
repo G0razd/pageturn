@@ -12,7 +12,7 @@ declare module "foliate-js/mobi.js" {
   export interface FoliateSection {
     id?: number | string;
     linear?: string;
-    load?: () => Promise<string>;
+    load?: () => Promise<string | null>;
     resolveHref?: (href: string) => string;
   }
 
