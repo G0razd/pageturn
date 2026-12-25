@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
+import { holdPlace, progressInSection, topInSection } from "./holdPlace.ts";
 import { textRange } from "./textRange.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
@@ -23,55 +24,59 @@ export function ReflowScrollView({
   const article = useRef<HTMLElement>(null);
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
+  const releasePlace = useRef(() => {});
 
   const section = (unit: number) =>
     article.current?.querySelector<HTMLElement>(`section[data-unit="${unit}"]`);
-
-  const scrollToTop = (top: number, smooth: boolean) =>
-    scroller.current?.scrollTo({ top: Math.max(0, top - TOP_OFFSET), behavior: smooth ? "smooth" : "auto" });
-
-  const revealSection = (element: HTMLElement) => {
-    if (scroller.current) scroller.current.scrollTop = Math.max(0, element.offsetTop - TOP_OFFSET);
-  };
 
   const offsetIn = (element: { getBoundingClientRect(): DOMRect }) =>
     element.getBoundingClientRect().top -
     scroller.current!.getBoundingClientRect().top +
     scroller.current!.scrollTop;
 
-  const navigate = (request: NavRequest, smooth = true) => {
+  const hold = (element: HTMLElement, top: () => number) => {
+    releasePlace.current();
+    if (scroller.current) releasePlace.current = holdPlace(scroller.current, element, top);
+  };
+
+  const navigate = (request: NavRequest) => {
     if (request.kind === "location") {
-      const element = section(request.location.unit);
-      if (element) scrollToTop(element.offsetTop + element.offsetHeight * request.location.progress, smooth);
+      const { unit, progress } = request.location;
+      const element = section(unit);
+      if (element) hold(element, () => topInSection(element, progress) - TOP_OFFSET);
     } else if (request.kind === "text") {
       const element = section(request.unit);
-      if (element) revealSection(element);
-      const range = element ? textRange(element, request.start, request.end) : null;
-      if (range) scrollToTop(offsetIn(range) - window.innerHeight * 0.25, smooth);
+      if (!element) return;
+      const range = textRange(element, request.start, request.end);
+      const above = () => (range ? scroller.current!.clientHeight * 0.25 : 0);
+      hold(element, () => offsetIn(range ?? element) - TOP_OFFSET - above());
     } else {
-      const sectionElement = section(request.target.unit);
-      if (sectionElement) revealSection(sectionElement);
-      const anchor = request.target.anchor
-        ? article.current?.querySelector(`#${CSS.escape(request.target.anchor)}`)
-        : null;
-      const element = anchor ?? section(request.target.unit);
-      if (element) scrollToTop(offsetIn(element), smooth);
+      const { unit, anchor } = request.target;
+      const element = section(unit);
+      const target = anchor ? article.current?.querySelector(`#${CSS.escape(anchor)}`) : null;
+      if (element) hold(element, () => offsetIn(target ?? element) - TOP_OFFSET);
     }
   };
 
+  const scrollScreens = (screens: number) => {
+    releasePlace.current();
+    scroller.current?.scrollBy({ top: scroller.current.clientHeight * screens, behavior: "smooth" });
+  };
+
   useImperativeHandle(ref, () => ({
-    navigate: (request) => navigate(request),
-    next: () => scroller.current?.scrollBy({ top: scroller.current.clientHeight * 0.85, behavior: "smooth" }),
-    prev: () =>
-      scroller.current?.scrollBy({ top: -scroller.current.clientHeight * 0.85, behavior: "smooth" }),
+    navigate,
+    next: () => scrollScreens(0.85),
+    prev: () => scrollScreens(-0.85),
     seek: (fraction) => {
+      releasePlace.current();
       const element = scroller.current;
       if (element) element.scrollTop = fraction * (element.scrollHeight - element.clientHeight);
     },
   }));
 
   useEffect(() => {
-    navigate({ kind: "location", location: initial }, false);
+    navigate({ kind: "location", location: initial });
+    return () => releasePlace.current();
   }, [book]);
 
   useEffect(() => {
@@ -81,10 +86,10 @@ export function ReflowScrollView({
     const report = () => {
       frame = 0;
       const sections = Array.from(article.current?.children ?? []) as HTMLElement[];
-      const line = element.scrollTop + TOP_OFFSET + 1;
+      const top = element.scrollTop + TOP_OFFSET;
       let current = sections[0];
       for (const candidate of sections) {
-        if (candidate.offsetTop <= line) current = candidate;
+        if (candidate.offsetTop <= top + 1) current = candidate;
         else break;
       }
       if (!current) return;
@@ -92,7 +97,7 @@ export function ReflowScrollView({
       onPositionRef.current({
         location: {
           unit: Number(current.dataset.unit),
-          progress: Math.min(1, Math.max(0, (line - current.offsetTop) / Math.max(1, current.offsetHeight))),
+          progress: progressInSection(current, top),
         },
         fraction: max > 0 ? element.scrollTop / max : 0,
       });

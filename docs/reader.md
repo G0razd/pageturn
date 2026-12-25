@@ -12,6 +12,11 @@ The **location** saved per book is `{ unit, progress }`. Switching views or re-p
 keeps it. `positionSaver.ts` writes it 600 ms after a turn, and
 at once when the page is hidden or the reader closes.
 
+**Jumps in scroll view** (`holdPlace.ts`): a chapter that was never drawn has an estimated height of 2400 px, so every
+jump (saved place, contents, link, search hit) first draws its chapter in full, then scrolls at once, without animation.
+For 2 seconds, or until the reader touches, scrolls or types, it goes back to that place whenever a chapter changes size.
+Tests: `test/holdPlace.test.ts`.
+
 ## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 
 Our own engine, not a library (StPageFlip ran a `requestAnimationFrame` loop forever that rewrote the style of every
@@ -383,7 +388,6 @@ Detection (`policy.ts`, pure; `device.ts` reads the browser; `usePerformance.ts`
    least 30% of frames took over 34 ms; it ignores runs under 6 frames.
 
 Other speed-ups: heading positions are read in one batch per chapter (`Paginator`), `ReflowScrollView` chapters
-use `content-visibility: auto` (a jump to an anchor or search hit scrolls to the chapter first so it is laid out
-before measuring), resize is debounced 180 ms (`useElementSize`), and FlipBook empties pages beyond the keep range.
+use `content-visibility: auto` (see "Jumps in scroll view"), resize is debounced 180 ms (`useElementSize`), and FlipBook empties pages beyond the keep range.
 
 Tests: `test/{layout,settings,settingsImmersive,perf}.test.ts`.
