@@ -24,8 +24,9 @@ pattern without one. Tests: `test/oldBrowsers.test.ts`.
 
 ## MOBI / AZW3 / EPUB (`mobi.ts`, `epub.ts`, shared `foliate.ts`)
 
-foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). foliate-js `EPUB` reads EPUB 2/3 through a
-loader over the ZIP entries (fflate `unzip`). A chapter name is looked up as written, then with its `%` escapes decoded (`Q%26A.xhtml` finds
+foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). A MOBI6 book is read as HTML, where
+`<br></br>` means two breaks, so `mobiBreaks.ts#singleBreaks` first makes it one; verse was double spaced without it.
+foliate-js `EPUB` reads EPUB 2/3 through a loader over the ZIP entries (fflate `unzip`). A chapter name is looked up as written, then with its `%` escapes decoded (`Q%26A.xhtml` finds
 `Q&A.xhtml`). Both give the same book shape, and `foliate.ts#reflowBook` turns it
 into a `ReflowBook`. Each section's `load()` gives a blob URL of an HTML document with images and stylesheets
 already rewritten to blob URLs. We then:
