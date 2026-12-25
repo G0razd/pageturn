@@ -50,6 +50,13 @@ element whose class mentions chapter/title/heading), else the previous chapter's
 label as untitled and show the previous title (the book title at the start), so a book with no chapter markup at
 all, such as a whole novel in one MOBI section, shows its title instead of "Section 3".
 
+## Files inside a book (`bookFiles.ts`)
+
+`openBook` passes every `blob:` URL a reflowed book shows (chapters, cover, stylesheets) through `withInertFiles`. Plain image, audio, video and font types stay as they are. An
+SVG is rewritten by DOMPurify (`inertSvg`): scripts, event handlers, `foreignObject`, `animate` and `set` go, and `use`
+may point only inside the same drawing. An untyped picture gets the type its first bytes show, and anything else becomes
+`application/octet-stream`, which a browser downloads instead of opening. A new format needs nothing extra.
+
 ## Word documents (`docx.ts`, `odt.ts`, `rtf.ts`, `doc.ts`, shared `htmlBook.ts`)
 
 View only. Each opener makes HTML and hands it to `htmlBook.ts#documentBook`, which sanitises it, splits chapters at the
