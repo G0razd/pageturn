@@ -4,7 +4,7 @@ declare module "foliate-js/mobi.js" {
   export type FoliateContributor = string | { name?: FoliateText };
 
   export interface FoliateTocItem {
-    label: string;
+    label?: string | null;
     href?: string;
     subitems?: FoliateTocItem[];
   }
