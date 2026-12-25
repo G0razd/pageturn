@@ -27,7 +27,7 @@ const TABLE =
 const RTF_TABLE = String.raw`{\rtf1\ansi\pard Before\par\trowd\cellx1000\cellx2000\pard\intbl Name\cell Age\cell\row\trowd\cellx1000\cellx2000\pard\intbl John\cell 42\cell\row\pard After\par}`;
 
 const LINES_IN_ITALICS = "<p><i>First line<br/>second line</i></p>";
-const OLD_WRAPPERS = '<font size="3"><p>One</p><p>Two</p></font><center>Three<div>Four</div></center>Five';
+const OLD_WRAPPERS = '<font size="3"><p>One</p><p>Two</p></font><center>Three</center><center>Four</center>Five';
 const STANZA = '<p class="stanza">Roses are red,<br>violets are blue.<br></p><p>Prose\nafter.</p>';
 
 describe("bookToText", () => {
