@@ -3,6 +3,7 @@ import type { Location } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { deviceSignals } from "../perf/device.ts";
 import { Icon } from "../ui/Icon.tsx";
+import { turnedPlace } from "./startPlace.ts";
 import { heroGoesLive, SAMPLE } from "./hero.ts";
 import type { HeroLiveBookHandle } from "./HeroLiveBook.tsx";
 
@@ -14,7 +15,7 @@ const IDLE_TIMEOUT_MS = 1500;
 
 export interface SampleOpen {
   file: Blob;
-  at: Location;
+  at?: Location;
 }
 
 interface LiveProps {
@@ -91,7 +92,7 @@ export function HeroBook({ onOpen }: { onOpen(sample?: SampleOpen): void }) {
     };
   }, [goesLive]);
 
-  const open = () => onOpen(live ? { file: live.file, at: location.current } : undefined);
+  const open = () => onOpen(live ? { file: live.file, at: turnedPlace(location.current) } : undefined);
   const LiveBook = live?.Book;
 
   return (

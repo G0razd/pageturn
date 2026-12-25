@@ -17,12 +17,15 @@ import {
   saveProgress,
   type LibraryEntry,
 } from "./library/store.ts";
+import { startPlace } from "./library/startPlace.ts";
 import { thumbnail } from "./library/thumbnail.ts";
 import { useRemovedBooks } from "./library/useRemovedBooks.ts";
+import { BUILT_IN_PLUGINS } from "./plugins/builtIn.ts";
 import { onLaunchFiles } from "./pwa.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
+import { placeOfferPlugin, type OfferedPlace } from "./reader/PlaceOffer.tsx";
 import { Reader } from "./reader/Reader.tsx";
 import { OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { Splash } from "./ui/Splash.tsx";
@@ -34,6 +37,7 @@ interface Reading {
   initial: Location;
   file: Blob;
   sourceUrl?: string;
+  offer?: OfferedPlace;
 }
 
 interface OpenOptions {
@@ -126,24 +130,32 @@ export function App() {
     try {
       const book = await openBook(file, name);
       let id = entryId(name, file.size);
-      let initial: Location = { unit: 0, progress: 0 };
+      let saved: Location | undefined;
       if (options.embed) {
-        setReading({ id, book, file, initial: options.at ?? initial, sourceUrl: options.sourceUrl });
+        setReading({
+          id,
+          book,
+          file,
+          initial: startPlace(undefined, options.at).start,
+          sourceUrl: options.sourceUrl,
+        });
         return;
       }
       try {
         const entry = await saveBook(file, name, book, await thumbnail(book), options.sourceUrl);
         id = entry.id;
-        initial = entry.location ?? initial;
+        saved = entry.location;
         rememberReturning();
       } catch {
         unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       }
+      const { start, other } = startPlace(saved, options.at);
       setReading({
         id,
         book,
         file,
-        initial: options.at ?? initial,
+        initial: start,
+        offer: other && { saved: start, other, from: options.sourceUrl ? "link" : "preview" },
         sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
       });
       setRoute(id);
@@ -254,6 +266,7 @@ export function App() {
         }
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
+        plugins={reading.offer && [...BUILT_IN_PLUGINS, placeOfferPlugin(reading.offer)]}
       />
     );
   }
