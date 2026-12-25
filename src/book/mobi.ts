@@ -4,7 +4,7 @@ import { reflowBook } from "./foliate.ts";
 import { singleBreaks } from "./mobiBreaks.ts";
 import type { ReflowBook } from "./types.ts";
 
-class Mobi extends MOBI {
+export class Mobi extends MOBI {
   override decode(bytes: AllowSharedBufferSource) {
     const markup = super.decode(bytes);
     return this.headers.mobi.version < 8 ? singleBreaks(markup) : markup;
