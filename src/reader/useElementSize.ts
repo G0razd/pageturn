@@ -7,7 +7,7 @@ export interface Size {
 
 const SETTLE_MS = 180;
 
-export function useElementSize(ref: RefObject<HTMLElement | null>): Size | null {
+export function useElementSize(ref: RefObject<HTMLElement | null>, mount = ""): Size | null {
   const [size, setSize] = useState<Size | null>(null);
   useEffect(() => {
     const element = ref.current;
@@ -30,6 +30,6 @@ export function useElementSize(ref: RefObject<HTMLElement | null>): Size | null 
       clearTimeout(timer);
       observer.disconnect();
     };
-  }, [ref]);
+  }, [ref, mount]);
   return size;
 }

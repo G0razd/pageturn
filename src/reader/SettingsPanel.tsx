@@ -5,9 +5,16 @@ import type { MessageKey } from "../i18n/messages/en.ts";
 import { formatPercent } from "../i18n/translate.ts";
 import type { PageTurn } from "../perf/policy.ts";
 import type { ActivePlugin } from "../plugins/registry.ts";
-import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL } from "./layout.ts";
+import { COLUMN_WIDTH_FULL, PAGE_WIDTH_FILL, type MarginLimits } from "./layout.ts";
 import { Segmented, Slider, Toggle } from "./SettingControls.tsx";
-import { DEFAULT_SETTINGS, stepScale, type FontFamily, type ReaderSettings, type Theme } from "./settings.ts";
+import {
+  DEFAULT_SETTINGS,
+  stepScale,
+  type FontFamily,
+  type ReaderSettings,
+  type SavedSettings,
+  type Theme,
+} from "./settings.ts";
 import { SettingsTabIcon } from "./SettingsTabIcons.tsx";
 import {
   isSettingsTab,
@@ -21,6 +28,9 @@ import {
   type SettingKey,
 } from "./settingsTabs.ts";
 import "./settings.css";
+
+const MARGIN_MIN = 4;
+const MARGIN_STEP = 2;
 
 const TAB_KEY = "pageturn-settings-tab";
 
@@ -80,11 +90,13 @@ function rememberTab(tab: string) {
 function SettingControl({
   name,
   settings,
+  limits,
   onChange,
 }: {
   name: SettingKey;
   settings: ReaderSettings;
-  onChange(patch: Partial<ReaderSettings>): void;
+  limits: MarginLimits;
+  onChange(patch: Partial<SavedSettings>): void;
 }) {
   const t = useT();
   const pageWidthLabel = (value: number) => (value >= PAGE_WIDTH_FILL ? t("option.fill") : `${value}px`);
@@ -246,9 +258,9 @@ function SettingControl({
         <Slider
           label={t("setting.marginX")}
           value={settings.marginX}
-          min={8}
-          max={80}
-          step={2}
+          min={MARGIN_MIN}
+          max={Math.min(80, limits.marginX)}
+          step={MARGIN_STEP}
           display={`${settings.marginX}px`}
           onChange={(marginX) => onChange({ marginX })}
         />
@@ -258,9 +270,9 @@ function SettingControl({
         <Slider
           label={t("setting.marginY")}
           value={settings.marginY}
-          min={8}
-          max={96}
-          step={2}
+          min={MARGIN_MIN}
+          max={Math.min(96, limits.marginY)}
+          step={MARGIN_STEP}
           display={`${settings.marginY}px`}
           onChange={(marginY) => onChange({ marginY })}
         />
@@ -329,14 +341,16 @@ function SettingControl({
 
 export function SettingsPanel({
   settings,
+  limits,
   reflow,
   plugins,
   onChange,
 }: {
   settings: ReaderSettings;
+  limits: MarginLimits;
   reflow: boolean;
   plugins: readonly ActivePlugin[];
-  onChange(patch: Partial<ReaderSettings>): void;
+  onChange(patch: Partial<SavedSettings>): void;
 }) {
   const t = useT();
   const context = { reflow, view: settings.view };
@@ -363,7 +377,7 @@ export function SettingsPanel({
     rememberTab(tab);
   };
 
-  const change = (patch: Partial<ReaderSettings>) => {
+  const change = (patch: Partial<SavedSettings>) => {
     onChange(patch);
     if (patch.layout === "custom") select("text");
   };
@@ -388,7 +402,7 @@ export function SettingsPanel({
   return (
     <div className="pt-sheet" role="dialog" aria-label={t("reader.settings")}>
       {pinnedSettings(context).map((name) => (
-        <SettingControl key={name} name={name} settings={settings} onChange={onChange} />
+        <SettingControl key={name} name={name} settings={settings} limits={limits} onChange={onChange} />
       ))}
       <div className="pt-tabs" role="tablist" aria-label={t("settings.groups")} onKeyDown={onKeyDown}>
         {tabs.map(({ id, icon, label }) => (
@@ -416,7 +430,7 @@ export function SettingsPanel({
       >
         {activeTab?.Content && <activeTab.Content />}
         {activeTab?.settings.map((name) => (
-          <SettingControl key={name} name={name} settings={settings} onChange={change} />
+          <SettingControl key={name} name={name} settings={settings} limits={limits} onChange={change} />
         ))}
         {active === "theme" && (
           <label className="pt-setting pt-language-setting">

@@ -15,7 +15,9 @@ at once when the page is hidden or the reader closes.
 **Jumps in scroll view** (`holdPlace.ts`): a chapter that was never drawn has an estimated height of 2400 px, so every
 jump (saved place, contents, link, search hit) first draws its chapter in full, then scrolls at once, without animation.
 For 2 seconds, or until the reader touches, scrolls or types, it goes back to that place whenever a chapter changes size.
-Tests: `test/holdPlace.test.ts`.
+The paragraph on the reading line (`readingPlace.ts`) is remembered after every scroll. When the text gets another size
+or width (a setting, a turned phone), the view goes back to that paragraph.
+Tests: `test/{holdPlace,readingPlace}.test.ts`.
 
 **Keys** (`pageKeys.ts`, `test/pageKeys.test.ts`): the arrows, Page Up / Down and Space move one page in book view and
 0.85 of a screen in scroll view (`screenScroll.ts`), in every kind of book. A press during the smooth scroll counts from
@@ -89,11 +91,19 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   spread from 640 px up. A spread whose lines would hold under 28 characters (`charsPerLine`) becomes one page.
 - **Size**: below "fill" the page is `min(0.7 × height, pageWidth, slot)` wide, at least 420 px where the slot allows,
   height capped at 1100 px. The page takes its whole slot at "fill" and on a phone.
+- **Automatic sizes** (`autoLayout.ts`): text size, margins, page width and column width are saved as `"auto"` until
+  the reader sets them. `autoLayout(screen)` picks them for a phone, a phone held sideways, a tablet, a laptop or a wide
+  screen, again after every resize; `shownSettings` / `resolveAuto` replace `"auto"` with the number shown. A number the
+  reader set is in real pixels on every screen and is never replaced. Settings stored before this (`version` below 2) are
+  converted once: the old defaults become `"auto"`, other margins keep the size an upright phone showed (× 0.65).
+- **Margin limits** (`marginLimits`): a margin never leaves less than 28 characters on a line (or 75 % of the page,
+  where that is less), nor takes more than a fifth of the height at each end. The saved number stays; the sliders end
+  at the limit.
 - **Phones** (`isPhoneStage`: under 600 px wide, or held sideways): `stageInset` gives the desk 0 or 6 px
-  (24 px elsewhere, less where that would turn the window into a phone), and
-  `phoneMargins` scales the saved margins (sides × 0.65, top and bottom × 0.65, or × 0.42 on a short screen), so the
-  default holds 35 to 45 characters on a line at 390 px. The saved setting never changes and its slider still works.
+  (24 px elsewhere, less where that would turn the window into a phone).
   Without 28 px above the text (`hasRunningHeads`) the running head and page number are left out.
+- **Scroll view margins**: the side margins pad the column; the top and bottom one is a border of the scroller, so the
+  text keeps clear of both bars all through the book.
 - **Resizing** (`useLayoutSize`, `relayoutNeeded`): on a touch screen the browser's address bar sliding in and out
   (same width, up to 120 px of height) only scales the page (`--pt-fit`); anything else lays the book out again.
 - **Other sizes**: `pdfPageSize` (PDF and DjVu) takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max
@@ -185,7 +195,7 @@ and scrolls inside; touch targets are 44 px. Styles: `settings.css`.
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Theme   | layout Original/Fit/Custom (reflow only); Paper, Sepia, Night, Black (OLED, `#000` with soft grey text), Contrast (black on white); book case and parallax tilt (book view); book colours auto/publisher/theme (reflow only); clean up titles |
 | Text    | (reflow only) text size, font (serif, sans, Book = Literata, dyslexia stack, mono, Publisher), line height, justify, hyphenation                                                                                                              |
-| Spacing | (reflow only) paragraph spacing, word spacing, side margins 8-80 px, top/bottom margins 8-96 px                                                                                                                                               |
+| Spacing | (reflow only) paragraph spacing, word spacing, side margins 4-80 px, top/bottom margins 4-96 px, less where the page has no room                                                                                                              |
 | Page    | book view: page width, pages shown auto/one/two; scroll view: column width 30 em-full                                                                                                                                                         |
 | Motion  | page turn auto/curl/3D book/slide/none, performance auto/smooth/light                                                                                                                                                                         |
 
@@ -221,7 +231,7 @@ waits for the fonts embedded in the book before it measures (`embeddedFaces`).
 `typographyKey` joins everything that changes the layout (layout mode, font, size, line height, justify, hyphenation,
 paragraph and word spacing, margins, page width, spread mode); a change re-paginates the book view after a 220 ms
 debounce so dragging a slider paginates once. Theme, page turn, performance and column width do not re-paginate.
-Margins also pad the scroll column (`--pt-margin-x/y`, × 0.65 under 640 px); column width is `--pt-column`.
+Margins also apply to the scroll view (`--pt-margin-x/y`); column width is `--pt-column`.
 
 Three on/off switches (`migrateSettings` fills a missing or non-boolean value with the default). Clean up titles is on
 by default, the book case and parallax are off:

@@ -19,7 +19,7 @@ import type { ReaderPlugin } from "../plugins/types.ts";
 import { usePlugins } from "../plugins/usePlugins.ts";
 import { usePerformance } from "../perf/usePerformance.ts";
 import { Icon } from "../ui/Icon.tsx";
-import { useViewportWidth } from "../ui/useViewportWidth.ts";
+import { useViewportSize } from "../ui/useViewportSize.ts";
 import { ChromeIcon } from "./ChromeIcons.tsx";
 import { ActionButton, MoreMenu } from "./MoreMenu.tsx";
 import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
@@ -35,14 +35,17 @@ import { ReflowScrollView } from "./ReflowScrollView.tsx";
 import { positionSaver } from "./positionSaver.ts";
 import { SettingsPanel } from "./SettingsPanel.tsx";
 import { ReaderNotice } from "./ReaderNotice.tsx";
-import { bookTypeCss, settingsPatch, shownSettings } from "./layoutMode.ts";
+import { bookTypeCss, resolveAuto, settingsPatch, shownSettings } from "./layoutMode.ts";
 import {
   geometryOptions,
   typographyKey,
   typographyStyle,
   useSettings,
-  type ReaderSettings,
+  shownLimits,
+  withinLimits,
+  type SavedSettings,
 } from "./settings.ts";
+import { useElementSize } from "./useElementSize.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
 import { useFullscreen } from "./useFullscreen.ts";
@@ -77,27 +80,32 @@ export function Reader({
   const [saved, updateSettings] = useSettings();
   const reflow = book.kind === "reflow";
   const bookScale = reflow ? book.textScale : undefined;
-  const settings = useMemo(
-    () => (reflow ? shownSettings(saved, bookScale) : saved),
-    [reflow, saved, bookScale],
+  const textFix = book.textFix;
+  const [textRefreshes, setTextRefreshes] = useState(0);
+  const textRules = useTextRules(book, bookId);
+  const textVersion = `${textRefreshes}-${textRules.version}`;
+  const viewport = useViewportSize();
+  const screen = useMemo(() => ({ ...viewport, view: saved.view }), [viewport, saved.view]);
+  const wanted = useMemo(
+    () => (reflow ? shownSettings(saved, bookScale, screen) : resolveAuto(saved, screen)),
+    [reflow, saved, bookScale, screen],
   );
-  const changeSettings = (change: Partial<ReaderSettings>) =>
-    updateSettings(reflow ? settingsPatch(saved, change, bookScale) : change);
+  const stage = useRef<HTMLElement>(null);
+  const stageSize = useElementSize(stage, `${saved.view}-${textVersion}`) ?? viewport;
+  const limits = shownLimits(wanted, stageSize);
+  const settings = withinLimits(wanted, limits);
+  const changeSettings = (change: Partial<SavedSettings>) =>
+    updateSettings(reflow ? settingsPatch(saved, change, bookScale, screen) : change);
   const typeCss = reflow ? bookTypeCss(book, settings) : "";
   const [panel, setPanel] = useState<string | null>(null);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
   const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
-  const textFix = book.textFix;
-  const [textRefreshes, setTextRefreshes] = useState(0);
-  const textRules = useTextRules(book, bookId);
-  const textVersion = `${textRefreshes}-${textRules.version}`;
   const root = useRef<HTMLDivElement>(null);
   const colorCss = useBookColors(book, settings, textVersion, root);
   const [peek, setPeek] = useState(false);
   const light = usePerformance(settings.performance);
   const fullscreen = useFullscreen();
-  const viewportWidth = useViewportWidth();
   const exporter = useExport();
   const formats = useMemo(
     () => exportFormats(book).filter((format) => format !== "pdf-original" || originalFile),
@@ -216,8 +224,8 @@ export function Reader({
   }, [focus, panel, toggleFocus, active]);
 
   const viewProps = { initial: latest.current, onPosition, ref: view };
-  const typography = typographyKey(settings);
-  const geometry = useMemo(() => geometryOptions(settings), [typography]);
+  const typography = typographyKey(wanted);
+  const geometry = useMemo(() => geometryOptions(wanted), [typography]);
   const barsHidden = focus && !peek && panel !== "settings";
   const style = typographyStyle(settings) as CSSProperties;
   const percent = formatPercent(scrub ?? position.fraction);
@@ -237,7 +245,7 @@ export function Reader({
     export: embed,
     fixText: embed || book.kind !== "reflow",
   });
-  const topbar = topbarLayout(viewportWidth, topbarItems(hidden, pluginButtons));
+  const topbar = topbarLayout(viewport.width, topbarItems(hidden, pluginButtons));
   const togglePanel = (name: string) => setPanel(panel === name ? null : name);
 
   const renderCoreAction = (action: TopbarAction, labelled: boolean) => {
@@ -402,11 +410,18 @@ export function Reader({
       </header>
 
       {panel === "settings" && (
-        <SettingsPanel settings={settings} reflow={reflow} plugins={active} onChange={changeSettings} />
+        <SettingsPanel
+          settings={settings}
+          limits={limits}
+          reflow={reflow}
+          plugins={active}
+          onChange={changeSettings}
+        />
       )}
 
       <main
         className="pt-stage"
+        ref={stage}
         key={`${settings.view}-${textVersion}`}
         onClick={(event) => {
           if (
@@ -437,7 +452,7 @@ export function Reader({
           />
         )}
         {book.kind === "reflow" && settings.view === "scroll" && (
-          <ReflowScrollView book={book} decorations={decorations} {...viewProps} />
+          <ReflowScrollView book={book} typography={typography} decorations={decorations} {...viewProps} />
         )}
         {book.kind === "paged" && settings.view === "book" && (
           <PagedBookView

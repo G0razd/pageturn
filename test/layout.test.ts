@@ -9,8 +9,8 @@ import {
   hasRunningHeads,
   isPhoneStage,
   isSpread,
+  marginLimits,
   pageGeometry,
-  phoneMargins,
   pdfPageSize,
   pdfScrollWidth,
   relayoutNeeded,
@@ -171,30 +171,14 @@ describe("phone layout", () => {
     expect(isPhoneStage(1318, 442)).toBe(false);
   });
 
-  it("scales the saved margins down on a phone and leaves them alone on a desktop", () => {
-    const saved = { marginX: 28, marginY: 48, pageWidth: 760 };
-    expect(phoneMargins(saved, 390, 734)).toEqual({ marginX: 18, marginY: 31, pageWidth: 760 });
-    expect(phoneMargins(saved, 844, 300)).toEqual({ marginX: 18, marginY: 20, pageWidth: 760 });
-    expect(phoneMargins(saved, 1280, 700)).toBe(saved);
-    expect(saved).toEqual({ marginX: 28, marginY: 48, pageWidth: 760 });
+  it("limits the margins to what leaves a readable page", () => {
+    expect(marginLimits(390, 700, 16)).toEqual({ marginX: 82, marginY: 140 });
+    expect(marginLimits(300, 280, 32)).toEqual({ marginX: 36, marginY: 56 });
   });
 
-  it("keeps the margin sliders working on a phone", () => {
-    expect(phoneMargins({ marginX: 8, marginY: 8 }, 390, 734)).toEqual({ marginX: 5, marginY: 5 });
-    expect(phoneMargins({ marginX: 80, marginY: 96 }, 390, 734)).toEqual({ marginX: 52, marginY: 62 });
-  });
-
-  it("leaves unset margins to the page geometry", () => {
-    expect(phoneMargins({}, 390, 734).marginX).toBeUndefined();
-  });
-
-  it.each([
-    [390, 734, 42],
-    [360, 630, 38],
-  ])("holds 35 to 45 characters per line at the default size on a %i px phone", (width, height, chars) => {
-    const saved = { marginX: 28, marginY: 48, pageWidth: 760, fontSize: 16.96 };
-    const geometry = pageGeometry(width, height, phoneMargins(saved, width, height));
-    expect(charsPerLine(geometry.contentWidth, 16.96)).toBe(chars);
+  it("holds the margins inside the limits", () => {
+    const { padX, padTop, contentWidth } = pageGeometry(360, 300, { marginX: 80, marginY: 96, fontSize: 16 });
+    expect([padX, padTop, contentWidth]).toEqual([68, 60, 224]);
   });
 
   it("drops the running heads when the top margin has no room for them", () => {
@@ -223,10 +207,10 @@ describe("phone layout", () => {
   });
 
   it("uses a single full-width page in a phone's portrait", () => {
-    const geometry = pageGeometry(390, 734, phoneMargins({ marginX: 28, marginY: 48 }, 390, 734));
+    const geometry = pageGeometry(390, 734, { marginX: 22, marginY: 40 });
     expect(geometry.spread).toBe(false);
     expect(geometry.pageWidth).toBe(390);
-    expect(geometry.contentWidth).toBe(354);
+    expect(geometry.contentWidth).toBe(346);
   });
 
   it("fills a phone's landscape with a two-page spread", () => {

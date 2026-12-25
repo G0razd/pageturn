@@ -6,6 +6,7 @@ import { FlipBook, type FlipBookHandle } from "../reader/FlipBook.tsx";
 import type { PageSource } from "../reader/bookEngine.ts";
 import { bookCaseColor } from "../reader/caseColor.ts";
 import { Paginator, reflowSource } from "../reader/paginator.ts";
+import { shownSettings } from "../reader/layoutMode.ts";
 import { DEFAULT_SETTINGS, typographyStyle } from "../reader/settings.ts";
 import { useElementSize } from "../reader/useElementSize.ts";
 import { heroFrame, heroGeometry, heroLocation, heroScale, SAMPLE } from "./hero.ts";
@@ -15,7 +16,9 @@ export interface HeroLiveBookHandle {
   prev(): void;
 }
 
-const HERO_TYPOGRAPHY = typographyStyle({ ...DEFAULT_SETTINGS, layout: "fit" }) as CSSProperties;
+const HERO_TYPOGRAPHY = typographyStyle(
+  shownSettings({ ...DEFAULT_SETTINGS, layout: "fit" }),
+) as CSSProperties;
 
 interface Ready {
   source: PageSource;

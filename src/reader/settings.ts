@@ -1,8 +1,24 @@
 import { useCallback, useState } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
 import type { BookColors } from "./bookColors.ts";
-import { FIT_LAYOUT, LAYOUT_MODES, layoutBeforeModes, type LayoutMode } from "./layoutMode.ts";
-import { scrollColumnWidth, type GeometryOptions, type SpreadMode } from "./layout.ts";
+import { AUTO, AUTO_KEYS, type Auto, type AutoKey } from "./autoLayout.ts";
+import {
+  FIT_LAYOUT,
+  FIXED_DEFAULTS,
+  LAYOUT_MODES,
+  layoutBeforeModes,
+  type LayoutMode,
+} from "./layoutMode.ts";
+import {
+  isPhoneStage,
+  scrollColumnWidth,
+  scrollLimits,
+  stagePage,
+  marginLimits,
+  type GeometryOptions,
+  type MarginLimits,
+  type SpreadMode,
+} from "./layout.ts";
 
 export type Theme = "light" | "sepia" | "dark" | "black" | "contrast";
 type ViewMode = "book" | "scroll";
@@ -32,6 +48,11 @@ export interface ReaderSettings {
   view: ViewMode;
 }
 
+const SETTINGS_VERSION = 2;
+
+export type SavedSettings = Omit<ReaderSettings, AutoKey> &
+  Record<AutoKey, number | Auto> & { version: typeof SETTINGS_VERSION };
+
 const KEY = "pageturn-settings";
 
 const prefersDark = () => {
@@ -42,7 +63,8 @@ const prefersDark = () => {
   }
 };
 
-export const DEFAULT_SETTINGS: ReaderSettings = {
+export const DEFAULT_SETTINGS: SavedSettings = {
+  version: SETTINGS_VERSION,
   ...FIT_LAYOUT,
   layout: "original",
   theme: prefersDark() ? "dark" : "light",
@@ -68,8 +90,31 @@ export const stepScale = (scale: number, direction: 1 | -1) =>
 
 const BOOK_TOGGLES = ["parallax", "bookCase", "cleanTitles"] as const;
 
-export function migrateSettings(stored: Record<string, unknown> | null): ReaderSettings {
-  const settings = { ...DEFAULT_SETTINGS, ...stored } as ReaderSettings;
+const OLD_PHONE_MARGIN = 0.65;
+
+function migrateSize(key: AutoKey, value: unknown, fixedSizes: boolean, phone: boolean): number | Auto {
+  if (typeof value !== "number" || !Number.isFinite(value)) return AUTO;
+  if (!fixedSizes) return value;
+  if (value === FIXED_DEFAULTS[key]) return AUTO;
+  return phone && (key === "marginX" || key === "marginY")
+    ? Math.round((value * OLD_PHONE_MARGIN) / 2) * 2
+    : value;
+}
+
+const onPhone = () => {
+  try {
+    return (
+      window.matchMedia("(pointer: coarse)").matches && isPhoneStage(window.innerWidth, window.innerHeight)
+    );
+  } catch {
+    return false;
+  }
+};
+
+export function migrateSettings(stored: Record<string, unknown> | null, phone = onPhone()): SavedSettings {
+  const settings = { ...DEFAULT_SETTINGS, ...stored, version: SETTINGS_VERSION } as SavedSettings;
+  const fixedSizes = stored?.version !== SETTINGS_VERSION;
+  for (const key of AUTO_KEYS) settings[key] = migrateSize(key, stored?.[key], fixedSizes, phone);
   if (!LAYOUT_MODES.includes(stored?.layout)) {
     settings.layout = layoutBeforeModes(stored);
     settings.parallax = false;
@@ -85,7 +130,7 @@ export function migrateSettings(stored: Record<string, unknown> | null): ReaderS
   return settings;
 }
 
-function load(): ReaderSettings {
+function load(): SavedSettings {
   try {
     return migrateSettings(JSON.parse(localStorage.getItem(KEY) ?? "null") as Record<string, unknown> | null);
   } catch {
@@ -95,7 +140,7 @@ function load(): ReaderSettings {
 
 export function useSettings() {
   const [settings, setSettings] = useState(load);
-  const update = useCallback((patch: Partial<ReaderSettings>) => {
+  const update = useCallback((patch: Partial<SavedSettings>) => {
     setSettings((previous) => {
       const next = { ...previous, ...patch };
       try {
@@ -128,12 +173,29 @@ export const typographyKey = (settings: ReaderSettings) =>
 const ROOT_FONT_PX = 16;
 const textSizeRem = (scale: number) => 1.06 * scale;
 
-export const geometryOptions = (settings: ReaderSettings): GeometryOptions => ({
+export const geometryOptions = (settings: ReaderSettings): GeometryOptions & { fontSize: number } => ({
   marginX: settings.marginX,
   marginY: settings.marginY,
   pageWidth: settings.pageWidth,
   spreadMode: settings.spreadMode,
   fontSize: textSizeRem(settings.scale) * ROOT_FONT_PX,
+});
+
+export function shownLimits(
+  settings: ReaderSettings,
+  stage: { width: number; height: number },
+): MarginLimits {
+  const { fontSize, ...options } = geometryOptions(settings);
+  if (settings.view === "scroll")
+    return scrollLimits(stage.width, stage.height, { columnWidth: settings.columnWidth, fontSize });
+  const { pageWidth, pageHeight } = stagePage(stage.width, stage.height, { ...options, fontSize });
+  return marginLimits(pageWidth, pageHeight, fontSize);
+}
+
+export const withinLimits = (settings: ReaderSettings, limits: MarginLimits): ReaderSettings => ({
+  ...settings,
+  marginX: Math.min(settings.marginX, limits.marginX),
+  marginY: Math.min(settings.marginY, limits.marginY),
 });
 
 const FONT_STACKS: Record<FontFamily, string> = {

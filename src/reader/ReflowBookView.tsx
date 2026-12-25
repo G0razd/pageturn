@@ -3,14 +3,7 @@ import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
 import type { PageSource } from "./bookEngine.ts";
 import type { PageTurn } from "../perf/policy.ts";
-import {
-  isPhoneStage,
-  pageGeometry,
-  phoneMargins,
-  stageInset,
-  trackLocation,
-  type GeometryOptions,
-} from "./layout.ts";
+import { isPhoneStage, stagePage, trackLocation, type GeometryOptions } from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
 import { useDebounced } from "./useDebounced.ts";
@@ -82,10 +75,7 @@ export function ReflowBookView({
       cancelAnimationFrame(paintFrame);
       paintFrame = requestAnimationFrame(paint);
     };
-    const inset = stageInset(size.width, size.height);
-    const width = size.width - inset * 2;
-    const height = size.height - inset * 2;
-    const geometry = pageGeometry(width, height, phoneMargins(geometryRef.current, width, height));
+    const geometry = stagePage(size.width, size.height, geometryRef.current);
     const paginator = new Paginator(book, geometry, host, lightRef.current);
     setState({ phase: "layout", done: 0 });
     void (async () => {

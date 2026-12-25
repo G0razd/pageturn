@@ -1,21 +1,25 @@
-import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
 import { holdPlace, progressInSection, topInSection } from "./holdPlace.ts";
+import { placeAtLine } from "./readingPlace.ts";
 import { scrollScreen, type Glide } from "./screenScroll.ts";
 import { textRange } from "./textRange.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
 const TOP_OFFSET = 72;
+const PLACE_SETTLE_MS = 120;
 
 export function ReflowScrollView({
   book,
+  typography,
   initial,
   decorations,
   onPosition,
   ref,
 }: {
   book: ReflowBook;
+  typography: string;
   initial: Location;
   decorations: Decorations;
   onPosition(position: ViewPosition): void;
@@ -27,18 +31,66 @@ export function ReflowScrollView({
   onPositionRef.current = onPosition;
   const releasePlace = useRef(() => {});
   const glide = useRef<Glide | null>(null);
+  const held = useRef(false);
+  const place = useRef<{ element: HTMLElement; top: () => number } | null>(null);
 
   const section = (unit: number) =>
     article.current?.querySelector<HTMLElement>(`section[data-unit="${unit}"]`);
 
+  const sectionAt = (top: number) => {
+    const sections = Array.from(article.current?.children ?? []) as HTMLElement[];
+    let current = sections[0];
+    for (const candidate of sections) {
+      if (candidate.offsetTop <= top + 1) current = candidate;
+      else break;
+    }
+    return current;
+  };
+
   const offsetIn = (element: { getBoundingClientRect(): DOMRect }) =>
     element.getBoundingClientRect().top -
-    scroller.current!.getBoundingClientRect().top +
+    scroller.current!.getBoundingClientRect().top -
+    scroller.current!.clientTop +
     scroller.current!.scrollTop;
 
-  const hold = (element: HTMLElement, top: () => number) => {
+  const rememberPlace = () => {
+    const box = scroller.current;
+    if (!box || !article.current || held.current) return;
+    const line = box.getBoundingClientRect().top + box.clientTop + TOP_OFFSET;
+    const found = placeAtLine(article.current, line);
+    if (!found) {
+      const element = sectionAt(box.scrollTop + TOP_OFFSET);
+      if (!element) return;
+      const progress = progressInSection(element, box.scrollTop + TOP_OFFSET);
+      place.current = { element, top: () => topInSection(element, progress) - TOP_OFFSET };
+      return;
+    }
+    const { section: element, element: target, fraction } = found;
+    place.current = {
+      element,
+      top: () => offsetIn(target) + target.getBoundingClientRect().height * fraction - TOP_OFFSET,
+    };
+  };
+
+  const letGo = () => {
     releasePlace.current();
-    if (scroller.current) releasePlace.current = holdPlace(scroller.current, element, top);
+    held.current = false;
+  };
+
+  const hold = (element: HTMLElement, top: () => number) => {
+    letGo();
+    if (!scroller.current) return;
+    place.current = { element, top };
+    held.current = true;
+    releasePlace.current = holdPlace(scroller.current, element, top, () => {
+      held.current = false;
+      rememberPlace();
+    });
+  };
+
+  const restorePlace = () => {
+    glide.current = null;
+    if (place.current) hold(place.current.element, place.current.top);
   };
 
   const navigate = (request: NavRequest) => {
@@ -62,7 +114,7 @@ export function ReflowScrollView({
   };
 
   const turnScreen = (direction: 1 | -1) => {
-    releasePlace.current();
+    letGo();
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
@@ -71,7 +123,7 @@ export function ReflowScrollView({
     next: () => turnScreen(1),
     prev: () => turnScreen(-1),
     seek: (fraction) => {
-      releasePlace.current();
+      letGo();
       glide.current = null;
       const element = scroller.current;
       if (element) element.scrollTop = fraction * (element.scrollHeight - element.clientHeight);
@@ -80,22 +132,35 @@ export function ReflowScrollView({
 
   useEffect(() => {
     navigate({ kind: "location", location: initial });
-    return () => releasePlace.current();
+    return () => {
+      letGo();
+      place.current = null;
+    };
+  }, [book]);
+
+  useLayoutEffect(restorePlace, [typography]);
+
+  useEffect(() => {
+    if (!article.current) return;
+    let width: number | null = null;
+    const observer = new ResizeObserver(([entry]) => {
+      const next = entry!.contentRect.width;
+      if (width !== null && width !== next) restorePlace();
+      width = next;
+    });
+    observer.observe(article.current);
+    return () => observer.disconnect();
   }, [book]);
 
   useEffect(() => {
     const element = scroller.current;
     if (!element) return;
     let frame = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
     const report = () => {
       frame = 0;
-      const sections = Array.from(article.current?.children ?? []) as HTMLElement[];
       const top = element.scrollTop + TOP_OFFSET;
-      let current = sections[0];
-      for (const candidate of sections) {
-        if (candidate.offsetTop <= top + 1) current = candidate;
-        else break;
-      }
+      const current = sectionAt(top);
       if (!current) return;
       const max = element.scrollHeight - element.clientHeight;
       onPositionRef.current({
@@ -108,12 +173,15 @@ export function ReflowScrollView({
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(report);
+      clearTimeout(settle);
+      settle = setTimeout(rememberPlace, PLACE_SETTLE_MS);
     };
     element.addEventListener("scroll", onScroll, { passive: true });
     report();
     return () => {
       element.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
+      clearTimeout(settle);
     };
   }, [book]);
 
@@ -127,7 +195,7 @@ export function ReflowScrollView({
   );
 
   return (
-    <div className="pt-scroll" ref={scroller}>
+    <div className="pt-scroll pt-text-scroll" ref={scroller}>
       <article
         className="book-content pt-scroll-article"
         lang={book.language}

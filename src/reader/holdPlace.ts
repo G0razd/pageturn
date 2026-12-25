@@ -10,28 +10,37 @@ export const topInSection = (section: HTMLElement, progress: number) =>
 export const progressInSection = (section: HTMLElement, top: number) =>
   Math.min(1, Math.max(0, (top - section.offsetTop) / Math.max(1, section.offsetHeight)));
 
-export function holdPlace(scroller: HTMLElement, section: HTMLElement, top: () => number): () => void {
+export function holdPlace(
+  scroller: HTMLElement,
+  section: HTMLElement,
+  top: () => number,
+  onExpire: () => void = () => {},
+): () => void {
   let held = 0;
   const align = () => {
     scroller.scrollTop = Math.max(0, top());
     held = scroller.scrollTop;
   };
   const onScroll = () => {
-    if (Math.abs(scroller.scrollTop - held) > SCROLL_ROUNDING) release();
+    if (Math.abs(scroller.scrollTop - held) > SCROLL_ROUNDING) expire();
   };
   const observer = new ResizeObserver(align);
   const release = () => {
     clearTimeout(timer);
     observer.disconnect();
     scroller.removeEventListener("scroll", onScroll);
-    for (const type of READER_INPUT) window.removeEventListener(type, release, true);
+    for (const type of READER_INPUT) window.removeEventListener(type, expire, true);
     for (const name of Object.keys(DRAWN)) section.style.removeProperty(name);
   };
-  const timer = setTimeout(release, HOLD_MS);
+  const expire = () => {
+    release();
+    onExpire();
+  };
+  const timer = setTimeout(expire, HOLD_MS);
   for (const [name, value] of Object.entries(DRAWN)) section.style.setProperty(name, value);
   align();
   for (const sibling of section.parentElement?.children ?? []) observer.observe(sibling);
-  for (const type of READER_INPUT) window.addEventListener(type, release, { capture: true, passive: true });
+  for (const type of READER_INPUT) window.addEventListener(type, expire, { capture: true, passive: true });
   scroller.addEventListener("scroll", onScroll, { passive: true });
   return release;
 }

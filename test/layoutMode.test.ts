@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bookTypeCss, settingsPatch, shownSettings } from "../src/reader/layoutMode.ts";
-import { DEFAULT_SETTINGS, type ReaderSettings } from "../src/reader/settings.ts";
+import { DEFAULT_SETTINGS, type ReaderSettings, type SavedSettings } from "../src/reader/settings.ts";
 
 const own = {
   font: "mono",
@@ -17,7 +17,7 @@ const own = {
   spreadMode: "single",
 } as const;
 
-const saved = (layout: ReaderSettings["layout"]): ReaderSettings => ({
+const saved = (layout: ReaderSettings["layout"]): SavedSettings => ({
   ...DEFAULT_SETTINGS,
   ...own,
   theme: "sepia",
@@ -77,17 +77,32 @@ describe("settingsPatch", () => {
   it("moves Original to Custom when the text is enlarged and keeps the rest of the look", () => {
     expect(settingsPatch(saved("original"), { scale: 1.1 })).toEqual({
       ...originalLook,
+      marginX: "auto",
+      marginY: "auto",
+      pageWidth: "auto",
+      columnWidth: "auto",
       scale: 1.1,
       layout: "custom",
     });
   });
 
-  it("keeps the book's text size when another control changes", () => {
-    expect(settingsPatch(saved("original"), { justify: true }, 0.9)).toMatchObject({
-      scale: 0.9,
-      justify: true,
-      layout: "custom",
-    });
+  it("keeps the shown text size when another control changes", () => {
+    const wide = { width: 1920, height: 950, view: "book" } as const;
+    for (const [layout, scale] of [
+      ["original", 0.99],
+      ["fit", 1.1],
+    ] as const) {
+      const before = saved(layout);
+      const after = { ...before, ...settingsPatch(before, { justify: true }, 0.9, wide) };
+      expect(after).toMatchObject({ justify: true, layout: "custom" });
+      expect(shownSettings(before, 0.9, wide).scale).toBe(scale);
+      expect(shownSettings(after, 0.9, wide).scale).toBe(scale);
+    }
+  });
+
+  it("leaves the text size automatic when the reader changes something else", () => {
+    expect(settingsPatch(saved("original"), { marginX: 40 }, 0.9).scale).toBe("auto");
+    expect(settingsPatch(saved("fit"), { marginX: 40 }).scale).toBe("auto");
   });
 
   it("moves Fit to Custom from the tuned layout", () => {

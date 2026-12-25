@@ -1039,7 +1039,11 @@ html[dir="rtl"] .pt-text-fix-notice {
 .pt-scroll > .pt-scroll-article {
   max-width: var(--pt-column, 40rem);
   margin: 0 auto;
-  padding: var(--pt-margin-y, 48px) var(--pt-margin-x, 24px) 40vh;
+  padding: 16px var(--pt-margin-x, 24px) 40vh;
+}
+
+.pt-text-scroll {
+  border-block: var(--pt-margin-y, 24px) solid var(--paper);
 }
 
 .pt-scroll-chapter {
@@ -1550,11 +1554,6 @@ html[dir="rtl"] .pt-text-fix-notice {
 
   .pt-where {
     min-width: 0;
-  }
-
-  .pt-scroll > .pt-scroll-article {
-    padding-top: calc(var(--pt-margin-y, 48px) * 0.65);
-    padding-inline: calc(var(--pt-margin-x, 24px) * 0.65);
   }
 }
 

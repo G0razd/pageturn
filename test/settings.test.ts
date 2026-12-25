@@ -167,6 +167,39 @@ describe("migrateSettings", () => {
     expect(migrateSettings({ layout: "poster" }).layout).toBe("original");
   });
 
+  it("turns the old fixed sizes into automatic ones and keeps the sizes a reader chose", () => {
+    const old = { layout: "custom", scale: 1, marginX: 28, marginY: 60, pageWidth: 760, columnWidth: 52 };
+    expect(migrateSettings(old, false)).toMatchObject({
+      version: 2,
+      scale: "auto",
+      marginX: "auto",
+      marginY: 60,
+      pageWidth: "auto",
+      columnWidth: 52,
+    });
+  });
+
+  it("keeps the margins a phone showed before, once", () => {
+    const old = { layout: "custom", marginX: 60, marginY: 80, scale: 1.3 };
+    const migrated = migrateSettings(old, true);
+    expect(migrated).toMatchObject({ marginX: 40, marginY: 52, scale: 1.3 });
+    expect(migrateSettings({ ...migrated }, true)).toEqual(migrated);
+  });
+
+  it("keeps a value that equals an old default once the reader sets it", () => {
+    expect(migrateSettings({ version: 2, layout: "custom", marginX: 28, scale: 1 })).toMatchObject({
+      marginX: 28,
+      scale: 1,
+    });
+  });
+
+  it("falls back to the automatic size for a broken one", () => {
+    expect(migrateSettings({ version: 2, layout: "custom", marginX: null, scale: "big" })).toMatchObject({
+      marginX: "auto",
+      scale: "auto",
+    });
+  });
+
   it("keeps a known book colours choice", () => {
     expect(migrateSettings({ bookColors: "publisher" }).bookColors).toBe("publisher");
     expect(migrateSettings({ bookColors: "theme" }).bookColors).toBe("theme");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ReaderSettings } from "../src/reader/settings.ts";
+import type { SavedSettings } from "../src/reader/settings.ts";
 import {
   pinnedSettings,
   resolveTab,
@@ -93,20 +93,21 @@ describe("stepTab", () => {
 
 describe("tabResetPatch", () => {
   const defaults = {
+    version: 2,
     layout: "original",
     theme: "light",
     bookColors: "auto",
     font: "serif",
-    scale: 1,
+    scale: "auto",
     lineHeight: 1.6,
     justify: true,
     hyphenate: true,
     paragraphSpacing: 0.7,
     wordSpacing: 0,
-    marginX: 28,
-    marginY: 48,
-    pageWidth: 760,
-    columnWidth: 40,
+    marginX: "auto",
+    marginY: "auto",
+    pageWidth: "auto",
+    columnWidth: "auto",
     spreadMode: "auto",
     pageTurn: "auto",
     parallax: true,
@@ -114,12 +115,12 @@ describe("tabResetPatch", () => {
     cleanTitles: true,
     performance: "auto",
     view: "scroll",
-  } satisfies ReaderSettings;
+  } satisfies SavedSettings;
 
   it("resets only the settings of the tab", () => {
     expect(tabResetPatch("motion", reflowScroll, defaults, "original")).toEqual({ performance: "auto" });
     expect(tabResetPatch("page", reflowBook, defaults, "custom")).toEqual({
-      pageWidth: 760,
+      pageWidth: "auto",
       spreadMode: "auto",
     });
   });
@@ -131,14 +132,14 @@ describe("tabResetPatch", () => {
 
   it("resets the page settings of a paged book in any layout", () => {
     expect(tabResetPatch("page", pagedBook, defaults, "original")).toEqual({
-      pageWidth: 760,
+      pageWidth: "auto",
       spreadMode: "auto",
     });
   });
 
   it("resets the pinned text size with the text tab", () => {
     expect(tabResetPatch("text", reflowBook, defaults, "custom")).toEqual({
-      scale: 1,
+      scale: "auto",
       font: "serif",
       lineHeight: 1.6,
       justify: true,

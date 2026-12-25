@@ -1,6 +1,6 @@
 import type { MessageKey } from "../i18n/messages/en.ts";
 import { isLayoutKey } from "./layoutMode.ts";
-import type { ReaderSettings } from "./settings.ts";
+import type { ReaderSettings, SavedSettings } from "./settings.ts";
 
 export type SettingsTab = "theme" | "text" | "spacing" | "page" | "motion";
 
@@ -54,9 +54,9 @@ export const resolveTab = <Tab extends string>(stored: unknown, visible: Tab[]):
 export function tabResetPatch(
   tab: SettingsTab,
   context: TabContext,
-  defaults: ReaderSettings,
+  defaults: SavedSettings,
   layout: ReaderSettings["layout"],
-): Partial<ReaderSettings> {
+): Partial<SavedSettings> {
   const keys = [...(tab === "text" ? pinnedSettings(context) : []), ...tabSettings(tab, context)].filter(
     (key) => !context.reflow || layout === "custom" || !isLayoutKey(key),
   );

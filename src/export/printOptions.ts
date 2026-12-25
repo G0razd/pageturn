@@ -1,5 +1,5 @@
 import { shownSettings } from "../reader/layoutMode.ts";
-import { DEFAULT_SETTINGS, typographyStyle, type ReaderSettings } from "../reader/settings.ts";
+import { DEFAULT_SETTINGS, typographyStyle, type SavedSettings } from "../reader/settings.ts";
 
 export type PaperSize = "a4" | "letter" | "a5" | "6x9";
 export type PrintMargins = "normal" | "narrow";
@@ -94,7 +94,7 @@ export function pageGeometry({ paper, margins }: Pick<PrintOptions, "paper" | "m
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export function printTypography(saved: ReaderSettings): PrintTypography {
+export function printTypography(saved: SavedSettings): PrintTypography {
   const settings = shownSettings({ ...saved, layout: saved.layout === "custom" ? "custom" : "fit" });
   return {
     font: typographyStyle(settings)["--pt-font"] ?? "serif",

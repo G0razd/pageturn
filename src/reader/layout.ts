@@ -17,8 +17,6 @@ const MIN_DOUBLE_WIDTH = 640;
 const COMPACT_WIDTH = 600;
 const SHORT_HEIGHT = 480;
 const SHORT_WIDTH = 960;
-const PHONE_MARGIN_SCALE = 0.65;
-const SHORT_MARGIN_SCALE = 0.42;
 const RUNNING_HEAD_ROOM = 28;
 const STAGE_INSET = 24;
 const SHORT_STAGE_INSET = 6;
@@ -26,6 +24,9 @@ const PAGE_RATIO = 0.7;
 const MIN_PAGE_WIDTH = 420;
 const MIN_SPREAD_CHARS = 28;
 const CHAR_WIDTH_EM = 0.5;
+const MIN_TEXT_SHARE = 0.75;
+const MAX_MARGIN_Y_SHARE = 0.2;
+const ROOT_FONT_PX = 16;
 const MAX_PAGE_HEIGHT = 1100;
 const PDF_PX_PER_EM = 23;
 export const PAGE_WIDTH_FILL = 1200;
@@ -52,17 +53,25 @@ export const charsPerLine = (contentWidth: number, fontSize: number) =>
 
 const isSideways = (width: number, height: number) => height < SHORT_HEIGHT && width <= SHORT_WIDTH;
 
-export const isPhoneStage = (width: number, height: number) =>
-  width < COMPACT_WIDTH || isSideways(width, height);
+export function phonePosture(width: number, height: number): "upright" | "sideways" | null {
+  if (width < COMPACT_WIDTH) return "upright";
+  return isSideways(width, height) ? "sideways" : null;
+}
 
-export function phoneMargins(options: GeometryOptions, width: number, height: number): GeometryOptions {
-  if (!isPhoneStage(width, height)) return options;
-  const scaled = (margin: number | undefined, scale: number) =>
-    margin === undefined ? undefined : Math.round(margin * scale);
+export const isPhoneStage = (width: number, height: number) => phonePosture(width, height) !== null;
+
+export interface MarginLimits {
+  marginX: number;
+  marginY: number;
+}
+
+const evenDown = (value: number) => Math.max(0, Math.floor(value / 2) * 2);
+
+export function marginLimits(width: number, height: number, fontSize: number): MarginLimits {
+  const readable = Math.min(MIN_SPREAD_CHARS * CHAR_WIDTH_EM * fontSize, width * MIN_TEXT_SHARE);
   return {
-    ...options,
-    marginX: scaled(options.marginX, PHONE_MARGIN_SCALE),
-    marginY: scaled(options.marginY, isSideways(width, height) ? SHORT_MARGIN_SCALE : PHONE_MARGIN_SCALE),
+    marginX: evenDown((width - readable) / 2),
+    marginY: evenDown(height * MAX_MARGIN_Y_SHARE),
   };
 }
 
@@ -121,8 +130,11 @@ function sizePage(
   const pageWidth = Math.floor(
     wholeStage ? slot : Math.min(Math.max(height * PAGE_RATIO, MIN_PAGE_WIDTH), slot),
   );
-  const padX = options.marginX ?? (compact ? 22 : Math.round(Math.max(32, pageWidth * 0.09)));
-  const padY = options.marginY ?? (compact ? 40 : 52);
+  const limits = marginLimits(pageWidth, pageHeight, options.fontSize ?? ROOT_FONT_PX);
+  const wantedX = options.marginX ?? (compact ? 22 : Math.round(Math.max(32, pageWidth * 0.09)));
+  const wantedY = options.marginY ?? (compact ? 40 : 52);
+  const padX = Math.min(wantedX, limits.marginX);
+  const padY = Math.min(wantedY, limits.marginY);
   return {
     pageWidth,
     pageHeight,
@@ -134,6 +146,20 @@ function sizePage(
     contentHeight: pageHeight - padY * 2,
     gap: padX * 2,
   };
+}
+
+export function stagePage(width: number, height: number, options: GeometryOptions): PageGeometry {
+  const inset = stageInset(width, height) * 2;
+  return pageGeometry(width - inset, height - inset, options);
+}
+
+export function scrollLimits(
+  width: number,
+  height: number,
+  { columnWidth, fontSize }: { columnWidth: number; fontSize: number },
+): MarginLimits {
+  const column = columnWidth >= COLUMN_WIDTH_FULL ? width : Math.min(width, columnWidth * ROOT_FONT_PX);
+  return marginLimits(column, height, fontSize);
 }
 
 export function scrollColumnWidth(em: number): string {
