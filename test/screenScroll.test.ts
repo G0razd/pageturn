@@ -10,8 +10,18 @@ describe("screenTarget", () => {
   });
 
   it("counts a second press from where the running scroll ends", () => {
-    expect(screenTarget(scroller, 1, { top: 1680, until: 600 }, 200)).toBe(2360);
-    expect(screenTarget(scroller, 1, { top: 1680, until: 600 }, 600)).toBe(1680);
+    expect(screenTarget(scroller, 1, { from: 900, top: 1680, until: 600 }, 200)).toBe(2360);
+    expect(screenTarget(scroller, 1, { from: 900, top: 1680, until: 600 }, 600)).toBe(1680);
+  });
+
+  it("counts from the screen after the reader scrolled away or turned around", () => {
+    expect(screenTarget({ ...scroller, scrollTop: 3000 }, 1, { from: 900, top: 1680, until: 600 }, 200)).toBe(
+      3680,
+    );
+    expect(screenTarget({ ...scroller, scrollTop: 200 }, 1, { from: 900, top: 1680, until: 600 }, 200)).toBe(
+      880,
+    );
+    expect(screenTarget(scroller, -1, { from: 900, top: 1680, until: 600 }, 200)).toBe(320);
   });
 
   it("stops at both ends", () => {

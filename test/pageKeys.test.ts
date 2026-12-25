@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
-import { pageStep, stepOfKey } from "../src/reader/pageKeys.ts";
+import { keyStep, pageStep } from "../src/reader/pageKeys.ts";
 
 function press(key: string, html = "<main></main>", init: KeyboardEventInit = {}, handled = false) {
   document.body.innerHTML = html;
@@ -52,6 +52,15 @@ describe("pageStep", () => {
     expect(press("ArrowRight", '<button data-focus role="tab"></button>', {}, true)).toBeNull();
   });
 
+  it("lets an open drawer scroll with Page Down and Space", () => {
+    const drawer = '<aside><div data-focus tabindex="-1"></div></aside>';
+    const sheet = '<div role="dialog"><div data-focus tabindex="-1"></div></div>';
+    expect(press("PageDown", sheet)).toBeNull();
+    expect(press("PageDown", drawer)).toBeNull();
+    expect(press(" ", drawer)).toBeNull();
+    expect(press("ArrowRight", drawer)).toBe("next");
+  });
+
   it("lets Space press the focused button or link but keeps the arrows", () => {
     expect(press(" ", "<button data-focus></button>")).toBeNull();
     expect(press(" ", '<a data-focus href="#c1"></a>')).toBeNull();
@@ -59,8 +68,12 @@ describe("pageStep", () => {
   });
 });
 
-describe("stepOfKey", () => {
-  it("ignores keys that do not move", () => {
-    expect(stepOfKey("Home")).toBeNull();
+describe("keyStep", () => {
+  const plain = { ctrlKey: false, metaKey: false, altKey: false, shiftKey: false };
+
+  it("leaves Alt and the left arrow, the browser's Back, alone on the page slider", () => {
+    expect(keyStep({ ...plain, key: "ArrowLeft" })).toBe("prev");
+    expect(keyStep({ ...plain, key: "ArrowLeft", altKey: true })).toBeNull();
+    expect(keyStep({ ...plain, key: "Home" })).toBeNull();
   });
 });

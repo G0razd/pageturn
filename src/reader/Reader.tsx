@@ -26,7 +26,7 @@ import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
 import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
-import { pageStep, stepOfKey } from "./pageKeys.ts";
+import { keyStep, pageStep } from "./pageKeys.ts";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
@@ -477,7 +477,7 @@ export function Reader({
             event.currentTarget.blur();
           }}
           onKeyDown={(event) => {
-            const step = stepOfKey(event.key, event.shiftKey);
+            const step = keyStep(event);
             if (!step) return;
             event.preventDefault();
             view.current?.[step]();

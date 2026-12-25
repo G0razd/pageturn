@@ -20,7 +20,8 @@ Tests: `test/holdPlace.test.ts`.
 **Keys** (`pageKeys.ts`, `test/pageKeys.test.ts`): the arrows, Page Up / Down and Space move one page in book view and
 0.85 of a screen in scroll view (`screenScroll.ts`), in every kind of book. A press during the smooth scroll counts from
 where that scroll ends. Text fields, setting sliders and anything that already handled the key (the settings tabs) keep
-it, and Space on a button or link presses that. On the page slider the same keys move by one page.
+it, Space on a button or link presses that, and an open
+drawer scrolls with Page Down and Space. On the page slider the same keys move by one page.
 
 ## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 

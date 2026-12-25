@@ -636,7 +636,7 @@ export class BookEngine {
       press.direction = dragDirection(event.pointerType, dx, press.direction);
       if (dx * press.direction > 0) return;
       if (!this.startDrag(press, event)) {
-        this.press = null;
+        press.grab = false;
         return;
       }
     }
