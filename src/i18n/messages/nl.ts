@@ -312,6 +312,7 @@ export const nl: Messages = {
   "error.noFb2": "Dit archief bevat geen FB2-bestand.",
   "error.emptyHtml": "Dit HTML-bestand is leeg.",
   "error.emptyText": "Dit tekstbestand is leeg.",
+  "book.missingChapter": "Dit hoofdstuk ontbreekt in het bestand.",
   "word.empty": "Dit document is leeg.",
   "word.encrypted":
     "Dit Word-document is beveiligd met een wachtwoord. Verwijder het wachtwoord in Word en open het opnieuw.",

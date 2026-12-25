@@ -25,12 +25,14 @@ pattern without one. Tests: `test/oldBrowsers.test.ts`.
 ## MOBI / AZW3 / EPUB (`mobi.ts`, `epub.ts`, shared `foliate.ts`)
 
 foliate-js `MOBI` parses MOBI6 and KF8 (and combo files, preferring KF8). foliate-js `EPUB` reads EPUB 2/3 through a
-loader over the ZIP entries (fflate `unzip`). Both give the same book shape, and `foliate.ts#reflowBook` turns it
+loader over the ZIP entries (fflate `unzip`). A chapter name is looked up as written, then with its `%` escapes decoded (`Q%26A.xhtml` finds
+`Q&A.xhtml`). Both give the same book shape, and `foliate.ts#reflowBook` turns it
 into a `ReflowBook`. Each section's `load()` gives a blob URL of an HTML document with images and stylesheets
 already rewritten to blob URLs. We then:
 
 1. Parse each section (XHTML first, HTML on a parser error). Sections with `linear: "no"` are skipped. Every kept
-   section becomes one **unit** (a chapter).
+   section becomes one **unit** (a chapter). A section whose file is missing or empty keeps its unit and shows
+   `book.missingChapter`; nothing is fetched for it.
 2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8, a path relative to the section in EPUB,
    made absolute with `section.resolveHref`) and every TOC entry to a target element.
    Targets without an id get `pt<n>`. An EPUB's SVG links (`xlink:href`) become plain `href` links before foliate

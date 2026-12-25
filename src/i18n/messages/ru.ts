@@ -337,6 +337,7 @@ export const ru: Messages = {
   "error.noFb2": "В этом архиве нет файла FB2.",
   "error.emptyHtml": "Этот файл HTML пуст.",
   "error.emptyText": "Этот текстовый файл пуст.",
+  "book.missingChapter": "Эта глава отсутствует в файле.",
   "word.empty": "Этот документ пуст.",
   "word.encrypted": "Этот документ Word защищён паролем. Снимите пароль в Word и откройте его снова.",
   "word.oldDoc":

@@ -313,6 +313,7 @@ export const de: Messages = {
   "error.noFb2": "Dieses Archiv enthält keine FB2-Datei.",
   "error.emptyHtml": "Diese HTML-Datei ist leer.",
   "error.emptyText": "Diese Textdatei ist leer.",
+  "book.missingChapter": "Dieses Kapitel fehlt in der Datei.",
   "word.empty": "Dieses Dokument ist leer.",
   "word.encrypted":
     "Dieses Word-Dokument ist kennwortgeschützt. Entfernen Sie das Kennwort in Word und öffnen Sie es erneut.",

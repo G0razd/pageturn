@@ -311,6 +311,7 @@ export const id: Messages = {
   "error.noFb2": "Arsip ini tidak berisi berkas FB2.",
   "error.emptyHtml": "Berkas HTML ini kosong.",
   "error.emptyText": "Berkas teks ini kosong.",
+  "book.missingChapter": "Bab ini tidak ada di dalam berkas.",
   "word.empty": "Dokumen ini kosong.",
   "word.encrypted": "Dokumen Word ini dilindungi kata sandi. Hapus kata sandi di Word, lalu buka lagi.",
   "word.oldDoc":

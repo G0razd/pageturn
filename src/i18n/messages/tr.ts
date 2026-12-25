@@ -310,6 +310,7 @@ export const tr: Messages = {
   "error.noFb2": "Bu arşivde FB2 dosyası yok.",
   "error.emptyHtml": "Bu HTML dosyası boş.",
   "error.emptyText": "Bu metin dosyası boş.",
+  "book.missingChapter": "Bu bölüm dosyada yok.",
   "word.empty": "Bu belge boş.",
   "word.encrypted": "Bu Word belgesi parola korumalı. Word'de parolayı kaldırıp yeniden açın.",
   "word.oldDoc":

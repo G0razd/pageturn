@@ -304,6 +304,7 @@ export const hi: Messages = {
   "error.noFb2": "इस आर्काइव में कोई FB2 फ़ाइल नहीं है।",
   "error.emptyHtml": "यह HTML फ़ाइल खाली है।",
   "error.emptyText": "यह टेक्स्ट फ़ाइल खाली है।",
+  "book.missingChapter": "यह अध्याय फ़ाइल में नहीं है।",
   "word.empty": "यह दस्तावेज़ खाली है।",
   "word.encrypted": "यह Word दस्तावेज़ पासवर्ड से सुरक्षित है। Word में पासवर्ड हटाएँ और इसे फिर से खोलें।",
   "word.oldDoc": "यह फ़ाइल Word 95 या उससे पुराने संस्करण की है। इसे यहाँ खोलने के लिए Word में .docx के रूप में सहेजें।",

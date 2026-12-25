@@ -314,6 +314,7 @@ export const fr: Messages = {
   "error.noFb2": "Cette archive ne contient aucun fichier FB2.",
   "error.emptyHtml": "Ce fichier HTML est vide.",
   "error.emptyText": "Ce fichier texte est vide.",
+  "book.missingChapter": "Ce chapitre est absent du fichier.",
   "word.empty": "Ce document est vide.",
   "word.encrypted":
     "Ce document Word est protégé par un mot de passe. Supprimez le mot de passe dans Word, puis rouvrez-le.",

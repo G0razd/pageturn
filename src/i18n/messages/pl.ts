@@ -335,6 +335,7 @@ export const pl: Messages = {
   "error.noFb2": "To archiwum nie zawiera pliku FB2.",
   "error.emptyHtml": "Ten plik HTML jest pusty.",
   "error.emptyText": "Ten plik tekstowy jest pusty.",
+  "book.missingChapter": "W pliku brakuje tego rozdziału.",
   "word.empty": "Ten dokument jest pusty.",
   "word.encrypted": "Ten dokument Worda jest chroniony hasłem. Usuń hasło w Wordzie i otwórz go ponownie.",
   "word.oldDoc":

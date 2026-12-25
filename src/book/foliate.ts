@@ -1,4 +1,5 @@
 import type { FoliateBook, FoliateMetadata, FoliateText, FoliateTocItem } from "foliate-js/mobi.js";
+import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
 import { bookTextScale, sanitizeHtml, scopeColors, scopeCss, scopeFonts, scopeLines } from "./sanitize.ts";
@@ -15,6 +16,12 @@ function parseSection(markup: string): Document {
   return parser().parseFromString(markup, "text/html");
 }
 
+function missingChapter(): Document {
+  const doc = parser().parseFromString("<p></p>", "text/html");
+  doc.querySelector("p")!.textContent = t("book.missingChapter");
+  return doc;
+}
+
 async function loadSectionDocuments(book: FoliateBook): Promise<(Document | null)[]> {
   const docs: (Document | null)[] = [];
   for (const section of book.sections) {
@@ -23,7 +30,7 @@ async function loadSectionDocuments(book: FoliateBook): Promise<(Document | null
       continue;
     }
     const url = await section.load();
-    docs.push(parseSection(await (await fetch(url)).text()));
+    docs.push(url ? parseSection(await (await fetch(url)).text()) : missingChapter());
   }
   return docs;
 }

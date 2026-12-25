@@ -309,6 +309,7 @@ export const en = {
   "error.noFb2": "This archive contains no FB2 file.",
   "error.emptyHtml": "This HTML file is empty.",
   "error.emptyText": "This text file is empty.",
+  "book.missingChapter": "This chapter is missing from the file.",
   "word.empty": "This document is empty.",
   "word.encrypted":
     "This Word document is password protected. Remove the password in Word and open it again.",

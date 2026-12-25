@@ -304,6 +304,7 @@ export const ko: Messages = {
   "error.noFb2": "이 압축 파일에는 FB2 파일이 없습니다.",
   "error.emptyHtml": "이 HTML 파일이 비어 있습니다.",
   "error.emptyText": "이 텍스트 파일이 비어 있습니다.",
+  "book.missingChapter": "이 챕터가 파일에 없습니다.",
   "word.empty": "이 문서는 비어 있습니다.",
   "word.encrypted": "이 Word 문서는 암호로 보호되어 있습니다. Word에서 암호를 제거한 다음 다시 여세요.",
   "word.oldDoc":

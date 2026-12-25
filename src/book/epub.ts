@@ -7,9 +7,18 @@ import { unzipFile } from "./zip.ts";
 
 defineGroupBy(Object, Map);
 
+function decoded(name: string, decode: (name: string) => string): string {
+  try {
+    return decode(name);
+  } catch {
+    return name;
+  }
+}
+
 export async function openEpub(file: Blob): Promise<ReflowBook> {
   const entries = await unzipFile(file);
-  const entry = (name: string) => entries[name] ?? entries[decodeURI(name)];
+  const entry = (name: string) =>
+    entries[name] ?? entries[decoded(name, decodeURI)] ?? entries[decoded(name, decodeURIComponent)];
   const decoder = new TextDecoder();
   const book = await new EPUB({
     loadText: (name) => {
@@ -22,5 +31,7 @@ export async function openEpub(file: Blob): Promise<ReflowBook> {
     },
     getSize: (name) => entry(name)?.length ?? 0,
   }).init();
+  for (const section of book.sections)
+    if (!entry(String(section.id))?.length) section.load = async () => null;
   return reflowBook(book, "epub");
 }
