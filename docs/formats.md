@@ -30,7 +30,9 @@ loader over the ZIP entries (fflate `unzip`). A chapter name is looked up as wri
 into a `ReflowBook`. Each section's `load()` gives a blob URL of an HTML document with images and stylesheets
 already rewritten to blob URLs. We then:
 
-1. Parse each section (XHTML first, HTML on a parser error). Sections with `linear: "no"` are skipped. Every kept
+1. Parse each section (XHTML first, HTML on a parser error). A section with `linear: "no"` is loaded only when a
+   loaded section or the contents list links to it (`loadSectionDocuments`), and comes after all the others, so saved
+   places keep their unit; an unlinked one is skipped. Every kept
    section becomes one **unit** (a chapter). A section whose file is missing or empty keeps its unit and shows
    `book.missingChapter`; nothing is fetched for it.
 2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8, a path relative to the section in EPUB,

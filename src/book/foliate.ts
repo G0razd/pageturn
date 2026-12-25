@@ -1,4 +1,10 @@
-import type { FoliateBook, FoliateMetadata, FoliateText, FoliateTocItem } from "foliate-js/mobi.js";
+import type {
+  FoliateBook,
+  FoliateMetadata,
+  FoliateSection,
+  FoliateText,
+  FoliateTocItem,
+} from "foliate-js/mobi.js";
 import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
@@ -22,24 +28,62 @@ function missingChapter(): Document {
   return doc;
 }
 
-async function loadSectionDocuments(book: FoliateBook): Promise<(Document | null)[]> {
-  const docs: (Document | null)[] = [];
-  for (const section of book.sections) {
-    if (!section.load || section.linear === "no") {
-      docs.push(null);
-      continue;
-    }
-    const url = await section.load();
-    docs.push(url ? parseSection(await (await fetch(url)).text()) : missingChapter());
-  }
-  return docs;
+const internalHref = (book: FoliateBook, section: FoliateSection, href: string): string | null => {
+  if (book.isExternal(href) || (href.startsWith("#") && !section.resolveHref)) return null;
+  return section.resolveHref ? section.resolveHref(href) : href;
+};
+
+function linkedHrefs(book: FoliateBook, section: FoliateSection, doc: Document): string[] {
+  return Array.from(doc.querySelectorAll("a[href]")).flatMap(
+    (link) => internalHref(book, section, link.getAttribute("href")!) ?? [],
+  );
 }
 
-async function collectCss(docs: (Document | null)[]): Promise<string> {
+const tocHrefs = (items: FoliateTocItem[] | undefined): string[] =>
+  (items ?? []).flatMap((item) => [...(item.href ? [item.href] : []), ...tocHrefs(item.subitems)]);
+
+async function sectionOf(book: FoliateBook, href: string): Promise<number> {
+  try {
+    return (await book.resolveHref(href))?.index ?? -1;
+  } catch {
+    return -1;
+  }
+}
+
+async function loadSection(section: FoliateSection): Promise<Document | null> {
+  if (!section.load) return null;
+  const url = await section.load();
+  return url ? parseSection(await (await fetch(url)).text()) : missingChapter();
+}
+
+async function loadSectionDocuments(book: FoliateBook) {
+  const { sections } = book;
+  const docs: (Document | null)[] = [];
+  for (const section of sections) docs.push(section.linear === "no" ? null : await loadSection(section));
+
+  if (sections.some(({ linear, load }) => linear === "no" && load)) {
+    const hrefs = docs.flatMap((doc, index) => (doc ? linkedHrefs(book, sections[index]!, doc) : []));
+    hrefs.push(...tocHrefs(book.toc));
+    for (const href of hrefs) {
+      const index = await sectionOf(book, href);
+      const section = sections[index];
+      if (!section || docs[index]) continue;
+      const doc = await loadSection(section);
+      docs[index] = doc;
+      if (doc) hrefs.push(...linkedHrefs(book, section, doc));
+    }
+  }
+
+  const isAside = (index: number) => sections[index]!.linear === "no";
+  const all = [...docs.keys()];
+  const order = [...all.filter((index) => !isAside(index)), ...all.filter(isAside)];
+  return { docs, order };
+}
+
+async function collectCss(docs: Document[]): Promise<string> {
   const seen = new Set<string>();
   const parts: string[] = [];
   for (const doc of docs) {
-    if (!doc) continue;
     for (const link of Array.from(doc.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet'][href]"))) {
       const href = link.getAttribute("href")!;
       if (seen.has(href) || !href.startsWith("blob:")) continue;
@@ -117,22 +161,20 @@ const languageOf = (metadata: FoliateMetadata) =>
   Array.isArray(metadata.language) ? metadata.language[0] : metadata.language;
 
 export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]): Promise<ReflowBook> {
-  const docs = await loadSectionDocuments(book);
+  const { docs, order } = await loadSectionDocuments(book);
   const units = new Map<number, number>();
-  docs.forEach((doc, index) => {
-    if (doc?.body) units.set(index, units.size);
-  });
+  for (const index of order) if (docs[index]?.body) units.set(index, units.size);
+  const unitDocs = [...units.keys()].map((index) => docs[index]!);
 
   const registry = new AnchorRegistry();
   const linkTargets = new Map<HTMLAnchorElement, { unit: number; element: Element | null }>();
   for (const [index, doc] of docs.entries()) {
     if (!doc) continue;
-    const section = book.sections[index];
+    const section = book.sections[index]!;
     for (const link of Array.from(doc.querySelectorAll<HTMLAnchorElement>("a[href]"))) {
       const href = link.getAttribute("href")!;
-      if (book.isExternal(href)) continue;
-      if (href.startsWith("#") && !section?.resolveHref) continue;
-      const full = section?.resolveHref ? section.resolveHref(href) : href;
+      const full = internalHref(book, section, href);
+      if (full === null) continue;
       const resolved = await resolve(book, docs, units, registry, full);
       if (resolved) linkTargets.set(link, resolved);
       else link.removeAttribute("href");
@@ -151,7 +193,7 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   };
   await walkToc(book.toc);
 
-  const publisherCss = await collectCss(docs);
+  const publisherCss = await collectCss(unitDocs);
 
   const finalTarget = (resolved: { unit: number; element: Element | null }): Target =>
     resolved.element ? { unit: resolved.unit, anchor: resolved.element.id } : { unit: resolved.unit };
@@ -189,8 +231,7 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   }
 
   const chapters: Chapter[] = [];
-  for (const doc of docs) {
-    if (!doc?.body) continue;
+  for (const doc of unitDocs) {
     const html = sanitizeHtml(doc.body.innerHTML);
     const holder = document.createElement("div");
     holder.innerHTML = html;
