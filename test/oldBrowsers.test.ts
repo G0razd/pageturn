@@ -57,21 +57,33 @@ describe("a browser from before Safari 17.4", () => {
     expect(book.author).toBe("Ann Writer");
   });
 
-  it("opens a PDF", async () => {
+  it("opens a PDF, with a library and a worker that bring what is missing", async () => {
     const { openPdf } = await import("../src/book/pdf.ts");
+    expect("withResolvers" in Promise).toBe(true);
+
     const { GlobalWorkerOptions } = await import("pdfjs-dist/legacy/build/pdf.mjs");
-    GlobalWorkerOptions.workerSrc = fileUrl(GlobalWorkerOptions.workerSrc);
+    const workerFile = fileUrl(GlobalWorkerOptions.workerSrc);
+    GlobalWorkerOptions.workerSrc = workerFile;
     const book = await openPdf(bookFile(strToU8(PDF_FILE)), "lantern.pdf");
     expect(book.pageCount).toBe(1);
     expect(book.title).toBe("lantern");
-  });
 
-  it("gives the PDF worker what it misses", async () => {
-    await import("../src/book/pdf.ts");
-    const { GlobalWorkerOptions } = await import("pdfjs-dist/legacy/build/pdf.mjs");
     Reflect.deleteProperty(Promise, "withResolvers");
-    await import(/* @vite-ignore */ `${fileUrl(GlobalWorkerOptions.workerSrc)}?fresh`);
+    await import(/* @vite-ignore */ `${workerFile}?fresh`);
     expect("withResolvers" in Promise).toBe(true);
+  });
+});
+
+describe("a browser from before Safari 16.4", () => {
+  it("finds no lookbehind in the source, which would stop the whole app", () => {
+    const sources = import.meta.glob<string>("../src/**/*.{ts,tsx}", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    });
+    expect(Object.keys(sources)).toContain("../src/book/displayTitle.ts");
+    const withLookbehind = Object.entries(sources).filter(([, text]) => /\(\?<[=!]/.test(text));
+    expect(withLookbehind.map(([path]) => path)).toEqual([]);
   });
 });
 
