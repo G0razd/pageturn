@@ -14,15 +14,13 @@ function plainSvgRoot(markup: string): Element | null {
   const parse = (xml: string) => new DOMParser().parseFromString(xml, SVG_TYPE).documentElement;
   const root = parse(markup);
   if (root.namespaceURI !== SVG_NAMESPACE || root.localName !== "svg") return null;
-  if (!root.prefix) return root;
-  const prefix = root.prefix;
-  return parse(
-    new XMLSerializer()
-      .serializeToString(root)
-      .replaceAll(`<${prefix}:`, "<")
-      .replaceAll(`</${prefix}:`, "</")
-      .replaceAll(`xmlns:${prefix}=`, "xmlns="),
-  );
+  const prefix = root.lookupPrefix(SVG_NAMESPACE);
+  if (!prefix) return root;
+  const plain = new XMLSerializer()
+    .serializeToString(root)
+    .replaceAll(`<${prefix}:`, "<")
+    .replaceAll(`</${prefix}:`, "</");
+  return parse(root.prefix ? plain.replaceAll(`xmlns:${prefix}=`, "xmlns=") : plain);
 }
 
 function unwrapCharacterData(root: Element) {
@@ -38,8 +36,9 @@ export function inertSvg(markup: string): string | null {
   unwrapCharacterData(root);
   DOMPurify.sanitize(root, {
     IN_PLACE: true,
-    USE_PROFILES: { svg: true, svgFilters: true },
-    ADD_TAGS: ["use"],
+    USE_PROFILES: { svg: true, svgFilters: true, html: true },
+    ADD_TAGS: ["use", "foreignobject"],
+    HTML_INTEGRATION_POINTS: { foreignobject: true, desc: true, title: true },
     SANITIZE_DOM: false,
   });
   for (const use of Array.from(root.getElementsByTagNameNS(SVG_NAMESPACE, "use")))

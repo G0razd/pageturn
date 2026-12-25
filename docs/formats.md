@@ -53,7 +53,7 @@ all, such as a whole novel in one MOBI section, shows its title instead of "Sect
 ## Files inside a book (`bookFiles.ts`)
 
 `openBook` passes every `blob:` URL a reflowed book shows (chapters, cover, stylesheets) through `withInertFiles`. Plain image, audio, video and font types stay as they are. An
-SVG is rewritten by DOMPurify (`inertSvg`): scripts, event handlers, `foreignObject`, `animate` and `set` go, and `use`
+SVG is rewritten by DOMPurify (`inertSvg`): scripts, event handlers, `animate` and `set` go, and `use`
 may point only inside the same drawing. An untyped picture gets the type its first bytes show, and anything else becomes
 `application/octet-stream`, which a browser downloads instead of opening. A new format needs nothing extra.
 

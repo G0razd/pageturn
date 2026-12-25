@@ -46,6 +46,21 @@ describe("inertSvg", () => {
     expect(svg).toBe('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h9"/></svg>');
   });
 
+  it("keeps prefixed shapes in a drawing without a prefix of its own", () => {
+    const svg = inertSvg(`<svg ${SVG} xmlns:s="http://www.w3.org/2000/svg"><s:path d="M0 0h9"/></svg>`);
+    expect(svg).toContain('<path d="M0 0h9"/>');
+  });
+
+  it("keeps a label written as HTML", () => {
+    const svg = inertSvg(
+      `<svg ${SVG}><foreignObject width="9" height="9"><div xmlns="http://www.w3.org/1999/xhtml" onclick="evil()">Label<img src="x" onerror="evil()"/></div></foreignObject></svg>`,
+    );
+    expect(svg).toContain(
+      '<foreignObject width="9" height="9"><div xmlns="http://www.w3.org/1999/xhtml">Label',
+    );
+    expect(svg).not.toContain("evil");
+  });
+
   it("refuses a file that is not a drawing", () => {
     expect(inertSvg('<html xmlns="http://www.w3.org/1999/xhtml"/>')).toBeNull();
     expect(inertSvg("<svg")).toBeNull();
