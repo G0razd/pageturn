@@ -7,6 +7,7 @@ const PAGES_PER_CHAPTER = 20;
 export interface ExportTocItem {
   label: string;
   chapter: number | null;
+  anchor?: string;
   children: ExportTocItem[];
 }
 
@@ -30,6 +31,7 @@ function mapToc(items: TocItem[], chapterOf: (unit: number) => number | null): E
   return items.map((item) => ({
     label: item.label,
     chapter: item.target ? chapterOf(item.target.unit) : null,
+    anchor: item.target?.anchor,
     children: mapToc(item.children, chapterOf),
   }));
 }

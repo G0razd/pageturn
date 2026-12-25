@@ -1,5 +1,6 @@
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { escapeHtml, styleText } from "./escape.ts";
+import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { blobImageUrls, bytesToDataUrl, fetchImages, rewriteImageSources } from "./images.ts";
 
@@ -15,12 +16,15 @@ blockquote { margin-left: 1.5em; padding-left: 1em; border-left: 3px solid #ccc;
 .pt-chapter { margin-top: 3em; }
 `;
 
-function tocMarkup(items: ExportTocItem[]): string {
+const placeHref = ({ chapter, anchor }: LinkPlace) => `#${anchor ?? `ch-${chapter}`}`;
+
+function tocMarkup(items: ExportTocItem[], find: FindPlace): string {
   if (!items.length) return "";
   const entries = items.map((item) => {
     const label = escapeHtml(item.label);
-    const link = item.chapter === null ? label : `<a href="#ch-${item.chapter}">${label}</a>`;
-    return `<li>${link}${tocMarkup(item.children)}</li>`;
+    const place = find(item.chapter, item.anchor);
+    const link = place ? `<a href="${escapeHtml(placeHref(place))}">${label}</a>` : label;
+    return `<li>${link}${tocMarkup(item.children, find)}</li>`;
   });
   return `<ol>${entries.join("")}</ol>`;
 }
@@ -35,11 +39,12 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
     return image ? bytesToDataUrl(image) : null;
   };
   const cover = book.coverUrl ? images.get(book.coverUrl) : undefined;
+  const find = placeFinder(book.chapters);
   const toc = tocWithFallback(book);
   const chapters = book.chapters
     .map(
       (chapter, index) =>
-        `<section class="pt-chapter" id="ch-${index}">\n${rewriteImageSources(chapter.html, resolve)}\n</section>`,
+        `<section class="pt-chapter" id="ch-${index}">\n${rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref)}\n</section>`,
     )
     .join("\n");
   const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${book.css}`;
@@ -56,7 +61,7 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
     `<h1 class="pt-title">${escapeHtml(book.title)}</h1>`,
     book.author ? `<p class="pt-author">${escapeHtml(book.author)}</p>` : "",
     cover ? `<img class="pt-cover" alt="" src="${bytesToDataUrl(cover)}">` : "",
-    `<nav class="pt-toc">${tocMarkup(toc)}</nav>`,
+    `<nav class="pt-toc">${tocMarkup(toc, find)}</nav>`,
     chapters,
     "</body>",
     "</html>",

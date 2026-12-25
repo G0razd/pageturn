@@ -1,5 +1,6 @@
 import { zipSync } from "fflate";
 import { escapeHtml, stripInvalidXml } from "./escape.ts";
+import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import type { ExportBook, ExportTocItem } from "./model.ts";
 import { parseBody } from "./dom.ts";
 import { blobImageUrls, fetchImages, imageExtension, rewriteImageSources } from "./images.ts";
@@ -16,6 +17,9 @@ const CONTAINER_XML = `${XML_HEADER}
 `;
 
 const chapterPath = (index: number) => `chapter-${index + 1}.xhtml`;
+
+const placeHref = ({ chapter, anchor }: LinkPlace) =>
+  anchor === undefined ? chapterPath(chapter) : `${chapterPath(chapter)}#${encodeURI(anchor)}`;
 
 function chapterXhtml(title: string, html: string, language: string): string {
   const body = parseBody(html);
@@ -41,12 +45,12 @@ function chapterXhtml(title: string, html: string, language: string): string {
   );
 }
 
-function navItems(items: ExportTocItem[]): string {
+function navItems(items: ExportTocItem[], find: FindPlace): string {
   const entries = items.map((item) => {
     const label = escapeHtml(item.label);
-    const link =
-      item.chapter === null ? `<span>${label}</span>` : `<a href="${chapterPath(item.chapter)}">${label}</a>`;
-    const children = item.children.length ? navItems(item.children) : "";
+    const place = find(item.chapter, item.anchor);
+    const link = place ? `<a href="${escapeHtml(placeHref(place))}">${label}</a>` : `<span>${label}</span>`;
+    const children = item.children.length ? navItems(item.children, find) : "";
     return `<li>${link}${children}</li>`;
   });
   return `<ol>${entries.join("")}</ol>`;
@@ -56,7 +60,7 @@ function hasLink(items: ExportTocItem[]): boolean {
   return items.some((item) => item.chapter !== null || hasLink(item.children));
 }
 
-function navXhtml(book: ExportBook, language: string): string {
+function navXhtml(book: ExportBook, language: string, find: FindPlace): string {
   const items = hasLink(book.toc)
     ? book.toc
     : book.chapters.map((chapter, index) => ({ label: chapter.title, chapter: index, children: [] }));
@@ -65,7 +69,7 @@ function navXhtml(book: ExportBook, language: string): string {
     `${XML_HEADER}
 <html xmlns="${XHTML_NS}" xmlns:epub="${EPUB_NS}" xml:lang="${lang}" lang="${lang}">
 <head><meta charset="utf-8"/><title>${escapeHtml(book.title)}</title></head>
-<body><nav epub:type="toc" id="toc"><h1>${escapeHtml(book.title)}</h1>${navItems(items)}</nav></body>
+<body><nav epub:type="toc" id="toc"><h1>${escapeHtml(book.title)}</h1>${navItems(items, find)}</nav></body>
 </html>
 `,
   );
@@ -126,6 +130,7 @@ ${spine.join("\n")}
 
 export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise<Uint8Array> {
   const language = book.language?.trim() || "en";
+  const find = placeFinder(book.chapters);
   const urls = book.chapters.flatMap((chapter) => blobImageUrls(chapter.html));
   if (book.coverUrl) urls.push(book.coverUrl);
   const fetched = await fetchImages(urls, signal);
@@ -159,13 +164,12 @@ export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise
         coverPath,
       ),
     ),
-    "OEBPS/nav.xhtml": text(navXhtml(book, language)),
+    "OEBPS/nav.xhtml": text(navXhtml(book, language, find)),
     "OEBPS/style.css": text(book.css),
   };
   book.chapters.forEach((chapter, index) => {
-    files[`OEBPS/${chapterPath(index)}`] = text(
-      chapterXhtml(chapter.title, rewriteImageSources(chapter.html, resolve), language),
-    );
+    const html = rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref);
+    files[`OEBPS/${chapterPath(index)}`] = text(chapterXhtml(chapter.title, html, language));
   });
   for (const image of images) files[`OEBPS/${image.path}`] = image.bytes;
   return zipSync(files);

@@ -311,6 +311,9 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   and inlined as data URLs, failed ones removed. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first
   and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, invalid XML characters
   stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
+- **Links** (`links.ts`): `placeFinder` maps every id to the chapter that holds it, once per export. `rewriteLinks` and
+  both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone
+  opens the start of its chapter; one with no chapter either loses its `href`.
 - **PDF** (`print.ts`, `printDocument.ts`, `printOptions.ts`): the book is printed from a hidden iframe (a blob URL
   of one built HTML document, in a sandbox without scripts: `createPrintFrame`), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
   and `afterPrint(callback)` runs a callback then (or at once when nothing is printing). The document is a real book:
@@ -367,7 +370,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/export{Formats,Text,Containers,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/export{Formats,Text,Containers,Links,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 
