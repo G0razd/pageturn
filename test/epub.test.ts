@@ -46,6 +46,16 @@ async function open(spine: Item[], files: Record<string, string>, toc = ""): Pro
 const texts = (book: ReflowBook) => book.chapters.map((chapter) => chapter.text);
 const labels = (items: TocItem[]) => items.map((item) => item.label);
 
+function linksOf(book: ReflowBook, unit: number) {
+  const holder = document.createElement("div");
+  holder.innerHTML = book.chapters[unit]!.html;
+  return Array.from(holder.querySelectorAll("a")).map((link) => ({
+    text: link.textContent,
+    href: link.getAttribute("href"),
+    unit: link.getAttribute("data-unit"),
+  }));
+}
+
 function refuseNetwork() {
   const real = globalThis.fetch;
   const asked: string[] = [];
@@ -106,5 +116,51 @@ describe("a chapter whose file is missing", () => {
     const book = await open([{ href, type }, { href: "two.xhtml" }], { ...files, ...two });
     expect(texts(book)).toEqual([NOTE, "Morning came."]);
     expect(asked).toEqual([]);
+  });
+});
+
+describe("a section outside the reading order", () => {
+  const spine: Item[] = [
+    { href: "one.xhtml" },
+    { href: "notes.xhtml", linear: "no" },
+    { href: "ad.xhtml", linear: "no" },
+    { href: "two.xhtml" },
+  ];
+  const files = {
+    "one.xhtml": page('<p>The lantern burned.<a href="notes.xhtml#n1">1</a></p>'),
+    "notes.xhtml": page('<p id="n1">A lamp. <a href="one.xhtml">back</a></p>'),
+    "ad.xhtml": page("<p>Buy more books.</p>"),
+    "two.xhtml": page("<p>Morning came.</p>"),
+  };
+
+  it("comes last when the text links to it, and its links work both ways", async () => {
+    const book = await open(spine, files);
+    expect(texts(book)).toEqual(["The lantern burned.1", "Morning came.", "A lamp. back"]);
+    expect(linksOf(book, 0)).toEqual([{ text: "1", href: "#c2-n1", unit: "2" }]);
+    expect(linksOf(book, 2)).toEqual([{ text: "back", href: "#c0", unit: "0" }]);
+  });
+
+  it("comes last when only a nested contents entry links to it", async () => {
+    const book = await open(
+      spine,
+      { ...files, "one.xhtml": page("<p>The lantern burned.</p>") },
+      '<li><a href="one.xhtml">One</a><ol><li><a href="notes.xhtml">Notes</a></li></ol></li>',
+    );
+    expect(texts(book)).toEqual(["The lantern burned.", "Morning came.", "A lamp. back"]);
+    expect(book.toc[0]!.children[0]!.target).toEqual({ unit: 2 });
+  });
+
+  it("is loaded when a loaded notes section links to it, in the order of the book", async () => {
+    const book = await open([{ href: "more.xhtml", linear: "no" }, ...spine], {
+      ...files,
+      "more.xhtml": page("<p>More on lamps.</p>"),
+      "notes.xhtml": page('<p id="n1">A lamp. <a href="more.xhtml">more</a></p>'),
+    });
+    expect(texts(book)).toEqual(["The lantern burned.1", "Morning came.", "More on lamps.", "A lamp. more"]);
+  });
+
+  it("stays out when nothing links to it", async () => {
+    const book = await open(spine, { ...files, "one.xhtml": page("<p>The lantern burned.</p>") });
+    expect(texts(book)).toEqual(["The lantern burned.", "Morning came."]);
   });
 });
