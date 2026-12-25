@@ -122,7 +122,9 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
 
 export async function openBook(file: Blob, name: string): Promise<Book> {
   const book = await openFormat(file, name);
-  return book.kind === "reflow" ? repairBookEncoding(splitLargeChapters(book)) : book;
+  if (book.kind !== "reflow") return book;
+  const { withInertFiles } = await import("./bookFiles.ts");
+  return repairBookEncoding(splitLargeChapters(await withInertFiles(book)));
 }
 
 async function openFormat(file: Blob, name: string): Promise<Book> {
