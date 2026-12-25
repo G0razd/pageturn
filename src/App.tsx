@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { openBook } from "./book/open.ts";
 import { Converter } from "./convert/Converter.tsx";
 import { parseConvertRoute } from "./convert/route.ts";
-import { useLocale } from "./i18n/I18nProvider.tsx";
+import { useDocumentLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
 import { SAMPLE } from "./library/hero.ts";
@@ -54,6 +54,8 @@ const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? nul
 
 const readConvert = () => parseConvertRoute(window.location.hash);
 
+const downloadProxy = (url: string) => `/api/fetch?url=${encodeURIComponent(url)}`;
+
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const launch = parseLaunchParams(window.location.search, window.location.hash);
@@ -76,7 +78,7 @@ const splashDelay = splashRemaining(
 const unsaved = new Map<string, { file: Blob; name: string; sourceUrl?: string }>();
 
 export function App() {
-  useLocale();
+  useDocumentLocale();
   const [route, setRoute] = useState(readRoute);
   const [hash, setHash] = useState(() => window.location.hash);
   const [splashDone, setSplashDone] = useState(splashDelay === 0);
@@ -174,10 +176,14 @@ export function App() {
       setError(null);
       if (!embed) bringBack((entry) => entry.sourceUrl === url);
       try {
-        const { blob, name } = await fetchBook(url, (loaded, total) => {
-          setBusy(describeProgress(loaded, total));
-          setDownloaded(total ? Math.min(1, loaded / total) : null);
-        });
+        const { blob, name } = await fetchBook(
+          url,
+          (loaded, total) => {
+            setBusy(describeProgress(loaded, total));
+            setDownloaded(total ? Math.min(1, loaded / total) : null);
+          },
+          downloadProxy,
+        );
         await openFile(blob, name, { sourceUrl: url, at, embed });
         if (!embed && window.location.search)
           window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
@@ -242,7 +248,6 @@ export function App() {
       <Reader
         book={reading.book}
         initial={reading.initial}
-        onBack={() => undefined}
         onProgress={() => undefined}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         embed

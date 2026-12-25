@@ -7,7 +7,7 @@ point here. Human contributors read [CONTRIBUTING.md](CONTRIBUTING.md), which ha
 ## Before you change anything
 
 1. Read [docs/README.md](docs/README.md), then only the area doc it lists for the files you touch
-   (`docs/formats.md`, `docs/reader.md`, `docs/plugins.md`, `docs/app.md`). Do not read every doc.
+   (`docs/formats.md`, `docs/reader.md`, `docs/plugins.md`, `docs/package.md`, `docs/app.md`). Do not read every doc.
 2. Find the existing helper, component or pattern and reuse it; do not build a parallel one.
 3. Update that area doc in the same change when behaviour it describes changes.
 
@@ -44,6 +44,8 @@ Use the local binaries or the package scripts, never `npx`. `corepack pnpm forma
 - Tests: `test/*.test.ts` (Vitest, jsdom where needed). `docs/README.md` maps each area to its tests.
 - Reader features with their own button, panel, selection action or text marks are plugins (`src/plugins/`,
   [docs/plugins.md](docs/plugins.md)); do not wire them into `Reader.tsx`.
+- The reader also ships as a React package (`src/package/`, [docs/package.md](docs/package.md)): reader styles go in
+  `src/reader/reader.css` with `@container pageturn` and `cqw`/`cqh`, never viewport units or `window.inner*`.
 - Free books: data in `src/catalog/books/<lang>.json`, schema `src/catalog/books/schema.json`, loaded by
   `src/catalog/freeBooks.ts`. Check new entries with `corepack pnpm check:free-books <lang>` (network) and
   `test/freeBooks.test.ts` (shape, no network).

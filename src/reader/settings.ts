@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { PageTurn, PerformanceSetting } from "../perf/policy.ts";
 import type { BookColors } from "./bookColors.ts";
 import { ownColorsStyle, storedOwnColors, THEME_COLORS, type OwnColors } from "./ownColors.ts";
@@ -156,13 +156,55 @@ export function applyChange(shown: SavedSettings, stored: SavedSettings, change:
   return { stored: next, shown: patch.view ? next : keepView(shown, next) };
 }
 
-export function useSettings() {
-  const [settings, changeStored] = useStored(KEY, parseSettings, keepView);
+const withGiven = (settings: SavedSettings, given: string) =>
+  migrateSettings({ ...settings, ...(JSON.parse(given) as Partial<SavedSettings>) });
+
+type SettingsState = readonly [SavedSettings, (change: SettingsChange) => void];
+
+export function useSettingsState(
+  given?: Partial<SavedSettings>,
+  onChange?: (settings: SavedSettings) => void,
+): SettingsState {
+  const givenJson = given && JSON.stringify(given);
+  const hosted = givenJson !== undefined;
+  const [stored, changeStored] = useStored(KEY, parseSettings, keepView);
+  const [own, setOwn] = useState(() => withGiven(DEFAULT_SETTINGS, givenJson ?? "{}"));
+  const latest = useRef(own);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    if (givenJson === undefined) return;
+    latest.current = withGiven(latest.current, givenJson);
+    setOwn(latest.current);
+  }, [givenJson]);
+
   const update = useCallback(
-    (change: SettingsChange) => changeStored((shown, stored) => applyChange(shown, stored, change)),
-    [changeStored],
+    (change: SettingsChange) => {
+      let shown = latest.current;
+      if (hosted) {
+        shown = applyChange(shown, shown, change).shown;
+        latest.current = shown;
+        setOwn(shown);
+      } else {
+        changeStored((before, saved) => {
+          const next = applyChange(before, saved, change);
+          shown = next.shown;
+          return next;
+        });
+      }
+      onChangeRef.current?.(shown);
+    },
+    [hosted, changeStored],
   );
-  return [settings, update] as const;
+  return [hosted ? own : stored, update];
+}
+
+export const SettingsContext = createContext<SettingsState | null>(null);
+
+export function useSettings(): SettingsState {
+  const own = useSettingsState();
+  return useContext(SettingsContext) ?? own;
 }
 
 export const typographyKey = (settings: ReaderSettings) =>

@@ -1,5 +1,5 @@
-import { useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
-import { useT } from "../i18n/I18nProvider.tsx";
+import { useId, useState, type ComponentType, type KeyboardEvent, type ReactNode } from "react";
+import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSelect } from "../i18n/LanguageSwitcher.tsx";
 import type { MessageKey } from "../i18n/messages/en.ts";
 import { formatPercent } from "../i18n/translate.ts";
@@ -373,6 +373,10 @@ export function SettingsPanel({
   onChange(patch: Partial<SavedSettings>): void;
 }) {
   const t = useT();
+  const { fixed } = useLocale();
+  const instance = useId();
+  const tabId = (tab: string) => `pt-settings-tab-${tab}${instance}`;
+  const panelId = `pt-settings-panel${instance}`;
   const context = { reflow, view: settings.view };
   const tabs: PanelTab[] = [
     ...visibleTabs(context).map((id) => ({
@@ -417,7 +421,7 @@ export function SettingsPanel({
     if (!target) return;
     event.preventDefault();
     select(target);
-    document.getElementById(`pt-settings-tab-${target}`)?.focus();
+    event.currentTarget.querySelector<HTMLElement>(`#${CSS.escape(tabId(target))}`)?.focus();
   };
 
   return (
@@ -434,11 +438,11 @@ export function SettingsPanel({
         {tabs.map(({ id, icon, label }) => (
           <button
             key={id}
-            id={`pt-settings-tab-${id}`}
+            id={tabId(id)}
             className={`pt-tab${id === active ? " active" : ""}`}
             role="tab"
             aria-selected={id === active}
-            aria-controls="pt-settings-panel"
+            aria-controls={panelId}
             tabIndex={id === active ? 0 : -1}
             onClick={() => select(id)}
           >
@@ -447,13 +451,7 @@ export function SettingsPanel({
           </button>
         ))}
       </div>
-      <div
-        key={active}
-        id="pt-settings-panel"
-        className="pt-tabpanel"
-        role="tabpanel"
-        aria-labelledby={`pt-settings-tab-${active}`}
-      >
+      <div key={active} id={panelId} className="pt-tabpanel" role="tabpanel" aria-labelledby={tabId(active)}>
         {activeTab?.Content && <activeTab.Content />}
         {activeTab?.settings.map((name) => (
           <SettingControl key={name} name={name} settings={settings} limits={limits} onChange={change} />
@@ -461,7 +459,7 @@ export function SettingsPanel({
         {active === "presets" && (
           <PresetsControl saved={saved} deleted={deleted} onDeleted={setDeleted} onChange={onChange} />
         )}
-        {active === "theme" && (
+        {active === "theme" && !fixed && (
           <label className="pt-setting pt-language-setting">
             <span className="pt-setting-label">{t("nav.language")}</span>
             <LanguageSelect />

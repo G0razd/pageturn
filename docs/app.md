@@ -190,12 +190,12 @@ left), hi, ja, ko, zh (Simplified) and id. There is no i18n dependency; the code
   from the params; numbers go through `Intl.NumberFormat`. Arabic uses Latin digits.
 - **Rich text** is split into key pairs around the markup (`home.titleStart` / `home.titleEnd`), never HTML in a message.
 - **Locale**: `detectLocale(navigator.languages, stored)` in `locales.ts` takes the stored choice
-  (`pageturn-locale`), else the first supported browser language, else English. `I18nProvider` persists it and sets
-  `<html lang>` and `dir`. Components call `useT()`; non-React code (errors in `book/*` and `remote/*`) uses the
-  module-level `t()` from `translate.ts`, which follows the provider.
+  (`pageturn-locale`), else the first supported browser language, else English. `I18nProvider` persists it, and
+  `useDocumentLocale` in `App.tsx` sets `<html lang>` and `dir`. Components call `useT()`; non-React code (errors in
+  `book/*` and `remote/*`) uses the module-level `t()` from `translate.ts`, which follows the provider.
 - **Switcher**: a globe select with native names in the home and library header, and a row in the reader settings
   Theme tab.
-- **RTL**: `html[dir="rtl"]` keeps the page stage, bottom bar and hero art left to right so the book and pager
+- **RTL**: `dir="rtl"` keeps the page stage, bottom bar and hero art left to right so the book and pager
   do not mirror; book pages keep the book's own direction. Book content is never translated.
 - **Not translated**: the static pages in `public/` (SEO), product and format names, units (kB, MB, px).
 - **Add a language**: add `{ code, name, dir }` to `LOCALES`, create `messages/<code>.ts` typed `Messages`,

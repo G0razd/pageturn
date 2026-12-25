@@ -1,16 +1,21 @@
 import { t } from "../i18n/translate.ts";
+import { assetUrl } from "./assets.ts";
 import type { PagedBook, TocItem } from "./types.ts";
 
-const SCRIPT_URL = "/vendor/djvu/djvu.js";
 const DECODED_PAGES_KEPT = 6;
 const PAGE_REFERENCE = /^#(\d+)$/;
 
 let scriptLoaded: Promise<void> | null = null;
 
 function loadDjvuScript(): Promise<void> {
+  const url = assetUrl("djvuScript");
+  if (!url)
+    return Promise.reject(
+      new Error(t("error.djvuDecoder"), { cause: new Error("configureAssets has no djvuScript") }),
+    );
   scriptLoaded ??= new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = SCRIPT_URL;
+    script.src = url;
     script.onload = () => resolve();
     script.onerror = () => {
       scriptLoaded = null;

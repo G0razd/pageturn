@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMiddleThird, revealOnPointer } from "../src/reader/immersive.ts";
+import { isMiddleThird, isOver, revealOnPointer } from "../src/reader/immersive.ts";
 
 describe("isMiddleThird", () => {
   it("accepts the middle of the screen only", () => {
@@ -11,6 +11,15 @@ describe("isMiddleThird", () => {
   it("rejects a zero width", () => {
     expect(isMiddleThird(0, 0)).toBe(false);
   });
+});
+
+it("tells a pointer over the reader from one elsewhere on the page", () => {
+  const box = { left: 100, right: 500, top: 50, bottom: 350 };
+  expect(isOver(box, 300, 60)).toBe(true);
+  expect(isOver(box, 300, 20)).toBe(false);
+  expect(isOver(box, 300, 400)).toBe(false);
+  expect(isOver(box, 40, 60)).toBe(false);
+  expect(isOver(box, 600, 60)).toBe(false);
 });
 
 describe("revealOnPointer", () => {

@@ -1,0 +1,45 @@
+{
+  "name": "pageturn-reader",
+  "version": "0.1.0",
+  "description": "React e-book reader component for EPUB, MOBI, AZW3, PDF, FB2, comics, Word files and more, with a page-turning book, a scroll view, search and plugins.",
+  "keywords": [
+    "react",
+    "ebook",
+    "reader",
+    "epub",
+    "mobi",
+    "azw3",
+    "pdf",
+    "fb2",
+    "cbz",
+    "flipbook"
+  ],
+  "homepage": "https://pageturn-ebook-reader.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/G0razd/pageturn.git",
+    "directory": "package"
+  },
+  "bugs": "https://github.com/G0razd/pageturn/issues",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/types/package/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/package/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

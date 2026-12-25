@@ -2,9 +2,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { registerSW } from "virtual:pwa-register";
 import { App } from "./App.tsx";
+import { configureAssets } from "./book/assets.ts";
 import { I18nProvider } from "./i18n/I18nProvider.tsx";
 import { applyUpdateOnReturn } from "./pwaUpdate.ts";
+import "./reader/reader.css";
 import "./styles.css";
+
+configureAssets({ djvuScript: "/vendor/djvu/djvu.js" });
 
 const updateServiceWorker = registerSW({
   immediate: true,

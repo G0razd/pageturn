@@ -4,3 +4,4 @@ dev-dist
 pnpm-lock.yaml
 public/samples
 public/vendor
+package/LICENSE
