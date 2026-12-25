@@ -1,6 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import { isComicPage, openComic } from "./comic.ts";
-import { decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
+import { decodeHtml, decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
 import { textBook } from "./txt.ts";
 import type { ArchiveEntries, Book } from "./types.ts";
 
@@ -17,12 +17,10 @@ function describeContents(names: string[]): string {
   return Array.from(counts, ([extension, count]) => `${count} × ${extension}`).join(", ");
 }
 
-const pageText = (name: string, bytes: Uint8Array) => {
-  const text = decodeText(bytes);
-  return HTML_EXTENSION.test(name)
-    ? (new DOMParser().parseFromString(text, "text/html").body.textContent ?? "")
-    : text;
-};
+const pageText = (name: string, bytes: Uint8Array) =>
+  HTML_EXTENSION.test(name)
+    ? (new DOMParser().parseFromString(decodeHtml(bytes), "text/html").body.textContent ?? "")
+    : decodeText(bytes);
 
 export async function openArchive(entries: ArchiveEntries, name: string): Promise<Book> {
   const names = Array.from(entries.keys()).filter(

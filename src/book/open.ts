@@ -1,5 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import type { Book } from "./types.ts";
+import { markedCharset } from "./charset.ts";
 import { repairBookEncoding } from "./encodingRepair.ts";
 import { splitLargeChapters } from "./splitChapters.ts";
 
@@ -109,12 +110,17 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
   }
   if (ascii(0, 8) === CFB_MAGIC) return "doc";
   if (ascii(0, 6) === RAR_MAGIC) return "rar";
-  if (head.includes(0)) return null;
-  const text = new TextDecoder("latin1").decode(head).replace(BYTE_ORDER_MARK, "").trimStart();
-  if (text.startsWith("{\\rtf")) return "rtf";
-  if (FICTION_BOOK.test(text)) return "fb2";
+  const marked = markedCharset(head);
+  const wide = marked !== null && marked !== "utf-8";
+  const text = new TextDecoder(wide ? marked : "latin1")
+    .decode(head)
+    .replace(BYTE_ORDER_MARK, "")
+    .trimStart();
+  if (text.includes(String.fromCharCode(0))) return null;
+  if (!wide && text.startsWith("{\\rtf")) return "rtf";
+  if (FICTION_BOOK.test(text)) return wide ? null : "fb2";
   if (HTML_DOCUMENT.test(text)) return "html";
-  if (/\.fb2$/i.test(name) && text.startsWith("<")) return "fb2";
+  if (!wide && /\.fb2$/i.test(name) && text.startsWith("<")) return "fb2";
   if (/\.(?:html?|xhtml)$/i.test(name) && text.startsWith("<")) return "html";
   if (/\.(?:txt|text)$/i.test(name)) return "txt";
   return null;

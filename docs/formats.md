@@ -4,7 +4,7 @@
 first 2 KB decide: `%PDF-` → PDF, `AT&TFORM` with `DJVU` or `DJVM` at offset 12 → DjVu, `BOOKMOBI` at offset 60 → MOBI (`.azw3` by name → `azw3`), `Rar!` → RAR, a ZIP
 (`PK`) → EPUB (first entry `mimetype` = `application/epub+zip`, or a `.epub` name), FBZ (first entry `.fb2`, or
 a `.fbz` / `.fb2.zip` name), CBZ (first entry an image, or a `.cbz` name), ODT (first entry `mimetype` = `application/vnd.oasis.opendocument.text`, or a `.odt` name), DOCX (a `.docx` / `.docm` / `.dotx` / `.dotm` name, or a `word/document.xml` entry in the ZIP central directory) or else the generic ZIP. `D0 CF 11 E0` (a compound file) → legacy Word `.doc`; `{\rtf` → RTF. Text content with no
-NUL bytes → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!doctype html` / `<html` root; a `.html`,
+NUL bytes, or UTF-16 with a byte order mark (HTML and TXT only) → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!doctype html` / `<html` root; a `.html`,
 `.htm`, `.xhtml` name with markup) or TXT (`.txt`, `.text` name only). Anything else is rejected. The format modules
 are lazy-loaded chunks (`ACCEPTED_EXTENSIONS` lists the extensions the file pickers offer).
 
@@ -163,10 +163,12 @@ is the first image. Chapter `text` is empty, so search finds nothing in a comic.
 
 ## Plain text (`text.ts`, `txt.ts`)
 
-`decodeText` tries UTF-8 with `fatal: true`, then windows-1250 or windows-1252, whichever has more of its own
-accented letters. `splitText` cuts chapters at `Chapter N` / `Kapitola N` lines (up to 80 characters), a bare
+`decodeText` reads a UTF-16 byte order mark, then strict UTF-8, then UTF-8 with a few broken bytes (`charset.ts`; only
+those bytes are read as a Windows code page), then the charset an HTML page declares (`decodeHtml`), then windows-1250 or
+windows-1252, whichever has more of its own accented letters. `splitText` cuts chapters at `Chapter N` / `Kapitola N` lines (up to 80 characters), a bare
 `CHAPTER`, roman numerals alone on a line, and `#` markdown headings. Text with no heading is cut into chunks of about
-50k characters at paragraph boundaries (an oversized paragraph is cut at line breaks). Paragraphs come from blank lines;
+50k characters at paragraph boundaries (an oversized paragraph is cut at line breaks). Paragraphs come from blank lines; in a text with
+few of them `paragraphs.ts#separateParagraphs` makes each line a paragraph when lines are not wrapped, else each indent;
 single newlines become `<br>` only in blocks whose lines are all short (poetry), otherwise a space. Everything is
 HTML-escaped (`sectionHtml`). `txt.ts#textBook` turns the sections into a `ReflowBook` (`format: "txt"`).
 

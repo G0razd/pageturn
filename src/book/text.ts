@@ -1,10 +1,12 @@
+import { declaredCharset, decodeDamagedUtf8, decodeDeclared, markedCharset } from "./charset.ts";
+import { separateParagraphs, SHORT_LINE } from "./paragraphs.ts";
+
 export interface TextSection {
   title: string | null;
   blocks: string[];
 }
 
 const CHUNK_SIZE = 50_000;
-const SHORT_LINE = 60;
 const MAX_HEADING = 80;
 const ROMAN = /^(?=[IVXLCDM])M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})\.?$/;
 const MARKDOWN_HEADING = /^#{1,6}\s+(.+?)\s*#*$/;
@@ -28,14 +30,31 @@ export const naturalCompare = (a: string, b: string) =>
 
 const countMatches = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
 
-export function decodeText(bytes: Uint8Array): string {
+const looksCzech = (czech: string, western: string) =>
+  countMatches(czech, CZECH_LETTERS) > countMatches(western, WESTERN_LETTERS);
+
+function decodeLegacy(bytes: Uint8Array): string {
+  const [czech, western] = NON_UTF8_FALLBACKS.map((label) => new TextDecoder(label).decode(bytes));
+  return looksCzech(czech!, western!) ? czech! : western!;
+}
+
+const strayCharset = (readable: string) => (looksCzech(readable, readable) ? "windows-1250" : "windows-1252");
+
+export function decodeText(bytes: Uint8Array, declared: string | null = null): string {
+  const marked = markedCharset(bytes);
+  if (marked?.startsWith("utf-16")) return new TextDecoder(marked).decode(bytes);
   try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(bytes).replace(/^\uFEFF/, "");
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   } catch {
-    const [czech, western] = NON_UTF8_FALLBACKS.map((label) => new TextDecoder(label).decode(bytes));
-    return countMatches(czech!, CZECH_LETTERS) > countMatches(western!, WESTERN_LETTERS) ? czech! : western!;
+    return (
+      decodeDamagedUtf8(bytes, strayCharset) ??
+      (declared && decodeDeclared(bytes, declared)) ??
+      decodeLegacy(bytes)
+    );
   }
 }
+
+export const decodeHtml = (bytes: Uint8Array) => decodeText(bytes, declaredCharset(bytes));
 
 function headingOf(line: string): string | null {
   const text = line.trim();
@@ -90,7 +109,7 @@ function chunk(blocks: string[], limit: number): TextSection[] {
 }
 
 export function splitText(text: string, limit = CHUNK_SIZE): TextSection[] {
-  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const lines = separateParagraphs(text.replace(/\r\n?/g, "\n").split("\n"));
   const grouped: { title: string | null; lines: string[] }[] = [{ title: null, lines: [] }];
   for (const line of lines) {
     const title = headingOf(line);

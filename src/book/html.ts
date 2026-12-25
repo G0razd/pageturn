@@ -2,14 +2,14 @@ import { t } from "../i18n/translate.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { linkChapters, splitAtHeadings } from "./htmlBook.ts";
 import { sanitizeHtml } from "./sanitize.ts";
-import { decodeText } from "./text.ts";
+import { decodeHtml } from "./text.ts";
 import type { Chapter, ReflowBook } from "./types.ts";
 
 const SPLIT_SELECTOR = "h1, h2";
 
 export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
   const doc = new DOMParser().parseFromString(
-    decodeText(new Uint8Array(await file.arrayBuffer())),
+    decodeHtml(new Uint8Array(await file.arrayBuffer())),
     "text/html",
   );
   const title = doc.title.trim() || name.replace(/\.[^.]+$/, "") || "Untitled";
