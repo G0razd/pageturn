@@ -106,6 +106,7 @@ export const id: Messages = {
   "shelf.all": "Semua",
   "shelf.noMatch": "Tidak ada buku yang cocok dengan pencarian dan filter.",
   "shelf.remove": "Hapus {title}",
+  "shelf.removed": "Dihapus: {title}",
   "shelf.notStarted": "Belum dibaca",
   "shelf.percentRead": "{percent} terbaca",
   "shelf.open": "Buka {title}",

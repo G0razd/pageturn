@@ -105,6 +105,7 @@ export const tr: Messages = {
   "shelf.all": "Tümü",
   "shelf.noMatch": "Aramanıza ve filtrenize uyan kitap yok.",
   "shelf.remove": "{title} kitabını kaldır",
+  "shelf.removed": "Kaldırıldı: {title}",
   "shelf.notStarted": "Başlanmadı",
   "shelf.percentRead": "{percent} okundu",
   "shelf.open": "{title} kitabını aç",

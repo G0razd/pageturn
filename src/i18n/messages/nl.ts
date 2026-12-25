@@ -105,6 +105,7 @@ export const nl: Messages = {
   "shelf.all": "Alle",
   "shelf.noMatch": "Geen boek komt overeen met je zoekopdracht en filter.",
   "shelf.remove": "{title} verwijderen",
+  "shelf.removed": "Verwijderd: {title}",
   "shelf.notStarted": "Niet begonnen",
   "shelf.percentRead": "{percent} gelezen",
   "shelf.open": "{title} openen",

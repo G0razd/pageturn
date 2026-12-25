@@ -103,6 +103,7 @@ export const hi: Messages = {
   "shelf.all": "सभी",
   "shelf.noMatch": "आपकी खोज और फ़िल्टर से कोई किताब मेल नहीं खाती।",
   "shelf.remove": "{title} हटाएँ",
+  "shelf.removed": "हटाई गई: {title}",
   "shelf.notStarted": "शुरू नहीं की",
   "shelf.percentRead": "{percent} पढ़ी",
   "shelf.open": "{title} खोलें",

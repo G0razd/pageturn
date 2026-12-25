@@ -115,6 +115,7 @@ export const ru: Messages = {
   "shelf.all": "Все",
   "shelf.noMatch": "Ни одна книга не подходит под поиск и фильтр.",
   "shelf.remove": "Удалить «{title}»",
+  "shelf.removed": "Удалено: {title}",
   "shelf.notStarted": "Не начата",
   "shelf.percentRead": "прочитано {percent}",
   "shelf.open": "Открыть «{title}»",

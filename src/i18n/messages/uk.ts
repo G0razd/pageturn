@@ -115,6 +115,7 @@ export const uk: Messages = {
   "shelf.all": "Усі",
   "shelf.noMatch": "Жодна книга не відповідає пошуку та фільтру.",
   "shelf.remove": "Видалити «{title}»",
+  "shelf.removed": "Вилучено: {title}",
   "shelf.notStarted": "Не розпочато",
   "shelf.percentRead": "прочитано {percent}",
   "shelf.open": "Відкрити «{title}»",

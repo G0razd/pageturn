@@ -13,6 +13,7 @@ import "./library.css";
 import { ContinueShelf } from "./ContinueShelf.tsx";
 import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
+import { RemovedNotice } from "./RemovedNotice.tsx";
 import { LIBRARY_HASH } from "./shelf.ts";
 import { HOME_HASH } from "./start.ts";
 import type { LibraryEntry } from "./store.ts";
@@ -39,7 +40,9 @@ export function Library({
   onOpenUrl,
   onOpenFree,
   onOpenEntry,
+  removed,
   onRemove,
+  onRestore,
   onSample,
   onInstall,
 }: {
@@ -52,7 +55,9 @@ export function Library({
   onOpenUrl(url: string): void;
   onOpenFree(url: string): void;
   onOpenEntry(entry: LibraryEntry): void;
+  removed: LibraryEntry[];
   onRemove(entry: LibraryEntry): void;
+  onRestore(entry: LibraryEntry): void;
   onSample(sample?: SampleOpen): void;
   onInstall(): void;
 }) {
@@ -230,6 +235,11 @@ export function Library({
       )}
 
       <SiteFooter />
+
+      <RemovedNotice
+        removed={removed.filter((entry) => !books.some((book) => book.id === entry.id))}
+        onRestore={onRestore}
+      />
 
       <input
         ref={input}

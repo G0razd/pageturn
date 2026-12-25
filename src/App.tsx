@@ -13,12 +13,12 @@ import {
   getEntry,
   listBooks,
   loadFile,
-  removeBook,
   saveBook,
   saveProgress,
   type LibraryEntry,
 } from "./library/store.ts";
 import { thumbnail } from "./library/thumbnail.ts";
+import { useRemovedBooks } from "./library/useRemovedBooks.ts";
 import { onLaunchFiles } from "./pwa.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
@@ -108,6 +108,8 @@ export function App() {
       window.removeEventListener("beforeinstallprompt", onPrompt);
     };
   }, []);
+
+  const removedBooks = useRemovedBooks(refresh);
 
   useEffect(refresh, [refresh]);
 
@@ -279,7 +281,9 @@ export function App() {
       onOpenEntry={(entry) => {
         window.location.hash = `#/read/${entry.id}`;
       }}
-      onRemove={(entry) => void removeBook(entry.id).then(refresh)}
+      removed={removedBooks.removed}
+      onRemove={removedBooks.remove}
+      onRestore={removedBooks.restore}
       onSample={(sample) => {
         if (sample) {
           void openFile(sample.file, SAMPLE.name, { at: sample.at });

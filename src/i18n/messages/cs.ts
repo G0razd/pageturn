@@ -115,6 +115,7 @@ export const cs: Messages = {
   "shelf.all": "Vše",
   "shelf.noMatch": "Hledání a filtru neodpovídá žádná kniha.",
   "shelf.remove": "Odebrat {title}",
+  "shelf.removed": "Odebráno: {title}",
   "shelf.notStarted": "Nezačato",
   "shelf.percentRead": "přečteno {percent}",
   "shelf.open": "Otevřít {title}",

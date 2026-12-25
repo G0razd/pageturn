@@ -114,6 +114,7 @@ export const pl: Messages = {
   "shelf.all": "Wszystkie",
   "shelf.noMatch": "Żadna książka nie pasuje do wyszukiwania i filtra.",
   "shelf.remove": "Usuń: {title}",
+  "shelf.removed": "Usunięto: {title}",
   "shelf.notStarted": "Nie rozpoczęto",
   "shelf.percentRead": "przeczytano {percent}",
   "shelf.open": "Otwórz: {title}",

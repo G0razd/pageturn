@@ -118,6 +118,7 @@ export const ar: Messages = {
   "shelf.all": "الكل",
   "shelf.noMatch": "لا يوجد كتاب يطابق البحث والتصفية.",
   "shelf.remove": "إزالة {title}",
+  "shelf.removed": "تمت إزالة: {title}",
   "shelf.notStarted": "لم تبدأ",
   "shelf.percentRead": "تمت قراءة {percent}",
   "shelf.open": "فتح {title}",

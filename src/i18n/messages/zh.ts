@@ -101,6 +101,7 @@ export const zh: Messages = {
   "shelf.all": "全部",
   "shelf.noMatch": "没有符合搜索和筛选条件的书。",
   "shelf.remove": "移除 {title}",
+  "shelf.removed": "已移除：{title}",
   "shelf.notStarted": "未开始",
   "shelf.percentRead": "已读 {percent}",
   "shelf.open": "打开 {title}",

@@ -1,5 +1,6 @@
-import { createStore, del, get, set, values } from "idb-keyval";
+import { createStore, delMany, get, promisifyRequest, set, values } from "idb-keyval";
 import type { Book, Location } from "../book/types.ts";
+import { isExpired } from "./removal.ts";
 
 export interface LibraryEntry {
   id: string;
@@ -14,6 +15,7 @@ export interface LibraryEntry {
   location?: Location;
   fraction?: number;
   sourceUrl?: string;
+  removedAt?: number;
 }
 
 const entries = createStore("pageturn-library", "entries");
@@ -27,12 +29,15 @@ export const entryId = (name: string, size: number) =>
 
 export async function listBooks(): Promise<LibraryEntry[]> {
   const all = await values<LibraryEntry>(entries);
-  return all.sort((a, b) => b.openedAt - a.openedAt);
+  return all.filter((entry) => entry.removedAt === undefined).sort((a, b) => b.openedAt - a.openedAt);
 }
 
 export const getEntry = (id: string) => get<LibraryEntry>(id, entries);
 
-export const loadFile = (id: string) => get<Blob>(id, files);
+export async function loadFile(id: string): Promise<Blob | undefined> {
+  if ((await getEntry(id))?.removedAt !== undefined) return undefined;
+  return get<Blob>(id, files);
+}
 
 export async function saveBook(
   file: Blob,
@@ -42,6 +47,7 @@ export async function saveBook(
   sourceUrl?: string,
 ): Promise<LibraryEntry> {
   const id = entryId(name, file.size);
+  await restoreBook(id);
   const existing = await getEntry(id);
   const now = Date.now();
   const entry: LibraryEntry = {
@@ -69,7 +75,31 @@ export async function saveProgress(id: string, location: Location, fraction: num
   if (entry) await set(id, { ...entry, location, fraction, openedAt: Date.now() }, entries);
 }
 
-export async function removeBook(id: string) {
-  await del(id, files);
-  await del(id, entries);
+const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry | null) =>
+  entries("readwrite", (store) => {
+    const request = store.get(id) as IDBRequest<LibraryEntry | undefined>;
+    request.onsuccess = () => {
+      if (!request.result) return;
+      const next = change(request.result);
+      if (next) store.put(next, id);
+      else store.delete(id);
+    };
+    return promisifyRequest(store.transaction);
+  });
+
+export const markRemoved = (id: string, removedAt: number) =>
+  changeEntry(id, (entry) => ({ ...entry, removedAt }));
+
+export const restoreBook = (id: string) => changeEntry(id, ({ removedAt: _, ...entry }) => entry);
+
+export async function purgeRemoved(ids: string[]) {
+  const marked: string[] = [];
+  for (const id of ids) if ((await getEntry(id))?.removedAt !== undefined) marked.push(id);
+  await delMany(marked, files);
+  for (const id of marked) await changeEntry(id, (entry) => (entry.removedAt === undefined ? entry : null));
+}
+
+export async function purgeExpired(now: number) {
+  const all = await values<LibraryEntry>(entries);
+  await purgeRemoved(all.filter((entry) => isExpired(entry.removedAt, now)).map((entry) => entry.id));
 }

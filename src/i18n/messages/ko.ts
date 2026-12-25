@@ -103,6 +103,7 @@ export const ko: Messages = {
   "shelf.all": "전체",
   "shelf.noMatch": "검색 및 필터와 일치하는 책이 없습니다.",
   "shelf.remove": "{title} 삭제",
+  "shelf.removed": "삭제됨: {title}",
   "shelf.notStarted": "읽기 전",
   "shelf.percentRead": "{percent} 읽음",
   "shelf.open": "{title} 열기",

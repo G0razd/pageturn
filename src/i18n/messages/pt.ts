@@ -105,6 +105,7 @@ export const pt: Messages = {
   "shelf.all": "Todos",
   "shelf.noMatch": "Nenhum livro corresponde à busca e ao filtro.",
   "shelf.remove": "Remover {title}",
+  "shelf.removed": "Removido: {title}",
   "shelf.notStarted": "Não iniciado",
   "shelf.percentRead": "{percent} lido",
   "shelf.open": "Abrir {title}",

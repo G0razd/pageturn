@@ -106,6 +106,7 @@ export const en = {
   "shelf.all": "All",
   "shelf.noMatch": "No book matches your search and filter.",
   "shelf.remove": "Remove {title}",
+  "shelf.removed": "Removed “{title}”",
   "shelf.notStarted": "Not started",
   "shelf.percentRead": "{percent} read",
   "shelf.open": "Open {title}",

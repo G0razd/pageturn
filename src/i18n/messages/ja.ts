@@ -104,6 +104,7 @@ export const ja: Messages = {
   "shelf.all": "すべて",
   "shelf.noMatch": "検索と絞り込みに一致する本はありません。",
   "shelf.remove": "{title} を削除",
+  "shelf.removed": "削除しました：{title}",
   "shelf.notStarted": "未読",
   "shelf.percentRead": "{percent} 読了",
   "shelf.open": "{title} を開く",
