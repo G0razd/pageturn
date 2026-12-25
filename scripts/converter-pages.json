@@ -194,7 +194,10 @@
         "Nothing but text is kept. Cover, pictures and fonts are not part of a TXT file."
       ],
       "carries": ["Complete body text in reading order", "Chapter titles", "Non-Latin scripts in UTF-8"],
-      "limits": ["No images, no styling, no contents list.", "Tables become plain lines with a tab between cells."],
+      "limits": [
+        "No images, no styling, no contents list.",
+        "Tables become plain lines with a tab between cells."
+      ],
       "faq": [
         {
           "q": "Can I keep the headings?",
