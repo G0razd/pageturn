@@ -1,6 +1,6 @@
 const UNDERSCORES = /_+/g;
 const JOINERS = /[-+]+/g;
-const DOTS_BETWEEN_WORDS = /(?<!\d)\.+|\.+(?!\d)/g;
+const DECIMAL_POINT_OR_DOTS = /(\d\.(?=\d))|\.+/g;
 const SPACES = /\s+/g;
 const FILE_SEPARATORS = /[-+.]/g;
 const EXTENSION = /\.[A-Za-z0-9]{1,5}$/;
@@ -10,10 +10,13 @@ function looksLikeFileName(text: string): boolean {
   return text.includes("_") || (text.match(FILE_SEPARATORS)?.length ?? 0) >= 2;
 }
 
+const dotsToSpaces = (text: string) =>
+  text.replace(DECIMAL_POINT_OR_DOTS, (_, decimalPoint?: string) => decimalPoint ?? " ");
+
 export function cleanTitle(text: string): string {
   const fileName = looksLikeFileName(text);
   let shown = text.replace(UNDERSCORES, " ");
-  if (fileName) shown = shown.replace(JOINERS, " ").replace(DOTS_BETWEEN_WORDS, " ");
+  if (fileName) shown = dotsToSpaces(shown.replace(JOINERS, " "));
   return shown.replace(SPACES, " ").trim() || text;
 }
 
