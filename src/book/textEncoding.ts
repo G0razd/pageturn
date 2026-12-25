@@ -65,15 +65,21 @@ export function applyTextFix(text: string, fix: TextFix): string {
   return fix === "marks" ? composeMarks(text) : reinterpret(text, SOURCE_LABELS[fix]);
 }
 
-export function fixTextRuns(runs: readonly string[], fix: TextFix): string[] {
+export interface TextRun {
+  str: string;
+  hasEOL: boolean;
+}
+
+export function fixTextRuns(runs: readonly TextRun[], fix: TextFix): string[] {
   const joined: string[] = [];
   let previous = -1;
-  for (const run of runs) {
+  for (const { str, hasEOL } of runs) {
     const marks =
-      previous >= 0 && ENDS_IN_LETTER.test(joined[previous]!) ? (LEADING_MARKS.exec(run)?.[0] ?? "") : "";
+      previous >= 0 && ENDS_IN_LETTER.test(joined[previous]!) ? (LEADING_MARKS.exec(str)?.[0] ?? "") : "";
     if (marks) joined[previous] += marks;
-    joined.push(run.slice(marks.length));
-    if (joined.at(-1)) previous = joined.length - 1;
+    joined.push(str.slice(marks.length));
+    if (hasEOL) previous = -1;
+    else if (joined.at(-1)) previous = joined.length - 1;
   }
   return joined.map((run) => applyTextFix(run, fix));
 }

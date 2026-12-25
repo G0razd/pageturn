@@ -12,7 +12,7 @@ import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const PAGE_GAP = 16;
-const HIT_LINE = 0.25;
+const READING_LINE = 1 / 3;
 
 export function PagedScrollView({
   book,
@@ -59,7 +59,7 @@ export function PagedScrollView({
       if (!range) continue;
       sought.current = null;
       const top = range.getBoundingClientRect().top - element.getBoundingClientRect().top;
-      element.scrollBy({ top: top - element.clientHeight * HIT_LINE, behavior: "smooth" });
+      element.scrollBy({ top: top - element.clientHeight * READING_LINE, behavior: "smooth" });
     }
   }, []);
 
@@ -83,6 +83,7 @@ export function PagedScrollView({
   };
 
   const turnScreen = (direction: 1 | -1) => {
+    sought.current = null;
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
@@ -101,7 +102,10 @@ export function PagedScrollView({
     },
     next: () => turnScreen(1),
     prev: () => turnScreen(-1),
-    seek: (fraction) => scrollToUnit(Math.round(fraction * (book.pageCount - 1)), false),
+    seek: (fraction) => {
+      sought.current = null;
+      scrollToUnit(Math.round(fraction * (book.pageCount - 1)), false);
+    },
   }));
 
   useEffect(() => {
@@ -140,7 +144,7 @@ export function PagedScrollView({
         frame = 0;
         const unit = Math.min(
           book.pageCount - 1,
-          Math.floor((element.scrollTop + element.clientHeight / 3) / stride),
+          Math.floor((element.scrollTop + element.clientHeight * READING_LINE) / stride),
         );
         location.current = { unit, progress: 0 };
         const max = element.scrollHeight - element.clientHeight;

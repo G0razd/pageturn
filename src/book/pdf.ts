@@ -46,7 +46,7 @@ function pageString(content: TextContent): string {
 
 function fixedContent(content: TextContent, fix: TextFix): TextContent {
   const runs = fixTextRuns(
-    content.items.map((item) => ("str" in item ? item.str : "")),
+    content.items.map((item) => ("str" in item ? item : { str: "", hasEOL: false })),
     fix,
   );
   return {

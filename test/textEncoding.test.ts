@@ -25,16 +25,29 @@ describe("applyTextFix", () => {
 });
 
 describe("fixTextRuns", () => {
+  const line = (...runs: string[]) => runs.map((str) => ({ str, hasEOL: false }));
+
   it("joins an accent that starts a run to the letter that ends the last run with text", () => {
-    expect(fixTextRuns(["c", "", "ˇesky", "´ jazyk"], "marks")).toEqual(["č", "", "eský", " jazyk"]);
+    expect(fixTextRuns(line("c", "", "ˇesky", "´ jazyk"), "marks")).toEqual(["č", "", "eský", " jazyk"]);
   });
 
   it("leaves an accent alone when no letter stands before it", () => {
-    expect(fixTextRuns(["´a", "1", "´b"], "marks")).toEqual(["´a", "1", "´b"]);
+    expect(fixTextRuns(line("´a", "1", "´b"), "marks")).toEqual(["´a", "1", "´b"]);
+  });
+
+  it("leaves an accent at the start of a line on that line", () => {
+    const runs = [
+      { str: "the line", hasEOL: false },
+      { str: "", hasEOL: true },
+      { str: "´Quoted´", hasEOL: true },
+      { str: "¨ item", hasEOL: false },
+    ];
+    expect(fixTextRuns(runs, "marks")[0]).toBe("the line");
+    expect(fixTextRuns(runs, "marks")[3]).toBe("¨ item");
   });
 
   it("repairs each run on its own", () => {
-    expect(fixTextRuns(["pøí", "bìh"], "windows-1252")).toEqual(["pří", "běh"]);
+    expect(fixTextRuns(line("pøí", "bìh"), "windows-1252")).toEqual(["pří", "běh"]);
   });
 });
 
