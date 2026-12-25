@@ -7,16 +7,19 @@ import { placeOfferPlugin } from "../src/reader/PlaceOffer.tsx";
 
 let host: HTMLDivElement;
 let root: Root;
+let here = { unit: 12, progress: 0.4 };
 const navigate = vi.fn();
 
 const render = (from: "link" | "preview") => {
   const plugin = placeOfferPlugin({
-    saved: { unit: 12, progress: 0.4 },
     other: { unit: 3, progress: 0.25 },
     from,
   });
-  const Notice = plugin.setup({ navigate } as unknown as PluginReader).Notice!;
-  act(() => root.render(<Notice />));
+  const reader = { navigate, position: () => ({ location: here, fraction: 0.5 }) };
+  const Notice = plugin.setup(reader as unknown as PluginReader).Notice!;
+  act(() => root.render(<Notice key="book" />));
+  let view = 0;
+  return () => act(() => root.render(<Notice key={++view} />));
 };
 
 const button = () => host.querySelector("button")!;
@@ -24,6 +27,7 @@ const button = () => host.querySelector("button")!;
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   navigate.mockClear();
+  here = { unit: 12, progress: 0.4 };
   host = document.createElement("div");
   root = createRoot(host);
 });
@@ -45,4 +49,28 @@ it("goes to the linked page in one tap and back in another", () => {
 it("names the preview when the page was turned there", () => {
   render("preview");
   expect(button().textContent).toBe("Go to the page from the preview");
+});
+
+it("goes back to the page the reader left, not the one the book opened at", () => {
+  render("link");
+  here = { unit: 13, progress: 0.1 };
+  act(() => button().click());
+  here = { unit: 3, progress: 0.25 };
+  act(() => button().click());
+  expect(navigate.mock.calls[1]).toEqual([{ kind: "location", location: { unit: 13, progress: 0.1 } }]);
+});
+
+it("keeps the way back until it is closed, also when the view changes", () => {
+  vi.useFakeTimers();
+  const changeView = render("link");
+  act(() => button().click());
+  act(() => vi.advanceTimersByTime(60000));
+  vi.useRealTimers();
+  expect(button().textContent).toBe("Back to where I left off");
+  changeView();
+  expect(button().textContent).toBe("Back to where I left off");
+  act(() => host.querySelectorAll("button")[1]!.click());
+  expect(host.textContent).toBe("");
+  changeView();
+  expect(host.textContent).toBe("");
 });

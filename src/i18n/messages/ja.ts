@@ -108,7 +108,7 @@ export const ja: Messages = {
   "place.kept": "前回の続きから開きました。",
   "place.goToLink": "リンクのページへ移動",
   "place.goToPreview": "プレビューのページへ移動",
-  "place.goBack": "自分の位置に戻る",
+  "place.goBack": "読んでいた場所に戻る",
   "shelf.notStarted": "未読",
   "shelf.percentRead": "{percent} 読了",
   "shelf.open": "{title} を開く",

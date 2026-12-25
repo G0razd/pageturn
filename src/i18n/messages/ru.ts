@@ -119,7 +119,7 @@ export const ru: Messages = {
   "place.kept": "Открыто там, где вы остановились.",
   "place.goToLink": "Перейти на страницу из ссылки",
   "place.goToPreview": "Перейти на страницу из примера",
-  "place.goBack": "Назад к моему месту",
+  "place.goBack": "Вернуться на моё место",
   "shelf.notStarted": "Не начата",
   "shelf.percentRead": "прочитано {percent}",
   "shelf.open": "Открыть «{title}»",

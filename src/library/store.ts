@@ -1,4 +1,4 @@
-import { createStore, delMany, get, promisifyRequest, set, values } from "idb-keyval";
+import { createStore, del, get, promisifyRequest, set, values } from "idb-keyval";
 import type { Book, Location } from "../book/types.ts";
 import { isExpired } from "./removal.ts";
 
@@ -92,14 +92,18 @@ export const markRemoved = (id: string, removedAt: number) =>
 
 export const restoreBook = (id: string) => changeEntry(id, ({ removedAt: _, ...entry }) => entry);
 
-export async function purgeRemoved(ids: string[]) {
-  const marked: string[] = [];
-  for (const id of ids) if ((await getEntry(id))?.removedAt !== undefined) marked.push(id);
-  await delMany(marked, files);
-  for (const id of marked) await changeEntry(id, (entry) => (entry.removedAt === undefined ? entry : null));
+export async function deleteBook(id: string) {
+  await del(id, files);
+  await del(id, entries);
+}
+
+export async function purgeRemoved(id: string, removedAt: number) {
+  if ((await getEntry(id))?.removedAt !== removedAt) return;
+  await del(id, files);
+  await changeEntry(id, (entry) => (entry.removedAt === removedAt ? null : entry));
 }
 
 export async function purgeExpired(now: number) {
-  const all = await values<LibraryEntry>(entries);
-  await purgeRemoved(all.filter((entry) => isExpired(entry.removedAt, now)).map((entry) => entry.id));
+  for (const { id, removedAt } of await values<LibraryEntry>(entries))
+    if (removedAt !== undefined && isExpired(removedAt, now)) await purgeRemoved(id, removedAt);
 }

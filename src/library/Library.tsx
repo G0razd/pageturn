@@ -43,6 +43,7 @@ export function Library({
   removed,
   onRemove,
   onRestore,
+  onHoldRemoved,
   onSample,
   onInstall,
 }: {
@@ -58,6 +59,7 @@ export function Library({
   removed: LibraryEntry[];
   onRemove(entry: LibraryEntry): void;
   onRestore(entry: LibraryEntry): void;
+  onHoldRemoved(id: string, held: boolean): void;
   onSample(sample?: SampleOpen): void;
   onInstall(): void;
 }) {
@@ -236,10 +238,7 @@ export function Library({
 
       <SiteFooter />
 
-      <RemovedNotice
-        removed={removed.filter((entry) => !books.some((book) => book.id === entry.id))}
-        onRestore={onRestore}
-      />
+      <RemovedNotice removed={removed} onRestore={onRestore} onHold={onHoldRemoved} />
 
       <input
         ref={input}

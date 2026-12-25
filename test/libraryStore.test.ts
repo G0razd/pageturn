@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "../src/book/types.ts";
 import {
+  deleteBook,
   getEntry,
   listBooks,
   loadFile,
@@ -12,7 +13,10 @@ import {
   saveProgress,
 } from "../src/library/store.ts";
 
-const { databases } = vi.hoisted(() => ({ databases: new Map<string, Map<string, unknown>>() }));
+const { databases, during } = vi.hoisted(() => ({
+  databases: new Map<string, Map<string, unknown>>(),
+  during: { fileDeletion: async (): Promise<unknown> => undefined },
+}));
 
 vi.mock("idb-keyval", () => {
   type Records = Map<string, unknown>;
@@ -37,7 +41,10 @@ vi.mock("idb-keyval", () => {
     get: async (id: string, store: Store) => store.records.get(id),
     set: async (id: string, value: unknown, store: Store) => void store.records.set(id, value),
     values: async (store: Store) => [...store.records.values()],
-    delMany: async (ids: string[], store: Store) => ids.forEach((id) => store.records.delete(id)),
+    del: async (id: string, store: Store) => {
+      store.records.delete(id);
+      await during.fileDeletion();
+    },
   };
 });
 
@@ -50,6 +57,7 @@ const storedFiles = () => [...databases.get("pageturn-files")!.keys()];
 const shelf = async () => (await listBooks()).map((entry) => entry.id);
 
 beforeEach(async () => {
+  during.fileDeletion = async () => undefined;
   for (const records of databases.values()) records.clear();
   await saveBook(FILE, "alice.epub", BOOK);
   await saveProgress(ID, { unit: 7, progress: 0.5 }, 0.4);
@@ -74,7 +82,7 @@ describe("removing a book", () => {
 
   it("deletes the file and the entry for good", async () => {
     await markRemoved(ID, REMOVED_AT);
-    await purgeRemoved([ID]);
+    await purgeRemoved(ID, REMOVED_AT);
     expect(storedFiles()).toEqual([]);
     expect(await getEntry(ID)).toBeUndefined();
   });
@@ -82,22 +90,45 @@ describe("removing a book", () => {
   it("never deletes a book that was brought back", async () => {
     await markRemoved(ID, REMOVED_AT);
     await restoreBook(ID);
-    await purgeRemoved([ID]);
+    await purgeRemoved(ID, REMOVED_AT);
     expect(await loadFile(ID)).toBe(FILE);
   });
 
   it("brings it back when the same file is opened again", async () => {
     await markRemoved(ID, REMOVED_AT);
     expect((await saveBook(FILE, "alice.epub", BOOK)).location).toEqual({ unit: 7, progress: 0.5 });
-    await purgeRemoved([ID]);
+    await purgeRemoved(ID, REMOVED_AT);
     expect(await shelf()).toEqual(["alice-epub-5"]);
   });
 
-  it("keeps the file when the book is opened again while it is being deleted", async () => {
+  it("keeps a book that is opened again while its file is being deleted", async () => {
     await markRemoved(ID, REMOVED_AT);
-    await Promise.all([saveBook(FILE, "alice.epub", BOOK), purgeRemoved([ID])]);
+    during.fileDeletion = () => saveBook(FILE, "alice.epub", BOOK);
+    await purgeRemoved(ID, REMOVED_AT);
+    expect((await getEntry(ID))?.location).toEqual({ unit: 7, progress: 0.5 });
+    expect(await loadFile(ID)).toBe(FILE);
+  });
+
+  it("keeps a book that was brought back just before it is opened again", async () => {
+    await markRemoved(ID, REMOVED_AT);
+    await Promise.all([saveBook(FILE, "alice.epub", BOOK), purgeRemoved(ID, REMOVED_AT)]);
     expect(await shelf()).toEqual(["alice-epub-5"]);
     expect(storedFiles()).toEqual(["alice-epub-5"]);
+  });
+
+  it("leaves a newer removal its own time", async () => {
+    await markRemoved(ID, REMOVED_AT);
+    await markRemoved(ID, REMOVED_AT + 7000);
+    await purgeRemoved(ID, REMOVED_AT);
+    expect(storedFiles()).toEqual(["alice-epub-5"]);
+    await restoreBook(ID);
+    expect(await shelf()).toEqual(["alice-epub-5"]);
+  });
+
+  it("can be deleted without a mark", async () => {
+    await deleteBook(ID);
+    expect(storedFiles()).toEqual([]);
+    expect(await getEntry(ID)).toBeUndefined();
   });
 
   it("creates nothing for a book that is already gone", async () => {
