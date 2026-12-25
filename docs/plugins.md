@@ -107,7 +107,8 @@ plugin id throws when the book opens.
   marks and everything else works.
 - The selection bar (`SelectionBar.tsx`) always ends with Copy.
 
-**Open:** marks and `TextSelection.span` work in reflowed books only. The PDF text layer splits text differently from
-`textOf`, so its offsets do not match yet.
+Marks work in reflowed books and PDFs, not in DjVu (no text layer).
+
+**Open:** `TextSelection.span` is set in reflowed books only.
 
 Tests: `test/{pluginRegistry,decorations,textRange,topbar,settingsTabs}.test.ts`, `test/{usePlugins,selectionBar,useTextRules}.test.tsx`.

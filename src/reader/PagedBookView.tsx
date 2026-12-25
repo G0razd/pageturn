@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
 import type { Location, NavRequest, PagedBook } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { FlipBook, type FlipBookHandle } from "./FlipBook.tsx";
@@ -6,6 +6,7 @@ import type { PageSource } from "./bookEngine.ts";
 import { LayoutProgress } from "./LayoutProgress.tsx";
 import type { PageTurn } from "../perf/policy.ts";
 import { isPhoneStage, pdfPageSize, stageInset, type GeometryOptions } from "./layout.ts";
+import { paintDecorations, textLayersOf, type Decorations } from "./decorations.ts";
 import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
 import "./textLayer.css";
@@ -22,6 +23,7 @@ export function PagedBookView({
   light,
   parallax,
   initial,
+  decorations,
   onPosition,
   ref,
 }: {
@@ -31,6 +33,7 @@ export function PagedBookView({
   light: boolean;
   parallax: boolean;
   initial: Location;
+  decorations: Decorations;
   onPosition(position: ViewPosition): void;
   ref?: Ref<ViewHandle>;
 }) {
@@ -42,8 +45,17 @@ export function PagedBookView({
   const [aspect, setAspect] = useState<number | null>(null);
   const lightRef = useRef(light);
   lightRef.current = light;
+  const decorationsRef = useRef(decorations);
+  decorationsRef.current = decorations;
   const settledGeometry = useDebounced(geometry, LAYOUT_SETTLE_MS);
   const compact = size ? isPhoneStage(size.width, size.height) : false;
+
+  const paint = useCallback(
+    () => paintDecorations(decorationsRef.current, (unit) => textLayersOf(area.current, unit)),
+    [],
+  );
+
+  useEffect(paint, [paint, decorations]);
 
   useEffect(() => {
     let cancelled = false;
@@ -74,18 +86,18 @@ export function PagedBookView({
       isHard: (index) => index === 0,
       pageClass: (index) => (index === 0 ? "pt-pdf-page pt-cover-page" : "pt-pdf-page"),
       fill(index, element) {
-        const { sheet, canvas, textLayer } = createPageSheet();
+        const { sheet, canvas, textLayer } = createPageSheet(index);
         element.replaceChildren(sheet);
         const rendering = renderBookPage(book, index, canvas, pageWidth, lightRef.current, textLayer);
         renderings.set(index, rendering);
-        return rendering.done;
+        return rendering.done.then(paint);
       },
       clear(index) {
         renderings.get(index)?.cancel();
         renderings.delete(index);
       },
     };
-  }, [book, size, aspect, compact, settledGeometry]);
+  }, [book, size, aspect, compact, settledGeometry, paint]);
 
   const navigate = (request: NavRequest) => {
     const unit =

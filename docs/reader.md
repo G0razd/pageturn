@@ -147,7 +147,9 @@ Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads}.test
 offsets. Hits carry the source `start`/`end`. Search is a plugin (`search/plugin.tsx`, see [plugins.md](plugins.md)): it
 adds the button, the drawer, `Ctrl+F` and the mark on the match. Browsers without the CSS Custom Highlight API still
 navigate to the match.
-**Open:** PDF hits jump to the page but are not highlighted (the text layer exists, see `formats.md`, but hits are not drawn on it).
+In a PDF the mark is drawn on the page's text layer once the page has rendered, and scroll view then moves to the match.
+`textRange` counts each `<br>` of a `.textLayer` as the line break `pageText` has there. DjVu pages have no text layer,
+so there the hit only opens the page.
 
 ## Fix text (`src/textRules/`)
 

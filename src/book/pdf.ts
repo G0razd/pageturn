@@ -8,7 +8,7 @@ import {
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
 import { textLayerScale } from "../reader/textLayerScale.ts";
 import { assetUrl } from "./assets.ts";
-import { applyTextFix, detectTextFix } from "./textEncoding.ts";
+import { detectTextFix, fixTextRuns, type TextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
 import type { PagedBook, TextFixControl, TocItem } from "./types.ts";
 
@@ -42,6 +42,17 @@ const SAMPLE_PAGES = 8;
 
 function pageString(content: TextContent): string {
   return content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("");
+}
+
+function fixedContent(content: TextContent, fix: TextFix): TextContent {
+  const runs = fixTextRuns(
+    content.items.map((item) => ("str" in item ? item.str : "")),
+    fix,
+  );
+  return {
+    ...content,
+    items: content.items.map((item, index) => ("str" in item ? { ...item, str: runs[index]! } : item)),
+  };
 }
 
 async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl | undefined> {
@@ -80,7 +91,10 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
   const toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
   const textFix = await detectPdfTextFix(pdf);
   const texts = new Map<number, Promise<string>>();
-  const fixed = (text: string) => (textFix?.isEnabled() ? applyTextFix(text, textFix.fix) : text);
+  const pageContent = async (page: PDFPageProxy) => {
+    const content = await page.getTextContent();
+    return textFix?.isEnabled() ? fixedContent(content, textFix.fix) : content;
+  };
   return {
     kind: "paged",
     format: "pdf",
@@ -101,8 +115,8 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
       if (!text) {
         text = pdf
           .getPage(index + 1)
-          .then((page) => page.getTextContent())
-          .then((content) => fixed(pageString(content)));
+          .then(pageContent)
+          .then(pageString);
         texts.set(index, text);
       }
       return text;
@@ -132,16 +146,8 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
         scale: textLayerScale(page.getViewport({ scale: 1 }).width, cssWidth),
       });
       container.style.setProperty("--scale-factor", String(viewport.scale));
-      const content = await page.getTextContent();
+      const textContentSource = await pageContent(page);
       if (signal?.aborted) return;
-      const textContentSource = textFix?.isEnabled()
-        ? {
-            ...content,
-            items: content.items.map((item) =>
-              "str" in item ? { ...item, str: applyTextFix(item.str, textFix.fix) } : item,
-            ),
-          }
-        : content;
       const layer = new TextLayer({ textContentSource, container, viewport });
       signal?.addEventListener("abort", () => layer.cancel(), { once: true });
       await layer.render().catch((error: unknown) => {

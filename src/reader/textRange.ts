@@ -5,13 +5,19 @@ interface TextIndex {
   ends: number[];
 }
 
+const PDF_TEXT_LAYER = ".textLayer";
+
 function indexText(root: Node): TextIndex {
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const countsBreaks = root instanceof Element && root.matches(PDF_TEXT_LAYER);
+  const walker = document.createTreeWalker(
+    root,
+    NodeFilter.SHOW_TEXT | (countsBreaks ? NodeFilter.SHOW_ELEMENT : 0),
+  );
   const nodes: Node[] = [];
   const ends: number[] = [];
   let end = 0;
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const length = node.nodeValue?.length ?? 0;
+    const length = node.nodeName === "BR" ? 1 : (node.nodeValue?.length ?? 0);
     if (!length) continue;
     end += length;
     nodes.push(node);
@@ -37,8 +43,10 @@ function rangeIn({ nodes, ends }: TextIndex, start: number, end: number): Range 
   const last = firstEndPast(ends, end - 1);
   if (last >= nodes.length) return null;
   const range = document.createRange();
-  range.setStart(nodes[first]!, start - (ends[first - 1] ?? 0));
-  range.setEnd(nodes[last]!, end - (ends[last - 1] ?? 0));
+  const offsetIn = (index: number, offset: number) =>
+    nodes[index]!.nodeName === "BR" ? 0 : offset - (ends[index - 1] ?? 0);
+  range.setStart(nodes[first]!, offsetIn(first, start));
+  range.setEnd(nodes[last]!, offsetIn(last, end));
   return range;
 }
 
