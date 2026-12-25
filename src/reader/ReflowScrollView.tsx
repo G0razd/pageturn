@@ -2,6 +2,7 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
 import { holdPlace, progressInSection, topInSection } from "./holdPlace.ts";
+import { scrollScreen, type Glide } from "./screenScroll.ts";
 import { textRange } from "./textRange.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
@@ -25,6 +26,7 @@ export function ReflowScrollView({
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
   const releasePlace = useRef(() => {});
+  const glide = useRef<Glide | null>(null);
 
   const section = (unit: number) =>
     article.current?.querySelector<HTMLElement>(`section[data-unit="${unit}"]`);
@@ -40,6 +42,7 @@ export function ReflowScrollView({
   };
 
   const navigate = (request: NavRequest) => {
+    glide.current = null;
     if (request.kind === "location") {
       const { unit, progress } = request.location;
       const element = section(unit);
@@ -58,17 +61,18 @@ export function ReflowScrollView({
     }
   };
 
-  const scrollScreens = (screens: number) => {
+  const turnScreen = (direction: 1 | -1) => {
     releasePlace.current();
-    scroller.current?.scrollBy({ top: scroller.current.clientHeight * screens, behavior: "smooth" });
+    if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
   useImperativeHandle(ref, () => ({
     navigate,
-    next: () => scrollScreens(0.85),
-    prev: () => scrollScreens(-0.85),
+    next: () => turnScreen(1),
+    prev: () => turnScreen(-1),
     seek: (fraction) => {
       releasePlace.current();
+      glide.current = null;
       const element = scroller.current;
       if (element) element.scrollTop = fraction * (element.scrollHeight - element.clientHeight);
     },

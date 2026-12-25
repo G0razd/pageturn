@@ -17,6 +17,11 @@ jump (saved place, contents, link, search hit) first draws its chapter in full, 
 For 2 seconds, or until the reader touches, scrolls or types, it goes back to that place whenever a chapter changes size.
 Tests: `test/holdPlace.test.ts`.
 
+**Keys** (`pageKeys.ts`, `test/pageKeys.test.ts`): the arrows, Page Up / Down and Space move one page in book view and
+0.85 of a screen in scroll view (`screenScroll.ts`), in every kind of book. A press during the smooth scroll counts from
+where that scroll ends. Text fields, setting sliders and anything that already handled the key (the settings tabs) keep
+it, and Space on a button or link presses that. On the page slider the same keys move by one page.
+
 ## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 
 Our own engine, not a library (StPageFlip ran a `requestAnimationFrame` loop forever that rewrote the style of every
@@ -54,8 +59,8 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   corner Chromium hit-tests the 3D-transformed pages to the plain `.book3d-enter` box, so a press there never reached
   the pages. A click on the right half turns forward, the left half back (on a single page the middle third
   is left for the focus-mode bars, and the click is `preventDefault`ed so the stage does not also toggle them).
-  Links, a text selection and a drag never turn on click. Touch drags anywhere; a mouse drags from the outer 18 %
-  of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
+  Links, a text selection and a drag never turn on click. Touch drags anywhere, and
+  the way the finger moves decides the direction (`dragDirection`); a mouse drags from the outer 18 % of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
   else plays back.
 - **3D**: the book sits on a leather board with page-stack edges whose depth follows the pages read and left
   (`stackDepth`), a floor shadow, and tilts toward the mouse (`--tilt-x` / `--tilt-y`, updated once per frame only

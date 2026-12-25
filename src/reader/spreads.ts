@@ -61,6 +61,9 @@ export function dragProgress(deltaX: number, direction: 1 | -1, travel: number):
   return Math.max(0, Math.min(1, (-deltaX * direction) / travel));
 }
 
+export const dragDirection = (pointerType: string, deltaX: number, pressed: 1 | -1): 1 | -1 =>
+  pointerType === "mouse" ? pressed : deltaX < 0 ? 1 : -1;
+
 export function shouldCompleteDrag(progress: number, velocity: number, direction: 1 | -1): boolean {
   return progress > 0.35 || (progress > 0.05 && -velocity * direction > 0.4);
 }

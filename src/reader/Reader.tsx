@@ -26,6 +26,7 @@ import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
 import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
+import { pageStep, stepOfKey } from "./pageKeys.ts";
 import { isMiddleThird, revealOnPointer } from "./immersive.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
@@ -205,19 +206,14 @@ export function Reader({
         if (panel) setPanel(null);
         else if (focus) setPeek(true);
       }
-      if (settings.view !== "book" || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
-        event.preventDefault();
-        view.current?.next();
-      }
-      if (event.key === "ArrowLeft" || event.key === "PageUp") {
-        event.preventDefault();
-        view.current?.prev();
-      }
+      const step = pageStep(event);
+      if (!step) return;
+      event.preventDefault();
+      view.current?.[step]();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [settings.view, focus, panel, toggleFocus, active]);
+  }, [focus, panel, toggleFocus, active]);
 
   const viewProps = { initial: latest.current, onPosition, ref: view };
   const typography = typographyKey(settings);
@@ -475,9 +471,16 @@ export function Reader({
           aria-label={t("reader.position")}
           style={{ "--pt-fill": `${(scrub ?? position.fraction) * 100}%` } as CSSProperties}
           onChange={(event) => setScrub(Number(event.target.value) / 1000)}
-          onPointerUp={() => {
+          onPointerUp={(event) => {
             if (scrub !== null) view.current?.seek(scrub);
             setScrub(null);
+            event.currentTarget.blur();
+          }}
+          onKeyDown={(event) => {
+            const step = stepOfKey(event.key, event.shiftKey);
+            if (!step) return;
+            event.preventDefault();
+            view.current?.[step]();
           }}
           onKeyUp={() => {
             if (scrub !== null) view.current?.seek(scrub);

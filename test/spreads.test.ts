@@ -5,6 +5,7 @@ import {
   flipRoles,
   pagesOf,
   placementOf,
+  dragDirection,
   shouldCompleteDrag,
   prefetchOrder,
   spreadCount,
@@ -70,6 +71,17 @@ describe("spreads", () => {
     expect(shouldCompleteDrag(0.2, 0, 1)).toBe(false);
     expect(shouldCompleteDrag(0.1, -0.8, 1)).toBe(true);
     expect(shouldCompleteDrag(0.1, 0.8, 1)).toBe(false);
+  });
+
+  it("lets a finger swipe either way from any part of the page", () => {
+    expect(dragDirection("touch", -40, -1)).toBe(1);
+    expect(dragDirection("touch", 40, 1)).toBe(-1);
+    expect(dragDirection("pen", -40, -1)).toBe(1);
+  });
+
+  it("keeps a mouse on the page corner it grabbed", () => {
+    expect(dragDirection("mouse", -40, -1)).toBe(-1);
+    expect(dragDirection("mouse", 40, 1)).toBe(1);
   });
 
   it("prefetches the pages ahead first, nearest first, inside the book", () => {

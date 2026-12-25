@@ -4,6 +4,7 @@ import { useT } from "../i18n/I18nProvider.tsx";
 import { pdfScrollWidth } from "./layout.ts";
 import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import { scrollScreen, type Glide } from "./screenScroll.ts";
 import "./textLayer.css";
 import { useElementSize } from "./useElementSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
@@ -32,6 +33,7 @@ export function PagedScrollView({
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
   const location = useRef(initial);
+  const glide = useRef<Glide | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,8 +49,14 @@ export function PagedScrollView({
   const height = aspect ? width / aspect : 0;
   const stride = height + PAGE_GAP;
 
-  const scrollToUnit = (unit: number, smooth: boolean) =>
+  const scrollToUnit = (unit: number, smooth: boolean) => {
+    glide.current = null;
     scroller.current?.scrollTo({ top: unit * stride, behavior: smooth ? "smooth" : "auto" });
+  };
+
+  const turnScreen = (direction: 1 | -1) => {
+    if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
+  };
 
   useImperativeHandle(ref, () => ({
     navigate: (request: NavRequest) =>
@@ -60,9 +68,8 @@ export function PagedScrollView({
             : request.target.unit,
         true,
       ),
-    next: () => scroller.current?.scrollBy({ top: scroller.current.clientHeight * 0.85, behavior: "smooth" }),
-    prev: () =>
-      scroller.current?.scrollBy({ top: -scroller.current.clientHeight * 0.85, behavior: "smooth" }),
+    next: () => turnScreen(1),
+    prev: () => turnScreen(-1),
     seek: (fraction) => scrollToUnit(Math.round(fraction * (book.pageCount - 1)), false),
   }));
 

@@ -264,6 +264,7 @@ html[dir="rtl"] .pt-text-fix-notice {
 .pt-library {
   min-height: 100dvh;
   position: relative;
+  overflow-x: clip;
 }
 
 .pt-brandbar {

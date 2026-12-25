@@ -3,6 +3,7 @@ import { cornerYFor, curlStart, curlTravel, restCorner, type CurlSize, type Poin
 import { CurlTurn, type CurlLayer } from "./curlTurn.ts";
 import {
   anchorPage,
+  dragDirection,
   dragProgress,
   flipRoles,
   pagesOf,
@@ -631,7 +632,9 @@ export class BookEngine {
     if (Math.hypot(dx, dy) > 6) press.moved = true;
     if (!press.dragging) {
       const horizontal = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2;
-      if (!press.grab || !horizontal || dx * press.direction > 0) return;
+      if (!press.grab || !horizontal) return;
+      press.direction = dragDirection(event.pointerType, dx, press.direction);
+      if (dx * press.direction > 0) return;
       if (!this.startDrag(press, event)) {
         this.press = null;
         return;
