@@ -82,8 +82,12 @@ export function PagedScrollView({
     scroller.current?.scrollTo({ top: unit * stride, behavior: smooth ? "smooth" : "auto" });
   };
 
-  const turnScreen = (direction: 1 | -1) => {
+  const dropSought = () => {
     sought.current = null;
+  };
+
+  const turnScreen = (direction: 1 | -1) => {
+    dropSought();
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
@@ -103,7 +107,7 @@ export function PagedScrollView({
     next: () => turnScreen(1),
     prev: () => turnScreen(-1),
     seek: (fraction) => {
-      sought.current = null;
+      dropSought();
       scrollToUnit(Math.round(fraction * (book.pageCount - 1)), false);
     },
   }));
@@ -167,7 +171,13 @@ export function PagedScrollView({
   }, [book, stride, width, light, paint, revealSought]);
 
   return (
-    <div className="pt-scroll pt-pdf-scroll" ref={scroller}>
+    <div
+      className="pt-scroll pt-pdf-scroll"
+      ref={scroller}
+      onWheel={dropSought}
+      onPointerDown={dropSought}
+      onKeyDown={dropSought}
+    >
       {stride > 0 &&
         Array.from({ length: book.pageCount }, (_, index) => (
           <div
