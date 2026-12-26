@@ -163,13 +163,24 @@ move to the part that holds their anchor, later units shift. Every book page lay
 so a MOBI that is one 1.3 MB section made every page lay out the entire book; parts keep a page turn to one small
 layout. Tests: `test/splitChapters.test.ts`.
 
-## FB2 / FBZ (`fb2.ts`)
+## FB2 / FBZ (`fb2.ts`, `fb2Xml.ts`, `fb2Poems.ts`)
 
 foliate-js `makeFB2` builds one section per top-level `<section>` of the first body and converts images (base64
 `<binary>`) to `data:` URLs, so they show. `fb2.ts` adapts the book for `reflowBook`: `isExternal`, a per-section
 `resolveHref` (so `#note` links across sections resolve), a promise-returning `getCover` (foliate returns `null`
 without a cover), and notes bodies are kept as a last chapter (foliate marks them `linear: "no"`). FBZ (`.fbz`,
 `.fb2.zip`) is a ZIP holding one `.fb2`, which is unzipped and opened the same way.
+
+foliate parses the XML without looking for an error, and browsers then keep only the text before it. So `fb2Xml.ts`
+decodes the file (byte order mark, then the declared encoding, then UTF-8) and parses it first. Only a file with a
+parser error is repaired: bare `&`, stray `<` and `]]>`, tags that are not FB2 tags, HTML entities, control
+characters, comments and an undeclared link prefix. If it still does not parse (a cut-off file, crossed tags), it is
+refused as damaged, never opened in part.
+
+foliate has no rule for a poem's `<title>` or a section's `<annotation>`, and copies verse as plain text. `fb2Poems.ts`
+renames them on the parsed XML to elements foliate knows (`subtitle`, `cite`). A stanza with marks or links in it goes
+through as subtitle lines, which `joinVerses` puts back into one paragraph with line breaks when the section loads.
+Tests: `test/fb2.test.ts`.
 
 ## Comics: CBZ (`comic.ts`)
 

@@ -1,3 +1,5 @@
+import { prepareBlobs } from "./blobs.ts";
+
 export async function prepareNodePdf() {
   const { GlobalWorkerOptions } = await import("pdfjs-dist/legacy/build/pdf.mjs");
   await import("../src/book/pdf.ts");
@@ -5,13 +7,7 @@ export async function prepareNodePdf() {
     GlobalWorkerOptions.workerSrc.replace(/^\//, "../").replace(/[?].*$/, ""),
     import.meta.url,
   ).href;
-  Blob.prototype.arrayBuffer ??= function (this: Blob) {
-    return new Promise((resolve) => {
-      const source = new FileReader();
-      source.onload = () => resolve(source.result as ArrayBuffer);
-      source.readAsArrayBuffer(this);
-    });
-  };
+  prepareBlobs();
 }
 
 const pageStream = (lines: string[]) =>
