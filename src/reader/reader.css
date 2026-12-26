@@ -312,7 +312,7 @@
 
 .pt-reader.font-publisher .flip-page,
 .pt-reader.font-publisher .pt-measure,
-.pt-reader.font-publisher .pt-scroll-article {
+.pt-reader.font-publisher .pt-text-scroll {
   font-family: var(--display-font);
 }
 

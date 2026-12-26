@@ -8,7 +8,8 @@ import type {
 import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
-import { bookTextScale, sanitizeHtml, scopeColors, scopeCss, scopeFonts, scopeLines } from "./sanitize.ts";
+import { ownClass, ownUnits, type BookSheet } from "./rootReach.ts";
+import { sanitizeHtml, scopeBookStyles } from "./sanitize.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 
 const BOOK_SCOPE = ".book-content";
@@ -80,24 +81,25 @@ async function loadSectionDocuments(book: FoliateBook) {
   return { docs, order };
 }
 
-async function collectCss(docs: Document[]): Promise<string> {
-  const seen = new Set<string>();
-  const parts: string[] = [];
-  for (const doc of docs) {
+async function collectSheets(docs: Document[]): Promise<BookSheet[]> {
+  const linked = new Map<string, string>();
+  const sheets = new Map<string, BookSheet>();
+  const add = (css: string, unit: number) => {
+    const sheet = sheets.get(css) ?? { css, units: [] };
+    if (sheet.units.at(-1) !== unit) sheet.units.push(unit);
+    sheets.set(css, sheet);
+  };
+  for (const [unit, doc] of docs.entries()) {
     for (const link of Array.from(doc.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet'][href]"))) {
       const href = link.getAttribute("href")!;
-      if (seen.has(href) || !href.startsWith("blob:")) continue;
-      seen.add(href);
-      parts.push(await (await fetch(href)).text());
+      if (!href.startsWith("blob:")) continue;
+      const css = linked.get(href) ?? (await (await fetch(href)).text());
+      linked.set(href, css);
+      add(css, unit);
     }
-    for (const style of Array.from(doc.querySelectorAll("style"))) {
-      const text = style.textContent ?? "";
-      if (seen.has(text)) continue;
-      seen.add(text);
-      parts.push(text);
-    }
+    for (const style of Array.from(doc.querySelectorAll("style"))) add(style.textContent ?? "", unit);
   }
-  return parts.join("\n");
+  return [...sheets.values()];
 }
 
 class AnchorRegistry {
@@ -193,7 +195,13 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   };
   await walkToc(book.toc);
 
-  const publisherCss = await collectCss(unitDocs);
+  const { textScale, ...styles } = scopeBookStyles(
+    await collectSheets(unitDocs),
+    unitDocs,
+    BOOK_SCOPE,
+    PAGE_SCOPE,
+  );
+  const styledAlone = ownUnits(Object.values(styles).join("\n"));
 
   const finalTarget = (resolved: { unit: number; element: Element | null }): Target =>
     resolved.element ? { unit: resolved.unit, anchor: resolved.element.id } : { unit: resolved.unit };
@@ -231,8 +239,9 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   }
 
   const chapters: Chapter[] = [];
-  for (const doc of unitDocs) {
-    const html = sanitizeHtml(doc.body.innerHTML);
+  for (const [unit, doc] of unitDocs.entries()) {
+    const content = sanitizeHtml(doc.body.innerHTML);
+    const html = styledAlone.has(unit) ? `<article class="${ownClass(unit)}">${content}</article>` : content;
     const holder = document.createElement("div");
     holder.innerHTML = html;
     chapters.push({
@@ -264,11 +273,8 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
     author: authorsOf(metadata),
     language: languageOf(metadata),
     coverUrl,
-    css: scopeCss(publisherCss, BOOK_SCOPE),
-    colorCss: scopeColors(publisherCss, BOOK_SCOPE, PAGE_SCOPE),
-    fontCss: scopeFonts(publisherCss, BOOK_SCOPE),
-    lineCss: scopeLines(publisherCss, BOOK_SCOPE),
-    textScale: bookTextScale(publisherCss),
+    ...styles,
+    textScale,
     chapters: await markCoverPage(chapters, cover),
     toc,
     destroy() {

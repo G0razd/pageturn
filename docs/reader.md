@@ -285,14 +285,14 @@ A book can hard-code colours that clash with the theme: Project Gutenberg's R.U.
 styles, so the light text of Night stood on light grey. `useBookColors` returns a stylesheet that `Reader` renders after
 the book's own CSS. Setting `bookColors`:
 
-- **Auto** (default): colours in the book's stylesheets are dropped when the book opens (`scopeCss`); inline colours
+- **Auto** (default): colours in the book's stylesheets are dropped when the book opens (`scopeBookStyles`); inline colours
   (`style`, `bgcolor`, `color`) stay while they can be read. `unreadableUnits` measures each chapter that has inline
   colours (`hasOwnColors`) in a hidden copy without pictures: text under 3:1 (`MIN_CONTRAST`) against its own
   background, text over a background picture and colours it cannot parse (`color()`, `lab()`) count as unreadable.
   Those chapters get `themeColorsCss`: theme text, no backgrounds, links in `--pt-link`, pictures and SVG untouched.
   It is measured again when the theme or the text changes; nothing is paginated again.
 - **Keep publisher colours**: inline colours stay and the stylesheet colours come back from `ReflowBook.colorCss`
-  (`scopeColors`, where the colours of `html` and `body` become `--paper` and `--ink` of the view). A book that sets any
+  (`colorCss`, where the colours of `html` and `body` become `--paper` and `--ink` of the view). A book that sets any
   colour gets a white page with black text under its own rules, as other readers do, whatever the theme. No repair runs.
 - **My colours** (`ownColors.ts`): `ownColorsStyle` makes every reader colour (page, bars, desk, links, controls) from
   the picked background and text, set inline on `.pt-reader`. Under a contrast of 4.5 to 1 the panel warns and offers

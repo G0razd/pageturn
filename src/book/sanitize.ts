@@ -1,10 +1,10 @@
 import DOMPurify from "dompurify";
 import { unwrapLayoutTables } from "./layoutTables.ts";
+import { ownClass, RootStyles, type BookSheet, type RootReach } from "./rootReach.ts";
+import { insideRoot, type RootElement } from "./rootSelectors.ts";
 import { textScale } from "./textScale.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
-const ROOT_SELECTOR = /^(?:html|body|:root)(?=$|[\s.#[:>+~])/i;
-const ROOT_TOKEN = /^(?:html|body|:root)(?:[.#[:][^\s>+~]*)?/i;
 const DROPPED_PROPERTIES =
   /^(?:columns|column-.*|position|top|left|right|bottom|z-index|font-family|line-height)$/i;
 const COLOR_PROPERTIES = /^(?:color|background.*|-webkit-text-fill-color)$/i;
@@ -71,17 +71,18 @@ export function overridableColors(html: string): string {
 }
 
 function scopeSelector(selector: string, scope: string): string {
-  let rest = selector;
-  while (ROOT_SELECTOR.test(rest)) rest = rest.replace(ROOT_TOKEN, "").replace(/^\s*>?\s*/, "");
+  const rest = insideRoot(selector);
   return rest ? `${scope} ${rest}` : scope;
 }
 
-export function scopeSelectors(list: string, scope: string): { inner: string[]; root: boolean } {
-  const scoped = list
+const selectorsOf = (list: string) =>
+  list
     .split(",")
     .map((selector) => selector.trim())
-    .filter(Boolean)
-    .map((selector) => scopeSelector(selector, scope));
+    .filter(Boolean);
+
+export function scopeSelectors(list: string, scope: string): { inner: string[]; root: boolean } {
+  const scoped = selectorsOf(list).map((selector) => scopeSelector(selector, scope));
   return { inner: scoped.filter((selector) => selector !== scope), root: scoped.includes(scope) };
 }
 
@@ -102,6 +103,13 @@ export function blockDirection(scope: string, direction: string): string {
   return `:where(${scope} > :not([dir])) { direction: ${direction} }`;
 }
 
+interface RuleScope {
+  inner: string[];
+  whole: boolean;
+  own: string[];
+}
+
+type ScopeRule = (selectorText: string) => RuleScope;
 type WriteRule = (rule: CSSStyleRule | CSSFontFaceRule) => string[];
 
 function writeRules(rules: CSSRuleList, write: WriteRule): string {
@@ -118,43 +126,47 @@ function writeRules(rules: CSSRuleList, write: WriteRule): string {
 }
 
 const layoutRule =
-  (scope: string): WriteRule =>
+  (scope: string, scopeRule: ScopeRule): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [rule.cssText];
-    const { inner, root } = scopeSelectors(rule.selectorText, scope);
+    const { inner, whole, own } = scopeRule(rule.selectorText);
+    const { direction } = rule.style;
     const out: string[] = [];
     const innerStyle = keptStyle(rule.style, (property) => keepsProperty(property, false));
     if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
-    if (root && rule.style.direction) out.push(blockDirection(scope, rule.style.direction));
-    const rootStyle = root && keptStyle(rule.style, (property) => keepsProperty(property, true));
-    if (rootStyle) out.push(`${scope} { ${rootStyle} }`);
+    if (whole && direction) out.push(blockDirection(scope, direction));
+    const rootStyle = keptStyle(rule.style, (property) => keepsProperty(property, true));
+    if (whole && rootStyle) out.push(`${scope} { ${rootStyle} }`);
+    const ownStyle = [rootStyle, direction && `direction: ${direction};`].filter(Boolean).join(" ");
+    if (own.length && ownStyle) out.push(`${own.join(", ")} { ${ownStyle} }`);
     return out;
   };
 
 const colorRule =
-  (scope: string, page: string, variables: Map<string, string>): WriteRule =>
+  (page: string, scopeRule: ScopeRule, variables: Map<string, string>): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [];
-    const { inner, root } = scopeSelectors(rule.selectorText, scope);
+    const { inner, whole, own } = scopeRule(rule.selectorText);
     const out: string[] = [];
-    const pageStyle = root
+    const pageStyle = whole
       ? pageColors(
-          resolveVariables(rule.style.color, variables),
-          resolveVariables(rule.style.backgroundColor, variables),
+          resolveVariables(rule.style.getPropertyValue("color"), variables),
+          resolveVariables(rule.style.getPropertyValue("background-color"), variables),
         )
       : "";
     if (pageStyle) out.push(`${page} { ${pageStyle} }`);
-    const innerStyle = keptStyle(rule.style, (property) => COLOR_PROPERTIES.test(property));
-    if (inner.length && innerStyle) out.push(`${inner.join(", ")} { ${innerStyle} }`);
+    const selectors = [...inner, ...own];
+    const style = keptStyle(rule.style, (property) => COLOR_PROPERTIES.test(property));
+    if (selectors.length && style) out.push(`${selectors.join(", ")} { ${style} }`);
     return out;
   };
 
 const typeRule =
-  (scope: string, property: string): WriteRule =>
+  (scope: string, scopeRule: ScopeRule, property: string): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [];
-    const { inner, root } = scopeSelectors(rule.selectorText, scope);
-    const selectors = root ? [...inner, scope] : inner;
+    const { inner, whole, own } = scopeRule(rule.selectorText);
+    const selectors = [...inner, ...(whole ? [scope] : []), ...own];
     const style = keptStyle(rule.style, (name) => name === property);
     return selectors.length && style ? [`${selectors.join(", ")} { ${style} }`] : [];
   };
@@ -169,14 +181,14 @@ export function resolveVariables(value: string, variables: Map<string, string>):
   return VARIABLE.test(resolved) ? "initial" : resolved.trim();
 }
 
-function pageVariables(rules: CSSRuleList): Map<string, string> {
-  const variables = new Map<string, string>();
-  for (const rule of Array.from(rules)) {
-    if (!(rule instanceof CSSStyleRule) || !scopeSelectors(rule.selectorText, "").root) continue;
-    for (const property of Array.from(rule.style))
-      if (property.startsWith("--")) variables.set(property, rule.style.getPropertyValue(property).trim());
-  }
-  return variables;
+function pageVariables(rules: CSSRuleList | null, scopeRule: ScopeRule): [string, string][] {
+  return Array.from(rules ?? []).flatMap((rule) =>
+    rule instanceof CSSStyleRule && scopeRule(rule.selectorText).whole
+      ? Array.from(rule.style)
+          .filter((property) => property.startsWith("--"))
+          .map((property): [string, string] => [property, rule.style.getPropertyValue(property).trim()])
+      : [],
+  );
 }
 
 export function pageColors(ink: string, paper: string): string {
@@ -197,42 +209,50 @@ function parseCss(css: string): CSSRuleList | null {
   }
 }
 
-function rewriteCss(css: string, writer: (rules: CSSRuleList) => WriteRule): string {
-  const rules = parseCss(css);
-  return rules ? writeRules(rules, writer(rules)) : "";
-}
+const ruleScoper =
+  (scope: string, reach: (selectors: string[]) => RootReach): ScopeRule =>
+  (selectorText) => {
+    const { whole, units } = reach(selectorsOf(selectorText));
+    const own = units.map((unit) => `${scope} .${ownClass(unit)}`);
+    return { inner: scopeSelectors(selectorText, scope).inner, whole, own };
+  };
 
-export const scopeCss = (css: string, scope: string) => rewriteCss(css, () => layoutRule(scope));
-
-export const scopeColors = (css: string, scope: string, page: string) =>
-  rewriteCss(css, (rules) => colorRule(scope, page, pageVariables(rules)));
-
-export const scopeFonts = (css: string, scope: string) =>
-  rewriteCss(css, () => typeRule(scope, "font-family"));
-
-export const scopeLines = (css: string, scope: string) =>
-  rewriteCss(css, () => typeRule(scope, "line-height"));
-
-export type RootElement = "html" | "body";
-
-export function rootElement(selector: string): RootElement | null {
-  const last =
-    selector
-      .trim()
-      .split(/[\s>]+/)
-      .at(-1) ?? "";
-  if (scopeSelector(selector.trim(), "") !== "") return null;
-  return /^body/i.test(last) ? "body" : "html";
-}
-
-export function bookTextScale(css: string): number {
+function bookTextScale(sheets: BookSheet[], roots: RootStyles): number {
   const sizes: Record<RootElement, string> = { html: "", body: "" };
-  for (const rule of Array.from(parseCss(css) ?? [])) {
-    if (!(rule instanceof CSSStyleRule) || !rule.style.fontSize) continue;
-    for (const selector of rule.selectorText.split(",")) {
-      const root = rootElement(selector);
-      if (root) sizes[root] = rule.style.fontSize;
+  for (const { css, units } of sheets)
+    for (const rule of Array.from(parseCss(css) ?? [])) {
+      if (!(rule instanceof CSSStyleRule) || !rule.style.getPropertyValue("font-size")) continue;
+      for (const selector of selectorsOf(rule.selectorText)) {
+        if (!roots.reach([selector], units).whole) continue;
+        const root = roots.matchesOf(selector).find((match) => match !== null);
+        if (root) sizes[root] = rule.style.getPropertyValue("font-size");
+      }
     }
-  }
   return textScale(sizes.html, sizes.body);
 }
+
+export function scopeBookStyles(sheets: BookSheet[], docs: Document[], scope: string, page: string) {
+  const roots = new RootStyles(docs);
+  const scoped = sheets.map(({ css, units }) => ({
+    css,
+    scopeRule: ruleScoper(scope, (selectors) => roots.reach(selectors, units)),
+  }));
+  const rewrite = (writer: (scopeRule: ScopeRule) => WriteRule) =>
+    scoped
+      .map(({ css, scopeRule }) => {
+        const rules = parseCss(css);
+        return rules ? writeRules(rules, writer(scopeRule)) : "";
+      })
+      .filter(Boolean)
+      .join("\n");
+  const variables = new Map(scoped.flatMap(({ css, scopeRule }) => pageVariables(parseCss(css), scopeRule)));
+  return {
+    css: rewrite((scopeRule) => layoutRule(scope, scopeRule)),
+    colorCss: rewrite((scopeRule) => colorRule(page, scopeRule, variables)),
+    fontCss: rewrite((scopeRule) => typeRule(scope, scopeRule, "font-family")),
+    lineCss: rewrite((scopeRule) => typeRule(scope, scopeRule, "line-height")),
+    textScale: bookTextScale(sheets, roots),
+  };
+}
+
+export { rootElement } from "./rootSelectors.ts";

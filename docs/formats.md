@@ -44,12 +44,17 @@ already rewritten to blob URLs. We then:
 3. Prefix every id with `c<unit>-`, so ids stay unique when all chapters share one DOM (scroll view). Internal
    links become `href="#<id>" data-unit data-anchor`. External links open in a new tab.
 4. Collect the book CSS (linked blobs and `<style>`) and **scope** it under `.book-content`
-   (`sanitize.ts#scopeCss`). `html`/`body`/`:root` selectors map to the scope. Layout-breaking properties (position,
+   (`sanitize.ts#scopeBookStyles`). `html`/`body`/`:root` selectors map to the scope. Layout-breaking properties (position,
    columns) and theming properties (color, background, font-family, line-height) are dropped so the reader's themes
-   and settings win; the dropped colours are kept apart in `colorCss` (`scopeColors`) for "Keep publisher colours"
+   and settings win; the dropped colours are kept apart in `colorCss` (`colorRule`) for "Keep publisher colours"
    (`reader.md`, "Book colours"). The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
    it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
    the blocks inside, because the page columns always run from left to right.
+   A rule for only a class of the `body` (Calibre's `.calibre`) counts as a root rule too, found by matching the selector
+   against each section's own `html` and `body` (`rootReach.ts`). A root rule styles the whole book only when its sheet
+   and its selector reach more than half of the sections. Otherwise it stays with the sections it reaches: their content
+   is wrapped in `<article class="pt-own-<unit>">` and the rule goes to that class, so the reader, print and exports all
+   follow it. Such a rule never sets the page colours or the text size of the book. Tests: `test/rootStyles.test.ts`.
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed for pictures but dropped from links, and
    scripts, forms, iframes and styles are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
    more) becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`), so DOMPurify vets the final markup: rows are
