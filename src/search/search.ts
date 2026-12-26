@@ -13,7 +13,22 @@ export interface SearchHit {
   after: string;
 }
 
-const MARKS = /\p{M}/gu;
+const MARK = /\p{M}/u;
+const UNTYPED = /[\p{M}\p{Default_Ignorable_Code_Point}]/gu;
+const TYPED_AS: Record<string, string> = {
+  "‘": "'",
+  "’": "'",
+  "‚": "'",
+  "‛": "'",
+  ʼ: "'",
+  "“": '"',
+  "”": '"',
+  "„": '"',
+  "‟": '"',
+  ł: "l",
+  đ: "d",
+  ø: "o",
+};
 const SPACE = /\s/u;
 const SNIPPET = 48;
 
@@ -24,18 +39,22 @@ export function fold(input: string): Folded {
   let index = 0;
   for (const char of input) {
     const next = index + char.length;
-    if (SPACE.test(char)) {
+    const bare = char.normalize("NFD").replace(UNTYPED, "").toLowerCase();
+    if (SPACE.test(bare)) {
       if (text.length > 0 && !text.endsWith(" ")) {
         text += " ";
         starts.push(index);
         ends.push(next);
       }
-    } else {
-      for (const folded of char.normalize("NFD").replace(MARKS, "").toLowerCase()) {
-        text += folded;
+    } else if (bare) {
+      const typed = TYPED_AS[bare] ?? bare;
+      text += typed;
+      for (let unit = 0; unit < typed.length; unit++) {
         starts.push(index);
         ends.push(next);
       }
+    } else if (MARK.test(char) && ends.length > 0) {
+      ends[ends.length - 1] = next;
     }
     index = next;
   }
@@ -45,7 +64,7 @@ export function fold(input: string): Folded {
 const squash = (value: string) => value.replace(/\s+/g, " ");
 
 export function findInText(unit: number, source: string, query: string, limit: number): SearchHit[] {
-  const needle = fold(query.trim()).text;
+  const needle = fold(query).text.trim();
   if (!needle) return [];
   const folded = fold(source);
   const hits: SearchHit[] = [];
@@ -70,6 +89,14 @@ export function findInText(unit: number, source: string, query: string, limit: n
   return hits;
 }
 
+async function readable(textOf: (unit: number) => string | Promise<string>, unit: number) {
+  try {
+    return await textOf(unit);
+  } catch {
+    return "";
+  }
+}
+
 export async function searchUnits(
   count: number,
   textOf: (unit: number) => string | Promise<string>,
@@ -78,7 +105,7 @@ export async function searchUnits(
 ): Promise<SearchHit[]> {
   const hits: SearchHit[] = [];
   for (let unit = 0; unit < count && hits.length < limit; unit++) {
-    hits.push(...findInText(unit, await textOf(unit), query, limit - hits.length));
+    hits.push(...findInText(unit, await readable(textOf, unit), query, limit - hits.length));
   }
   return hits;
 }

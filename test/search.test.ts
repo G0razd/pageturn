@@ -41,6 +41,65 @@ describe("findInText", () => {
     expect(findInText(0, source, "   ", 10)).toEqual([]);
   });
 
+  it.each([
+    ["don't", "I don’t know", "don’t"],
+    ["don’t", "I don't know", "don't"],
+    ["l'homme", "de lʼhomme", "lʼhomme"],
+    ["'tis", "so ‘tis true", "‘tis"],
+    ['"hello"', "a “Hello” b", "“Hello”"],
+    ["“hello”", 'a "Hello" b', '"Hello"'],
+    ['"wort"', "das „Wort“ ist", "„Wort“"],
+    ["'wort'", "das ‚Wort‘ ist", "‚Wort‘"],
+    ["'tis", "so ‛tis true", "‛tis"],
+    ['"hello"', "a ‟Hello” b", "‟Hello”"],
+  ])("finds %s in %s", (query, text, match) => {
+    expect(findInText(0, text, query, 10).map((hit) => hit.match)).toEqual([match]);
+  });
+
+  it.each(["\u00ad", "\u200b", "\u200c", "\u200d", "\u2060", "\ufeff"])(
+    "skips a hidden character %j",
+    (hidden) => {
+      const text = `for ex${hidden}ample here`;
+      expect(findInText(0, text, "example", 10).map((hit) => [hit.start, hit.end])).toEqual([[4, 12]]);
+      expect(findInText(0, "for example here", `ex${hidden}ample`, 10)[0]!.match).toBe("example");
+    },
+  );
+
+  it("ignores a space before a hidden character that ends the query", () => {
+    expect(findInText(0, "a cat", "cat \u200b", 10).map((hit) => hit.match)).toEqual(["cat"]);
+  });
+
+  it.each([
+    ["lodz", "w Łódź dziś", "Łódź"],
+    ["Łódź", "w Lodz dziś", "Lodz"],
+    ["dordevic", "Zoran Đorđević", "Đorđević"],
+    ["kobenhavn", "til København nu", "København"],
+    ["ångström", "one Angstrom unit", "Angstrom"],
+  ])("finds %s in %s", (query, text, match) => {
+    expect(findInText(0, text, query, 10).map((hit) => hit.match)).toEqual([match]);
+  });
+
+  it("marks an accent that is stored after its letter", () => {
+    expect(findInText(0, "a cafe\u0301 b", "cafe", 10)[0]!.match).toBe("cafe\u0301");
+  });
+
+  it("marks hits after one and after several emoji exactly", () => {
+    const hits = findInText(0, "🐢 turtle 🐢🐢🐢 turtle le sang", "turtle", 10);
+    expect(hits.map((hit) => [hit.start, hit.end, hit.match])).toEqual([
+      [3, 9, "turtle"],
+      [17, 23, "turtle"],
+    ]);
+  });
+
+  it("marks a hit at the end of a chapter with emoji", () => {
+    const [hit] = findInText(0, "🐢🐢 the last turtle", "turtle", 10);
+    expect([hit!.start, hit!.end, hit!.match, hit!.after]).toEqual([14, 20, "turtle", ""]);
+  });
+
+  it("finds an emoji itself", () => {
+    expect(findInText(0, "a 🐇🐢 b", "🐢", 10).map((hit) => [hit.start, hit.end])).toEqual([[4, 6]]);
+  });
+
   it("stops at the limit", () => {
     expect(findInText(0, "aaaa", "a", 2)).toHaveLength(2);
   });
@@ -54,5 +113,12 @@ describe("searchUnits", () => {
       [0, 4],
       [2, 0],
     ]);
+  });
+
+  it("keeps the hits of the other units when one cannot be read", async () => {
+    const textOf = (unit: number) =>
+      unit === 1 ? Promise.reject(new Error("damaged page")) : Promise.resolve("a cat");
+    const hits = await searchUnits(3, textOf, "cat");
+    expect(hits.map((hit) => hit.unit)).toEqual([0, 2]);
   });
 });

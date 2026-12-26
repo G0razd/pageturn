@@ -1,5 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import { assetUrl } from "./assets.ts";
+import { rememberPageTexts } from "./pageTexts.ts";
 import type { PagedBook, TocItem } from "./types.ts";
 
 const DECODED_PAGES_KEPT = 6;
@@ -51,7 +52,12 @@ export async function openDjvu(file: Blob, fileName: string): Promise<PagedBook>
         .run()
         .catch(() => null),
     );
-    const texts = new Map<number, Promise<string>>();
+    const texts = rememberPageTexts((index) =>
+      worker.doc
+        .getPage(index + 1)
+        .getText()
+        .run(),
+    );
     const aspects = new Map<number, Promise<number>>();
     const decoded = new Map<number, ImageData>();
     let queue: Promise<unknown> = Promise.resolve();
@@ -84,17 +90,7 @@ export async function openDjvu(file: Blob, fileName: string): Promise<PagedBook>
       title: fileName.replace(/\.djvu?$/i, ""),
       author: "",
       toc,
-      pageText(index) {
-        let text = texts.get(index);
-        if (!text) {
-          text = worker.doc
-            .getPage(index + 1)
-            .getText()
-            .run();
-          texts.set(index, text);
-        }
-        return text;
-      },
+      pageText: texts.get,
       pageAspect(index) {
         let aspect = aspects.get(index);
         if (!aspect) {
