@@ -1,14 +1,16 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, type Ref } from "react";
 import type { Location, NavRequest, PagedBook, TextSpan } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { pdfScrollWidth } from "./layout.ts";
 import { paintDecorations, textLayersOf, type Decorations } from "./decorations.ts";
-import { createPageSheet } from "./pageSheet.ts";
-import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import { renderPageInBox } from "./pageInBox.ts";
+import type { PageRendering } from "./pageRender.ts";
+import { pageStrip, placeTop, stripPlace, type StripPlace } from "./pageStrip.ts";
 import { scrollScreen, type Glide } from "./screenScroll.ts";
 import "./textLayer.css";
 import { textRange } from "./textRange.ts";
 import { useElementSize } from "./useElementSize.ts";
+import { usePageAspects } from "./usePageAspects.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const PAGE_GAP = 16;
@@ -34,10 +36,12 @@ export function PagedScrollView({
   const t = useT();
   const scroller = useRef<HTMLDivElement>(null);
   const size = useElementSize(scroller);
-  const [aspect, setAspect] = useState<number | null>(null);
+  const aspects = usePageAspects(book);
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
-  const location = useRef(initial);
+  const lastPage = book.pageCount - 1;
+  const place = useRef<StripPlace>({ page: Math.min(initial.unit, lastPage), share: 0 });
+  const held = useRef<number | null>(place.current.page);
   const glide = useRef<Glide | null>(null);
   const sought = useRef<TextSpan | null>(null);
   const decorationsRef = useRef(decorations);
@@ -63,31 +67,26 @@ export function PagedScrollView({
     }
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    void Promise.resolve(book.pageAspect(0)).then((value) => {
-      if (!cancelled) setAspect(value);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [book]);
-
   const width = size ? pdfScrollWidth(size.width - (size.width < 600 ? 16 : 48), columnWidth) : 0;
-  const height = aspect ? width / aspect : 0;
-  const stride = height + PAGE_GAP;
+  const strip = useMemo(
+    () => (aspects && width > 0 ? pageStrip(aspects, width, PAGE_GAP) : null),
+    [aspects, width],
+  );
 
   const scrollToUnit = (unit: number, smooth: boolean) => {
+    const page = Math.min(unit, lastPage);
     glide.current = null;
-    scroller.current?.scrollTo({ top: unit * stride, behavior: smooth ? "smooth" : "auto" });
+    held.current = page;
+    if (strip) scroller.current?.scrollTo({ top: strip.tops[page], behavior: smooth ? "smooth" : "auto" });
   };
 
-  const dropSought = () => {
+  const releasePlace = () => {
     sought.current = null;
+    held.current = null;
   };
 
   const turnScreen = (direction: 1 | -1) => {
-    dropSought();
+    releasePlace();
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
@@ -107,15 +106,17 @@ export function PagedScrollView({
     next: () => turnScreen(1),
     prev: () => turnScreen(-1),
     seek: (fraction) => {
-      dropSought();
-      scrollToUnit(Math.round(fraction * (book.pageCount - 1)), false);
+      sought.current = null;
+      scrollToUnit(Math.round(fraction * lastPage), false);
     },
   }));
 
   useEffect(() => {
     const element = scroller.current;
-    if (!element || !stride) return;
-    element.scrollTop = location.current.unit * stride;
+    if (!element || !strip) return;
+    if (held.current !== null && held.current !== place.current.page)
+      place.current = { page: held.current, share: 0 };
+    element.scrollTop = placeTop(strip, place.current);
     const renderings = new Map<number, PageRendering>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -123,9 +124,8 @@ export function PagedScrollView({
           const page = entry.target as HTMLElement;
           const index = Number(page.dataset.index);
           if (entry.isIntersecting && !renderings.has(index)) {
-            const { sheet, canvas, textLayer } = createPageSheet(index);
-            page.replaceChildren(sheet);
-            const rendering = renderBookPage(book, index, canvas, width, light, textLayer);
+            const box = { width, height: strip.heights[index]! };
+            const rendering = renderPageInBox(book, index, page, box, light);
             renderings.set(index, rendering);
             void rendering.done.then(() => {
               paint();
@@ -146,14 +146,11 @@ export function PagedScrollView({
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const unit = Math.min(
-          book.pageCount - 1,
-          Math.floor((element.scrollTop + element.clientHeight * READING_LINE) / stride),
-        );
-        location.current = { unit, progress: 0 };
+        place.current = stripPlace(strip, element.scrollTop, element.clientHeight, held.current);
+        const unit = place.current.page;
         const max = element.scrollHeight - element.clientHeight;
         onPositionRef.current({
-          location: location.current,
+          location: { unit, progress: 0 },
           page: unit,
           pages: book.pageCount,
           fraction: max > 0 ? element.scrollTop / max : 0,
@@ -168,18 +165,18 @@ export function PagedScrollView({
       cancelAnimationFrame(frame);
       for (const rendering of renderings.values()) rendering.cancel();
     };
-  }, [book, stride, width, light, paint, revealSought]);
+  }, [book, strip, width, light, paint, revealSought]);
 
   return (
     <div
       className="pt-scroll pt-pdf-scroll"
       ref={scroller}
-      onWheel={dropSought}
-      onPointerDown={dropSought}
-      onKeyDown={dropSought}
+      onWheel={releasePlace}
+      onPointerDown={releasePlace}
+      onKeyDown={releasePlace}
     >
-      {stride > 0 &&
-        Array.from({ length: book.pageCount }, (_, index) => (
+      {strip &&
+        strip.heights.map((height, index) => (
           <div
             key={index}
             className="pt-pdf-scroll-page"

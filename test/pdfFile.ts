@@ -17,7 +17,11 @@ export async function prepareNodePdf() {
 const pageStream = (lines: string[]) =>
   `BT /F1 12 Tf 16 TL 40 740 Td ${lines.map((line) => `(${line.replace(/[()\\]/g, "\\$&")}) Tj T*`).join(" ")} ET`;
 
-export function pdfFile(pages: string[][], outline: [label: string, page: number][] = []): Blob {
+export function pdfFile(
+  pages: string[][],
+  outline: [label: string, page: number][] = [],
+  sizes: [width: number, height: number][] = [],
+): Blob {
   const pageId = (index: number) => 10 + index * 2;
   const outlineId = (index: number) => 1000 + index;
   const objects = [
@@ -30,7 +34,7 @@ export function pdfFile(pages: string[][], outline: [label: string, page: number
     ...pages.flatMap((lines, index) => {
       const stream = pageStream(lines);
       return [
-        `${pageId(index)} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents ${pageId(index) + 1} 0 R>>endobj`,
+        `${pageId(index)} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${(sizes[index] ?? [595, 842]).join(" ")}]/Resources<</Font<</F1 3 0 R>>>>/Contents ${pageId(index) + 1} 0 R>>endobj`,
         `${pageId(index) + 1} 0 obj<</Length ${stream.length}>>stream\n${stream}\nendstream endobj`,
       ];
     }),

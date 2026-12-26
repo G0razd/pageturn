@@ -95,9 +95,9 @@ export async function openDjvu(file: Blob, fileName: string): Promise<PagedBook>
         let aspect = aspects.get(index);
         if (!aspect) {
           const page = worker.doc.getPage(index + 1);
-          aspect = Promise.all([page.getWidth().run(), page.getHeight().run()]).then(
-            ([width, height]) => width / height,
-          );
+          aspect = worker
+            .run(page.getWidth(), page.getHeight(), page.getRotation())
+            .then(([width, height, rotation]) => (rotation % 180 ? height / width : width / height));
           aspects.set(index, aspect);
         }
         return aspect;

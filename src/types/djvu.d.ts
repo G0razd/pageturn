@@ -13,6 +13,7 @@ interface DjVuPageTask {
   getText(): DjVuTask<string>;
   getWidth(): DjVuTask<number>;
   getHeight(): DjVuTask<number>;
+  getRotation(): DjVuTask<number>;
 }
 
 interface DjVuWorkerInstance {
@@ -21,6 +22,7 @@ interface DjVuWorkerInstance {
     getContents(): DjVuTask<DjVuBookmark[] | null>;
     getPage(number: number): DjVuPageTask;
   };
+  run<T extends unknown[]>(...tasks: { [K in keyof T]: DjVuTask<T[K]> }): Promise<T>;
   createDocument(buffer: ArrayBuffer): Promise<void>;
   terminate(): void;
 }

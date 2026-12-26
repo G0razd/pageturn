@@ -1,0 +1,31 @@
+import { useEffect, useState } from "react";
+import type { PagedBook } from "../book/types.ts";
+
+export async function readAspects(
+  book: Pick<PagedBook, "pageCount" | "pageAspect">,
+  isCancelled: () => boolean,
+  onAspects: (aspects: number[]) => void,
+): Promise<void> {
+  const first = await book.pageAspect(0);
+  if (isCancelled()) return;
+  onAspects(Array.from({ length: book.pageCount }, () => first));
+  const aspects = [first];
+  for (let index = 1; index < book.pageCount; index++) {
+    const aspect = await Promise.resolve(book.pageAspect(index)).catch(() => first);
+    if (isCancelled()) return;
+    aspects.push(aspect > 0 && Number.isFinite(aspect) ? aspect : first);
+  }
+  if (aspects.some((aspect) => aspect !== first)) onAspects(aspects);
+}
+
+export function usePageAspects(book: PagedBook): number[] | null {
+  const [aspects, setAspects] = useState<number[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    void readAspects(book, () => cancelled, setAspects);
+    return () => {
+      cancelled = true;
+    };
+  }, [book]);
+  return aspects;
+}

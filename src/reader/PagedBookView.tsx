@@ -7,8 +7,8 @@ import { LayoutProgress } from "./LayoutProgress.tsx";
 import type { PageTurn } from "../perf/policy.ts";
 import { isPhoneStage, pdfPageSize, stageInset, type GeometryOptions } from "./layout.ts";
 import { paintDecorations, textLayersOf, type Decorations } from "./decorations.ts";
-import { createPageSheet } from "./pageSheet.ts";
-import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import { renderPageInBox } from "./pageInBox.ts";
+import type { PageRendering } from "./pageRender.ts";
 import { heldPage } from "./spreads.ts";
 import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
@@ -89,9 +89,8 @@ export function PagedBookView({
       isHard: (index) => index === 0,
       pageClass: (index) => (index === 0 ? "pt-pdf-page pt-cover-page" : "pt-pdf-page"),
       fill(index, element) {
-        const { sheet, canvas, textLayer } = createPageSheet(index);
-        element.replaceChildren(sheet);
-        const rendering = renderBookPage(book, index, canvas, pageWidth, lightRef.current, textLayer);
+        const box = { width: pageWidth, height: pageHeight };
+        const rendering = renderPageInBox(book, index, element, box, lightRef.current);
         renderings.set(index, rendering);
         return rendering.done.then(paint);
       },

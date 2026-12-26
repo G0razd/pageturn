@@ -115,6 +115,17 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   (same width, up to 120 px of height) only scales the page (`--pt-fit`); anything else lays the book out again.
 - **Other sizes**: `pdfPageSize` (PDF and DjVu) takes `pageWidth` and `spreadMode` too. `scrollColumnWidth` (CSS max
   width, "none" at 70 em) and `pdfScrollWidth` (23 px per em) turn the scroll-view column width into sizes.
+- **Pages of different shapes** (`pageFit.ts`, `pageInBox.ts`, PDF and DjVu): the book view's page box has the shape of
+  page 1. `fitPage` places a page of another shape whole and centred in that box, on white, and `renderPageInBox` gives
+  the picture and the text layer that same size. A difference of up to 2 px is rounding and fills the box.
+- **Scroll view of a PDF or DjVu** (`usePageAspects.ts`, `pageStrip.ts`): every page has the height of its own shape. The
+  view opens with the shape of page 1 for all, reads the others in the background and lays out once more, at the same
+  part of the same page, only when some differ. The current page is the one a third of the way down the screen, but
+  after opening, a contents link or the slider it is the page asked for until the reader scrolls, so short pages do
+  not move the saved place forward.
+- **Wide boxes from the book**: no element is wider than the room its parent leaves (`max-width: stretch` on
+  `.book-content`, with `100%` and the prefixed names for older browsers), in both views. The book's own `max-width`
+  still wins, and table cells are left alone.
 - **Measuring**: each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content
   width, fixed height), and the column count gives its page count after fonts and images have settled. `PageMap`
   turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. A page renders a

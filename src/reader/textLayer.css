@@ -1,6 +1,12 @@
-.pt-pdf-sheet {
+.pt-pdf-backing {
   position: relative;
   isolation: isolate;
+  height: 100%;
+  background: #fff;
+}
+
+.pt-pdf-sheet {
+  position: relative;
   width: 100%;
   height: 100%;
 }

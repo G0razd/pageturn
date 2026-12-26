@@ -136,8 +136,8 @@ export async function openPdf(file: Blob, fileName: string, askPassword?: AskPas
       },
     },
     pageText: texts.get,
-    async pageAspect() {
-      const viewport = (await pdf.getPage(1)).getViewport({ scale: 1 });
+    async pageAspect(index) {
+      const viewport = (await pdf.getPage(index + 1)).getViewport({ scale: 1 });
       return viewport.width / viewport.height;
     },
     async renderPage(index, canvas, cssWidth, pixelRatio, signal) {

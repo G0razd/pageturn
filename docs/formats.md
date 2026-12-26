@@ -226,7 +226,7 @@ Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `
 
 PDF pages also have a selectable, transparent text layer: the optional `PagedBook.renderTextLayer(i, container,
 cssWidth, signal)` runs pdf.js `TextLayer` into a `.textLayer` div next to the canvas (`pageSheet.ts#createPageSheet`
-builds the canvas + layer wrapper for both views, rules in `reader/textLayer.css`). `--scale-factor` is
+builds the canvas + layer wrapper, `pageInBox.ts#renderPageInBox` fills it for both views, rules in `reader/textLayer.css`). `--scale-factor` is
 `textLayerScale(pageWidth, cssWidth)`, so glyphs line up with the canvas. `cancel()` aborts it and empties the layer.
 DjVu has none (its `getText()` carries no positions). Scanned PDFs have no text at all (needs OCR).
 
@@ -251,5 +251,5 @@ open (promise-cached) and used through the global `DjVu` (`src/types/djvu.d.ts`)
 A `DjVu.Worker` holds the document. Pages are decoded one at a time through a queue (aborted renders are skipped) and
 the last 6 decoded `ImageData` objects are cached. The page is drawn scaled to `cssWidth × pixelRatio`. The page
 aspect comes from the page info (`getWidth` / `getHeight`) without decoding the image. Search text is `getText()` and
-the TOC is the NAVM bookmarks, with `#<page>` URLs mapped to page indexes (named targets get no link). Rotated pages
-(DjVu flags 5 and 6) report the unrotated aspect. Files that are not a DjVu are rejected by the sniff.
+the TOC is the NAVM bookmarks, with `#<page>` URLs mapped to page indexes (named targets get no link). Pages
+rotated by a quarter turn (`getRotation`) report the aspect they are shown with. Files that are not a DjVu are rejected by the sniff.
