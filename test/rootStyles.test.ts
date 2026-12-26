@@ -29,6 +29,7 @@ interface Page {
   style?: string;
   linked?: boolean;
   bodyClass?: string;
+  dir?: string;
 }
 
 const dataUrl = (text: string) => URL.createObjectURL(new Blob([text]));
@@ -36,8 +37,8 @@ const dataUrl = (text: string) => URL.createObjectURL(new Blob([text]));
 async function open(shared: string, pages: Page[]): Promise<ReflowBook> {
   const sheet = dataUrl(shared);
   const markup = pages.map(
-    ({ body, style, linked, bodyClass }) =>
-      `<html><head><title>x</title>${linked ? `<link rel="stylesheet" href="${sheet}"/>` : ""}${style ? `<style>${style}</style>` : ""}</head><body${bodyClass ? ` class="${bodyClass}"` : ""}>${body}</body></html>`,
+    ({ body, style, linked, bodyClass, dir }) =>
+      `<html><head><title>x</title>${linked ? `<link rel="stylesheet" href="${sheet}"/>` : ""}${style ? `<style>${style}</style>` : ""}</head><body${bodyClass ? ` class="${bodyClass}"` : ""}${dir ? ` dir="${dir}"` : ""}>${body}</body></html>`,
   );
   return reflowBook(
     {
@@ -152,6 +153,24 @@ describe("the body style of one title page", () => {
     const own = chapters.filter((chapter) => chapter.html.startsWith('<article class="pt-own-0">'));
     expect(own).toHaveLength(chapters.length - 2);
     expect(own.length).toBeGreaterThan(1);
+  });
+});
+
+describe("a direction on the body", () => {
+  it("runs that chapter from the right in the reader, print and exports", async () => {
+    const book = await open("", [{ ...ONE, dir: "rtl" }, TWO]);
+    expect(book.chapters.map((chapter) => chapter.html)).toEqual([
+      '<div dir="rtl"><p>One.</p></div>',
+      "<p>Two.</p>",
+    ]);
+    expect(reflowExportBook(book).chapters[0]!.html).toBe('<div dir="rtl"><p>One.</p></div>');
+  });
+
+  it("stays on every part of a chapter that is cut", async () => {
+    const book = await open("", [{ body: "<p>Long.</p>".repeat(20), dir: "rtl" }]);
+    const { chapters } = splitLargeChapters(book, 100, 60);
+    expect(chapters.length).toBeGreaterThan(1);
+    expect(chapters.filter((chapter) => !chapter.html.startsWith('<div dir="rtl">'))).toEqual([]);
   });
 });
 

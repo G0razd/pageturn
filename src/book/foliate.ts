@@ -8,6 +8,7 @@ import type {
 import { t } from "../i18n/translate.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
+import { inRootDirection } from "./rootDirection.ts";
 import { ownClass, ownUnits, type BookSheet } from "./rootReach.ts";
 import { sanitizeHtml, scopeBookStyles } from "./sanitize.ts";
 import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
@@ -241,7 +242,10 @@ export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]
   const chapters: Chapter[] = [];
   for (const [unit, doc] of unitDocs.entries()) {
     const content = sanitizeHtml(doc.body.innerHTML);
-    const html = styledAlone.has(unit) ? `<article class="${ownClass(unit)}">${content}</article>` : content;
+    const styled = styledAlone.has(unit)
+      ? `<article class="${ownClass(unit)}">${content}</article>`
+      : content;
+    const html = inRootDirection(styled, doc);
     const holder = document.createElement("div");
     holder.innerHTML = html;
     chapters.push({
