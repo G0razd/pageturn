@@ -643,6 +643,13 @@
   height: auto;
 }
 
+.book-content :where(:not(td, th)) {
+  max-width: 100%;
+  max-width: -moz-available;
+  max-width: -webkit-fill-available;
+  max-width: stretch;
+}
+
 .book-content img {
   display: inline-block;
 }
