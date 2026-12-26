@@ -340,6 +340,10 @@ export const cs: Messages = {
 
   "error.unsupported":
     "„{name}“ není podporovaný soubor knihy (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT nebo HTML).",
+  "error.damaged":
+    "Tento soubor je poškozený nebo neúplný, takže ho Pageturn nemůže otevřít. Stáhněte nebo zkopírujte ho znovu a otevřete novou kopii.",
+  "error.archiveLocked":
+    "Tento archiv je chráněný heslem. Rozbalte ho pomocí hesla a otevřete knihu, která je uvnitř.",
   "error.archiveEmpty": "prázdný",
   "error.archiveNoBook":
     "Archiv „{name}“ neobsahuje nic, co lze otevřít jako knihu ({contents}). Očekává se e-kniha, obrázky nebo textové stránky.",

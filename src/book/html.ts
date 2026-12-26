@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { keepPlaces, linkChapters, splitAtHeadings } from "./htmlBook.ts";
 import { sanitizeHtml } from "./sanitize.ts";
@@ -17,7 +18,7 @@ export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
   const body = document.createElement("div");
   body.innerHTML = sanitizeHtml(doc.body.innerHTML);
   const pieces = splitAtHeadings(body, SPLIT_SELECTOR);
-  if (!pieces.length) throw new Error(t("error.emptyHtml"));
+  if (!pieces.length) throw new BookError(t("error.emptyHtml"));
   linkChapters(pieces);
 
   const chapters: Chapter[] = pieces.map((piece, index) => {

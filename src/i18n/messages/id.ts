@@ -316,6 +316,10 @@ export const id: Messages = {
 
   "error.unsupported":
     "“{name}” bukan berkas buku yang didukung (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT, atau HTML).",
+  "error.damaged":
+    "Berkas ini rusak atau tidak lengkap, jadi Pageturn tidak dapat membukanya. Unduh atau salin lagi, lalu buka berkas yang baru.",
+  "error.archiveLocked":
+    "Arsip ini dilindungi kata sandi. Ekstrak dengan kata sandinya, lalu buka buku di dalamnya.",
   "error.archiveEmpty": "kosong",
   "error.archiveNoBook":
     "“{name}” tidak berisi apa pun yang dapat dibuka sebagai buku ({contents}). Yang diharapkan: e-book, gambar, atau halaman teks.",

@@ -304,6 +304,8 @@ export const zh: Messages = {
 
   "error.unsupported":
     "“{name}”不是受支持的图书文件（支持 EPUB、MOBI、AZW3、PDF、DjVu、FB2、CBZ、CBR、ZIP、RAR、TXT 或 HTML）。",
+  "error.damaged": "此文件已损坏或不完整，Pageturn 无法打开。请重新下载或复制，然后打开新文件。",
+  "error.archiveLocked": "此压缩包受密码保护。请用密码解压，然后打开其中的图书。",
   "error.archiveEmpty": "空",
   "error.archiveNoBook": "“{name}”中没有可作为图书打开的内容（{contents}）。需要电子书、图片或文本页面。",
   "error.noImages": "此压缩包中没有图片。",

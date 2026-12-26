@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
 import type { PagedBook, TocItem } from "./types.ts";
@@ -12,7 +13,7 @@ function loadDjvuScript(): Promise<void> {
   const url = assetUrl("djvuScript");
   if (!url)
     return Promise.reject(
-      new Error(t("error.djvuDecoder"), { cause: new Error("configureAssets has no djvuScript") }),
+      new BookError(t("error.djvuDecoder"), { cause: new Error("configureAssets has no djvuScript") }),
     );
   scriptLoaded ??= new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
@@ -21,7 +22,7 @@ function loadDjvuScript(): Promise<void> {
     script.onerror = () => {
       scriptLoaded = null;
       script.remove();
-      reject(new Error(t("error.djvuDecoder")));
+      reject(new BookError(t("error.djvuDecoder")));
     };
     document.head.append(script);
   });

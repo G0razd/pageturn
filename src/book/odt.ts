@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { imageTypeOf } from "./comic.ts";
 import { DOCUMENT_TITLE_CLASS, documentBook } from "./htmlBook.ts";
 import type { ReflowBook } from "./types.ts";
@@ -387,7 +388,7 @@ export async function openOdt(file: Blob, name: string): Promise<ReflowBook> {
   const entries = await unzipFile(file);
   const content = parseXml(entries["content.xml"]);
   const officeText = content?.getElementsByTagNameNS(NS.office, "text")[0];
-  if (!content || !officeText) throw new Error(t("word.empty"));
+  if (!content || !officeText) throw new BookError(t("word.empty"));
   const stylesDoc = parseXml(entries["styles.xml"]);
   const meta = parseXml(entries["meta.xml"]);
 

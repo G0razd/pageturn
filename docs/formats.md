@@ -215,8 +215,18 @@ way, so the book type is decided after listing the entries:
    are reduced to their text first. Hidden files are ignored.
 4. Otherwise an error lists what was found (`3 × .xyz`).
 
-The RAR wasm (~200 kB) is excluded from the workbox precache and cached at runtime (`cacheName: "wasm"`). Encrypted
-or multi-volume RARs fail with the extractor's error.
+The RAR wasm (~200 kB) is excluded from the workbox precache and cached at runtime (`cacheName: "wasm"`). A ZIP or
+RAR with a password says so (`error.archiveLocked`, see below).
+
+## Files that do not open (`bookError.ts`)
+
+`openBook` throws a `BookError`, whose message is translated and ready to show. The parsers under `src/book/` throw one
+for every case the app can explain (unsupported, empty, copy-protected, password). Any other error from a parser means
+a damaged or cut-off file: `openingError` logs it and throws `error.damaged` with the original as `cause`. So a new
+message of our own must be a `BookError`, or the reader sees "damaged" instead.
+
+A part of the app that cannot be loaded (a lazy chunk, the RAR wasm, the pdf.js worker) is not the file's fault: wrap
+its promise in `loadPart`, which keeps the original message. Tests: `test/damagedFile.test.ts`, `test/pdfWorker.test.ts`.
 
 ## PDF (`src/book/pdf.ts`)
 

@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { escapeHtml, naturalCompare } from "./text.ts";
 import type { ArchiveEntries, ReflowBook } from "./types.ts";
 import { unzipEntries } from "./zip.ts";
@@ -26,7 +27,7 @@ export const openCbz = async (file: Blob, name: string) => openComic(await unzip
 
 export async function openComic(entries: ArchiveEntries, name: string): Promise<ReflowBook> {
   const pages = Array.from(entries.keys()).filter(isComicPage).sort(naturalCompare);
-  if (!pages.length) throw new Error(t("error.noImages"));
+  if (!pages.length) throw new BookError(t("error.noImages"));
 
   const urls = pages.map((page) =>
     URL.createObjectURL(new Blob([entries.get(page)!], { type: imageTypeOf(page) })),

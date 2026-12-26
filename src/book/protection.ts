@@ -1,11 +1,12 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 
 const FIRST_RECORD_OFFSET = 78;
 const ENCRYPTION_OFFSET = 12;
 const XML_ENCRYPTION = "http://www.w3.org/2001/04/xmlenc#";
 const FONT_ALGORITHMS = ["http://www.idpf.org/2008/embedding", "http://ns.adobe.com/pdf/enc#RC"];
 
-export const protectedBook = () => new Error(t("book.protected"));
+export const protectedBook = () => new BookError(t("book.protected"));
 
 export async function isProtectedMobi(file: Blob): Promise<boolean> {
   const offset = await file.slice(FIRST_RECORD_OFFSET, FIRST_RECORD_OFFSET + 4).arrayBuffer();

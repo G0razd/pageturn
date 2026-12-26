@@ -315,6 +315,9 @@ export const tr: Messages = {
 
   "error.unsupported":
     "“{name}” desteklenen bir kitap dosyası değil (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT veya HTML).",
+  "error.damaged":
+    "Bu dosya hasarlı veya eksik, bu yüzden Pageturn onu açamıyor. Dosyayı yeniden indirin veya kopyalayın, sonra yeni dosyayı açın.",
+  "error.archiveLocked": "Bu arşiv parola korumalı. Arşivi parolayla çıkarın, sonra içindeki kitabı açın.",
   "error.archiveEmpty": "boş",
   "error.archiveNoBook":
     "“{name}” içinde kitap olarak açılabilecek bir şey yok ({contents}). Bir e-kitap, resimler veya metin sayfaları bekleniyordu.",

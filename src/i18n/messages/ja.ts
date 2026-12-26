@@ -312,6 +312,10 @@ export const ja: Messages = {
 
   "error.unsupported":
     "「{name}」は対応していない本のファイルです（EPUB、MOBI、AZW3、PDF、DjVu、FB2、CBZ、CBR、ZIP、RAR、TXT、HTML に対応）。",
+  "error.damaged":
+    "このファイルは破損しているか不完全なため、Pageturn では開けません。もう一度ダウンロードまたはコピーして、新しいファイルを開いてください。",
+  "error.archiveLocked":
+    "このアーカイブはパスワードで保護されています。パスワードを使って展開し、中の本を開いてください。",
   "error.archiveEmpty": "空",
   "error.archiveNoBook":
     "「{name}」には、本として開けるものが含まれていません（{contents}）。電子書籍、画像、またはテキストのページが必要です。",

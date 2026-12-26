@@ -318,6 +318,10 @@ export const it: Messages = {
 
   "error.unsupported":
     "«{name}» non è un file di libro supportato (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT o HTML).",
+  "error.damaged":
+    "Questo file è danneggiato o incompleto, quindi Pageturn non può aprirlo. Scaricalo o copialo di nuovo, poi apri il nuovo file.",
+  "error.archiveLocked":
+    "Questo archivio è protetto da password. Estrailo con la password, poi apri il libro che contiene.",
   "error.archiveEmpty": "vuoto",
   "error.archiveNoBook":
     "«{name}» non contiene alcun libro apribile ({contents}). Previsti: un e-book, immagini o pagine di testo.",

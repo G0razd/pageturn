@@ -71,6 +71,7 @@ export function Reader({
   contained = false,
   hide = [],
   plugins = BUILT_IN_PLUGINS,
+  problem,
 }: {
   book: Book;
   bookId?: string;
@@ -83,6 +84,7 @@ export function Reader({
   contained?: boolean;
   hide?: readonly TopbarAction[];
   plugins?: readonly ReaderPlugin[];
+  problem?: { text: string; onClose(): void };
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -501,6 +503,11 @@ export function Reader({
             decorations={decorations}
             {...viewProps}
           />
+        )}
+        {problem && (
+          <ReaderNotice stays urgent onClose={problem.onClose}>
+            <span>{problem.text}</span>
+          </ReaderNotice>
         )}
       </main>
 

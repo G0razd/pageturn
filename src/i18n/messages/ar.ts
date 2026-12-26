@@ -343,6 +343,9 @@ export const ar: Messages = {
 
   "error.unsupported":
     "«{name}» ليس ملف كتاب مدعومًا (EPUB وMOBI وAZW3 وPDF وDjVu وFB2 وCBZ وCBR وZIP وRAR وTXT وHTML).",
+  "error.damaged":
+    "هذا الملف تالف أو غير مكتمل، لذلك لا يستطيع Pageturn فتحه. نزّله أو انسخه مرة أخرى، ثم افتح الملف الجديد.",
+  "error.archiveLocked": "هذا الأرشيف محمي بكلمة مرور. فك ضغطه بكلمة المرور، ثم افتح الكتاب الموجود بداخله.",
   "error.archiveEmpty": "فارغ",
   "error.archiveNoBook":
     "لا يحتوي «{name}» على ما يمكن فتحه ككتاب ({contents}). المتوقع كتاب إلكتروني أو صور أو صفحات نصية.",

@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { textBook } from "./txt.ts";
 import type { ReflowBook } from "./types.ts";
 
@@ -258,23 +259,23 @@ function summary(file: CompoundFile) {
 
 export function readWordDocument(bytes: Uint8Array, name: string) {
   const file = new CompoundFile(bytes);
-  if (file.has("EncryptedPackage")) throw new Error(t("word.encrypted"));
+  if (file.has("EncryptedPackage")) throw new BookError(t("word.encrypted"));
   const word = file.stream("WordDocument");
-  if (!word || word.length < FIB_LCB_CLX + 4) throw new Error(t("error.unsupported", { name }));
+  if (!word || word.length < FIB_LCB_CLX + 4) throw new BookError(t("error.unsupported", { name }));
   const view = viewOf(word);
-  if (view.getUint16(0, true) !== WORD_MAGIC) throw new Error(t("word.oldDoc"));
-  if (view.getUint16(2, true) < WORD_97) throw new Error(t("word.oldDoc"));
+  if (view.getUint16(0, true) !== WORD_MAGIC) throw new BookError(t("word.oldDoc"));
+  if (view.getUint16(2, true) < WORD_97) throw new BookError(t("word.oldDoc"));
   const flags = view.getUint16(FIB_FLAGS, true);
-  if (flags & FLAG_ENCRYPTED) throw new Error(t("word.encrypted"));
+  if (flags & FLAG_ENCRYPTED) throw new BookError(t("word.encrypted"));
   const table = file.stream(flags & FLAG_TABLE_ONE ? "1Table" : "0Table");
-  if (!table) throw new Error(t("word.oldDoc"));
+  if (!table) throw new BookError(t("word.oldDoc"));
   const text = cleanWordText(rawText(word, table, view.getUint32(FIB_CCP_TEXT, true)));
   return { text, ...summary(file) };
 }
 
 export async function openDoc(file: Blob, name: string): Promise<ReflowBook> {
   const { text, title, author } = readWordDocument(new Uint8Array(await file.arrayBuffer()), name);
-  if (!text) throw new Error(t("word.empty"));
+  if (!text) throw new BookError(t("word.empty"));
   const book = textBook(text, title || name.replace(/\.[^.]+$/, "") || "Untitled", "doc");
   return { ...book, author, notice: t("word.docNotice") };
 }

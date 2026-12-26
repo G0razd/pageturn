@@ -12,8 +12,10 @@
   on the opening screen, a hash change (browser Back) and a newer open all abort it; an aborted open shows no error and
   never opens its book later. Cancel goes back to the view the reader came from, and to `#/library` for a launch link,
   whose address is replaced so a reload does not start the download again. An embed has no Cancel. Cancel over
-  an open book returns to the page it was on.
-  Tests: `test/appOpening.test.tsx`.
+  an open book returns to the page it was on. So does an open that fails: the error is shown over that book (the
+  Reader's `problem`) until it is closed, and never follows the reader to the library. The Reader unmounts meanwhile, so
+  `useTextRules` puts the unruled text back on unmount and the rules are applied once.
+  Tests: `test/{appOpening,failedOpen}.test.tsx`.
 - **Password question** (`ui/usePasswordQuestion.ts`, `ui/PasswordForm.tsx`): `openBook` takes an optional `askPassword`,
   and the app, the converter and the React package show the same form. The password is held in memory only until pdf.js
   has it and is never saved, so a book from the shelf asks again. Leaving the question counts as Cancel. The shelf

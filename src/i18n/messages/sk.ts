@@ -341,6 +341,10 @@ export const sk: Messages = {
 
   "error.unsupported":
     "„{name}“ nie je podporovaný súbor knihy (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT alebo HTML).",
+  "error.damaged":
+    "Tento súbor je poškodený alebo neúplný, takže ho Pageturn nemôže otvoriť. Stiahnite alebo skopírujte ho znova a otvorte novú kópiu.",
+  "error.archiveLocked":
+    "Tento archív je chránený heslom. Rozbaľte ho pomocou hesla a otvorte knihu, ktorá je vnútri.",
   "error.archiveEmpty": "prázdny",
   "error.archiveNoBook":
     "Archív „{name}“ neobsahuje nič, čo možno otvoriť ako knihu ({contents}). Očakáva sa e-kniha, obrázky alebo textové strany.",

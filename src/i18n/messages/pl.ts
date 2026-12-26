@@ -340,6 +340,10 @@ export const pl: Messages = {
 
   "error.unsupported":
     "„{name}” nie jest obsługiwanym plikiem książki (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT lub HTML).",
+  "error.damaged":
+    "Ten plik jest uszkodzony lub niekompletny, więc Pageturn nie może go otworzyć. Pobierz lub skopiuj go ponownie i otwórz nowy plik.",
+  "error.archiveLocked":
+    "To archiwum jest chronione hasłem. Rozpakuj je za pomocą hasła, a potem otwórz książkę, która jest w środku.",
   "error.archiveEmpty": "pusty",
   "error.archiveNoBook":
     "Archiwum „{name}” nie zawiera niczego, co można otworzyć jako książkę ({contents}). Oczekiwano e-booka, obrazów lub stron tekstowych.",

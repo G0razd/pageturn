@@ -1,5 +1,6 @@
 import { t } from "../i18n/translate.ts";
 import type { AskPassword, Book } from "./types.ts";
+import { BookError, loadPart, openingError } from "./bookError.ts";
 import { markedCharset } from "./charset.ts";
 import { repairBookEncoding } from "./encodingRepair.ts";
 import { splitLargeChapters } from "./splitChapters.ts";
@@ -127,28 +128,47 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
 }
 
 export async function openBook(file: Blob, name: string, askPassword?: AskPassword): Promise<Book> {
-  const book = await openFormat(file, name, askPassword);
+  const format = await detectFormat(file, name);
+  try {
+    return await readBook(format, file, name, askPassword);
+  } catch (failure) {
+    throw openingError(failure);
+  }
+}
+
+async function readBook(
+  format: BookFormat | null,
+  file: Blob,
+  name: string,
+  askPassword?: AskPassword,
+): Promise<Book> {
+  const book = await openFormat(format, file, name, askPassword);
   if (book.kind !== "reflow") return book;
-  const { withInertFiles } = await import("./bookFiles.ts");
+  const { withInertFiles } = await loadPart(import("./bookFiles.ts"));
   return repairBookEncoding(splitLargeChapters(await withInertFiles(book)));
 }
 
-async function openFormat(file: Blob, name: string, askPassword?: AskPassword): Promise<Book> {
-  const format = await detectFormat(file, name);
-  if (format === "pdf") return (await import("./pdf.ts")).openPdf(file, name, askPassword);
-  if (format === "djvu") return (await import("./djvu.ts")).openDjvu(file, name);
-  if (format === "epub") return (await import("./epub.ts")).openEpub(file);
-  if (format === "mobi" || format === "azw3") return (await import("./mobi.ts")).openMobi(file, format);
-  if (format === "fb2") return (await import("./fb2.ts")).openFb2(file);
-  if (format === "fbz") return (await import("./fb2.ts")).openFbz(file);
-  if (format === "cbz") return (await import("./comic.ts")).openCbz(file, name);
-  if (format === "zip") return (await import("./zip.ts")).openZip(file, name, askPassword);
-  if (format === "rar") return (await import("./rar.ts")).openRar(file, name, askPassword);
-  if (format === "txt") return (await import("./txt.ts")).openText(file, name);
-  if (format === "html") return (await import("./html.ts")).openHtml(file, name);
-  if (format === "docx") return (await import("./docx.ts")).openDocx(file, name);
-  if (format === "odt") return (await import("./odt.ts")).openOdt(file, name);
-  if (format === "rtf") return (await import("./rtf.ts")).openRtf(file, name);
-  if (format === "doc") return (await import("./doc.ts")).openDoc(file, name);
-  throw new Error(t("error.unsupported", { name }));
+async function openFormat(
+  format: BookFormat | null,
+  file: Blob,
+  name: string,
+  askPassword?: AskPassword,
+): Promise<Book> {
+  if (format === "pdf") return (await loadPart(import("./pdf.ts"))).openPdf(file, name, askPassword);
+  if (format === "djvu") return (await loadPart(import("./djvu.ts"))).openDjvu(file, name);
+  if (format === "epub") return (await loadPart(import("./epub.ts"))).openEpub(file);
+  if (format === "mobi" || format === "azw3")
+    return (await loadPart(import("./mobi.ts"))).openMobi(file, format);
+  if (format === "fb2") return (await loadPart(import("./fb2.ts"))).openFb2(file);
+  if (format === "fbz") return (await loadPart(import("./fb2.ts"))).openFbz(file);
+  if (format === "cbz") return (await loadPart(import("./comic.ts"))).openCbz(file, name);
+  if (format === "zip") return (await loadPart(import("./zip.ts"))).openZip(file, name, askPassword);
+  if (format === "rar") return (await loadPart(import("./rar.ts"))).openRar(file, name, askPassword);
+  if (format === "txt") return (await loadPart(import("./txt.ts"))).openText(file, name);
+  if (format === "html") return (await loadPart(import("./html.ts"))).openHtml(file, name);
+  if (format === "docx") return (await loadPart(import("./docx.ts"))).openDocx(file, name);
+  if (format === "odt") return (await loadPart(import("./odt.ts"))).openOdt(file, name);
+  if (format === "rtf") return (await loadPart(import("./rtf.ts"))).openRtf(file, name);
+  if (format === "doc") return (await loadPart(import("./doc.ts"))).openDoc(file, name);
+  throw new BookError(t("error.unsupported", { name }));
 }

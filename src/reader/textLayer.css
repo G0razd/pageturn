@@ -82,6 +82,10 @@
   animation: pt-fade 240ms var(--ease) both;
 }
 
+.pt-text-fix-notice[role="alert"] {
+  width: max-content;
+}
+
 .pt-text-fix-notice button {
   flex: none;
   white-space: nowrap;

@@ -9,6 +9,7 @@ import {
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
 import { t } from "../i18n/translate.ts";
 import { textLayerScale } from "../reader/textLayerScale.ts";
+import { BookError } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
 import { detectTextFix, fixTextRuns, type TextFix } from "./textEncoding.ts";
@@ -41,6 +42,7 @@ async function outlineToToc(pdf: PDFDocumentProxy, outline: Outline | null): Pro
   return items;
 }
 
+const WORKER_FAILURE = "Setting up fake worker failed";
 const SAMPLE_PAGES = 8;
 
 function pageString(content: TextContent): string {
@@ -97,7 +99,9 @@ async function openDocument(data: Uint8Array, askPassword?: AskPassword): Promis
   } catch (failure) {
     void task.destroy();
     if (failure instanceof Error && failure.name === "PasswordException")
-      throw new Error(t("pdf.encrypted"), { cause: failure });
+      throw new BookError(t("pdf.encrypted"), { cause: failure });
+    if (failure instanceof Error && failure.message.startsWith(WORKER_FAILURE))
+      throw new BookError(failure.message, { cause: failure });
     throw failure;
   }
 }

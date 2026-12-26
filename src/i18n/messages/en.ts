@@ -314,6 +314,10 @@ export const en = {
 
   "error.unsupported":
     "“{name}” is not a supported book file (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT or HTML).",
+  "error.damaged":
+    "This file is damaged or incomplete, so Pageturn cannot open it. Download or copy it again, then open the new file.",
+  "error.archiveLocked":
+    "This archive is password protected. Unpack it with the password, then open the book inside.",
   "error.archiveEmpty": "empty",
   "error.archiveNoBook":
     "“{name}” holds no book I can open ({contents}). Expected an e-book, images or text pages.",

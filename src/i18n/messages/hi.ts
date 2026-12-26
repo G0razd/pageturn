@@ -309,6 +309,9 @@ export const hi: Messages = {
 
   "error.unsupported":
     "“{name}” समर्थित किताब फ़ाइल नहीं है (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT या HTML)।",
+  "error.damaged":
+    "यह फ़ाइल खराब या अधूरी है, इसलिए Pageturn इसे नहीं खोल सकता। इसे फिर से डाउनलोड या कॉपी करें, फिर नई फ़ाइल खोलें।",
+  "error.archiveLocked": "यह आर्काइव पासवर्ड से सुरक्षित है। इसे पासवर्ड से अनपैक करें, फिर अंदर की किताब खोलें।",
   "error.archiveEmpty": "खाली",
   "error.archiveNoBook":
     "“{name}” में किताब की तरह खुलने लायक कुछ नहीं है ({contents})। ई-बुक, चित्र या टेक्स्ट पन्ने अपेक्षित हैं।",

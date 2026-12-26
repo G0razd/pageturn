@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { BookError } from "./bookError.ts";
 import { isComicPage, openComic } from "./comic.ts";
 import { decodeHtml, decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
 import { textBook } from "./txt.ts";
@@ -47,7 +48,7 @@ export async function openArchive(
     return textBook(text, stem(name) || "Untitled");
   }
 
-  throw new Error(
+  throw new BookError(
     t("error.archiveNoBook", { name, contents: describeContents(names) || t("error.archiveEmpty") }),
   );
 }

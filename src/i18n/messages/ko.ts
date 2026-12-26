@@ -308,6 +308,10 @@ export const ko: Messages = {
 
   "error.unsupported":
     "“{name}”은(는) 지원하지 않는 책 파일입니다(EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT, HTML 지원).",
+  "error.damaged":
+    "이 파일은 손상되었거나 불완전하여 Pageturn에서 열 수 없습니다. 다시 다운로드하거나 복사한 다음 새 파일을 여세요.",
+  "error.archiveLocked":
+    "이 압축 파일은 암호로 보호되어 있습니다. 암호로 압축을 푼 다음 안에 있는 책을 여세요.",
   "error.archiveEmpty": "비어 있음",
   "error.archiveNoBook":
     "“{name}”에는 책으로 열 수 있는 항목이 없습니다({contents}). 전자책, 이미지 또는 텍스트 페이지가 필요합니다.",

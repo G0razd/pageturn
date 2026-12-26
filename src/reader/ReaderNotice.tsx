@@ -7,10 +7,12 @@ const VISIBLE_MS = 8000;
 export function ReaderNotice({
   children,
   stays = false,
+  urgent = false,
   onClose,
 }: {
   children: ReactNode;
   stays?: boolean;
+  urgent?: boolean;
   onClose?(): void;
 }) {
   const t = useT();
@@ -27,7 +29,7 @@ export function ReaderNotice({
   return (
     <div
       className="pt-text-fix-notice"
-      role="status"
+      role={urgent ? "alert" : "status"}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}

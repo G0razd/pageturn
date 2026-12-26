@@ -318,6 +318,10 @@ export const nl: Messages = {
 
   "error.unsupported":
     "“{name}” is geen ondersteund boekbestand (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT of HTML).",
+  "error.damaged":
+    "Dit bestand is beschadigd of onvolledig, dus Pageturn kan het niet openen. Download of kopieer het opnieuw en open het nieuwe bestand.",
+  "error.archiveLocked":
+    "Dit archief is beveiligd met een wachtwoord. Pak het uit met het wachtwoord en open daarna het boek dat erin zit.",
   "error.archiveEmpty": "leeg",
   "error.archiveNoBook":
     "“{name}” bevat geen boek dat geopend kan worden ({contents}). Verwacht: een e-boek, afbeeldingen of tekstpagina’s.",

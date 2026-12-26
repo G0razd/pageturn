@@ -1,3 +1,4 @@
+import { BookError } from "./bookError.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { sanitizeHtml } from "./sanitize.ts";
 import type { Chapter, ReflowBook, TocItem } from "./types.ts";
@@ -139,7 +140,7 @@ export function documentBook(html: string, meta: DocumentMeta, emptyMessage: str
     : body.textContent?.trim() || body.querySelector("img")
       ? [body]
       : [];
-  if (!pieces.length) throw new Error(emptyMessage);
+  if (!pieces.length) throw new BookError(emptyMessage);
   linkChapters(pieces);
 
   const entries: { level: number; item: TocItem }[] = [];

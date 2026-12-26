@@ -318,6 +318,10 @@ export const es: Messages = {
 
   "error.unsupported":
     "«{name}» no es un archivo de libro compatible (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT o HTML).",
+  "error.damaged":
+    "Este archivo está dañado o incompleto, así que Pageturn no puede abrirlo. Descárgalo o cópialo de nuevo y abre el archivo nuevo.",
+  "error.archiveLocked":
+    "Este archivo comprimido está protegido con contraseña. Descomprímelo con la contraseña y abre el libro que contiene.",
   "error.archiveEmpty": "vacío",
   "error.archiveNoBook":
     "«{name}» no contiene ningún libro que se pueda abrir ({contents}). Se esperaba un libro electrónico, imágenes o páginas de texto.",

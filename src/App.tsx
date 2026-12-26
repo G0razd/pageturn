@@ -42,6 +42,11 @@ interface Reading {
   offer?: OfferedPlace;
 }
 
+interface Problem {
+  text: string;
+  over: string | null;
+}
+
 interface OpenOptions {
   sourceUrl?: string;
   at?: Location | null;
@@ -90,7 +95,7 @@ export function App() {
   const [books, setBooks] = useState<LibraryEntry[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [problem, setProblem] = useState<Problem | null>(null);
   const [install, setInstall] = useState<InstallPrompt | null>(null);
 
   const place = useRef<Location | null>(null);
@@ -106,7 +111,7 @@ export function App() {
       setHash(LIBRARY);
     },
     onError(failure) {
-      setError(message(failure));
+      setProblem({ text: message(failure), over: waitingForRoute ? null : route });
       if (waitingForRoute) window.location.hash = "#/";
     },
   });
@@ -201,7 +206,7 @@ export function App() {
 
   const openFile = useCallback(
     (file: Blob, name: string, options?: OpenOptions) => {
-      setError(null);
+      setProblem(null);
       return run(t("app.opening", { name }), (task) => showBook(task, file, name, options));
     },
     [run, showBook],
@@ -209,7 +214,7 @@ export function App() {
 
   const openRemote = useCallback(
     (url: string, at?: Location | null, embed?: boolean) => {
-      setError(null);
+      setProblem(null);
       if (!embed) bringBack((entry) => entry.sourceUrl === url);
       return run(t("app.downloading"), async (task) => {
         const { blob, name } = await fetchBook(
@@ -247,7 +252,7 @@ export function App() {
       return;
     }
     if (reading?.id === route) return;
-    setError(null);
+    setProblem(null);
     void run(`${t("app.openingBook")}…`, async ({ signal, askPassword }) => {
       const entry = await getEntry(route).catch(() => undefined);
       const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
@@ -267,7 +272,8 @@ export function App() {
   }, [route, reading, refresh, run]);
 
   if (embedded) {
-    if (!reading) return <EmbedStatus busy={opening?.text ?? null} question={question} error={error} />;
+    if (!reading)
+      return <EmbedStatus busy={opening?.text ?? null} question={question} error={problem?.text ?? null} />;
     return (
       <Reader
         book={reading.book}
@@ -305,6 +311,9 @@ export function App() {
         }}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
+        problem={
+          problem?.over === reading.id ? { text: problem.text, onClose: () => setProblem(null) } : undefined
+        }
         plugins={reading.offer && [...BUILT_IN_PLUGINS, placeOfferPlugin(reading.offer)]}
       />
     );
@@ -322,7 +331,7 @@ export function App() {
       view={view}
       books={shelf}
       loaded={libraryLoaded}
-      error={error}
+      error={problem && problem.over === null ? problem.text : null}
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}
       onOpenUrl={(url) => void openRemote(url)}
@@ -343,7 +352,7 @@ export function App() {
           void openFile(sample.file, SAMPLE.name, { at: sample.at });
           return;
         }
-        setError(null);
+        setProblem(null);
         void run(t("app.downloadingSample"), async (task) => {
           const response = await fetch(SAMPLE.url, { signal: task.signal });
           if (!response.ok) throw new Error(t("app.sampleFailed", { status: response.status }));

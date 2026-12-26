@@ -319,6 +319,10 @@ export const de: Messages = {
 
   "error.unsupported":
     "„{name}“ ist keine unterstützte Buchdatei (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT oder HTML).",
+  "error.damaged":
+    "Diese Datei ist beschädigt oder unvollständig, deshalb kann Pageturn sie nicht öffnen. Lade oder kopiere sie noch einmal und öffne die neue Datei.",
+  "error.archiveLocked":
+    "Dieses Archiv ist mit einem Passwort geschützt. Entpacke es mit dem Passwort und öffne dann das Buch darin.",
   "error.archiveEmpty": "leer",
   "error.archiveNoBook":
     "„{name}“ enthält kein Buch, das sich öffnen lässt ({contents}). Erwartet werden ein E-Book, Bilder oder Textseiten.",
