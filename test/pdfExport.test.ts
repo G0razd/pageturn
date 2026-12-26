@@ -209,6 +209,22 @@ describe("pageParagraphs", () => {
     ]);
   });
 
+  it("drops Roman page numbers but not a lone numeral", () => {
+    expect(
+      paragraphs(
+        ["the rain and", "viii"],
+        ["the wind and", "- ix -"],
+        ["the sea and", "X"],
+        ["the end.", "xi"],
+      ),
+    ).toEqual(["the rain and the wind and the sea and the end."]);
+    expect(paragraphs(["XIV", "Text of a chapter."], ["Text of a page."])).toEqual([
+      "XIV",
+      "Text of a chapter.",
+      "Text of a page.",
+    ]);
+  });
+
   it("drops only numbers that count the pages", () => {
     expect(paragraphs(["- 7 -", "one line and"], ["8", "the next line"])).toEqual([
       "one line and the next line",

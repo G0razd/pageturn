@@ -363,7 +363,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   hyphen at a line end into `-` first). A paragraph starts after a blank line; unless the next line starts in
   lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
   room for the next word (shorter than the median even with it); and at a quote or dash after a
-  finished sentence. A number on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
+  finished sentence. A number (arabic or Roman) on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
   A first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
   the paragraph it would interrupt.
 - **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it

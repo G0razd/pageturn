@@ -37,6 +37,8 @@ interface Page {
   footers: string[];
 }
 
+const ROMAN_PAGE_NUMBER = /^[-–—.\s]*((?=[ivxlc])c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))[-–—.\s]*$/i;
+const ROMAN_VALUES: Record<string, number> = { i: 1, v: 5, x: 10, l: 50, c: 100 };
 const EDGE_ROUNDS = 2;
 const NEARBY_PAGES = [-2, -1, 1, 2];
 
@@ -45,10 +47,18 @@ const trimmedLines = (text: string) => {
   return trimmed ? trimmed.split("\n").map((line) => line.trim()) : [];
 };
 
-const numberOffset = (line: string, page: number) => Number(/\d+/.exec(line)![0]) - page;
+function pageNumberIn(line: string): number | null {
+  if (PAGE_NUMBER.test(line)) return Number(/\d+/.exec(line)![0]);
+  const roman = ROMAN_PAGE_NUMBER.exec(line)?.[1]?.toLowerCase();
+  if (!roman) return null;
+  const values = [...roman].map((letter) => ROMAN_VALUES[letter]!);
+  return values.reduce((sum, value, index) => sum + (value < (values[index + 1] ?? 0) ? -value : value), 0);
+}
 
-const edgeKey = (line: string, page: number) =>
-  PAGE_NUMBER.test(line) ? `# ${numberOffset(line, page)}` : line.replace(/^\d+\s+|\s+\d+$/g, "");
+function edgeKey(line: string, page: number): string {
+  const number = pageNumberIn(line);
+  return number === null ? line.replace(/^\d+\s+|\s+\d+$/g, "") : `# ${number - page}`;
+}
 
 function keysRepeatedNearby(edges: (string | undefined)[][]): Set<string>[] {
   const keys = edges.map(
@@ -60,9 +70,9 @@ function keysRepeatedNearby(edges: (string | undefined)[][]): Set<string>[] {
   );
 }
 
-const numberIn = (line: string | undefined) => (line && PAGE_NUMBER.test(line) ? line : undefined);
+const numberIn = (line: string | undefined) => (line && pageNumberIn(line) !== null ? line : undefined);
 
-const withoutNumbers = (lines: string[]) => lines.filter((line) => !PAGE_NUMBER.test(line));
+const withoutNumbers = (lines: string[]) => lines.filter((line) => pageNumberIn(line) === null);
 
 function peelEdges(pages: Page[]): Page[] {
   const tops = pages.map(({ lines }) => lines[0]);
