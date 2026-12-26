@@ -134,6 +134,27 @@ function odtFile() {
   });
 }
 
+const odtOf = (body: string, meta = "", pictures: string[] = []) =>
+  zipSync({
+    mimetype: [strToU8("application/vnd.oasis.opendocument.text"), { level: 0 }],
+    "content.xml": strToU8(
+      `<office:document-content ${ODT_NS}><office:automatic-styles><text:list-style style:name="L1"><text:list-level-style-number text:level="1"/><text:list-level-style-number text:level="2"/></text:list-style></office:automatic-styles><office:body><office:text>${body}</office:text></office:body></office:document-content>`,
+    ),
+    "meta.xml": strToU8(
+      `<office:document-meta ${ODT_NS}><office:meta>${meta}</office:meta></office:document-meta>`,
+    ),
+    ...Object.fromEntries(pictures.map((path) => [path, PNG])),
+  });
+const odtBook = (body: string, meta?: string, pictures?: string[]) =>
+  open(odtOf(body, meta, pictures), "kniha.odt");
+const odtHtml = async (body: string, pictures?: string[]) =>
+  (await odtBook(body, "", pictures)).chapters.map((chapter) => chapter.html).join("|");
+const odtImage = (path: string) => `<draw:image xlink:href="Pictures/${path}"/>`;
+const odtHeading = (level: number, text: string) => `<text:h text:outline-level="${level}">${text}</text:h>`;
+const odtItem = (content: string) => `<text:list-item>${content}</text:list-item>`;
+const odtList = (...items: string[]) => `<text:list text:style-name="L1">${items.join("")}</text:list>`;
+const odtNestedList = (...items: string[]) => `<text:list>${items.join("")}</text:list>`;
+
 const RTF = String.raw`{\rtf1\ansi\ansicpg1250\deff0\deflang1029{\fonttbl{\f0\fswiss\fcharset238 Arial;}{\f1\fnil\fcharset2 Symbol;}}{\colortbl;\red0\green0\blue0;}{\stylesheet{\s0 Normal;}{\s1\outlinelevel0 heading 1;}{\s2 heading 2;}}{\info{\title Zku\'9aebn\'ed dokument}{\author Ji\'f8\'ed Nov\'e1k}}
 \pard\s1 Prvn\'ed kapitola\par
 \pard P\'f8\'edli\'9a \'9elu\'9dou\'e8k\'fd k\'f9\'f2 \'fap\'ecl \b\'ef\'e1belsk\'e9\b0  \i k\'f3dy\i0 , \ul podtr\'9eeno\ulnone , \strike pry\'e8\strike0 , H\sub 2\nosupersub O, x\super 2\nosupersub .\par
@@ -374,6 +395,109 @@ describe("ODT", () => {
     expect(book.chapters[3]!.text).toContain(`Konec ${String.fromCharCode(160).repeat(2)}textu.`);
     expect(book.chapters[1]!.html).toMatch(/<a href="#c3-note-1"[^>]*data-unit="3"/);
     expect(book.chapters[3]!.text).toContain("Poznámka pod čarou.");
+  });
+
+  it("keeps the title and description of a picture on the picture and out of the text", async () => {
+    const book = await odtBook(
+      `<text:p>Před <draw:frame>${odtImage("a.png")}<svg:title>Obrázek 1</svg:title><svg:desc>Mapa okolí</svg:desc></draw:frame>po</text:p><draw:frame>${odtImage("a.png")}<svg:title/><svg:desc>Plán města</svg:desc></draw:frame>`,
+      "",
+      ["Pictures/a.png"],
+    );
+    expect(book.chapters[0]!.text).toBe("Před po");
+    expect(book.chapters[0]!.html).toContain('alt="Obrázek 1: Mapa okolí"');
+    expect(book.chapters[0]!.html).toContain('alt="Plán města"');
+  });
+
+  it("keeps the title field of the document, which shares its name with a picture title", async () => {
+    expect(await odtHtml("<text:p>Kniha <text:title>Babička</text:title></text:p>")).toBe(
+      "<p>Kniha Babička</p>",
+    );
+  });
+
+  it("shows the first version of a picture that the browser can draw, once", async () => {
+    const frame = (...paths: string[]) =>
+      `<text:p><draw:frame>${paths.map(odtImage).join("")}</draw:frame></text:p>`;
+    const sources = (html: string) => html.match(/blob:test\/\d+/g);
+    const pictures = ["Pictures/a.svg", "Pictures/b.png", "Pictures/c.wmf"];
+    const [svg, png] = sources(await odtHtml(frame("a.svg") + frame("b.png"), pictures))!.map((url) =>
+      Number(url.slice(10)),
+    );
+    expect(png! - svg!).toBe(1);
+    const chosen = sources(
+      await odtHtml(frame("a.svg", "b.png") + frame("c.wmf", "b.png") + frame("b.png", "a.svg"), pictures),
+    )!.map((url) => Number(url.slice(10)));
+    expect(chosen).toEqual([svg! + 2, png! + 2, png! + 2]);
+  });
+
+  it("keeps a text box in a frame with its caption and picture", async () => {
+    const html = await odtHtml(
+      `<text:p><draw:frame><draw:text-box><text:p><draw:frame>${odtImage("a.png")}<svg:title>Mapa</svg:title></draw:frame>Popisek</text:p></draw:text-box><svg:title>Rámec</svg:title></draw:frame></text:p>`,
+      ["Pictures/a.png"],
+    );
+    expect(html).toMatch(/^<p><img [^>]*alt="Mapa"[^>]*>Popisek<\/p>$/);
+  });
+
+  it("makes chapters of headings that are alone in their list items, at every list level", async () => {
+    const book = await odtBook(
+      [
+        odtList(odtItem(odtHeading(1, "První"))),
+        "<text:p>Text.</text:p>",
+        odtList(odtItem(odtNestedList(odtItem(odtHeading(2, "Oddíl"))))),
+        odtList(odtItem(odtHeading(1, "Druhá") + odtNestedList(odtItem(odtHeading(2, "Pododdíl"))))),
+        "<text:p>Konec.</text:p>",
+      ].join(""),
+    );
+    expect(outline(book.toc)).toEqual([
+      ["První", ["Oddíl"]],
+      ["Druhá", ["Pododdíl"]],
+    ]);
+    expect(book.chapters.map((chapter) => chapter.html.replace(/ id="[^"]*"/g, ""))).toEqual([
+      "<h1>První</h1><p>Text.</p>",
+      "<h2>Oddíl</h2>",
+      "<h1>Druhá</h1>",
+      "<h2>Pododdíl</h2><p>Konec.</p>",
+    ]);
+  });
+
+  it("closes the list around a heading and keeps the other items", async () => {
+    const book = await odtBook(
+      odtList(
+        odtItem("<text:p>Jedna</text:p>"),
+        odtItem(odtHeading(1, "Kapitola")),
+        odtItem("<text:p>Dvě</text:p>"),
+      ),
+    );
+    expect(book.chapters.map((chapter) => chapter.html.replace(/ id="[^"]*"/g, ""))).toEqual([
+      "<ol><li>Jedna</li></ol>",
+      "<h1>Kapitola</h1><ol><li>Dvě</li></ol>",
+    ]);
+  });
+
+  it("leaves an item with a heading and more content in its list", async () => {
+    const html = await odtHtml(
+      odtList(
+        odtItem(`${odtHeading(1, "Kapitola")}<text:p>Text.</text:p>`),
+        odtItem("<text:p>Jablko</text:p>" + odtNestedList(odtItem("<text:p>Hruška</text:p>"))),
+      ),
+    );
+    expect(html.replace(/ id="[^"]*"/g, "")).toContain(
+      "<ol><li><h1>Kapitola</h1><p>Text.</p></li><li><p>Jablko</p><ol><li>Hruška</li></ol></li></ol>",
+    );
+  });
+
+  it("keeps a picture that stands alone in a heading of a list", async () => {
+    const html = await odtHtml(
+      odtList(odtItem(odtHeading(1, `<draw:frame>${odtImage("a.png")}</draw:frame>`))),
+      ["Pictures/a.png"],
+    );
+    expect(html).toMatch(/^<p><img [^>]*><\/p>$/);
+  });
+
+  it("names the first author, and the last editor only when no author is stored", async () => {
+    const editor = "<dc:creator>Petr Opravil</dc:creator>";
+    const author = "<meta:initial-creator>Eva Svobodová</meta:initial-creator>";
+    expect((await odtBook("<text:p>Text</text:p>", editor + author)).author).toBe("Eva Svobodová");
+    expect((await odtBook("<text:p>Text</text:p>", editor)).author).toBe("Petr Opravil");
   });
 });
 

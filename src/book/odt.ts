@@ -53,6 +53,18 @@ const is = (node: Node, namespace: string, name: string) =>
   (node as Element).namespaceURI === namespace &&
   (node as Element).localName === name;
 
+const isDescription = (node: Node) => is(node, NS.svg, "title") || is(node, NS.svg, "desc");
+
+const holdsOnlyHeadings = (item: Element): boolean =>
+  item.children.length > 0 &&
+  Array.from(item.children).every(
+    (child) =>
+      is(child, NS.text, "h") ||
+      (is(child, NS.text, "list") &&
+        child.children.length > 0 &&
+        Array.from(child.children).every(holdsOnlyHeadings)),
+  );
+
 const attr = (element: Element, namespace: string, name: string) => element.getAttributeNS(namespace, name);
 
 const parseXml = (bytes: Uint8Array | undefined) =>
@@ -187,13 +199,28 @@ class OdtRenderer {
     const block = document.createElement(`h${level}`);
     this.inline(element, block, {});
     if (block.textContent?.trim()) out.appendChild(block);
+    else if (block.querySelector("img")) {
+      const holder = document.createElement("p");
+      holder.append(...Array.from(block.childNodes));
+      out.appendChild(holder);
+    }
   }
 
   private list(element: Element, out: Node, inherited: string | null, level: number) {
     const styleName = attr(element, NS.text, "style-name") ?? inherited;
-    const list = document.createElement(this.styles.listKind(styleName, level));
+    const kind = this.styles.listKind(styleName, level);
+    let list = document.createElement(kind);
+    const closeList = () => {
+      if (list.childNodes.length) out.appendChild(list);
+      list = document.createElement(kind);
+    };
     for (const item of Array.from(element.children)) {
       if (!is(item, NS.text, "list-item") && !is(item, NS.text, "list-header")) continue;
+      if (holdsOnlyHeadings(item)) {
+        closeList();
+        this.blocks(item, out, styleName, level);
+        continue;
+      }
       const li = document.createElement("li");
       const paragraphs = Array.from(item.children).filter(
         (child) => is(child, NS.text, "p") || is(child, NS.text, "h"),
@@ -207,7 +234,7 @@ class OdtRenderer {
       } else this.blocks(item, li, styleName, level);
       list.appendChild(li);
     }
-    if (list.childNodes.length) out.appendChild(list);
+    closeList();
   }
 
   private table(element: Element, out: Node) {
@@ -245,7 +272,7 @@ class OdtRenderer {
       }
       if (child.nodeType !== Node.ELEMENT_NODE) continue;
       const element = child as Element;
-      if (SKIPPED_INLINE.has(element.localName)) continue;
+      if (SKIPPED_INLINE.has(element.localName) || isDescription(element)) continue;
       if (is(element, NS.text, "span")) {
         const own = this.styles.textStyle("text", attr(element, NS.text, "style-name"));
         this.inline(element, out, { ...style, ...own });
@@ -289,14 +316,17 @@ class OdtRenderer {
   }
 
   private image(element: Element, frame: Element, out: Node) {
-    const src = this.images.get(attr(element, NS.xlink, "href") ?? "");
-    if (!src) return;
+    const sourceOf = (child: Element) => this.images.get(attr(child, NS.xlink, "href") ?? "");
+    const shown = Array.from(frame.children).find((child) => is(child, NS.draw, "image") && sourceOf(child));
+    const src = sourceOf(element);
+    if (!src || element !== shown) return;
     const image = document.createElement("img");
     image.src = src;
-    const description = Array.from(frame.children).find(
-      (child) => is(child, NS.svg, "title") || is(child, NS.svg, "desc"),
-    );
-    image.alt = description?.textContent?.trim() ?? "";
+    image.alt = Array.from(frame.children)
+      .filter(isDescription)
+      .map((child) => child.textContent?.trim())
+      .filter(Boolean)
+      .join(": ");
     out.appendChild(image);
   }
 
@@ -386,7 +416,7 @@ export async function openOdt(file: Blob, name: string): Promise<ReflowBook> {
       {
         format: "odt",
         title: metaText(meta, NS.dc, "title") || name.replace(/\.[^.]+$/, "") || "Untitled",
-        author: metaText(meta, NS.dc, "creator") || metaText(meta, NS.meta, "initial-creator"),
+        author: metaText(meta, NS.meta, "initial-creator") || metaText(meta, NS.dc, "creator"),
         language: metaText(meta, NS.dc, "language") || defaultLanguage(stylesDoc) || undefined,
         urls,
       },

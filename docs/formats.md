@@ -93,8 +93,11 @@ by `destroy()`.
 - **ODT**: own parser (fflate + DOMParser) over `content.xml`, `styles.xml`, `meta.xml`: `text:h` outline level →
   `h1`-`h6`, Title / Subtitle / Quotations styles through the parent chain, bold, italic, underline, strike and
   super/subscript from automatic and named text styles, lists (numbered or bullet from the list style level), tables
-  with col/row spans, `Pictures/` images with `svg:title` alt, links, bookmarks, `text:s` spaces and notes. Indexes
-  (table of contents etc.), tracked changes and comments are skipped.
+  with col/row spans, `Pictures/` images, links, bookmarks, `text:s` spaces and notes. A frame that stores one picture
+  in several formats shows the first one the browser can draw; `svg:title` and `svg:desc` become its alt text and never
+  stand in the text. A list item that holds only headings (numbered headings) closes the list, so they become chapters.
+  The author is `meta:initial-creator`, else `dc:creator` (the last editor). Indexes (table of contents etc.), tracked
+  changes and comments are skipped.
 - **RTF**: own tokenizer. `\'hh` bytes decode in the current font's code page (`\fcharset` / `\cpg`) or `\ansicpg`,
   `\uN` with `\uc` skipping; bold, italic, underline, strike, super/subscript; headings from stylesheet names
   (`heading N`, `Title`) or `\outlinelevel`; tables (`\intbl`, `\cell`, `\row`), list bullets as text (`\listtext`),
