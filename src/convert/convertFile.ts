@@ -1,5 +1,5 @@
 import { openBook } from "../book/open.ts";
-import type { Book } from "../book/types.ts";
+import type { AskPassword, Book } from "../book/types.ts";
 import type { ExportContext } from "../export/exportController.ts";
 import { exportFormats, type ExportFormat } from "../export/formats.ts";
 import { afterPrint } from "../export/print.ts";
@@ -16,10 +16,10 @@ export async function convertFile(
   file: Blob,
   name: string,
   target: ConvertTarget,
-  { signal, onProgress }: ExportContext,
+  { signal, onProgress, askPassword }: ExportContext & { askPassword?: AskPassword },
   print?: PrintSetup,
 ): Promise<ExportResult> {
-  const book = await openBook(file, name);
+  const book = await openBook(file, name, askPassword);
   try {
     signal.throwIfAborted();
     const result = await runExport(book, formatForTarget(book, target), {

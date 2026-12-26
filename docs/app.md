@@ -8,6 +8,16 @@
   reading" (latest first) above the full shelf. The landing page stays one click away ("About Pageturn" in the
   library header, `#/home`). Deep links win: `#/read/`, `#/convert`, `#/open?url=`, `?url=` and `launchQueue` files
   render before the start view (`isDeepLink`). Tests: `test/start.test.ts`.
+- **Opening a file or a link** (`remote/useOpening.ts`): each open, a shelf book included, is one `run` with its own `AbortController`. Cancel
+  on the opening screen, a hash change (browser Back) and a newer open all abort it; an aborted open shows no error and
+  never opens its book later. Cancel goes back to the view the reader came from, and to `#/library` for a launch link,
+  whose address is replaced so a reload does not start the download again. An embed has no Cancel. Cancel over
+  an open book returns to the page it was on.
+  Tests: `test/appOpening.test.tsx`.
+- **Password question** (`ui/usePasswordQuestion.ts`, `ui/PasswordForm.tsx`): `openBook` takes an optional `askPassword`,
+  and the app, the converter and the React package show the same form. The password is held in memory only until pdf.js
+  has it and is never saved, so a book from the shelf asks again. Leaving the question counts as Cancel. The shelf
+  shows no picture of its first page, because the cover would be readable without the password; the title and author stay.
 - **Splash** (`ui/Splash.tsx`, styles inline in `index.html`): `index.html` ships the same splash markup inside
   `#root`, so there is no blank flash before JS loads; React keeps it until the library store has loaded and at
   least 650 ms since navigation start (`splashRemaining`), with no minimum under reduced motion or for a deep link.

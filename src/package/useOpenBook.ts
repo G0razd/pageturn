@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { openBook } from "../book/open.ts";
 import type { Book } from "../book/types.ts";
+import { usePasswordQuestion, type PasswordQuestion } from "../ui/usePasswordQuestion.ts";
 import { fetchBook, type DownloadProxy } from "../remote/fetchBook.ts";
 
 export interface BookSource {
@@ -13,6 +14,7 @@ export interface BookSource {
 export type Opening =
   | { status: "downloading"; loaded: number; total: number | null }
   | { status: "opening" }
+  | { status: "locked"; question: PasswordQuestion }
   | { status: "ready"; book: Book; file?: Blob }
   | { status: "failed"; error: Error };
 
@@ -37,6 +39,7 @@ const asError = (failure: unknown) => (failure instanceof Error ? failure : new 
 export function useOpenBook({ book, file, url, fileName }: BookSource, handlers: OpenHandlers): Opening {
   const source = { book, file, url, fileName };
   const [state, setState] = useState({ source, opening: OPENING });
+  const { question, askUntil } = usePasswordQuestion();
   const latest = useRef(handlers);
   latest.current = handlers;
 
@@ -61,7 +64,7 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
       try {
         const { blob, name } = await load();
         report(OPENING);
-        opened = await openBook(blob, name);
+        opened = await openBook(blob, name, askUntil(download.signal));
         if (!live) return opened.destroy();
         report({ status: "ready", book: opened, file: blob });
         latest.current.onOpen?.(opened);
@@ -79,8 +82,9 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
       download.abort();
       opened?.destroy();
     };
-  }, [book, file, url, fileName]);
+  }, [book, file, url, fileName, askUntil]);
 
   if (book) return { status: "ready", book };
+  if (question) return { status: "locked", question };
   return isSameSource(state.source, source) ? state.opening : OPENING;
 }

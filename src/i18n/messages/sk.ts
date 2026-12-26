@@ -348,6 +348,12 @@ export const sk: Messages = {
     "Tento súbor pochádza z Wordu 95 alebo staršieho. Uložte ho vo Worde ako .docx a otvorte ho tu.",
   "word.docNotice":
     "Toto je starý súbor Wordu .doc, preto sa zobrazuje iba jeho text. Uložte ho vo Worde ako .docx a uvidíte nadpisy, tabuľky aj obrázky.",
+  "password.title": "Toto PDF je chránené heslom",
+  "password.label": "Heslo",
+  "password.wrong": "S týmto heslom sa PDF neotvorilo. Skontrolujte veľké písmená a zadajte heslo znova.",
+  "password.note":
+    "Heslo sa použije len v tomto zariadení a neuloží sa. Pri ďalšom otvorení PDF ho zadáte znova.",
+  "pdf.encrypted": "Toto PDF je chránené heslom. Uložte si kópiu bez hesla a otvorte ju.",
   "error.djvuDecoder": "Dekodér DjVu sa nepodarilo načítať.",
   "error.invalidLink": "Zadajte odkaz, ktorý začína na http:// alebo https://.",
   "error.unreachable": "Odkaz nie je dostupný. Skontrolujte adresu a pripojenie.",

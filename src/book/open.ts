@@ -1,5 +1,5 @@
 import { t } from "../i18n/translate.ts";
-import type { Book } from "./types.ts";
+import type { AskPassword, Book } from "./types.ts";
 import { markedCharset } from "./charset.ts";
 import { repairBookEncoding } from "./encodingRepair.ts";
 import { splitLargeChapters } from "./splitChapters.ts";
@@ -126,24 +126,24 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
   return null;
 }
 
-export async function openBook(file: Blob, name: string): Promise<Book> {
-  const book = await openFormat(file, name);
+export async function openBook(file: Blob, name: string, askPassword?: AskPassword): Promise<Book> {
+  const book = await openFormat(file, name, askPassword);
   if (book.kind !== "reflow") return book;
   const { withInertFiles } = await import("./bookFiles.ts");
   return repairBookEncoding(splitLargeChapters(await withInertFiles(book)));
 }
 
-async function openFormat(file: Blob, name: string): Promise<Book> {
+async function openFormat(file: Blob, name: string, askPassword?: AskPassword): Promise<Book> {
   const format = await detectFormat(file, name);
-  if (format === "pdf") return (await import("./pdf.ts")).openPdf(file, name);
+  if (format === "pdf") return (await import("./pdf.ts")).openPdf(file, name, askPassword);
   if (format === "djvu") return (await import("./djvu.ts")).openDjvu(file, name);
   if (format === "epub") return (await import("./epub.ts")).openEpub(file);
   if (format === "mobi" || format === "azw3") return (await import("./mobi.ts")).openMobi(file, format);
   if (format === "fb2") return (await import("./fb2.ts")).openFb2(file);
   if (format === "fbz") return (await import("./fb2.ts")).openFbz(file);
   if (format === "cbz") return (await import("./comic.ts")).openCbz(file, name);
-  if (format === "zip") return (await import("./zip.ts")).openZip(file, name);
-  if (format === "rar") return (await import("./rar.ts")).openRar(file, name);
+  if (format === "zip") return (await import("./zip.ts")).openZip(file, name, askPassword);
+  if (format === "rar") return (await import("./rar.ts")).openRar(file, name, askPassword);
   if (format === "txt") return (await import("./txt.ts")).openText(file, name);
   if (format === "html") return (await import("./html.ts")).openHtml(file, name);
   if (format === "docx") return (await import("./docx.ts")).openDocx(file, name);

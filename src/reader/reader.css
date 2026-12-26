@@ -1174,6 +1174,70 @@
   font-size: 0.9rem;
 }
 
+.pt-opening .pt-book-area {
+  align-items: start;
+  overflow: auto;
+}
+
+.pt-opening .pt-book-area > * {
+  margin-block: auto;
+}
+
+.pt-opening .pt-book-area > .pt-password {
+  padding-block: 16px;
+}
+
+.pt-opening-status {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.pt-password {
+  display: grid;
+  gap: 12px;
+  width: min(360px, 100cqw - 48px);
+  text-align: start;
+  animation: pt-fade 300ms var(--ease) both;
+}
+
+.pt-password h2,
+.pt-password p {
+  margin: 0;
+}
+
+.pt-password h2 {
+  font-size: 1.2rem;
+}
+
+.pt-password label {
+  font-weight: 600;
+}
+
+.pt-password input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.pt-password .pt-muted {
+  font-size: 0.9rem;
+}
+
+.pt-password-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
 .pt-skeleton-page {
   width: 180px;
   aspect-ratio: 0.7;

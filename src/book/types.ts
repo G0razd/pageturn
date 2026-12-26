@@ -94,3 +94,5 @@ export type NavRequest =
   | ({ kind: "text" } & TextSpan);
 
 export const unitCount = (book: Book) => (book.kind === "paged" ? book.pageCount : book.chapters.length);
+
+export type AskPassword = (wrong: boolean) => Promise<string>;

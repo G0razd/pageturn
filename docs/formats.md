@@ -210,6 +210,11 @@ or multi-volume RARs fail with the extractor's error.
 pdf.js 4.10.38, legacy build (same version as vymenne-listy). Units are pages. The outline becomes the TOC, with destinations
 resolved to page indexes. `pageText(i)` extracts and caches page text for search.
 
+A PDF that needs a password goes through pdf.js's `onPassword` to the `askPassword(wrong)` given to `openBook`: `wrong` is
+false for the first question and true after a wrong password; a rejected promise means the reader left. Without
+`askPassword`, or after leaving, `openBook` throws the translated `pdf.encrypted`. PDFs inside a ZIP or RAR ask too.
+Tests: `test/pdfPassword.test.ts`.
+
 Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `pageText(i)`, `pageAspect(i)` and
 `renderPage(i, canvas, cssWidth, pixelRatio, signal)`. The views and the library thumbnail call it through
 `reader/pageRender.ts#renderBookPage`, which applies the performance pixel ratio and aborts on `cancel()`.

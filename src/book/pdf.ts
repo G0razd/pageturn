@@ -1,17 +1,19 @@
 import {
   getDocument,
   GlobalWorkerOptions,
+  PasswordResponses,
   TextLayer,
   type PDFDocumentProxy,
   type PDFPageProxy,
 } from "pdfjs-dist/legacy/build/pdf.mjs";
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
+import { t } from "../i18n/translate.ts";
 import { textLayerScale } from "../reader/textLayerScale.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
 import { detectTextFix, fixTextRuns, type TextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
-import type { PagedBook, TextFixControl, TocItem } from "./types.ts";
+import type { AskPassword, PagedBook, TextFixControl, TocItem } from "./types.ts";
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -83,9 +85,26 @@ async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl |
   };
 }
 
-export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> {
+async function openDocument(data: Uint8Array, askPassword?: AskPassword): Promise<PDFDocumentProxy> {
+  const task = getDocument({ data });
+  if (askPassword)
+    task.onPassword = (answer: (password: unknown) => void, reason: number) =>
+      askPassword(reason === PasswordResponses.INCORRECT_PASSWORD).then(answer, () =>
+        answer(new Error("No password")),
+      );
+  try {
+    return await task.promise;
+  } catch (failure) {
+    void task.destroy();
+    if (failure instanceof Error && failure.name === "PasswordException")
+      throw new Error(t("pdf.encrypted"), { cause: failure });
+    throw failure;
+  }
+}
+
+export async function openPdf(file: Blob, fileName: string, askPassword?: AskPassword): Promise<PagedBook> {
   GlobalWorkerOptions.workerSrc = assetUrl("pdfWorker") ?? GlobalWorkerOptions.workerSrc;
-  const pdf = await getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pdf = await openDocument(new Uint8Array(await file.arrayBuffer()), askPassword);
   const { info } = (await pdf.getMetadata().catch(() => ({ info: {} }))) as {
     info: { Title?: string; Author?: string; Language?: string };
   };

@@ -11,6 +11,7 @@ import type { TopbarAction } from "../reader/topbar.ts";
 import type { DownloadProxy } from "../remote/fetchBook.ts";
 import { describeProgress } from "../remote/progress.ts";
 import { OpeningFrame } from "../ui/OpeningScreen.tsx";
+import { PasswordForm } from "../ui/PasswordForm.tsx";
 import { useOpenBook, type BookSource, type Opening } from "./useOpenBook.ts";
 
 export type ReaderAction = Exclude<TopbarAction, "share">;
@@ -100,6 +101,12 @@ function OpeningStatus({ opening }: { opening: Exclude<Opening, { status: "ready
         <p className="pt-error" role="alert">
           {opening.error.message}
         </p>
+      </OpeningFrame>
+    );
+  if (opening.status === "locked")
+    return (
+      <OpeningFrame contained>
+        <PasswordForm question={opening.question} takeFocus={false} />
       </OpeningFrame>
     );
   const downloading = opening.status === "downloading";

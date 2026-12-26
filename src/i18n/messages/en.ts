@@ -321,6 +321,12 @@ export const en = {
   "word.oldDoc": "This Word file is from Word 95 or older. Save it as .docx in Word to open it here.",
   "word.docNotice":
     "This is an old Word .doc file, so only its text is shown. Save it as .docx in Word to see its headings, tables and images.",
+  "password.title": "This PDF needs a password",
+  "password.label": "Password",
+  "password.wrong": "The PDF did not open with that password. Check the capital letters and type it again.",
+  "password.note":
+    "The password is used only on this device and is not saved. Next time you open the PDF, you will type it again.",
+  "pdf.encrypted": "This PDF needs a password. Save a copy without the password and open that one.",
   "error.djvuDecoder": "The DjVu decoder could not be loaded.",
   "error.invalidLink": "Enter a link that starts with http:// or https://.",
   "error.unreachable": "The link could not be reached. Check the address and your connection.",

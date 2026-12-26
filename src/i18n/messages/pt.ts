@@ -324,6 +324,12 @@ export const pt: Messages = {
   "word.oldDoc": "Este arquivo é do Word 95 ou anterior. Salve-o como .docx no Word para abri-lo aqui.",
   "word.docNotice":
     "Este é um arquivo .doc antigo do Word, por isso só o texto é mostrado. Salve-o como .docx no Word para ver títulos, tabelas e imagens.",
+  "password.title": "Este PDF precisa de uma senha",
+  "password.label": "Senha",
+  "password.wrong": "O PDF não abriu com essa senha. Confira as letras maiúsculas e digite de novo.",
+  "password.note":
+    "A senha é usada só neste dispositivo e não é salva. Na próxima vez que abrir o PDF, você vai digitá-la de novo.",
+  "pdf.encrypted": "Este PDF precisa de uma senha. Salve uma cópia sem senha e abra essa cópia.",
   "error.djvuDecoder": "Não foi possível carregar o decodificador de DjVu.",
   "error.invalidLink": "Digite um link que comece com http:// ou https://.",
   "error.unreachable": "Não foi possível acessar o link. Verifique o endereço e sua conexão.",

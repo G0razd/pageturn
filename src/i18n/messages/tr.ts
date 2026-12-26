@@ -322,6 +322,12 @@ export const tr: Messages = {
     "Bu dosya Word 95 veya daha eski bir sürümden. Burada açmak için Word'de .docx olarak kaydedin.",
   "word.docNotice":
     "Bu eski bir Word .doc dosyası, bu yüzden yalnızca metni gösteriliyor. Başlıkları, tabloları ve resimleri görmek için Word'de .docx olarak kaydedin.",
+  "password.title": "Bu PDF parola istiyor",
+  "password.label": "Parola",
+  "password.wrong": "PDF bu parolayla açılmadı. Büyük harfleri kontrol edip parolayı yeniden yazın.",
+  "password.note":
+    "Parola yalnızca bu cihazda kullanılır ve kaydedilmez. PDF'yi bir sonraki açışınızda yeniden yazarsınız.",
+  "pdf.encrypted": "Bu PDF parola istiyor. Parolasız bir kopyasını kaydedip onu açın.",
   "error.djvuDecoder": "DjVu çözücüsü yüklenemedi.",
   "error.invalidLink": "http:// veya https:// ile başlayan bir bağlantı girin.",
   "error.unreachable": "Bağlantıya ulaşılamadı. Adresi ve bağlantınızı kontrol edin.",

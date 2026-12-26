@@ -2,7 +2,7 @@ import { t } from "../i18n/translate.ts";
 import { isComicPage, openComic } from "./comic.ts";
 import { decodeHtml, decodeText, naturalCompare, reflowOcrPages } from "./text.ts";
 import { textBook } from "./txt.ts";
-import type { ArchiveEntries, Book } from "./types.ts";
+import type { ArchiveEntries, AskPassword, Book } from "./types.ts";
 
 const BOOK_EXTENSIONS = /\.(?:epub|mobi|azw3|azw|prc|fb2|pdf|djvu|djv|cbz|docx|docm|odt|rtf|doc)$/i;
 const PAGE_EXTENSIONS = /\.(?:txt|html?)$/i;
@@ -22,7 +22,11 @@ const pageText = (name: string, bytes: Uint8Array) =>
     ? (new DOMParser().parseFromString(decodeHtml(bytes), "text/html").body.textContent ?? "")
     : decodeText(bytes);
 
-export async function openArchive(entries: ArchiveEntries, name: string): Promise<Book> {
+export async function openArchive(
+  entries: ArchiveEntries,
+  name: string,
+  askPassword?: AskPassword,
+): Promise<Book> {
   const names = Array.from(entries.keys()).filter(
     (entry) => !entry.split("/").some((part) => part.startsWith(".")),
   );
@@ -31,7 +35,7 @@ export async function openArchive(entries: ArchiveEntries, name: string): Promis
     .sort((a, b) => entries.get(b)!.length - entries.get(a)!.length);
   if (books[0]) {
     const { openBook } = await import("./open.ts");
-    return openBook(new Blob([entries.get(books[0])!]), books[0].replace(/^.*\//, ""));
+    return openBook(new Blob([entries.get(books[0])!]), books[0].replace(/^.*\//, ""), askPassword);
   }
 
   const images = names.filter(isComicPage);

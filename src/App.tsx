@@ -25,9 +25,11 @@ import { onLaunchFiles } from "./pwa.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
+import { useOpening, type OpeningTask } from "./remote/useOpening.ts";
 import { placeOfferPlugin, type OfferedPlace } from "./reader/PlaceOffer.tsx";
 import { Reader } from "./reader/Reader.tsx";
-import { OpeningScreen } from "./ui/OpeningScreen.tsx";
+import { OpeningFrame, OpeningScreen } from "./ui/OpeningScreen.tsx";
+import { PasswordForm } from "./ui/PasswordForm.tsx";
 import { Splash } from "./ui/Splash.tsx";
 import { parseLaunchParams } from "./share/links.ts";
 
@@ -49,6 +51,8 @@ interface OpenOptions {
 interface InstallPrompt extends Event {
   prompt(): Promise<void>;
 }
+
+const LIBRARY = "#/library";
 
 const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? null;
 
@@ -86,10 +90,26 @@ export function App() {
   const [books, setBooks] = useState<LibraryEntry[]>([]);
   const [libraryLoaded, setLibraryLoaded] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
-  const [busy, setBusy] = useState<string | null>(() => (launch && !embedded ? t("app.downloading") : null));
-  const [downloaded, setDownloaded] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [install, setInstall] = useState<InstallPrompt | null>(null);
+
+  const place = useRef<Location | null>(null);
+  const waitingForRoute = route !== null && reading?.id !== route;
+
+  const { opening, question, run, abandon, leave } = useOpening({
+    initialText: launch && !embedded ? t("app.downloading") : null,
+    canLeave: !embedded,
+    onLeave() {
+      if (waitingForRoute) window.location.hash = LIBRARY;
+      if (!parseLaunchParams(window.location.search, window.location.hash)) return;
+      window.history.replaceState(null, "", `${window.location.pathname}${LIBRARY}`);
+      setHash(LIBRARY);
+    },
+    onError(failure) {
+      setError(message(failure));
+      if (waitingForRoute) window.location.hash = "#/";
+    },
+  });
 
   const refresh = useCallback(() => {
     listBooks()
@@ -99,6 +119,7 @@ export function App() {
 
   useEffect(() => {
     const onHash = () => {
+      if (!embedded) abandon();
       setRoute(readRoute());
       setHash(window.location.hash);
       setConvert(readConvert());
@@ -113,7 +134,7 @@ export function App() {
       window.removeEventListener("hashchange", onHash);
       window.removeEventListener("beforeinstallprompt", onPrompt);
     };
-  }, []);
+  }, [abandon]);
 
   const { removed, remove, bringBack, hold } = useRemovedBooks(refresh);
 
@@ -125,14 +146,18 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [splashDone]);
 
-  const openFile = useCallback(async (file: Blob, name: string, options: OpenOptions = {}) => {
-    setBusy(t("app.opening", { name }));
-    setDownloaded(null);
-    setError(null);
-    let id = entryId(name, file.size);
-    if (!options.embed) bringBack((entry) => entry.id === id);
-    try {
-      const book = await openBook(file, name);
+  const showBook = useCallback(
+    async (task: OpeningTask, file: Blob, name: string, options: OpenOptions = {}) => {
+      const { signal } = task;
+      signal.throwIfAborted();
+      task.show(t("app.opening", { name }));
+      let id = entryId(name, file.size);
+      if (!options.embed) bringBack((entry) => entry.id === id);
+      let locked = false;
+      const book = await openBook(file, name, (wrong) => {
+        locked = true;
+        return task.askPassword(wrong);
+      });
       let saved: LibraryEntry | undefined;
       if (options.embed) {
         setReading({
@@ -145,14 +170,21 @@ export function App() {
         return;
       }
       try {
-        const entry = await saveBook(file, name, book, await thumbnail(book), options.sourceUrl);
+        const cover = locked ? undefined : await thumbnail(book);
+        if (signal.aborted) return book.destroy();
+        const entry = await saveBook(file, name, book, cover, options.sourceUrl);
         id = entry.id;
         saved = entry;
         rememberReturning();
       } catch {
         unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       }
+      if (signal.aborted) {
+        refresh();
+        return book.destroy();
+      }
       const { start, other } = startPlace(saved, options.at);
+      place.current = null;
       setReading({
         id,
         book,
@@ -163,36 +195,36 @@ export function App() {
       });
       setRoute(id);
       window.location.hash = `#/read/${id}`;
-    } catch (failure) {
-      setError(message(failure));
-    } finally {
-      setBusy(null);
-    }
-  }, []);
+    },
+    [bringBack, refresh],
+  );
+
+  const openFile = useCallback(
+    (file: Blob, name: string, options?: OpenOptions) => {
+      setError(null);
+      return run(t("app.opening", { name }), (task) => showBook(task, file, name, options));
+    },
+    [run, showBook],
+  );
 
   const openRemote = useCallback(
-    async (url: string, at?: Location | null, embed?: boolean) => {
-      setBusy(t("app.downloading"));
+    (url: string, at?: Location | null, embed?: boolean) => {
       setError(null);
       if (!embed) bringBack((entry) => entry.sourceUrl === url);
-      try {
+      return run(t("app.downloading"), async (task) => {
         const { blob, name } = await fetchBook(
           url,
-          (loaded, total) => {
-            setBusy(describeProgress(loaded, total));
-            setDownloaded(total ? Math.min(1, loaded / total) : null);
-          },
+          (loaded, total) =>
+            task.show(describeProgress(loaded, total), total ? Math.min(1, loaded / total) : null),
           downloadProxy,
+          task.signal,
         );
-        await openFile(blob, name, { sourceUrl: url, at, embed });
-        if (!embed && window.location.search)
+        await showBook(task, blob, name, { sourceUrl: url, at, embed });
+        if (!task.signal.aborted && !embed && window.location.search)
           window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
-      } catch (failure) {
-        setBusy(null);
-        setError(message(failure));
-      }
+      });
     },
-    [openFile, bringBack],
+    [run, showBook, bringBack],
   );
 
   const launched = useRef(false);
@@ -215,35 +247,27 @@ export function App() {
       return;
     }
     if (reading?.id === route) return;
-    let cancelled = false;
     setError(null);
-    void (async () => {
-      try {
-        const entry = await getEntry(route).catch(() => undefined);
-        const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
-        if (!stored) throw new Error(t("app.bookMissing"));
-        const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book");
-        if (cancelled) return book.destroy();
-        setReading({
-          id: route,
-          book,
-          file: stored,
-          initial: entry?.location ?? { unit: 0, progress: 0 },
-          sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
-        });
-      } catch (failure) {
-        if (cancelled) return;
-        setError(message(failure));
-        window.location.hash = "#/";
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [route, reading, refresh]);
+    void run(`${t("app.openingBook")}…`, async ({ signal, askPassword }) => {
+      const entry = await getEntry(route).catch(() => undefined);
+      const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
+      signal.throwIfAborted();
+      if (!stored) throw new Error(t("app.bookMissing"));
+      const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book", askPassword);
+      if (signal.aborted) return book.destroy();
+      place.current = null;
+      setReading({
+        id: route,
+        book,
+        file: stored,
+        initial: entry?.location ?? { unit: 0, progress: 0 },
+        sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
+      });
+    });
+  }, [route, reading, refresh, run]);
 
   if (embedded) {
-    if (!reading) return <EmbedStatus busy={busy} error={error} />;
+    if (!reading) return <EmbedStatus busy={opening?.text ?? null} question={question} error={error} />;
     return (
       <Reader
         book={reading.book}
@@ -255,7 +279,14 @@ export function App() {
     );
   }
 
-  if (busy !== null) return <OpeningScreen text={busy} fraction={downloaded} />;
+  if (question)
+    return (
+      <OpeningFrame title="Pageturn">
+        <PasswordForm question={question} />
+      </OpeningFrame>
+    );
+
+  if (opening) return <OpeningScreen text={opening.text} fraction={opening.fraction} onCancel={leave} />;
 
   if (route) {
     if (!reading || reading.id !== route) return <OpeningScreen text={`${t("app.openingBook")}…`} />;
@@ -264,13 +295,14 @@ export function App() {
         key={reading.id}
         book={reading.book}
         bookId={reading.id}
-        initial={reading.initial}
+        initial={place.current ?? reading.initial}
         onBack={() => {
-          window.location.hash = "#/library";
+          window.location.hash = LIBRARY;
         }}
-        onProgress={(location, fraction) =>
-          void saveProgress(reading.id, location, fraction).catch(() => undefined)
-        }
+        onProgress={(location, fraction) => {
+          place.current = location;
+          void saveProgress(reading.id, location, fraction).catch(() => undefined);
+        }}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
         plugins={reading.offer && [...BUILT_IN_PLUGINS, placeOfferPlugin(reading.offer)]}
@@ -311,17 +343,12 @@ export function App() {
           void openFile(sample.file, SAMPLE.name, { at: sample.at });
           return;
         }
-        setBusy(t("app.downloadingSample"));
-        fetch(SAMPLE.url)
-          .then((response) => {
-            if (!response.ok) throw new Error(t("app.sampleFailed", { status: response.status }));
-            return response.blob();
-          })
-          .then((blob) => openFile(blob, SAMPLE.name))
-          .catch((failure: unknown) => {
-            setBusy(null);
-            setError(message(failure));
-          });
+        setError(null);
+        void run(t("app.downloadingSample"), async (task) => {
+          const response = await fetch(SAMPLE.url, { signal: task.signal });
+          if (!response.ok) throw new Error(t("app.sampleFailed", { status: response.status }));
+          await showBook(task, await response.blob(), SAMPLE.name);
+        });
       }}
       onInstall={() => {
         void install?.prompt();

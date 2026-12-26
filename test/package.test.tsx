@@ -179,6 +179,20 @@ it("tells the host and the reader when a file cannot be opened", async () => {
   expect(ui().querySelector(".pageturn")!.getAttribute("lang")).toBe("en");
 });
 
+it("asks for the password of a protected PDF without taking the host page's focus", async () => {
+  vi.doMock("../src/book/pdf.ts", () => ({
+    openPdf: async (_file: Blob, _name: string, ask: (wrong: boolean) => Promise<string>) => ask(false),
+  }));
+  document.querySelector<HTMLElement>("#field")!.focus();
+  await render(<PageturnReader file={new File(["%PDF-1.4"], "tales.pdf")} locale="de" />);
+  await vi.waitFor(() => expect(ui().textContent).toContain("Dieses PDF braucht ein Passwort"));
+  expect(document.activeElement!.id).toBe("field");
+  await render(<PageturnReader file={new File(["?"], "notes.xyz")} locale="de" />);
+  await vi.waitFor(() => expect(ui().querySelector('[role="alert"]')!.textContent).toContain("notes.xyz"));
+  expect(ui().querySelector('input[type="password"]')).toBeNull();
+  vi.doUnmock("../src/book/pdf.ts");
+});
+
 it("opens a link relative to the page and stops the download when the reader goes away", async () => {
   const requests: { url: string; signal?: AbortSignal | null }[] = [];
   vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {

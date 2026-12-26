@@ -316,6 +316,12 @@ export const ko: Messages = {
     "이 파일은 Word 95 이하 버전에서 만들어졌습니다. 여기에서 열려면 Word에서 .docx로 저장하세요.",
   "word.docNotice":
     "오래된 Word .doc 파일이라 텍스트만 표시됩니다. 제목, 표, 이미지를 보려면 Word에서 .docx로 저장하세요.",
+  "password.title": "이 PDF를 열려면 암호가 필요합니다",
+  "password.label": "암호",
+  "password.wrong": "이 암호로는 PDF가 열리지 않았습니다. 대문자를 확인하고 다시 입력하세요.",
+  "password.note":
+    "암호는 이 기기에서만 사용되며 저장되지 않습니다. 다음에 PDF를 열 때 다시 입력해야 합니다.",
+  "pdf.encrypted": "이 PDF를 열려면 암호가 필요합니다. 암호가 없는 사본을 저장한 다음 그 파일을 여세요.",
   "error.djvuDecoder": "DjVu 디코더를 불러오지 못했습니다.",
   "error.invalidLink": "http:// 또는 https://로 시작하는 링크를 입력하세요.",
   "error.unreachable": "링크에 연결할 수 없습니다. 주소와 인터넷 연결을 확인하세요.",
