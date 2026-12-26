@@ -353,9 +353,21 @@ per book kind (reflow: copy, txt, md, html, epub, pdf-print; PDF: the same with 
 DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode letters and strips `\/:*?"<>|`.
 
 - **One model** (`model.ts`): a reflow book or a paged book plus its extracted page texts becomes an `ExportBook`
-  (chapters as sanitized html, toc as chapter indexes). Paged books get one chapter per 20 pages of `<p>` blocks;
-  the toc page maps to its chapter. Chapters that `splitLargeChapters` cut for the reader are joined again
+  (chapters as sanitized html, toc as chapter indexes). Paged books get one chapter per 20 pages of `<p>` blocks. A
+  paragraph belongs to the chapter of the page it starts on, and a chapter whose text all belongs to the one before joins
+  it. A toc entry points to `<a id="page-N">` where the text of its page starts, or of the next page with text. Chapters that `splitLargeChapters` cut for the reader are joined again
   (`joinSplitChapters`), and the toc and `data-unit` links follow, so no format sees the cuts. Every format is built from that model, so a format never reads the book kind.
+- **Paragraphs of a paged book** (`pageParagraphs.ts`): PDF pages give one line break per line and none between
+  paragraphs, so `book/text.ts#joinLines` joins the lines (shared with `reflowOcrPages`, which has its own rules). A word
+  split at a line end is joined when the next line starts in lowercase (`extractPageTexts` turns a soft or typographic
+  hyphen at a line end into `-` first). A paragraph starts after a blank line; unless the next line starts in
+  lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
+  room for the next word (shorter than the median even with it); and at a quote or dash after a
+  finished sentence. A number (arabic or Roman) on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
+  A first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
+  the paragraph it would interrupt.
+- **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it
+  builds a file: for a PDF or DjVu in every text format, for a comic in copy, TXT and Markdown.
 - **Text** (`text.ts`): blocks come from the DOM (block elements, also inside inline ones; `br` is a line break; a
   table row is one line with a tab between cells, `|` in Markdown), titles are headings, a blank line
   separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
@@ -432,7 +444,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/pdfExport.test.ts`, `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 

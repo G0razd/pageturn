@@ -8,6 +8,8 @@ export interface ProgressOptions {
   signal?: AbortSignal;
 }
 
+const LINE_END_HYPHEN = /[\u00AD\u2010][^\S\n]*$/gm;
+
 const singleLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 const withoutSpaces = (text: string) => text.replace(/\s+/g, "");
@@ -63,11 +65,14 @@ export function bookToText(book: ExportBook): string {
   return parts.filter(Boolean).join("\n\n");
 }
 
+export const hasText = (book: ExportBook) =>
+  book.chapters.some(({ html }) => textBlocks(parseBody(html)).length > 0);
+
 export async function extractPageTexts(book: PagedBook, { onProgress, signal }: ProgressOptions = {}) {
   const pages: string[] = [];
   for (let index = 0; index < book.pageCount; index++) {
     signal?.throwIfAborted();
-    pages.push(plainCopyText(await book.pageText(index)));
+    pages.push(plainCopyText((await book.pageText(index)).replace(LINE_END_HYPHEN, "-")));
     onProgress?.(index + 1, book.pageCount);
   }
   return pages;

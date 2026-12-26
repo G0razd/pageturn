@@ -368,6 +368,7 @@ export const tr: Messages = {
   "export.printed": "Yazdırma penceresi açıldı.",
   "export.cancelled": "İptal edildi.",
   "export.failed": "Dışa aktarılamadı: {message}",
+  "export.noText": "Bu dosyada yalnızca resimler var, dışa aktarılacak metin yok.",
   "export.convertAnother": "Başka bir dosyayı dönüştür",
   "export.printOptions": "PDF düzeni",
   "export.printPaper": "Kâğıt boyutu",

@@ -371,6 +371,7 @@ export const es: Messages = {
   "export.printed": "Se abrió el cuadro de impresión.",
   "export.cancelled": "Cancelado.",
   "export.failed": "No se pudo exportar: {message}",
+  "export.noText": "Este archivo solo contiene imágenes, así que no hay texto para exportar.",
   "export.convertAnother": "Convertir otro archivo",
   "export.printOptions": "Diseño del PDF",
   "export.printPaper": "Tamaño del papel",

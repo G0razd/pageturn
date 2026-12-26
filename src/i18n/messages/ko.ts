@@ -361,6 +361,7 @@ export const ko: Messages = {
   "export.printed": "인쇄 대화상자를 열었습니다.",
   "export.cancelled": "취소되었습니다.",
   "export.failed": "내보내지 못했습니다: {message}",
+  "export.noText": "이 파일에는 이미지만 있어 내보낼 텍스트가 없습니다.",
   "export.convertAnother": "다른 파일 변환",
   "export.printOptions": "PDF 레이아웃",
   "export.printPaper": "용지 크기",

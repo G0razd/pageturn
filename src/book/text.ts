@@ -56,7 +56,7 @@ export function decodeText(bytes: Uint8Array, declared: string | null = null): s
 
 export const decodeHtml = (bytes: Uint8Array) => decodeText(bytes, declaredCharset(bytes));
 
-function headingOf(line: string): string | null {
+export function headingOf(line: string): string | null {
   const text = line.trim();
   if (!text) return null;
   const markdown = MARKDOWN_HEADING.exec(text);
@@ -136,10 +136,10 @@ export function sectionHtml(section: TextSection): string {
   return heading + section.blocks.map(blockHtml).join("");
 }
 
-const PAGE_NUMBER = /^[-–—.\s]*\d{1,4}[-–—.\s]*$/;
+export const PAGE_NUMBER = /^[-–—.\s]*\d{1,4}[-–—.\s]*$/;
 const CHAPTER_NUMBER = /^\d{1,3}\.?$/;
-const DIALOGUE_START = /^(?:[“„"–—»]|>>|,,|-\s)/;
-const SENTENCE_END = /[.!?…:”“"«<]$/;
+export const DIALOGUE_START = /^(?:[“„"–—»]|>>|,,|-\s)/;
+export const SENTENCE_END = /[.!?…:”“"«<]$/;
 const SHORT_LINE_RATIO = 0.6;
 
 function dropPageNumbers(page: string): string[] {
@@ -158,42 +158,99 @@ const median = (values: number[]) => {
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
 };
 
-export function reflowOcrPages(pages: string[]): string {
-  const lines = pages.flatMap(dropPageNumbers);
-  const typical = median(lines.filter(Boolean).map((line) => line.length));
-  const paragraphs: string[] = [];
-  let current = "";
-  let previous = "";
-  const flush = () => {
-    if (current) paragraphs.push(current);
-    current = "";
+export interface PageLine {
+  text: string;
+  page: number;
+}
+
+export interface PageParagraph {
+  text: string;
+  page: number;
+  pageStarts: { page: number; offset: number }[];
+}
+
+export interface JoinRules {
+  wordBreak: RegExp;
+  chapterNumber(text: string): string;
+  startsHeading(line: PageLine, previous: PageLine | null, typical: number): boolean;
+  startsParagraph(line: PageLine, previous: PageLine, typical: number): boolean;
+}
+
+export const isShortLine = (text: string, typical: number) => text.length < typical * SHORT_LINE_RATIO;
+
+export const startsLowercase = (text: string) => /^\p{Ll}/u.test(text);
+
+interface DraftParagraph extends Omit<PageParagraph, "text"> {
+  pieces: string[];
+  length: number;
+  lastPage: number;
+}
+
+function appendLine(paragraph: DraftParagraph, { text, page }: PageLine, joint: "word" | "space") {
+  const { pieces, pageStarts } = paragraph;
+  if (joint === "word") pieces[pieces.length - 1] = pieces[pieces.length - 1]!.slice(0, -1);
+  else if (pieces.length) pieces.push(" ");
+  if (pieces.length) paragraph.length += joint === "word" ? -1 : 1;
+  if (page !== paragraph.lastPage) pageStarts.push({ page, offset: paragraph.length });
+  paragraph.lastPage = page;
+  pieces.push(text);
+  paragraph.length += text.length;
+}
+
+export function joinLines(lines: PageLine[], rules: JoinRules): PageParagraph[] {
+  const typical = median(lines.filter(({ text }) => text).map(({ text }) => text.length));
+  const drafts: DraftParagraph[] = [];
+  let current: DraftParagraph | null = null;
+  let previous: PageLine | null = null;
+  let lastPage = -1;
+  const open = (line: PageLine) => {
+    const draft: DraftParagraph = { pieces: [], length: 0, page: line.page, pageStarts: [], lastPage };
+    appendLine(draft, line, "space");
+    drafts.push(draft);
+    return draft;
+  };
+  const close = () => {
+    current = null;
+    previous = null;
   };
   lines.forEach((line, index) => {
-    if (!line) {
-      flush();
-      previous = "";
-      return;
+    const { text } = line;
+    if (!text) return close();
+    const isolated = !lines[index - 1]?.text && !lines[index + 1]?.text;
+    if (isolated && CHAPTER_NUMBER.test(text)) {
+      open({ ...line, text: rules.chapterNumber(text) });
+      close();
+    } else if (rules.startsHeading(line, previous, typical)) {
+      open(line);
+      close();
+    } else {
+      if (!current || !previous || rules.startsParagraph(line, previous, typical)) current = open(line);
+      else
+        appendLine(
+          current,
+          line,
+          rules.wordBreak.test(previous.text) && startsLowercase(text) ? "word" : "space",
+        );
+      previous = line;
     }
-    const isolated = !lines[index - 1] && !lines[index + 1];
-    if (isolated && CHAPTER_NUMBER.test(line)) {
-      flush();
-      paragraphs.push(`# ${line.replace(/\.$/, "")}`);
-      previous = "";
-      return;
-    }
-    if (headingOf(line)) {
-      flush();
-      paragraphs.push(line);
-      previous = "";
-      return;
-    }
-    const shortEnd = previous.length < typical * SHORT_LINE_RATIO && SENTENCE_END.test(previous);
-    if (current && (shortEnd || DIALOGUE_START.test(line))) flush();
-    if (!current) current = line;
-    else if (previous.endsWith("-") && /^\p{Ll}/u.test(line)) current = current.slice(0, -1) + line;
-    else current += ` ${line}`;
-    previous = line;
+    lastPage = line.page;
   });
-  flush();
-  return paragraphs.join("\n\n");
+  return drafts.map(({ pieces, page, pageStarts }) => ({ text: pieces.join(""), page, pageStarts }));
+}
+
+const OCR_RULES: JoinRules = {
+  wordBreak: /-$/,
+  chapterNumber: (text) => `# ${text.replace(/\.$/, "")}`,
+  startsHeading: ({ text }) => headingOf(text) !== null,
+  startsParagraph: ({ text }, previous, typical) =>
+    (isShortLine(previous.text, typical) && SENTENCE_END.test(previous.text)) || DIALOGUE_START.test(text),
+};
+
+export function reflowOcrPages(pages: string[]): string {
+  const lines = pages.flatMap((page, index) =>
+    dropPageNumbers(page).map((text): PageLine => ({ text, page: index })),
+  );
+  return joinLines(lines, OCR_RULES)
+    .map(({ text }) => text)
+    .join("\n\n");
 }

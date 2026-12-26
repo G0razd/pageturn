@@ -394,6 +394,7 @@ export const uk: Messages = {
   "export.printed": "Вікно друку відкрито.",
   "export.cancelled": "Скасовано.",
   "export.failed": "Не вдалося експортувати: {message}",
+  "export.noText": "У цьому файлі лише зображення, тексту для експорту немає.",
   "export.convertAnother": "Конвертувати інший файл",
   "export.printOptions": "Макет PDF",
   "export.printPaper": "Розмір паперу",

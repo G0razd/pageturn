@@ -6,7 +6,7 @@
     <title>Convert DjVu to TXT Online — Free, Private</title>
     <meta
       name="description"
-      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text give an empty file."
+      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text cannot be converted."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Convert DjVu to TXT Online — Free, Private" />
     <meta
       property="og:description"
-      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text give an empty file."
+      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text cannot be converted."
     />
     <meta property="og:url" content="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
     <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="Convert DjVu to TXT Online — Free, Private" />
     <meta
       name="twitter:description"
-      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text give an empty file."
+      content="Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text cannot be converted."
     />
     <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
     <link rel="stylesheet" href="/seo.css" />
@@ -37,7 +37,7 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Why is my TXT empty?",
+              "name": "Why does it say my DjVu holds only pictures?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Your DjVu is a plain scan with no text layer. It would need an OCR tool first."
@@ -102,7 +102,7 @@
         Pageturn reads the text stored in each DjVu page and writes it as UTF-8, one page after another.
         Nothing is recognised from the images, only existing text is read.
       </p>
-      <p>If the file is a bare scan without OCR, the TXT will be empty.</p>
+      <p>If the file is a bare scan without OCR, Pageturn says so and saves nothing.</p>
       <h2>What carries over</h2>
       <ul>
         <li>The OCR text of each page</li>
@@ -122,7 +122,7 @@
       </ol>
       <p><a class="button" href="/#/convert?from=djvu&amp;to=txt">Convert DjVu to TXT</a></p>
       <h2>Frequently asked questions</h2>
-      <h3>Why is my TXT empty?</h3>
+      <h3>Why does it say my DjVu holds only pictures?</h3>
       <p>Your DjVu is a plain scan with no text layer. It would need an OCR tool first.</p>
       <h3>Do I get the images?</h3>
       <p>No. For pages as images, convert DjVu to PDF.</p>

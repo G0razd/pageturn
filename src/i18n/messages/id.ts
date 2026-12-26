@@ -369,6 +369,7 @@ export const id: Messages = {
   "export.printed": "Dialog cetak dibuka.",
   "export.cancelled": "Dibatalkan.",
   "export.failed": "Gagal mengekspor: {message}",
+  "export.noText": "Berkas ini hanya berisi gambar, jadi tidak ada teks untuk diekspor.",
   "export.convertAnother": "Konversi berkas lain",
   "export.printOptions": "Tata letak PDF",
   "export.printPaper": "Ukuran kertas",

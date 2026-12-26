@@ -366,6 +366,7 @@ export const en = {
   "export.printed": "Print dialog opened.",
   "export.cancelled": "Cancelled.",
   "export.failed": "Could not export: {message}",
+  "export.noText": "This file holds only pictures, so there is no text to export.",
   "export.convertAnother": "Convert another file",
   "export.printOptions": "PDF layout",
   "export.printPaper": "Paper size",

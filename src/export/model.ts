@@ -1,7 +1,9 @@
 import { runningHeads } from "../book/runningHeads.ts";
 import { joinSplitChapters } from "../book/splitChapters.ts";
+import type { PageParagraph } from "../book/text.ts";
 import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
 import { escapeHtml } from "./escape.ts";
+import { pageParagraphs } from "./pageParagraphs.ts";
 
 const PAGES_PER_CHAPTER = 20;
 
@@ -38,13 +40,6 @@ function mapToc(items: TocItem[], chapterOf: (unit: number) => number | null): E
   }));
 }
 
-function pageParagraphs(text: string): string[] {
-  return text
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-}
-
 export function reflowExportBook(book: ReflowBook): ExportBook {
   const { chapters, chapterOf } = joinSplitChapters(book.chapters);
   const heads = runningHeads(book);
@@ -64,27 +59,57 @@ export function reflowExportBook(book: ReflowBook): ExportBook {
   };
 }
 
+const pageAnchor = (page: number) => `page-${page + 1}`;
+
+const tocPages = (items: TocItem[]): number[] =>
+  items.flatMap((item) => [...(item.target ? [item.target.unit] : []), ...tocPages(item.children)]);
+
+function paragraphHtml({ text, pageStarts }: PageParagraph, anchored: Set<number>): string {
+  let html = "";
+  let done = 0;
+  for (const { page, offset } of pageStarts.filter((start) => anchored.has(start.page))) {
+    html += `${escapeHtml(text.slice(done, offset))}<a id="${pageAnchor(page)}"></a>`;
+    done = offset;
+  }
+  return `<p>${html}${escapeHtml(text.slice(done))}</p>`;
+}
+
 export function pagedExportBook(book: PagedBook, pages: string[]): ExportBook {
-  const chapters: ExportChapter[] = [];
+  const paragraphs = pageParagraphs(pages);
+  const textPages = paragraphs
+    .flatMap(({ pageStarts }) => pageStarts.map(({ page }) => page))
+    .sort((a, b) => a - b);
+  const textPageFrom = (unit: number) => (unit < 0 ? undefined : textPages.find((page) => page >= unit));
+  const anchored = new Set(tocPages(book.toc).flatMap((unit) => textPageFrom(unit) ?? []));
+  const parts: { start: number; end: number; html: string[] }[] = [];
+  const partOfPage: number[] = [];
   for (let start = 0; start < pages.length; start += PAGES_PER_CHAPTER) {
     const end = Math.min(start + PAGES_PER_CHAPTER, pages.length);
-    const html = pages
-      .slice(start, end)
-      .flatMap(pageParagraphs)
-      .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-      .join("\n");
-    chapters.push({ title: `${start + 1}-${end}`, html });
+    const inside = (page: number) => page >= start && page < end;
+    const html = paragraphs
+      .filter(({ page }) => inside(page))
+      .map((paragraph) => paragraphHtml(paragraph, anchored));
+    if (!html.length && textPages.some(inside)) parts[parts.length - 1]!.end = end;
+    else parts.push({ start, end, html });
+    for (let page = start; page < end; page++) partOfPage[page] = parts.length - 1;
   }
+  const mapPages = (items: TocItem[]): ExportTocItem[] =>
+    items.map(({ label, target, children }) => {
+      const page = target ? textPageFrom(target.unit) : undefined;
+      return {
+        label,
+        chapter: target ? (partOfPage[target.unit] ?? null) : null,
+        anchor: page === undefined ? undefined : pageAnchor(page),
+        children: mapPages(children),
+      };
+    });
   return {
     title: book.title,
     author: book.author,
     language: book.language,
     css: "",
-    chapters,
-    toc: mapToc(book.toc, (unit) => {
-      const chapter = Math.floor(unit / PAGES_PER_CHAPTER);
-      return unit >= 0 && chapter < chapters.length ? chapter : null;
-    }),
+    chapters: parts.map(({ start, end, html }) => ({ title: `${start + 1}-${end}`, html: html.join("\n") })),
+    toc: mapPages(book.toc),
     coverUrl: book.coverUrl,
   };
 }

@@ -37,10 +37,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Why is my converted book empty?",
+              "name": "Why does it say my PDF holds only pictures?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The PDF is probably a scan, which holds pictures of pages rather than text. It needs OCR first."
+                "text": "The PDF is a scan, which holds pictures of pages rather than text. It needs OCR first."
               }
             },
             {
@@ -58,10 +58,10 @@
             },
             {
               "@type": "Question",
-              "name": "Why do page numbers show up in the text?",
+              "name": "Why do page headers show up in the text?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Running headers and page numbers are part of the PDF's text layer, so they can appear between paragraphs."
+                "text": "Running headers are part of the PDF's text layer, so they can appear between paragraphs. Page numbers at the top or bottom of a page are usually left out."
               }
             }
           ]
@@ -120,12 +120,15 @@
       <h2>What carries over</h2>
       <ul>
         <li>Text in reading order, as the PDF stores it</li>
-        <li>Paragraph breaks where they can be detected</li>
+        <li>Paragraphs rebuilt from the lines of the page, also across page breaks</li>
         <li>Title from the file's properties</li>
       </ul>
       <h2>Limits to know about</h2>
       <ul>
-        <li>Only the text layer is extracted. A scanned PDF without text produces an empty book.</li>
+        <li>
+          Only the text layer is extracted. A scanned PDF without text is not converted; Pageturn tells you it
+          holds only pictures.
+        </li>
         <li>Images, multi-column layouts, tables and headers or footers are not rebuilt.</li>
         <li>Pageturn writes EPUB, not MOBI or AZW3.</li>
       </ul>
@@ -137,16 +140,16 @@
       </ol>
       <p><a class="button" href="/#/convert?from=pdf&amp;to=epub">Convert PDF to EPUB</a></p>
       <h2>Frequently asked questions</h2>
-      <h3>Why is my converted book empty?</h3>
-      <p>The PDF is probably a scan, which holds pictures of pages rather than text. It needs OCR first.</p>
+      <h3>Why does it say my PDF holds only pictures?</h3>
+      <p>The PDF is a scan, which holds pictures of pages rather than text. It needs OCR first.</p>
       <h3>Will the images be kept?</h3>
       <p>No. This conversion carries text only.</p>
       <h3>Can I read it on a Kindle afterwards?</h3>
       <p>Yes, send the EPUB through Send to Kindle; Amazon converts it for the device.</p>
-      <h3>Why do page numbers show up in the text?</h3>
+      <h3>Why do page headers show up in the text?</h3>
       <p>
-        Running headers and page numbers are part of the PDF's text layer, so they can appear between
-        paragraphs.
+        Running headers are part of the PDF's text layer, so they can appear between paragraphs. Page numbers
+        at the top or bottom of a page are usually left out.
       </p>
       <h2>Related pages</h2>
       <ul>

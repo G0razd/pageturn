@@ -368,6 +368,7 @@ export const ja: Messages = {
   "export.printed": "印刷ダイアログを開きました。",
   "export.cancelled": "キャンセルしました。",
   "export.failed": "エクスポートできませんでした：{message}",
+  "export.noText": "このファイルには画像しかないため、エクスポートできるテキストがありません。",
   "export.convertAnother": "別のファイルを変換",
   "export.printOptions": "PDF のレイアウト",
   "export.printPaper": "用紙サイズ",

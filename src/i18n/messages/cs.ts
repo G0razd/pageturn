@@ -393,6 +393,7 @@ export const cs: Messages = {
   "export.printed": "Tiskové okno je otevřené.",
   "export.cancelled": "Zrušeno.",
   "export.failed": "Export se nezdařil: {message}",
+  "export.noText": "Soubor obsahuje jen obrázky, není v něm žádný text k exportu.",
   "export.convertAnother": "Převést další soubor",
   "export.printOptions": "Rozvržení PDF",
   "export.printPaper": "Velikost papíru",
