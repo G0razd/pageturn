@@ -180,22 +180,34 @@ export const isShortLine = (text: string, typical: number) => text.length < typi
 
 export const startsLowercase = (text: string) => /^\p{Ll}/u.test(text);
 
+interface DraftParagraph extends Omit<PageParagraph, "text"> {
+  pieces: string[];
+  length: number;
+  lastPage: number;
+}
+
+function appendLine(paragraph: DraftParagraph, { text, page }: PageLine, joint: "word" | "space") {
+  const { pieces, pageStarts } = paragraph;
+  if (joint === "word") pieces[pieces.length - 1] = pieces[pieces.length - 1]!.slice(0, -1);
+  else if (pieces.length) pieces.push(" ");
+  if (pieces.length) paragraph.length += joint === "word" ? -1 : 1;
+  if (page !== paragraph.lastPage) pageStarts.push({ page, offset: paragraph.length });
+  paragraph.lastPage = page;
+  pieces.push(text);
+  paragraph.length += text.length;
+}
+
 export function joinLines(lines: PageLine[], rules: JoinRules): PageParagraph[] {
   const typical = median(lines.filter(({ text }) => text).map(({ text }) => text.length));
-  const paragraphs: PageParagraph[] = [];
-  let current: PageParagraph | null = null;
+  const drafts: DraftParagraph[] = [];
+  let current: DraftParagraph | null = null;
   let previous: PageLine | null = null;
   let lastPage = -1;
-  const append = (paragraph: PageParagraph, line: PageLine, kept: string) => {
-    if (line.page !== lastPage) paragraph.pageStarts.push({ page: line.page, offset: kept.length });
-    lastPage = line.page;
-    paragraph.text = kept + line.text;
-  };
   const open = (line: PageLine) => {
-    const paragraph: PageParagraph = { text: "", page: line.page, pageStarts: [] };
-    append(paragraph, line, "");
-    paragraphs.push(paragraph);
-    return paragraph;
+    const draft: DraftParagraph = { pieces: [], length: 0, page: line.page, pageStarts: [], lastPage };
+    appendLine(draft, line, "space");
+    drafts.push(draft);
+    return draft;
   };
   const close = () => {
     current = null;
@@ -207,19 +219,23 @@ export function joinLines(lines: PageLine[], rules: JoinRules): PageParagraph[] 
     const isolated = !lines[index - 1]?.text && !lines[index + 1]?.text;
     if (isolated && CHAPTER_NUMBER.test(text)) {
       open({ ...line, text: rules.chapterNumber(text) });
-      return close();
-    }
-    if (rules.startsHeading(line, previous, typical)) {
+      close();
+    } else if (rules.startsHeading(line, previous, typical)) {
       open(line);
-      return close();
+      close();
+    } else {
+      if (!current || !previous || rules.startsParagraph(line, previous, typical)) current = open(line);
+      else
+        appendLine(
+          current,
+          line,
+          rules.wordBreak.test(previous.text) && startsLowercase(text) ? "word" : "space",
+        );
+      previous = line;
     }
-    if (!current || !previous || rules.startsParagraph(line, previous, typical)) current = open(line);
-    else if (rules.wordBreak.test(previous.text) && startsLowercase(text))
-      append(current, line, current.text.slice(0, -1));
-    else append(current, line, `${current.text} `);
-    previous = line;
+    lastPage = line.page;
   });
-  return paragraphs;
+  return drafts.map(({ pieces, page, pageStarts }) => ({ text: pieces.join(""), page, pageStarts }));
 }
 
 const OCR_RULES: JoinRules = {

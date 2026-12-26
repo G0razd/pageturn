@@ -170,6 +170,14 @@ describe("paged text", () => {
     await expect(extractPageTexts(makePaged(3), { signal: controller.signal })).rejects.toThrow();
   });
 
+  it("points the contents to a page with only its header, although text runs on around it", () => {
+    const pages = ["Plates\none line and", "Plates", "Plates\nthe next line."];
+    const toc = [{ label: "Plate", target: { unit: 1 }, children: [] }];
+    const exported = pagedExportBook({ ...makePaged(3), toc }, pages);
+    expect(exported.toc[0]?.anchor).toBe("page-2");
+    expect(exported.chapters[0]?.html).toContain('<p><a id="page-2"></a>Plates</p>');
+  });
+
   it("groups 20 pages per chapter and maps the toc onto them", () => {
     const pages = Array.from({ length: 21 }, (_, index) => `P${index + 1}.`);
     const exported = pagedExportBook(makePaged(21), pages);

@@ -76,7 +76,9 @@ function paragraphHtml({ text, pageStarts }: PageParagraph, anchored: Set<number
 
 export function pagedExportBook(book: PagedBook, pages: string[]): ExportBook {
   const paragraphs = pageParagraphs(pages);
-  const textPages = paragraphs.flatMap(({ pageStarts }) => pageStarts.map(({ page }) => page));
+  const textPages = paragraphs
+    .flatMap(({ pageStarts }) => pageStarts.map(({ page }) => page))
+    .sort((a, b) => a - b);
   const textPageFrom = (unit: number) => (unit < 0 ? undefined : textPages.find((page) => page >= unit));
   const anchored = new Set(tocPages(book.toc).flatMap((unit) => textPageFrom(unit) ?? []));
   const parts: { start: number; end: number; html: string[] }[] = [];

@@ -360,10 +360,12 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
 - **Paragraphs of a paged book** (`pageParagraphs.ts`): PDF pages give one line break per line and none between
   paragraphs, so `book/text.ts#joinLines` joins the lines (shared with `reflowOcrPages`, which has its own rules). A word
   split at a line end is joined when the next line starts in lowercase (`extractPageTexts` turns a soft or typographic
-  hyphen at a line end into `-` first). A paragraph starts after a blank line; after a line under 60% of the median, or
-  after a finished sentence at a page edge, unless the next line starts in lowercase; and at a quote or dash after a
-  finished sentence. A number on the first or last line of a page is dropped only when another page counts on from it.
-  Running headers stay.
+  hyphen at a line end into `-` first). A paragraph starts after a blank line; unless the next line starts in
+  lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
+  room for the next word (shorter than the median even with it); and at a quote or dash after a
+  finished sentence. A number on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
+  A first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
+  the paragraph it would interrupt.
 - **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it
   builds a file: for a PDF or DjVu in every text format, for a comic in copy, TXT and Markdown.
 - **Text** (`text.ts`): blocks come from the DOM (block elements, also inside inline ones; `br` is a line break; a

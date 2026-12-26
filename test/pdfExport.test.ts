@@ -50,7 +50,8 @@ const NOVEL = [
 ];
 
 const NOVEL_PARAGRAPHS = [
-  "The lamp in the harbour house burned until the morning, and nobody on the quay could say who had lit it. It was an example of the well-known stubbornness of the keeper. He slept.",
+  "The lamp in the harbour house burned until the morning, and nobody on the quay could say who had lit it. It was an example of the well-known stubbornness of the keeper.",
+  "He slept.",
   "The next day the boats went out as if nothing had happened at all, and the oldest of the fishermen looked back at the tower only once before the fog closed over the water behind them.",
   "Nobody spoke of it again for as long as the summer lasted.",
 ];
@@ -68,8 +69,8 @@ describe("the text of a PDF", () => {
     vi.clearAllMocks();
     await runExport(book, "epub");
     const chapter = strFromU8(unzipSync(await savedBytes())["OEBPS/chapter-1.xhtml"]!);
-    expect(chapter.match(/<p[ >]/g)).toHaveLength(3);
-    expect(chapter).toContain(NOVEL_PARAGRAPHS[1]);
+    expect(chapter.match(/<p[ >]/g)).toHaveLength(4);
+    expect(chapter).toContain(NOVEL_PARAGRAPHS[2]);
     await runExport(book, "copy");
     expect(copyAllText).toHaveBeenCalledWith(`harbour\n\n1-2\n\n${text}`);
   });
@@ -97,6 +98,20 @@ describe("pageParagraphs", () => {
       "A line that is as long as all of the others a line that ends its sentence on the edge.",
       "Another page starts with a sentence of its own",
     ]);
+  });
+
+  it("starts a paragraph after a finished sentence only when the next word had room on its line", () => {
+    const rest = [
+      "and this one is there to give the page a full line",
+      "and so is this one, which has the same full length",
+    ];
+    expect(paragraphs([...rest, "until the end of the sentence came.", "So it began again."])).toEqual([
+      `${rest.join(" ")} until the end of the sentence came.`,
+      "So it began again.",
+    ]);
+    expect(
+      paragraphs([...rest, "until the end of the sentence came.", "Notwithstanding that it began."]),
+    ).toEqual([`${rest.join(" ")} until the end of the sentence came. Notwithstanding that it began.`]);
   });
 
   it("starts a paragraph at a quote or dash only when the line before it is finished", () => {
@@ -130,6 +145,67 @@ describe("pageParagraphs", () => {
   it("carries a sentence over a page of pictures", () => {
     expect(paragraphs(["The road went on"], [""], ["past the mill."])).toEqual([
       "The road went on past the mill.",
+    ]);
+  });
+
+  it("keeps running headers and footers whole and out of the sentences they interrupt", () => {
+    expect(
+      paragraphs(
+        ["4 THE OLD TOWN", "The rain fell for a week, and it was an exam-", "Harbour Press", "4"],
+        ["Ann Author", "ple of the weather that nobody", "Harbour Press", "5"],
+        ["6 THE OLD TOWN", "had seen before.", "Harbour Press", "6"],
+        ["Ann Author", "Harbour Press", "7"],
+      ),
+    ).toEqual([
+      "4 THE OLD TOWN",
+      "The rain fell for a week, and it was an example of the weather that nobody had seen before.",
+      "Harbour Press",
+      "Ann Author",
+      "Harbour Press",
+      "6 THE OLD TOWN",
+      "Harbour Press",
+      "Ann Author",
+      "Harbour Press",
+    ]);
+  });
+
+  it("leaves a repeated line of the text in its sentence", () => {
+    const line = "and the rain went on over the town and the sea";
+    expect(paragraphs([line, "as before"], ["it was"], ["not cold"], [line, "until May."])).toEqual([
+      `${line} as before it was not cold ${line} until May.`,
+    ]);
+    expect(paragraphs(["Title", line, "as before"], ["Other", line, "until May."])).toEqual([
+      `Title ${line} as before Other ${line} until May.`,
+    ]);
+  });
+
+  it("knows where the text of each page starts inside a paragraph", () => {
+    expect(pageParagraphs(["exam-", "ple one", "and two\nmore lines"])).toEqual([
+      {
+        text: "example one and two more lines",
+        page: 0,
+        pageStarts: [
+          { page: 0, offset: 0 },
+          { page: 1, offset: 4 },
+          { page: 2, offset: 12 },
+        ],
+      },
+    ]);
+  });
+
+  it("finds a page that holds nothing but its header", () => {
+    const found = pageParagraphs(["Plates\none line and", "Plates", "Plates\nthe next line."]);
+    expect(found.map(({ text, pageStarts }) => [text, pageStarts])).toEqual([
+      ["Plates", []],
+      [
+        "one line and the next line.",
+        [
+          { page: 0, offset: 0 },
+          { page: 2, offset: 13 },
+        ],
+      ],
+      ["Plates", [{ page: 1, offset: 0 }]],
+      ["Plates", []],
     ]);
   });
 

@@ -566,7 +566,7 @@
         },
         {
           "q": "Why do page headers show up in the text?",
-          "a": "Running headers are part of the PDF's text layer, so they can appear between paragraphs. Page numbers on a line of their own are left out."
+          "a": "Running headers are part of the PDF's text layer, so they can appear between paragraphs. Page numbers at the top or bottom of a page are usually left out."
         }
       ]
     },
