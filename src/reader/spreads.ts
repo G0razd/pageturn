@@ -22,6 +22,10 @@ export function spreadOfPage(index: number, spread: boolean): number {
   return spread ? Math.floor((index + 1) / 2) : index;
 }
 
+export function heldPage(held: number, shown: number, spread: boolean): number {
+  return spreadOfPage(held, spread) === spreadOfPage(shown, spread) ? held : shown;
+}
+
 export function pagesOf(spreadIndex: number, count: number, spread: boolean): Spread {
   if (!spread) return { left: null, right: spreadIndex };
   if (spreadIndex === 0) return { left: null, right: 0 };
@@ -63,6 +67,18 @@ export function dragProgress(deltaX: number, direction: 1 | -1, travel: number):
 
 export const dragDirection = (pointerType: string, deltaX: number, pressed: 1 | -1): 1 | -1 =>
   pointerType === "mouse" ? pressed : deltaX < 0 ? 1 : -1;
+
+export interface TapContext {
+  spread: boolean;
+  focus: boolean;
+  touch: boolean;
+}
+
+export function tapDirection(x: number, { spread, focus, touch }: TapContext): 1 | -1 | null {
+  const middleShowsBars = !spread || (focus && touch);
+  if (middleShowsBars && x > 1 / 3 && x < 2 / 3) return null;
+  return x >= 0.5 ? 1 : -1;
+}
 
 export function shouldCompleteDrag(progress: number, velocity: number, direction: 1 | -1): boolean {
   return progress > 0.35 || (progress > 0.05 && -velocity * direction > 0.4);

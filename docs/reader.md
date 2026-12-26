@@ -11,6 +11,10 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
 keeps it. `positionSaver.ts` writes it 600 ms after a turn, and
 at once when the page is hidden or the reader closes.
+With two pages shown the place may be on the right one: it stays while its page is on the shown spread (`heldPage`),
+so a new layout never moves it to the left page, and a jump saves the place it went to. The title, the page
+number and the current chapter in the contents follow the place.
+Tests: `test/{layout,spreads,bookEngine}.test.ts`.
 
 **Jumps in scroll view** (`holdPlace.ts`): a chapter that was never drawn has an estimated height of 2400 px, so every
 jump (saved place, contents, link, search hit) first draws its chapter in full, then scrolls at once, without animation.
@@ -61,7 +65,8 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
 - **Click and drag**: pointer and click listeners sit on the `.book3d` host, not `.book3d-pages`: inside a peeled
   corner Chromium hit-tests the 3D-transformed pages to the plain `.book3d-enter` box, so a press there never reached
   the pages. A click on the right half turns forward, the left half back (on a single page the middle third
-  is left for the focus-mode bars, and the click is `preventDefault`ed so the stage does not also toggle them).
+  is left for the focus-mode bars, and so it is for a touch on two pages in Focus; a click that turns is
+  `preventDefault`ed so the stage does not also toggle them; `tapDirection`).
   Links, a text selection and a drag never turn on click. Touch drags anywhere, and
   the way the finger moves decides the direction (`dragDirection`); a mouse drags from the outer 18 % of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
   else plays back.
@@ -298,8 +303,8 @@ Tests: `test/{bookColors,ownColors,sanitize,settings}.test.ts`; the CSS itself n
 
 The Focus button (and the `F` key) hides the top and bottom bars (`.focus`, `.bars-hidden`) and the stage takes
 the whole viewport, so both book views re-measure. The bars return on a tap in the middle third of the stage
-(`isMiddleThird`), on mouse move to the top or bottom 48 px (`revealOnPointer`, released beyond 140 px) and on
-`Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
+(`isMiddleThird`; a mouse click in the middle of two pages turns the page), on mouse move to the top or bottom
+48 px (`revealOnPointer`, released beyond 140 px) and on `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
 uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari). In another app's page
 (`contained`) the reader fills its box instead of the window: [package.md](package.md).
 

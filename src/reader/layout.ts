@@ -1,4 +1,5 @@
 import type { Location } from "../book/types.ts";
+import { heldPage } from "./spreads.ts";
 
 export interface PageGeometry {
   pageWidth: number;
@@ -248,6 +249,12 @@ export class PageMap {
     return { unit: ref.unit, progress: ref.page / (this.counts[ref.unit] ?? 1) };
   }
 
+  locationIn(unit: number, index: number): Location {
+    const count = this.counts[unit];
+    if (!count) return this.location(index);
+    return { unit, progress: (index - this.starts[unit]!) / count };
+  }
+
   indexOf(location: Location): number {
     const count = this.counts[location.unit] ?? 1;
     return this.index(location.unit, Math.floor(location.progress * count + 1e-6));
@@ -290,6 +297,7 @@ export function fitScale(
   return Math.min(1, next.width / laidOut.width, next.height / laidOut.height);
 }
 
-export function trackLocation(map: PageMap, anchor: Location, index: number): Location {
-  return map.indexOf(anchor) === index ? anchor : map.location(index);
+export function trackLocation(map: PageMap, anchor: Location, index: number, spread: boolean): Location {
+  const page = map.indexOf(anchor);
+  return heldPage(page, index, spread) === page ? anchor : map.location(index);
 }

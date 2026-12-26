@@ -470,6 +470,7 @@ export function Reader({
             geometry={geometry}
             turn={settings.pageTurn}
             light={light}
+            focus={focus}
             parallax={settings.parallax}
             decorations={decorations}
             {...viewProps}
@@ -485,6 +486,7 @@ export function Reader({
             geometry={geometry}
             turn={settings.pageTurn}
             light={light}
+            focus={focus}
             parallax={settings.parallax}
             {...viewProps}
           />

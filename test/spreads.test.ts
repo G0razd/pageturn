@@ -3,6 +3,7 @@ import {
   anchorPage,
   dragProgress,
   flipRoles,
+  heldPage,
   pagesOf,
   placementOf,
   dragDirection,
@@ -11,6 +12,7 @@ import {
   spreadCount,
   spreadOfPage,
   stackDepth,
+  tapDirection,
 } from "../src/reader/spreads.ts";
 
 describe("spreads", () => {
@@ -87,5 +89,39 @@ describe("spreads", () => {
   it("prefetches the pages ahead first, nearest first, inside the book", () => {
     expect(prefetchOrder(10, 2, 3, 100)).toEqual([11, 9, 12, 8, 13]);
     expect(prefetchOrder(1, 3, 2, 4)).toEqual([2, 0, 3]);
+  });
+});
+
+describe("heldPage", () => {
+  it("holds the right page of the shown spread", () => {
+    expect(heldPage(4, 3, true)).toBe(4);
+    expect(heldPage(5, 3, true)).toBe(3);
+  });
+
+  it("follows the shown page when one page is shown", () => {
+    expect(heldPage(4, 3, false)).toBe(3);
+    expect(heldPage(3, 3, false)).toBe(3);
+  });
+});
+
+describe("tapDirection", () => {
+  const taps = [0.1, 0.4, 0.6, 0.9];
+  const directions = (context: { spread: boolean; focus: boolean; touch: boolean }) =>
+    taps.map((x) => tapDirection(x, context));
+
+  it("leaves a touch in the middle of a spread to the bars in Focus", () => {
+    expect(directions({ spread: true, focus: true, touch: true })).toEqual([-1, null, null, 1]);
+  });
+
+  it("turns a spread from any point outside Focus", () => {
+    expect(directions({ spread: true, focus: false, touch: true })).toEqual([-1, -1, 1, 1]);
+  });
+
+  it("turns a spread from any point with a mouse", () => {
+    expect(directions({ spread: true, focus: true, touch: false })).toEqual([-1, -1, 1, 1]);
+  });
+
+  it("always leaves the middle of a single page free", () => {
+    expect(directions({ spread: false, focus: false, touch: false })).toEqual([-1, null, null, 1]);
   });
 });

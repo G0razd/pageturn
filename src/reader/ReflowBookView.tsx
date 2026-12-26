@@ -6,6 +6,7 @@ import type { PageTurn } from "../perf/policy.ts";
 import { isPhoneStage, stagePage, trackLocation, type GeometryOptions } from "./layout.ts";
 import { Paginator, reflowSource } from "./paginator.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
+import { heldPage } from "./spreads.ts";
 import { useDebounced } from "./useDebounced.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
@@ -25,6 +26,7 @@ export function ReflowBookView({
   geometry: geometryOptions,
   turn,
   light,
+  focus,
   parallax,
   initial,
   decorations,
@@ -36,6 +38,7 @@ export function ReflowBookView({
   geometry: GeometryOptions;
   turn: PageTurn;
   light: boolean;
+  focus: boolean;
   parallax: boolean;
   initial: Location;
   decorations: Decorations;
@@ -110,13 +113,16 @@ export function ReflowBookView({
   const onFlip = (index: number) => {
     if (state.phase !== "ready") return;
     const { map } = state.paginator;
-    if (index > 0 && index < map.total) location.current = trackLocation(map, location.current, index);
+    const { spread } = state.source;
+    if (index > 0 && index < map.total)
+      location.current = trackLocation(map, location.current, index, spread);
+    const page = heldPage(map.indexOf(location.current), index, spread);
     onPosition({
       location: location.current,
-      page: index,
+      page,
       pages: state.source.count,
       fraction: state.source.count > 1 ? index / (state.source.count - 1) : 0,
-      label: state.paginator.headAt(index, state.heads),
+      label: state.paginator.headAt(page, state.heads),
     });
   };
 
@@ -126,14 +132,20 @@ export function ReflowBookView({
       return;
     }
     const { paginator } = state;
-    let index: number;
-    if (request.kind === "location") index = paginator.map.indexOf(request.location);
+    const { map } = paginator;
+    let place: Location;
+    if (request.kind === "location") place = request.location;
     else if (request.kind === "text")
-      index = await paginator.pageOfText(request.unit, request.start, request.end);
-    else if (request.target.anchor)
-      index = await paginator.pageOfAnchor(request.target.unit, request.target.anchor);
-    else index = paginator.map.index(request.target.unit, 0);
-    flip.current?.turnTo(index);
+      place = map.locationIn(
+        request.unit,
+        await paginator.pageOfText(request.unit, request.start, request.end),
+      );
+    else {
+      const { unit, anchor } = request.target;
+      place = map.locationIn(unit, anchor ? await paginator.pageOfAnchor(unit, anchor) : map.index(unit, 0));
+    }
+    location.current = place;
+    flip.current?.turnTo(map.indexOf(place));
   };
 
   useEffect(() => {
@@ -163,6 +175,7 @@ export function ReflowBookView({
           source={state.source}
           turn={turn}
           light={light}
+          focus={focus}
           parallax={parallax}
           onFlip={onFlip}
           onPageClick={(event) => {

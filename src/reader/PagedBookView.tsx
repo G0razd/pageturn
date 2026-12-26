@@ -9,6 +9,7 @@ import { isPhoneStage, pdfPageSize, stageInset, type GeometryOptions } from "./l
 import { paintDecorations, textLayersOf, type Decorations } from "./decorations.ts";
 import { createPageSheet } from "./pageSheet.ts";
 import { renderBookPage, type PageRendering } from "./pageRender.ts";
+import { heldPage } from "./spreads.ts";
 import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
@@ -21,6 +22,7 @@ export function PagedBookView({
   geometry,
   turn,
   light,
+  focus,
   parallax,
   initial,
   decorations,
@@ -31,6 +33,7 @@ export function PagedBookView({
   geometry: GeometryOptions;
   turn: PageTurn;
   light: boolean;
+  focus: boolean;
   parallax: boolean;
   initial: Location;
   decorations: Decorations;
@@ -106,6 +109,7 @@ export function PagedBookView({
         : request.kind === "text"
           ? request.unit
           : request.target.unit;
+    location.current = { unit, progress: 0 };
     flip.current?.turnTo(unit);
   };
 
@@ -131,12 +135,13 @@ export function PagedBookView({
           source={source}
           turn={turn}
           light={light}
+          focus={focus}
           parallax={parallax}
           onFlip={(index) => {
-            location.current = { unit: index, progress: 0 };
+            location.current = { unit: heldPage(location.current.unit, index, source.spread), progress: 0 };
             onPosition({
               location: location.current,
-              page: index,
+              page: location.current.unit,
               pages: book.pageCount,
               fraction: book.pageCount > 1 ? index / (book.pageCount - 1) : 0,
             });

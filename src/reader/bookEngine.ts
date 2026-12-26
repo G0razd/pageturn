@@ -13,6 +13,7 @@ import {
   spreadCount,
   spreadOfPage,
   stackDepth,
+  tapDirection,
   type FlipRoles,
 } from "./spreads.ts";
 
@@ -34,6 +35,7 @@ export interface BookEngineOptions {
   turnStyle(): TurnStyle;
   window(): FlipWindow;
   light(): boolean;
+  focus(): boolean;
   parallax: boolean;
   onFlip(index: number): void;
   onPageClick(event: MouseEvent): void;
@@ -96,6 +98,7 @@ export class BookEngine {
   private active: ActiveFlip | null = null;
   private press: Press | null = null;
   private suppressClick = false;
+  private touch = false;
   private leaving: ActiveFlip | null = null;
   private tiltFrame = 0;
   private prefetchTimer = 0;
@@ -154,8 +157,11 @@ export class BookEngine {
   }
 
   turnTo(index: number) {
-    const target = Math.max(0, Math.min(index, this.source.count - 1));
-    this.go(spreadOfPage(target, this.source.spread));
+    const page = Math.max(0, Math.min(index, this.source.count - 1));
+    const target = spreadOfPage(page, this.source.spread);
+    const shown = target === this.target();
+    this.go(target);
+    if (shown) this.options.onFlip(this.current());
   }
 
   setParallax(on: boolean) {
@@ -572,6 +578,7 @@ export class BookEngine {
 
   private readonly onPointerDown = (event: PointerEvent) => {
     this.suppressClick = false;
+    this.touch = event.pointerType !== "mouse";
     if (event.button !== 0 || this.press) return;
     const x = this.pointerX(event.clientX);
     const direction: 1 | -1 = x >= 0.5 ? 1 : -1;
@@ -719,10 +726,14 @@ export class BookEngine {
       return;
     }
     if (window.getSelection()?.toString()) return;
-    const x = this.pointerX(event.clientX);
-    if (!this.source.spread && x > 1 / 3 && x < 2 / 3) return;
+    const direction = tapDirection(this.pointerX(event.clientX), {
+      spread: this.source.spread,
+      focus: this.options.focus(),
+      touch: this.touch,
+    });
+    if (direction === null) return;
     event.preventDefault();
-    if (x >= 0.5) this.next();
+    if (direction === 1) this.next();
     else this.prev();
   };
 

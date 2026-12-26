@@ -17,6 +17,7 @@ export function FlipBook({
   onPageClick,
   turn,
   light,
+  focus = false,
   parallax = true,
   ref,
 }: {
@@ -25,6 +26,7 @@ export function FlipBook({
   onPageClick?(event: MouseEvent): void;
   turn: PageTurn;
   light: boolean;
+  focus?: boolean;
   parallax?: boolean;
   ref?: Ref<FlipBookHandle>;
 }) {
@@ -34,7 +36,9 @@ export function FlipBook({
   const onClickRef = useRef(onPageClick);
   const turnRef = useRef(effectiveTurn(turn, light, prefersReducedMotion()));
   const lightRef = useRef(light);
+  const focusRef = useRef(focus);
   const parallaxRef = useRef(parallax);
+  focusRef.current = focus;
   parallaxRef.current = parallax;
   onFlipRef.current = onFlip;
   onClickRef.current = onPageClick;
@@ -61,6 +65,7 @@ export function FlipBook({
       turnStyle: () => turnRef.current,
       window: () => flipWindow(lightRef.current),
       light: () => lightRef.current || prefersReducedMotion(),
+      focus: () => focusRef.current,
       parallax: parallaxRef.current,
       onFlip: (index) => onFlipRef.current(index),
       onPageClick: (event) => onClickRef.current?.(event),

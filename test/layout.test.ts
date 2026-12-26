@@ -18,6 +18,7 @@ import {
   stageInset,
   trackLocation,
 } from "../src/reader/layout.ts";
+import { anchorPage, spreadOfPage } from "../src/reader/spreads.ts";
 
 describe("pageGeometry", () => {
   it("fills a phone screen with one page", () => {
@@ -367,10 +368,63 @@ describe("trackLocation", () => {
 
   it("keeps the reading anchor while it is on the shown page", () => {
     const anchor = { unit: 0, progress: 0.3 };
-    expect(trackLocation(map, anchor, 2)).toBe(anchor);
+    expect(trackLocation(map, anchor, 2, false)).toBe(anchor);
   });
 
   it("moves the anchor to the start of a page the reader turned to", () => {
-    expect(trackLocation(map, { unit: 0, progress: 0.3 }, 3)).toEqual({ unit: 0, progress: 0.5 });
+    expect(trackLocation(map, { unit: 0, progress: 0.3 }, 3, false)).toEqual({ unit: 0, progress: 0.5 });
+  });
+
+  it("keeps an anchor on the right page when the spread reports its left page", () => {
+    const anchor = { unit: 0, progress: 0.3 };
+    expect(trackLocation(map, anchor, 1, true)).toBe(anchor);
+  });
+
+  it("moves the anchor to the left page of a spread the reader turned to", () => {
+    expect(trackLocation(map, { unit: 0, progress: 0.3 }, 3, true)).toEqual({ unit: 0, progress: 0.5 });
+    expect(trackLocation(map, { unit: 0, progress: 0.8 }, 1, true)).toEqual({ unit: 0, progress: 0 });
+  });
+
+  it("does not take the page after a single page for the shown one", () => {
+    expect(trackLocation(map, { unit: 0, progress: 0.3 }, 1, false)).toEqual({ unit: 0, progress: 0 });
+  });
+
+  it("saves the chapter a jump went to when it starts on the right page", () => {
+    const chapters = new PageMap([3, 4], 1);
+    const jump = chapters.locationIn(1, chapters.index(1, 0));
+    expect(chapters.indexOf(jump)).toBe(4);
+    expect(trackLocation(chapters, jump, 3, true)).toEqual({ unit: 1, progress: 0 });
+  });
+
+  it("ends at the same place after five larger and five smaller text sizes", () => {
+    const pagesPerSize = [10, 11, 13, 15, 17, 19, 17, 15, 13, 11, 10];
+    const shown: number[] = [];
+    let place = { unit: 1, progress: 0.5 };
+    for (const pages of pagesPerSize) {
+      const layout = new PageMap([pages, pages], 1);
+      const left = anchorPage(spreadOfPage(layout.indexOf(place), true), layout.total + 1, true);
+      place = trackLocation(layout, place, left, true);
+      shown.push(left);
+    }
+    expect(place).toEqual({ unit: 1, progress: 0.5 });
+    expect(shown).toEqual([15, 17, 19, 23, 25, 29, 25, 23, 19, 17, 15]);
+  });
+});
+
+describe("PageMap.locationIn", () => {
+  it("gives the place of a page inside its chapter", () => {
+    const map = new PageMap([5, 4], 1);
+    expect(map.locationIn(1, 6)).toEqual({ unit: 1, progress: 0 });
+    expect(map.locationIn(1, 7)).toEqual({ unit: 1, progress: 0.25 });
+  });
+
+  it("names the wanted chapter on a page that two chapters share", () => {
+    const map = new PageMap([4, 2], 1, [false, true]);
+    expect(map.location(4)).toEqual({ unit: 1, progress: 0 });
+    expect(map.locationIn(0, 4)).toEqual({ unit: 0, progress: 0.75 });
+  });
+
+  it("takes the chapter on the page when the wanted one has no pages", () => {
+    expect(new PageMap([2, 0, 2], 1).locationIn(1, 3)).toEqual({ unit: 2, progress: 0 });
   });
 });
