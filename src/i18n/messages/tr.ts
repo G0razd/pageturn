@@ -206,6 +206,13 @@ export const tr: Messages = {
   "rules.import": "JSON içe aktar",
   "rules.importFailed": "Bu dosya okunamadı: {message}",
   "rules.saved": "Kayıtlı kurallar",
+  "rules.unused": "Bu kitapta kullanılmıyor",
+  "rules.unusedNote":
+    "Bu kurallar başka bir dil için. Burada kullanmak için Düzenle’yi seç, sonra dili değiştir veya boş bırak.",
+  "rules.savedUnused": "Kurallar kaydedildi. Başka bir dil için oldukları için bu kitapta çalışmazlar.",
+  "rules.replaceQuestion": "Değişikliklerin henüz uygulanmadı. Yerlerine yenileri gelsin mi?",
+  "rules.replaceConfirm": "Değiştir",
+  "rules.replaceKeep": "Değişikliklerimi koru",
   "rules.untitled": "Adsız kurallar",
   "rules.edit": "Düzenle",
   "rules.delete": "Sil",

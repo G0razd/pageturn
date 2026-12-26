@@ -207,6 +207,13 @@ export const id: Messages = {
   "rules.import": "Impor JSON",
   "rules.importFailed": "Tidak dapat membaca file ini: {message}",
   "rules.saved": "Aturan tersimpan",
+  "rules.unused": "Tidak dipakai di buku ini",
+  "rules.unusedNote":
+    "Aturan ini untuk bahasa lain. Untuk memakainya di sini, pilih Edit, lalu ubah bahasanya atau kosongkan.",
+  "rules.savedUnused": "Aturan disimpan. Aturan ini untuk bahasa lain, jadi tidak dijalankan di buku ini.",
+  "rules.replaceQuestion": "Perubahanmu belum diterapkan. Ganti?",
+  "rules.replaceConfirm": "Ganti",
+  "rules.replaceKeep": "Pertahankan perubahanku",
   "rules.untitled": "Aturan tanpa nama",
   "rules.edit": "Edit",
   "rules.delete": "Hapus",

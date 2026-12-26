@@ -4,6 +4,7 @@ import {
   activeRules,
   applyRulesToBook,
   countInBook,
+  runsInLanguage,
   setsForBook,
   type BookText,
 } from "../src/textRules/applyToBook.ts";
@@ -118,7 +119,7 @@ describe("book layer", () => {
     expect(countInBook(base.chapters, plain("è", "č"))).toBe(2);
   });
 
-  it("picks this book's sets and global sets of the same language", () => {
+  it("picks this book's sets and every global set, and runs only those of the book's language", () => {
     const sets = [
       ruleSet({ id: "mine", scope: "book", bookId: "b1" }),
       ruleSet({ id: "other", scope: "book", bookId: "b2" }),
@@ -126,7 +127,10 @@ describe("book layer", () => {
       ruleSet({ id: "de", language: "de" }),
       ruleSet({ id: "any", language: "" }),
     ];
-    expect(setsForBook(sets, "b1", "cs-CZ").map((set) => set.id)).toEqual(["mine", "cs", "any"]);
+    const picked = setsForBook(sets, "b1");
+    expect(picked.map((set) => set.id)).toEqual(["mine", "cs", "de", "any"]);
+    const running = picked.filter((set) => runsInLanguage(set, "cs-CZ"));
+    expect(running.map((set) => set.id)).toEqual(["mine", "cs", "any"]);
   });
 
   it("runs global sets before book sets and skips disabled ones", () => {
@@ -204,5 +208,8 @@ describe("built-in fixes", () => {
     const chapters = (text: string) => [{ html: "", text, title: "" }];
     expect(suggestedFixes(BUILTIN_FIXES, chapters("ſtory"), "en").map((fix) => fix.id)).toEqual(["all"]);
     expect(suggestedFixes(BUILTIN_FIXES, chapters("story"), "en")).toEqual([]);
+    const czech = { id: "cs", name: "", language: "cs", rules: [plain("è", "č")] };
+    expect(suggestedFixes([czech], chapters("è"), "cze")).toEqual([czech]);
+    expect(suggestedFixes([czech], chapters("è"), "ger")).toEqual([]);
   });
 });

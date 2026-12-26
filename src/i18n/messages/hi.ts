@@ -201,6 +201,13 @@ export const hi: Messages = {
   "rules.import": "JSON आयात करें",
   "rules.importFailed": "यह फ़ाइल पढ़ी नहीं जा सकी: {message}",
   "rules.saved": "सहेजे गए नियम",
+  "rules.unused": "इस पुस्तक में उपयोग नहीं होते",
+  "rules.unusedNote":
+    "ये नियम किसी दूसरी भाषा के लिए हैं। इन्हें यहाँ उपयोग करने के लिए “संपादित करें” चुनें, फिर भाषा बदलें या खाली छोड़ें।",
+  "rules.savedUnused": "नियम सहेजे गए। ये किसी दूसरी भाषा के लिए हैं, इसलिए इस पुस्तक में लागू नहीं होते।",
+  "rules.replaceQuestion": "आपके बदलाव अभी लागू नहीं हुए हैं। उन्हें बदल दें?",
+  "rules.replaceConfirm": "बदल दें",
+  "rules.replaceKeep": "मेरे बदलाव रखें",
   "rules.untitled": "बिना नाम के नियम",
   "rules.edit": "संपादित करें",
   "rules.delete": "हटाएँ",

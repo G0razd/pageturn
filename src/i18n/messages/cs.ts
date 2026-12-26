@@ -230,6 +230,13 @@ export const cs: Messages = {
   "rules.import": "Importovat JSON",
   "rules.importFailed": "Tento soubor se nepodařilo přečíst: {message}",
   "rules.saved": "Uložená pravidla",
+  "rules.unused": "V této knize se nepoužívají",
+  "rules.unusedNote":
+    "Tato pravidla jsou pro jiný jazyk. Chcete-li je použít tady, zvolte Upravit a jazyk změňte nebo smažte.",
+  "rules.savedUnused": "Pravidla jsou uložená. Jsou pro jiný jazyk, takže se v této knize nespustí.",
+  "rules.replaceQuestion": "Vaše změny ještě nejsou použité. Nahradit je?",
+  "rules.replaceConfirm": "Nahradit",
+  "rules.replaceKeep": "Nechat moje změny",
   "rules.untitled": "Pravidla bez názvu",
   "rules.edit": "Upravit",
   "rules.delete": "Smazat",

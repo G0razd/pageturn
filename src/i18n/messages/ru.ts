@@ -231,6 +231,13 @@ export const ru: Messages = {
   "rules.import": "Импорт JSON",
   "rules.importFailed": "Не удалось прочитать этот файл: {message}",
   "rules.saved": "Сохранённые правила",
+  "rules.unused": "Не используются в этой книге",
+  "rules.unusedNote":
+    "Эти правила для другого языка. Чтобы применить их здесь, нажмите «Изменить» и поменяйте язык или оставьте поле пустым.",
+  "rules.savedUnused": "Правила сохранены. Они для другого языка, поэтому в этой книге не действуют.",
+  "rules.replaceQuestion": "Ваши изменения ещё не применены. Заменить их?",
+  "rules.replaceConfirm": "Заменить",
+  "rules.replaceKeep": "Оставить мои изменения",
   "rules.untitled": "Правила без названия",
   "rules.edit": "Изменить",
   "rules.delete": "Удалить",

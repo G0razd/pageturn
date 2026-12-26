@@ -11,6 +11,7 @@ import { runExport } from "../export/runExport.ts";
 import { useExport } from "../export/useExport.ts";
 import { ShareMenu } from "../share/ShareMenu.tsx";
 import { TextRulesPanel } from "../textRules/TextRulesPanel.tsx";
+import { useRuleDraft } from "../textRules/useRuleDraft.ts";
 import { useTextRules } from "../textRules/useTextRules.ts";
 import { BUILT_IN_PLUGINS } from "../plugins/builtIn.ts";
 import { contributionKey, contributions, matchShortcut } from "../plugins/registry.ts";
@@ -91,6 +92,7 @@ export function Reader({
   const textFix = book.textFix;
   const [textRefreshes, setTextRefreshes] = useState(0);
   const textRules = useTextRules(book, bookId);
+  const ruleDraft = useRuleDraft(textRules.sets, bookId, reflow ? book.language : undefined);
   const textVersion = `${textRefreshes}-${textRules.version}`;
   const root = useRef<HTMLDivElement>(null);
   const box = useBoxSize(root);
@@ -591,10 +593,11 @@ export function Reader({
           onClose={() => setPanel(null)}
         >
           <TextRulesPanel
-            key={textRules.loaded ? "ready" : "loading"}
             base={textRules.base}
             unit={position.location.unit}
+            draft={ruleDraft}
             sets={textRules.sets}
+            unusedSets={textRules.unusedSets}
             bookId={bookId}
             language={book.language}
             format={book.format}

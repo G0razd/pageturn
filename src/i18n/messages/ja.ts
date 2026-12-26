@@ -204,6 +204,13 @@ export const ja: Messages = {
   "rules.import": "JSON を読み込む",
   "rules.importFailed": "このファイルを読み込めませんでした: {message}",
   "rules.saved": "保存したルール",
+  "rules.unused": "この本では使われないルール",
+  "rules.unusedNote":
+    "別の言語用のルールです。この本で使うには、「編集」を選んで言語を変更するか空欄にしてください。",
+  "rules.savedUnused": "ルールを保存しました。別の言語用のため、この本には適用されません。",
+  "rules.replaceQuestion": "変更はまだ適用されていません。置き換えますか?",
+  "rules.replaceConfirm": "置き換える",
+  "rules.replaceKeep": "変更を残す",
   "rules.untitled": "名前のないルール",
   "rules.edit": "編集",
   "rules.delete": "削除",

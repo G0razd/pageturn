@@ -1,6 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Book } from "../book/types.ts";
-import { activeRules, applyRulesToBook, bookText, setsForBook, type BookText } from "./applyToBook.ts";
+import {
+  activeRules,
+  applyRulesToBook,
+  bookText,
+  runsInLanguage,
+  setsForBook,
+  type BookText,
+} from "./applyToBook.ts";
 import { upsertRuleSet } from "./draft.ts";
 import type { TextRuleSet } from "./rules.ts";
 import { deleteRuleSet, listRuleSets, saveRuleSet } from "./store.ts";
@@ -8,8 +15,8 @@ import { deleteRuleSet, listRuleSets, saveRuleSet } from "./store.ts";
 export interface TextRulesState {
   base: BookText | null;
   sets: TextRuleSet[];
+  unusedSets: TextRuleSet[];
   version: number;
-  loaded: boolean;
   save(set: TextRuleSet): Promise<void>;
   remove(id: string): Promise<void>;
   changeBase(change: () => void): void;
@@ -20,17 +27,21 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
   const base = useRef<BookText | null>(reflow ? bookText(reflow) : null);
   const [sets, setSets] = useState<TextRuleSet[]>([]);
   const [version, setVersion] = useState(0);
-  const [loaded, setLoaded] = useState(false);
   const latestSets = useRef(sets);
   latestSets.current = sets;
+  const language = reflow?.language;
+  const running = useCallback(
+    (all: TextRuleSet[]) => all.filter((set) => runsInLanguage(set, language)),
+    [language],
+  );
 
   const apply = useCallback(
     (next: TextRuleSet[]) => {
       if (!reflow || !base.current) return;
-      Object.assign(reflow, applyRulesToBook(base.current, activeRules(next)));
+      Object.assign(reflow, applyRulesToBook(base.current, activeRules(running(next))));
       setVersion((value) => value + 1);
     },
-    [reflow],
+    [reflow, running],
   );
 
   useEffect(() => {
@@ -39,18 +50,15 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     listRuleSets()
       .then((all) => {
         if (!live) return;
-        const mine = setsForBook(all, bookId, reflow.language);
+        const mine = setsForBook(all, bookId);
         setSets(mine);
-        setLoaded(true);
-        if (activeRules(mine).length) apply(mine);
+        if (activeRules(running(mine)).length) apply(mine);
       })
-      .catch(() => {
-        if (live) setLoaded(true);
-      });
+      .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [reflow, bookId, apply]);
+  }, [reflow, bookId, apply, running]);
 
   useEffect(
     () => () => {
@@ -94,5 +102,10 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     [reflow, apply],
   );
 
-  return { base: base.current, sets, version, loaded, save, remove, changeBase };
+  const [usedSets, unusedSets] = useMemo(() => {
+    const used = running(sets);
+    return [used, sets.filter((set) => !used.includes(set))];
+  }, [sets, running]);
+
+  return { base: base.current, sets: usedSets, unusedSets, version, save, remove, changeBase };
 }

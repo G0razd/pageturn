@@ -136,6 +136,23 @@
   gap: 8px;
 }
 
+.pt-rules-question {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 -8px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+  animation: pt-fade 200ms var(--ease) both;
+}
+
+.pt-rules-question p {
+  margin: 0;
+}
+
 .pt-rule-sets li,
 .pt-rule-suggestions li {
   display: flex;

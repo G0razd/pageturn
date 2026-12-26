@@ -169,8 +169,13 @@ find → replace rules for letters the automatic encoding repair (`book/encoding
   replacement literally (`$` is not special); regex rules use JavaScript syntax with the `u` flag and `$1` groups. An
   empty find or an invalid regex is skipped and the row shows the error.
 - **Rule sets** have a name, a language and a scope: this book (`bookId`, the library id) or all books. A global set
-  with a language runs only on books of that primary language (or of unknown language). Global sets run before
-  book sets, each in rule order.
+  with a language runs only on books of that language (or of unknown language). Global sets run before book sets,
+  each in rule order. `language.ts` compares the languages: `cs`, `cs-CZ`, `cze`, `ces`, "Czech" and "čeština" are the
+  same, and the text the reader typed is stored as it is. A global set for another language is listed under "Not used
+  in this book", where it can be edited and deleted.
+- **The draft** (`useRuleDraft.ts`) is held by `Reader`, so closing the drawer keeps rules that are not applied yet; it
+  ends with the open book. Until the reader changes something it follows the book's saved set. "Use", "Edit" and an
+  import ask before they replace a changed draft (`hasChanges` in `draft.ts`).
 - **Applying** (`applyToBook.ts`): rules run on the book's shown text after the encoding repair, on chapter HTML text
   nodes only (a `<template>` walk, never tags or attributes), then chapter `text` is the new HTML `textContent`, so
   search offsets stay right. Titles, the author and TOC labels are fixed too. `useTextRules` keeps an unruled copy
@@ -191,7 +196,7 @@ find → replace rules for letters the automatic encoding repair (`book/encoding
   "Suggested fixes" and loads into the editor. How a submitted rule becomes one is in CONTRIBUTING.md.
 
 Tests: `test/textRules.test.ts` (rules, HTML text nodes, book layer, JSON, issue link, built-ins) and
-`test/textRulesDraft.test.ts`.
+`test/textRulesDraft.test.ts`, `test/textRulesLanguage.test.ts`, `test/ruleDraft.test.tsx` (the draft and the drawer).
 
 ## Settings (`settings.ts`)
 

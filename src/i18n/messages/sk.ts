@@ -231,6 +231,13 @@ export const sk: Messages = {
   "rules.import": "Importovať JSON",
   "rules.importFailed": "Tento súbor sa nepodarilo prečítať: {message}",
   "rules.saved": "Uložené pravidlá",
+  "rules.unused": "V tejto knihe sa nepoužívajú",
+  "rules.unusedNote":
+    "Tieto pravidlá sú pre iný jazyk. Ak ich chcete použiť tu, zvoľte Upraviť a jazyk zmeňte alebo vymažte.",
+  "rules.savedUnused": "Pravidlá sú uložené. Sú pre iný jazyk, takže sa v tejto knihe nespustia.",
+  "rules.replaceQuestion": "Vaše zmeny ešte nie sú použité. Nahradiť ich?",
+  "rules.replaceConfirm": "Nahradiť",
+  "rules.replaceKeep": "Nechať moje zmeny",
   "rules.untitled": "Pravidlá bez názvu",
   "rules.edit": "Upraviť",
   "rules.delete": "Odstrániť",

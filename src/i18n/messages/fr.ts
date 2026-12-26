@@ -208,6 +208,14 @@ export const fr: Messages = {
   "rules.import": "Importer du JSON",
   "rules.importFailed": "Impossible de lire ce fichier : {message}",
   "rules.saved": "Règles enregistrées",
+  "rules.unused": "Non utilisées dans ce livre",
+  "rules.unusedNote":
+    "Ces règles concernent une autre langue. Pour les utiliser ici, choisissez Modifier, puis changez la langue ou laissez-la vide.",
+  "rules.savedUnused":
+    "Règles enregistrées. Elles concernent une autre langue et ne s’appliquent donc pas à ce livre.",
+  "rules.replaceQuestion": "Vos modifications ne sont pas encore appliquées. Les remplacer ?",
+  "rules.replaceConfirm": "Remplacer",
+  "rules.replaceKeep": "Garder mes modifications",
   "rules.untitled": "Règles sans titre",
   "rules.edit": "Modifier",
   "rules.delete": "Supprimer",

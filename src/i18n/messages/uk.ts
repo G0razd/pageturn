@@ -231,6 +231,13 @@ export const uk: Messages = {
   "rules.import": "Імпортувати JSON",
   "rules.importFailed": "Не вдалося прочитати цей файл: {message}",
   "rules.saved": "Збережені правила",
+  "rules.unused": "Не використовуються в цій книзі",
+  "rules.unusedNote":
+    "Ці правила для іншої мови. Щоб застосувати їх тут, натисніть «Редагувати» і змініть мову або залиште поле порожнім.",
+  "rules.savedUnused": "Правила збережено. Вони для іншої мови, тому в цій книзі не діють.",
+  "rules.replaceQuestion": "Ваші зміни ще не застосовано. Замінити їх?",
+  "rules.replaceConfirm": "Замінити",
+  "rules.replaceKeep": "Залишити мої зміни",
   "rules.untitled": "Правила без назви",
   "rules.edit": "Редагувати",
   "rules.delete": "Видалити",

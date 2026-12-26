@@ -1,4 +1,5 @@
 import type { Chapter, ReflowBook, TocItem } from "../book/types.ts";
+import { sameLanguage } from "./language.ts";
 import {
   applyCompiledRules,
   applyRulesToHtml,
@@ -20,23 +21,12 @@ export function bookText(book: ReflowBook): BookText {
   return { title, author, chapters, toc };
 }
 
-function sameLanguage(setLanguage: string, bookLanguage?: string): boolean {
-  if (!setLanguage || !bookLanguage) return true;
-  const primary = (code: string) => code.toLowerCase().split(/[-_]/)[0];
-  return primary(setLanguage) === primary(bookLanguage);
+export function setsForBook(sets: readonly TextRuleSet[], bookId: string | undefined): TextRuleSet[] {
+  return sets.filter((set) => set.scope === "all" || (bookId !== undefined && set.bookId === bookId));
 }
 
-export function setsForBook(
-  sets: readonly TextRuleSet[],
-  bookId: string | undefined,
-  bookLanguage?: string,
-): TextRuleSet[] {
-  return sets.filter((set) =>
-    set.scope === "book"
-      ? bookId !== undefined && set.bookId === bookId
-      : sameLanguage(set.language, bookLanguage),
-  );
-}
+export const runsInLanguage = (set: TextRuleSet, bookLanguage: string | undefined): boolean =>
+  set.scope === "book" || sameLanguage(set.language, bookLanguage);
 
 export function activeRules(sets: readonly TextRuleSet[]): TextRule[] {
   const ordered = [

@@ -2,20 +2,20 @@ import { useMemo, useRef, useState } from "react";
 import { downloadBlob } from "../export/download.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { useDebounced } from "../reader/useDebounced.ts";
-import { countInBook, type BookText } from "./applyToBook.ts";
+import { countInBook, runsInLanguage, type BookText } from "./applyToBook.ts";
 import { BUILTIN_FIXES, suggestedFixes } from "./builtins.ts";
-import { cleanRuleSet, initialDraft, ruleSetFromData } from "./draft.ts";
+import { cleanRuleSet, ruleSetFromData } from "./draft.ts";
+import { ReplaceDraftQuestion } from "./ReplaceDraftQuestion.tsx";
 import { RuleRow } from "./RuleRow.tsx";
 import { emptyRule, previewMatches, type TextRuleSet } from "./rules.ts";
 import { parseRuleSetJson, ruleSetToJson, type RuleSetData } from "./ruleSetJson.ts";
 import { SavedRuleSets } from "./SavedRuleSets.tsx";
 import { SubmitRules } from "./SubmitRules.tsx";
+import type { RuleDraft } from "./useRuleDraft.ts";
 import "./textRules.css";
 
 const PREVIEW_LIMIT = 5;
 const PREVIEW_DELAY_MS = 250;
-
-const newId = () => crypto.randomUUID();
 
 function fileName(set: TextRuleSet): string {
   const stem = (set.name || "rules").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
@@ -25,7 +25,9 @@ function fileName(set: TextRuleSet): string {
 export function TextRulesPanel({
   base,
   unit,
+  draft: ruleDraft,
   sets,
+  unusedSets,
   bookId,
   language,
   format,
@@ -35,7 +37,9 @@ export function TextRulesPanel({
 }: {
   base: BookText;
   unit: number;
+  draft: RuleDraft;
   sets: TextRuleSet[];
+  unusedSets: TextRuleSet[];
   bookId?: string;
   language?: string;
   format: string;
@@ -44,7 +48,8 @@ export function TextRulesPanel({
   onRemove(id: string): Promise<void>;
 }) {
   const t = useT();
-  const [draft, setDraft] = useState(() => initialDraft(sets, newId(), bookId, language));
+  const { set: draft, edit } = ruleDraft;
+  const [replacement, setReplacement] = useState<TextRuleSet | null>(null);
   const [message, setMessage] = useState("");
   const importInput = useRef<HTMLInputElement>(null);
   const rules = useDebounced(draft.rules, PREVIEW_DELAY_MS);
@@ -56,7 +61,7 @@ export function TextRulesPanel({
   const applied = saved?.enabled ?? false;
 
   const updateRule = (index: number, next: TextRuleSet["rules"][number] | null) =>
-    setDraft((current) => ({
+    edit((current) => ({
       ...current,
       rules: next
         ? current.rules.map((rule, at) => (at === index ? next : rule))
@@ -66,14 +71,21 @@ export function TextRulesPanel({
   const persist = async (set: TextRuleSet, done: string) => {
     const clean = cleanRuleSet(set);
     await onSave(clean);
-    setDraft({ ...clean, rules: clean.rules.length ? clean.rules : [emptyRule()] });
-    setMessage(done);
+    ruleDraft.open({ ...clean, rules: clean.rules.length ? clean.rules : [emptyRule()] });
+    setReplacement(null);
+    setMessage(clean.enabled && !runsInLanguage(clean, language) ? t("rules.savedUnused") : done);
   };
 
-  const load = (data: RuleSetData) => {
-    setDraft(ruleSetFromData(data, newId(), bookId, language));
+  const replaceDraft = (set: TextRuleSet) => {
+    ruleDraft.open(set);
+    setReplacement(null);
     setMessage("");
   };
+
+  const requestDraft = (set: TextRuleSet) => (ruleDraft.changed ? setReplacement(set) : replaceDraft(set));
+
+  const load = (data: RuleSetData) =>
+    requestDraft(ruleSetFromData(data, crypto.randomUUID(), bookId, language));
 
   const importFile = async (file: File) => {
     try {
@@ -87,6 +99,18 @@ export function TextRulesPanel({
 
   const exportSet = (set: TextRuleSet) =>
     downloadBlob(new Blob([ruleSetToJson(set)], { type: "application/json" }), fileName(set));
+
+  const savedSetActions = {
+    editing: draft.id,
+    onToggle: (set: TextRuleSet, enabled: boolean) => void onSave({ ...set, enabled }),
+    onEdit: requestDraft,
+    onExport: exportSet,
+    onDelete: (set: TextRuleSet) => {
+      void onRemove(set.id);
+      if (set.id === draft.id) ruleDraft.clear();
+      if (set.id === replacement?.id) setReplacement(null);
+    },
+  };
 
   return (
     <div className="pt-rules">
@@ -114,7 +138,7 @@ export function TextRulesPanel({
           <input
             value={draft.name}
             placeholder={t("rules.namePlaceholder")}
-            onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+            onChange={(event) => edit((current) => ({ ...current, name: event.target.value }))}
           />
         </label>
         <div className="pt-rule-meta">
@@ -123,7 +147,10 @@ export function TextRulesPanel({
             <select
               value={draft.scope}
               onChange={(event) =>
-                setDraft({ ...draft, scope: event.target.value === "book" && bookId ? "book" : "all" })
+                edit((current) => ({
+                  ...current,
+                  scope: event.target.value === "book" && bookId ? "book" : "all",
+                }))
               }
             >
               {bookId && <option value="book">{t("rules.scopeBook")}</option>}
@@ -136,7 +163,7 @@ export function TextRulesPanel({
               value={draft.language}
               maxLength={12}
               spellCheck={false}
-              onChange={(event) => setDraft({ ...draft, language: event.target.value.trim() })}
+              onChange={(event) => edit((current) => ({ ...current, language: event.target.value.trim() }))}
             />
           </label>
         </div>
@@ -153,7 +180,7 @@ export function TextRulesPanel({
         </ol>
         <button
           className="pt-link-button"
-          onClick={() => setDraft({ ...draft, rules: [...draft.rules, emptyRule()] })}
+          onClick={() => edit((current) => ({ ...current, rules: [...current.rules, emptyRule()] }))}
         >
           {t("rules.addRule")}
         </button>
@@ -215,19 +242,12 @@ export function TextRulesPanel({
         </p>
       )}
 
+      <SavedRuleSets title={t("rules.saved")} sets={sets} {...savedSetActions} />
       <SavedRuleSets
-        sets={sets}
-        editing={draft.id}
-        onToggle={(set, enabled) => void onSave({ ...set, enabled })}
-        onEdit={(set) => {
-          setDraft(set);
-          setMessage("");
-        }}
-        onExport={exportSet}
-        onDelete={(set) => {
-          void onRemove(set.id);
-          if (set.id === draft.id) setDraft(initialDraft([], newId(), bookId, language));
-        }}
+        title={t("rules.unused")}
+        note={t("rules.unusedNote")}
+        sets={unusedSets}
+        {...savedSetActions}
       />
 
       <SubmitRules
@@ -237,6 +257,13 @@ export function TextRulesPanel({
         encoding={encoding}
         sampleSnippet={previews[0]?.before ?? ""}
       />
+
+      {replacement && (
+        <ReplaceDraftQuestion
+          onReplace={() => replaceDraft(replacement)}
+          onKeep={() => setReplacement(null)}
+        />
+      )}
     </div>
   );
 }

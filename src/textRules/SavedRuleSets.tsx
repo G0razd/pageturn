@@ -2,6 +2,8 @@ import { useT } from "../i18n/I18nProvider.tsx";
 import type { TextRuleSet } from "./rules.ts";
 
 export function SavedRuleSets({
+  title,
+  note,
   sets,
   editing,
   onToggle,
@@ -9,6 +11,8 @@ export function SavedRuleSets({
   onExport,
   onDelete,
 }: {
+  title: string;
+  note?: string;
   sets: TextRuleSet[];
   editing: string;
   onToggle(set: TextRuleSet, enabled: boolean): void;
@@ -20,7 +24,8 @@ export function SavedRuleSets({
   if (!sets.length) return null;
   return (
     <section className="pt-rules-section">
-      <h3>{t("rules.saved")}</h3>
+      <h3>{title}</h3>
+      {note && <p className="pt-muted pt-rules-note">{note}</p>}
       <ul className="pt-rule-sets">
         {sets.map((set) => (
           <li key={set.id} className={set.id === editing ? "editing" : ""}>

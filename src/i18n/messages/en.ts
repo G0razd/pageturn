@@ -205,6 +205,13 @@ export const en = {
   "rules.import": "Import JSON",
   "rules.importFailed": "Could not read this file: {message}",
   "rules.saved": "Saved rules",
+  "rules.unused": "Not used in this book",
+  "rules.unusedNote":
+    "These rules are for another language. To use them here, choose Edit, then change the language or leave it empty.",
+  "rules.savedUnused": "Rules saved. They are for another language, so they do not run in this book.",
+  "rules.replaceQuestion": "Your changes are not applied yet. Replace them?",
+  "rules.replaceConfirm": "Replace",
+  "rules.replaceKeep": "Keep my changes",
   "rules.untitled": "Untitled rules",
   "rules.edit": "Edit",
   "rules.delete": "Delete",

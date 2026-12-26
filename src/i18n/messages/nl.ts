@@ -206,6 +206,14 @@ export const nl: Messages = {
   "rules.import": "JSON importeren",
   "rules.importFailed": "Dit bestand kon niet worden gelezen: {message}",
   "rules.saved": "Opgeslagen regels",
+  "rules.unused": "Niet gebruikt in dit boek",
+  "rules.unusedNote":
+    "Deze regels zijn voor een andere taal. Kies Bewerken om ze hier te gebruiken en wijzig de taal of laat die leeg.",
+  "rules.savedUnused":
+    "Regels bewaard. Ze zijn voor een andere taal en worden dus niet op dit boek toegepast.",
+  "rules.replaceQuestion": "Je wijzigingen zijn nog niet toegepast. Vervangen?",
+  "rules.replaceConfirm": "Vervangen",
+  "rules.replaceKeep": "Mijn wijzigingen houden",
   "rules.untitled": "Regels zonder naam",
   "rules.edit": "Bewerken",
   "rules.delete": "Verwijderen",

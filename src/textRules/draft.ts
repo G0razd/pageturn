@@ -35,6 +35,19 @@ export function cleanRuleSet(set: TextRuleSet): TextRuleSet {
   return { ...set, rules: set.rules.filter((rule) => rule.find) };
 }
 
+const content = ({ name, language, scope, rules }: TextRuleSet) =>
+  JSON.stringify([
+    name,
+    language,
+    scope,
+    rules
+      .filter((rule) => rule.find || rule.replace)
+      .map(({ find, replace, regex, caseSensitive }) => [find, replace, regex, caseSensitive]),
+  ]);
+
+export const hasChanges = (draft: TextRuleSet, origin: TextRuleSet): boolean =>
+  content(draft) !== content(origin);
+
 export function upsertRuleSet(sets: readonly TextRuleSet[], set: TextRuleSet): TextRuleSet[] {
   return sets.some((existing) => existing.id === set.id)
     ? sets.map((existing) => (existing.id === set.id ? set : existing))

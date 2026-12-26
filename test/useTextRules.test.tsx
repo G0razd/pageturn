@@ -39,7 +39,6 @@ it("gives a text change the text without the reader's rules and applies them onc
   const root = createRoot(document.createElement("div"));
   act(() => root.render(<Probe />));
   await act(() => new Promise((resolve) => setTimeout(resolve)));
-  expect(rules.loaded).toBe(true);
   const texts = () => book.chapters.map(({ text }) => text);
   expect(texts()).toEqual(["baar", "baat"]);
 
