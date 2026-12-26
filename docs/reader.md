@@ -126,7 +126,7 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
 - **No second cover** (`book/coverPage.ts`): when the first page with content is only a picture and its bytes are the
   cover's, opening marks that chapter `repeatsCover` and the paginator gives it 0 pages. The chapter stays in the book, so
   units, TOC targets and saved positions do not move; a position on it opens the first page after it. The scroll view
-  and exports still show it. Comics are not marked: their first picture is a page of the comic, and the closed cover can
+  and exports still show it, except an SVG cover page in the HTML export, which already starts with the cover. Comics are not marked: their first picture is a page of the comic, and the closed cover can
   crop it.
 - **Fonts** (`bookFonts.ts`): the web fonts are split by `unicode-range`, so `document.fonts.ready` says nothing about
   a file no text has asked for yet. `loadBookFonts` asks for the upright and italic faces with the book's own
@@ -362,9 +362,14 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   `onProgress(done, total)` and throws on `signal` abort. **Markdown** (`markdown.ts`): headings, emphasis, links
   (only http, mailto, tel), nested lists, blockquotes, code; images are dropped unless `imageName` names them.
 - **HTML** (`html.ts`): one file, default css then the book css, title, toc, chapters; `blob:` images are fetched
-  and inlined as data URLs, failed ones removed. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first
-  and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, invalid XML characters
-  stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles.
+  and inlined as data URLs, failed ones removed. Each chapter section has the class `book-content`, so the scoped book
+  css applies. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first
+  and stored; chapters go through `XMLSerializer` (attributes with a colon dropped, except `xlink:href` on SVG
+  pictures; invalid XML characters stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles;
+  chapters with an `<svg>` are marked `properties="svg"`. The scope in the book css becomes `body` (`bookCss.ts#bodyCss`),
+  not a class on `<body>`: opening a book drops the classes of its body, so an exported EPUB would lose its look when
+  opened again. `withoutDeadAddresses` takes `blob:` addresses out of the css in both formats. SVG pictures (`image`,
+  `feImage`) are collected and rewritten like `img`, always to `xlink:href`, because older e-readers do not know `href`.
 - **Links** (`links.ts`): `placeFinder` maps every id to the chapter that holds it, once per export. `rewriteLinks` and
   both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone
   opens the start of its chapter; one with no chapter either loses its `href`. Print does the same with `#<id>` or
@@ -427,7 +432,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/export{Formats,Text,Containers,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 

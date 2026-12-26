@@ -5,6 +5,8 @@ export interface FetchedImage {
   type: string;
 }
 
+const XLINK_NS = "http://www.w3.org/1999/xlink";
+
 const EXTENSIONS: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -60,10 +62,18 @@ export async function fetchImages(urls: string[], signal?: AbortSignal): Promise
   return images;
 }
 
+export const XLINK_HREF = "xlink:href";
+export const SVG_PICTURES = "image, feImage";
+
+const svgAddress = (picture: Element) =>
+  picture.getAttribute("href") ?? picture.getAttribute(XLINK_HREF) ?? "";
+
 export function blobImageUrls(html: string): string[] {
-  return Array.from(parseBody(html).querySelectorAll("img"))
-    .map((image) => image.getAttribute("src") ?? "")
-    .filter((src) => src.startsWith("blob:"));
+  const body = parseBody(html);
+  return [
+    ...Array.from(body.querySelectorAll("img"), (image) => image.getAttribute("src") ?? ""),
+    ...Array.from(body.querySelectorAll(SVG_PICTURES), svgAddress),
+  ].filter((src) => src.startsWith("blob:"));
 }
 
 export function rewriteImageSources(html: string, resolve: (src: string) => string | null): string {
@@ -73,6 +83,25 @@ export function rewriteImageSources(html: string, resolve: (src: string) => stri
     if (resolved === null) image.remove();
     else image.setAttribute("src", resolved);
   }
+  for (const picture of Array.from(body.querySelectorAll(SVG_PICTURES))) {
+    const address = svgAddress(picture);
+    if (!address) continue;
+    const resolved = resolve(address);
+    if (resolved === null) {
+      picture.remove();
+      continue;
+    }
+    picture.removeAttribute("href");
+    picture.setAttributeNS(XLINK_NS, XLINK_HREF, resolved);
+  }
+  return body.innerHTML;
+}
+
+export const hasSvg = (html: string) => parseBody(html).querySelector("svg") !== null;
+
+export function withoutSvgPages(html: string): string {
+  const body = parseBody(html);
+  for (const svg of Array.from(body.querySelectorAll("svg"))) svg.remove();
   return body.innerHTML;
 }
 

@@ -1,13 +1,21 @@
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
+import { withoutDeadAddresses } from "./bookCss.ts";
 import { escapeHtml, styleText } from "./escape.ts";
 import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
-import { blobImageUrls, bytesToDataUrl, fetchImages, rewriteImageSources } from "./images.ts";
+import {
+  blobImageUrls,
+  bytesToDataUrl,
+  fetchImages,
+  rewriteImageSources,
+  withoutSvgPages,
+} from "./images.ts";
 
 const DEFAULT_CSS = `
 body { max-width: 42em; margin: 2em auto; padding: 0 1em; font: 1.1rem/1.6 Georgia, "Times New Roman", serif; color: #222; background: #fff; }
 h1, h2, h3 { line-height: 1.25; }
 img { max-width: 100%; height: auto; }
+svg { max-width: 100%; }
 blockquote { margin-left: 1.5em; padding-left: 1em; border-left: 3px solid #ccc; color: #444; }
 .pt-title { text-align: center; margin-bottom: 0; }
 .pt-author { text-align: center; margin-top: 0.25em; color: #555; }
@@ -39,15 +47,18 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
     return image ? bytesToDataUrl(image) : null;
   };
   const cover = book.coverUrl ? images.get(book.coverUrl) : undefined;
-  const find = placeFinder(book.chapters);
+  const shown = book.chapters.map((chapter) =>
+    cover && chapter.repeatsCover ? { ...chapter, html: withoutSvgPages(chapter.html) } : chapter,
+  );
+  const find = placeFinder(shown);
   const toc = tocWithFallback(book);
-  const chapters = book.chapters
+  const chapters = shown
     .map(
       (chapter, index) =>
-        `<section class="pt-chapter" id="ch-${index}">\n${rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref)}\n</section>`,
+        `<section class="pt-chapter book-content" id="ch-${index}">\n${rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref)}\n</section>`,
     )
     .join("\n");
-  const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${book.css}`;
+  const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${withoutDeadAddresses(book.css)}`;
   return [
     "<!DOCTYPE html>",
     `<html lang="${escapeHtml(book.language || "en")}">`,

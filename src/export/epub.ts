@@ -2,8 +2,17 @@ import { zipSync } from "fflate";
 import { escapeHtml, stripInvalidXml } from "./escape.ts";
 import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import type { ExportBook, ExportTocItem } from "./model.ts";
+import { bodyCss, withoutDeadAddresses } from "./bookCss.ts";
 import { parseBody } from "./dom.ts";
-import { blobImageUrls, fetchImages, imageExtension, rewriteImageSources } from "./images.ts";
+import {
+  blobImageUrls,
+  fetchImages,
+  hasSvg,
+  imageExtension,
+  rewriteImageSources,
+  SVG_PICTURES,
+  XLINK_HREF,
+} from "./images.ts";
 import type { FetchedImage } from "./images.ts";
 
 const XHTML_NS = "http://www.w3.org/1999/xhtml";
@@ -24,8 +33,9 @@ const placeHref = ({ chapter, anchor }: LinkPlace) =>
 function chapterXhtml(title: string, html: string, language: string): string {
   const body = parseBody(html);
   for (const element of Array.from(body.querySelectorAll("*"))) {
+    const kept = element.matches(SVG_PICTURES) ? XLINK_HREF : null;
     for (const name of element.getAttributeNames()) {
-      if (name.includes(":")) element.removeAttribute(name);
+      if (name.includes(":") && name !== kept) element.removeAttribute(name);
     }
   }
   const serializer = new XMLSerializer();
@@ -92,10 +102,10 @@ function packageOpf(
   const manifest = [
     '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
     '<item id="style" href="style.css" media-type="text/css"/>',
-    ...book.chapters.map(
-      (_, index) =>
-        `<item id="ch${index + 1}" href="${chapterPath(index)}" media-type="application/xhtml+xml"/>`,
-    ),
+    ...book.chapters.map(({ html }, index) => {
+      const properties = hasSvg(html) ? ' properties="svg"' : "";
+      return `<item id="ch${index + 1}" href="${chapterPath(index)}" media-type="application/xhtml+xml"${properties}/>`;
+    }),
     ...images.map((image, index) => {
       const properties = image.path === coverPath ? ' properties="cover-image"' : "";
       return `<item id="img${index + 1}" href="${image.path}" media-type="${image.type}"${properties}/>`;
@@ -165,7 +175,7 @@ export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise
       ),
     ),
     "OEBPS/nav.xhtml": text(navXhtml(book, language, find)),
-    "OEBPS/style.css": text(book.css),
+    "OEBPS/style.css": text(bodyCss(withoutDeadAddresses(book.css))),
   };
   book.chapters.forEach((chapter, index) => {
     const html = rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref);

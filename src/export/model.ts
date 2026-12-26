@@ -16,6 +16,7 @@ interface ExportChapter {
   title: string;
   html: string;
   head?: string;
+  repeatsCover?: boolean;
 }
 
 export interface ExportBook {
@@ -56,6 +57,7 @@ export function reflowExportBook(book: ReflowBook): ExportBook {
       title: title.trim() || String(index + 1),
       html,
       head: heads[firstUnit],
+      repeatsCover: book.chapters[firstUnit]!.repeatsCover,
     })),
     toc: mapToc(book.toc, (unit) => chapterOf[unit] ?? null),
     coverUrl: book.coverUrl,
