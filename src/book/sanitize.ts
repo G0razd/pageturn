@@ -6,10 +6,12 @@ import { textScale } from "./textScale.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
 const DROPPED_PROPERTIES =
-  /^(?:columns|column-.*|position|top|left|right|bottom|z-index|font-family|line-height)$/i;
+  /^(?:columns|column-.*|position|top|left|right|bottom|z-index|font-family|line-height|(?:-webkit-|-epub-)?writing-mode)$/i;
 const COLOR_PROPERTIES = /^(?:color|background.*|-webkit-text-fill-color)$/i;
 const VARIABLE = /var\(\s*(--[^\s,()]+)\s*(?:,([^()]*))?\)/;
 const MAX_VARIABLE_DEPTH = 16;
+const WRITING_MODE = /writing-mode$/i;
+const VERTICAL_STYLE = /\sstyle="[^"]*writing-mode/i;
 const IMPORTANT_STYLE = /\sstyle="[^"]*!\s*important/i;
 const UNSET_COLOR = /^(?:transparent|initial|inherit|unset|revert|revert-layer|rgba\(0, 0, 0, 0\))$/i;
 const ROOT_DROPPED_PROPERTIES =
@@ -57,7 +59,16 @@ export function sanitizeHtml(html: string): string {
     ],
     ADD_ATTR: ["target", "epub:type"],
   });
-  return IMPORTANT_STYLE.test(clean) ? overridableColors(clean) : clean;
+  const horizontal = VERTICAL_STYLE.test(clean) ? horizontalText(clean) : clean;
+  return IMPORTANT_STYLE.test(horizontal) ? overridableColors(horizontal) : horizontal;
+}
+
+function horizontalText(html: string): string {
+  const template = document.createElement("template");
+  template.innerHTML = html;
+  for (const { style } of Array.from(template.content.querySelectorAll<HTMLElement>("[style]")))
+    for (const property of Array.from(style)) if (WRITING_MODE.test(property)) style.removeProperty(property);
+  return template.innerHTML;
 }
 
 export function overridableColors(html: string): string {

@@ -60,6 +60,22 @@ describe("keepsProperty", () => {
   });
 });
 
+describe("vertical text", () => {
+  it.each(["writing-mode", "-webkit-writing-mode", "-epub-writing-mode"])(
+    "drops %s everywhere",
+    (property) => {
+      expect(keepsProperty(property, true)).toBe(false);
+      expect(keepsProperty(property, false)).toBe(false);
+    },
+  );
+
+  it("is laid out horizontally when an element asks for it itself", () => {
+    expect(sanitizeHtml('<div style="writing-mode: vertical-rl; margin-top: 1px">縦</div>')).toBe(
+      '<div style="margin-top: 1px;">縦</div>',
+    );
+  });
+});
+
 describe("book colours", () => {
   it("keeps colours out of the layout stylesheet", () => {
     for (const property of ["color", "background-color", "background-image", "-webkit-text-fill-color"])

@@ -2,6 +2,7 @@ import { t } from "../i18n/translate.ts";
 import { BookError } from "./bookError.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { keepPlaces, linkChapters, splitAtHeadings } from "./htmlBook.ts";
+import { inRootDirection } from "./rootDirection.ts";
 import { sanitizeHtml } from "./sanitize.ts";
 import { decodeHtml } from "./text.ts";
 import type { Chapter, ReflowBook } from "./types.ts";
@@ -24,7 +25,7 @@ export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
   const chapters: Chapter[] = pieces.map((piece, index) => {
     const heading = piece.querySelector(SPLIT_SELECTOR);
     return {
-      html: piece.innerHTML,
+      html: inRootDirection(piece.innerHTML, doc),
       text: piece.textContent ?? "",
       title: (heading && headingText(heading)) || (index === 0 ? title : untitledSection(index + 1)),
     };

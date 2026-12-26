@@ -50,6 +50,9 @@ already rewritten to blob URLs. We then:
    (`reader.md`, "Book colours"). The root also loses its box (margin, padding, border, size, display; `keepsProperty`), wherever
    it stands in a selector list: a kept `html, body { margin: 5% }` shifted and cut every page. Its `direction` goes to
    the blocks inside, because the page columns always run from left to right.
+   Vertical text is not supported: `writing-mode` and its `-webkit-` and `-epub-` forms are dropped from the book CSS and
+   from inline styles, so a vertical Japanese or Chinese book is shown horizontally. Kept, it made the page columns run
+   downwards and only the start of each chapter could be reached.
    A rule for only a class of the `body` (Calibre's `.calibre`) counts as a root rule too, found by matching the selector
    against each section's own `html` and `body` (`rootReach.ts`). A root rule styles the whole book only when its sheet
    and its selector reach more than half of the sections. Otherwise it stays with the sections it reaches: their content
@@ -65,6 +68,10 @@ already rewritten to blob URLs. We then:
    export. A table cannot break across page columns, so R.U.R. (Gutenberg 13083), a play in one 1,797-row table,
    showed 3,085 of its 21,884 words. A body with no such table comes out unchanged. A real data table that large
    loses its column spans.
+6. Keep the direction written on `<html>` or `<body>` (`rootDirection.ts#inRootDirection`, also used by `html.ts`): a
+   chapter with `dir="rtl"` there is wrapped in `<div dir="rtl">`, so the reader, print and exports all follow it. The
+   `body` wins over `html`, an element's own `dir` wins inside, and any other chapter stays as it was. Tests:
+   `test/rootDirection.test.ts`.
 
 A copy-protected (DRM) book is refused with `book.protected` before a chapter is read, so it is neither saved nor
 converted (`protection.ts`): a MOBI or AZW3 whose PalmDOC `encryption` field is not 0, and an EPUB whose
