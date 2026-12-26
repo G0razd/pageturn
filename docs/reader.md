@@ -143,8 +143,10 @@ Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads}.test
 
 ## Search
 
-`search.ts` folds text (lowercase, strips diacritics, collapses whitespace) and keeps a map back to source
-offsets. Hits carry the source `start`/`end`. Search is a plugin (`search/plugin.tsx`, see [plugins.md](plugins.md)): it
+`search.ts` folds text (lowercase, strips diacritics, collapses whitespace, turns curly quotes into straight ones and
+ł, đ, ø into l, d, o, and skips soft hyphens and other invisible characters) and keeps a source position for every code
+unit of the folded text. Hits carry the source `start`/`end`. A page whose text cannot be read counts as empty, so the
+other pages still give their hits; `book/pageTexts.ts` forgets a failed read, so the next search tries it again. Search is a plugin (`search/plugin.tsx`, see [plugins.md](plugins.md)): it
 adds the button, the drawer, `Ctrl+F` and the mark on the match. Browsers without the CSS Custom Highlight API still
 navigate to the match.
 In a PDF the mark is drawn on the page's text layer once the page has rendered, and scroll view then moves to the match.

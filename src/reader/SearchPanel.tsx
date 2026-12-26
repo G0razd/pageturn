@@ -30,6 +30,7 @@ export function SearchPanel({
   useEffect(() => {
     if (query.trim().length < MIN_QUERY) {
       setHits(null);
+      setSearching(false);
       return;
     }
     let cancelled = false;

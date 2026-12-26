@@ -8,6 +8,7 @@ import {
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
 import { textLayerScale } from "../reader/textLayerScale.ts";
 import { assetUrl } from "./assets.ts";
+import { rememberPageTexts } from "./pageTexts.ts";
 import { detectTextFix, fixTextRuns, type TextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
 import type { PagedBook, TextFixControl, TocItem } from "./types.ts";
@@ -90,11 +91,16 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
   };
   const toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
   const textFix = await detectPdfTextFix(pdf);
-  const texts = new Map<number, Promise<string>>();
   const pageContent = async (page: PDFPageProxy) => {
     const content = await page.getTextContent();
     return textFix?.isEnabled() ? fixedContent(content, textFix.fix) : content;
   };
+  const texts = rememberPageTexts((index) =>
+    pdf
+      .getPage(index + 1)
+      .then(pageContent)
+      .then(pageString),
+  );
   return {
     kind: "paged",
     format: "pdf",
@@ -110,17 +116,7 @@ export async function openPdf(file: Blob, fileName: string): Promise<PagedBook> 
         texts.clear();
       },
     },
-    pageText(index) {
-      let text = texts.get(index);
-      if (!text) {
-        text = pdf
-          .getPage(index + 1)
-          .then(pageContent)
-          .then(pageString);
-        texts.set(index, text);
-      }
-      return text;
-    },
+    pageText: texts.get,
     async pageAspect() {
       const viewport = (await pdf.getPage(1)).getViewport({ scale: 1 });
       return viewport.width / viewport.height;
