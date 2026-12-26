@@ -372,6 +372,7 @@ export const nl: Messages = {
   "export.printed": "Afdrukvenster geopend.",
   "export.cancelled": "Geannuleerd.",
   "export.failed": "Exporteren mislukt: {message}",
+  "export.noText": "Dit bestand bevat alleen afbeeldingen, dus er is geen tekst om te exporteren.",
   "export.convertAnother": "Nog een bestand converteren",
   "export.printOptions": "PDF-opmaak",
   "export.printPaper": "Papierformaat",

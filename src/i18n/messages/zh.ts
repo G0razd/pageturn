@@ -354,6 +354,7 @@ export const zh: Messages = {
   "export.printed": "已打开打印对话框。",
   "export.cancelled": "已取消。",
   "export.failed": "无法导出：{message}",
+  "export.noText": "此文件只包含图片，没有可导出的文字。",
   "export.convertAnother": "转换另一个文件",
   "export.printOptions": "PDF 版式",
   "export.printPaper": "纸张大小",

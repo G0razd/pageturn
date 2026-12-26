@@ -395,6 +395,7 @@ export const ru: Messages = {
   "export.printed": "Окно печати открыто.",
   "export.cancelled": "Отменено.",
   "export.failed": "Не удалось экспортировать: {message}",
+  "export.noText": "В этом файле только изображения, текста для экспорта нет.",
   "export.convertAnother": "Конвертировать другой файл",
   "export.printOptions": "Макет PDF",
   "export.printPaper": "Размер бумаги",

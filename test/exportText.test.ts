@@ -139,7 +139,7 @@ describe("paged text", () => {
       kind: "paged",
       format: "pdf",
       pageCount,
-      toc: [{ label: "Start", target: { unit: 21 }, children: [] }],
+      toc: [{ label: "Start", target: { unit: 20 }, children: [] }],
       pageText: vi.fn(async (index: number) => `Page ${index + 1}  text`),
     }) as unknown as PagedBook;
 
@@ -156,6 +156,14 @@ describe("paged text", () => {
     ]);
   });
 
+  it("keeps soft and typographic hyphens only where they split a word at a line end", async () => {
+    const paged = {
+      ...makePaged(1),
+      pageText: async () => "exam\u00AD \nple re\u00ADal\nwell\u2010known mis\u2010",
+    };
+    expect(await extractPageTexts(paged)).toEqual(["exam-\nple real\nwell\u2010known mis-"]);
+  });
+
   it("stops when aborted", async () => {
     const controller = new AbortController();
     controller.abort();
@@ -163,10 +171,10 @@ describe("paged text", () => {
   });
 
   it("groups 20 pages per chapter and maps the toc onto them", () => {
-    const pages = Array.from({ length: 21 }, (_, index) => `P${index + 1}`);
+    const pages = Array.from({ length: 21 }, (_, index) => `P${index + 1}.`);
     const exported = pagedExportBook(makePaged(21), pages);
     expect(exported.chapters.map((chapter) => chapter.title)).toEqual(["1-20", "21-21"]);
-    expect(exported.chapters[1]?.html).toBe("<p>P21</p>");
-    expect(exported.toc[0]?.chapter).toBe(1);
+    expect(exported.chapters[1]?.html).toBe('<p><a id="page-21"></a>P21.</p>');
+    expect(exported.toc[0]).toMatchObject({ chapter: 1, anchor: "page-21" });
   });
 });

@@ -361,6 +361,7 @@ export const hi: Messages = {
   "export.printed": "प्रिंट डायलॉग खुल गया।",
   "export.cancelled": "रद्द किया गया।",
   "export.failed": "निर्यात नहीं हो सका: {message}",
+  "export.noText": "इस फ़ाइल में केवल चित्र हैं, इसलिए निर्यात करने के लिए कोई टेक्स्ट नहीं है।",
   "export.convertAnother": "दूसरी फ़ाइल बदलें",
   "export.printOptions": "PDF लेआउट",
   "export.printPaper": "काग़ज़ का आकार",

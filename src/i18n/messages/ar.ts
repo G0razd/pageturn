@@ -395,6 +395,7 @@ export const ar: Messages = {
   "export.printed": "تم فتح مربع الطباعة.",
   "export.cancelled": "تم الإلغاء.",
   "export.failed": "تعذّر التصدير: {message}",
+  "export.noText": "يحتوي هذا الملف على صور فقط، لذلك لا يوجد نص لتصديره.",
   "export.convertAnother": "تحويل ملف آخر",
   "export.printOptions": "تخطيط PDF",
   "export.printPaper": "حجم الورق",

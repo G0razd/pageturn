@@ -5,6 +5,7 @@ import { openBook } from "../src/book/open.ts";
 import type { AskPassword } from "../src/book/types.ts";
 import { convertFile } from "../src/convert/convertFile.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
+import { prepareNodePdf } from "./pdfFile.ts";
 
 vi.mock("../src/export/runExport.ts", () => ({
   runExport: vi.fn(async (book: { pageCount: number }) => ({
@@ -35,21 +36,7 @@ function reader(...answers: string[]) {
   return { asked, ask };
 }
 
-beforeAll(async () => {
-  const { GlobalWorkerOptions } = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  await import("../src/book/pdf.ts");
-  GlobalWorkerOptions.workerSrc = new URL(
-    GlobalWorkerOptions.workerSrc.replace(/^\//, "../").replace(/[?].*$/, ""),
-    import.meta.url,
-  ).href;
-  Blob.prototype.arrayBuffer ??= function (this: Blob) {
-    return new Promise((resolve) => {
-      const source = new FileReader();
-      source.onload = () => resolve(source.result as ArrayBuffer);
-      source.readAsArrayBuffer(this);
-    });
-  };
-});
+beforeAll(prepareNodePdf);
 
 beforeEach(() => setActiveLocale("en"));
 

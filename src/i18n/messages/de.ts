@@ -375,6 +375,7 @@ export const de: Messages = {
   "export.printed": "Druckdialog geöffnet.",
   "export.cancelled": "Abgebrochen.",
   "export.failed": "Export fehlgeschlagen: {message}",
+  "export.noText": "Diese Datei enthält nur Bilder, also keinen Text zum Exportieren.",
   "export.convertAnother": "Weitere Datei konvertieren",
   "export.printOptions": "PDF-Layout",
   "export.printPaper": "Papierformat",

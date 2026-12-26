@@ -394,6 +394,7 @@ export const pl: Messages = {
   "export.printed": "Otwarto okno drukowania.",
   "export.cancelled": "Anulowano.",
   "export.failed": "Nie udało się wyeksportować: {message}",
+  "export.noText": "Ten plik zawiera tylko obrazy, więc nie ma w nim tekstu do wyeksportowania.",
   "export.convertAnother": "Konwertuj kolejny plik",
   "export.printOptions": "Układ PDF",
   "export.printPaper": "Rozmiar papieru",

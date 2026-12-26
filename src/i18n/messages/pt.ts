@@ -370,6 +370,7 @@ export const pt: Messages = {
   "export.printed": "Janela de impressão aberta.",
   "export.cancelled": "Cancelado.",
   "export.failed": "Não foi possível exportar: {message}",
+  "export.noText": "Este arquivo contém apenas imagens, então não há texto para exportar.",
   "export.convertAnother": "Converter outro arquivo",
   "export.printOptions": "Layout do PDF",
   "export.printPaper": "Tamanho do papel",

@@ -6,7 +6,7 @@
     <title>Convert PDF to TXT Online — Free, Private</title>
     <meta
       name="description"
-      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text stay empty. No upload."
+      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text cannot be converted. No upload."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Convert PDF to TXT Online — Free, Private" />
     <meta
       property="og:description"
-      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text stay empty. No upload."
+      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text cannot be converted. No upload."
     />
     <meta property="og:url" content="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
     <meta property="og:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
@@ -25,7 +25,7 @@
     <meta name="twitter:title" content="Convert PDF to TXT Online — Free, Private" />
     <meta
       name="twitter:description"
-      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text stay empty. No upload."
+      content="Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text cannot be converted. No upload."
     />
     <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
     <link rel="stylesheet" href="/seo.css" />
@@ -106,20 +106,20 @@
       <h2>Why turn PDF into TXT</h2>
       <p>
         Pageturn pulls the text layer out of every page with the PDF engine inside your browser and writes it
-        in reading order as one UTF-8 file. Pages are separated by blank lines.
+        in reading order as one UTF-8 file. Lines are joined into paragraphs, with a blank line between them.
       </p>
       <p>
         No file leaves your computer, which matters when the PDF is a contract, a report or a school paper.
       </p>
       <h2>What carries over</h2>
       <ul>
-        <li>All selectable text, page by page</li>
-        <li>Line and paragraph breaks where the PDF encodes them</li>
+        <li>All selectable text, in page order</li>
+        <li>Paragraphs, with words split at a line end joined again</li>
         <li>Unicode characters</li>
       </ul>
       <h2>Limits to know about</h2>
       <ul>
-        <li>A PDF made of scanned images has no text layer, so the result is empty.</li>
+        <li>A PDF made of scanned images has no text layer, so there is nothing to save.</li>
         <li>
           Tables, columns and footnotes come out in the order the PDF stores them, which can look jumbled.
         </li>

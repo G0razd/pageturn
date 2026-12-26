@@ -56,7 +56,7 @@
               "name": "What if my PDF is a scan?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The result is empty, because there is no text to extract without OCR."
+                "text": "Pageturn tells you that the file holds only pictures and saves nothing. Without OCR there is no text to extract."
               }
             }
           ]
@@ -106,19 +106,19 @@
       <h2>Why turn PDF into HTML</h2>
       <p>
         Pageturn extracts the text layer, groups lines into paragraphs and writes a plain HTML document with
-        the pages one after another. It opens in any browser, offline, and wraps to the window width.
+        the text in page order. It opens in any browser, offline, and wraps to the window width.
       </p>
       <p>It does not reproduce the PDF's design. For that, keep the PDF.</p>
       <h2>What carries over</h2>
       <ul>
         <li>Paragraph text in reading order</li>
-        <li>Page separation</li>
+        <li>A contents list</li>
         <li>Unicode characters</li>
       </ul>
       <h2>Limits to know about</h2>
       <ul>
         <li>Layout, fonts, images and tables of the PDF are not reproduced.</li>
-        <li>Scanned PDFs without a text layer give an empty page.</li>
+        <li>Scanned PDFs without a text layer cannot be converted.</li>
       </ul>
       <h2>How to convert PDF to HTML</h2>
       <ol>
@@ -133,7 +133,10 @@
       <h3>Can I publish the result?</h3>
       <p>Technically yes, if you hold the rights to the content. The markup is plain and sanitised.</p>
       <h3>What if my PDF is a scan?</h3>
-      <p>The result is empty, because there is no text to extract without OCR.</p>
+      <p>
+        Pageturn tells you that the file holds only pictures and saves nothing. Without OCR there is no text
+        to extract.
+      </p>
       <h2>Related pages</h2>
       <ul>
         <li><a href="/convert/">All e-book converters</a></li>

@@ -394,6 +394,7 @@ export const sk: Messages = {
   "export.printed": "Tlačové okno je otvorené.",
   "export.cancelled": "Zrušené.",
   "export.failed": "Export zlyhal: {message}",
+  "export.noText": "Súbor obsahuje len obrázky, nie je v ňom žiadny text na export.",
   "export.convertAnother": "Previesť ďalší súbor",
   "export.printOptions": "Rozloženie PDF",
   "export.printPaper": "Veľkosť papiera",

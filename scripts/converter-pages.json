@@ -543,18 +543,18 @@
       ],
       "carries": [
         "Text in reading order, as the PDF stores it",
-        "Paragraph breaks where they can be detected",
+        "Paragraphs rebuilt from the lines of the page, also across page breaks",
         "Title from the file's properties"
       ],
       "limits": [
-        "Only the text layer is extracted. A scanned PDF without text produces an empty book.",
+        "Only the text layer is extracted. A scanned PDF without text is not converted; Pageturn tells you it holds only pictures.",
         "Images, multi-column layouts, tables and headers or footers are not rebuilt.",
         "Pageturn writes EPUB, not MOBI or AZW3."
       ],
       "faq": [
         {
-          "q": "Why is my converted book empty?",
-          "a": "The PDF is probably a scan, which holds pictures of pages rather than text. It needs OCR first."
+          "q": "Why does it say my PDF holds only pictures?",
+          "a": "The PDF is a scan, which holds pictures of pages rather than text. It needs OCR first."
         },
         {
           "q": "Will the images be kept?",
@@ -565,27 +565,27 @@
           "a": "Yes, send the EPUB through Send to Kindle; Amazon converts it for the device."
         },
         {
-          "q": "Why do page numbers show up in the text?",
-          "a": "Running headers and page numbers are part of the PDF's text layer, so they can appear between paragraphs."
+          "q": "Why do page headers show up in the text?",
+          "a": "Running headers are part of the PDF's text layer, so they can appear between paragraphs. Page numbers on a line of their own are left out."
         }
       ]
     },
     {
       "from": "pdf",
       "to": "txt",
-      "description": "Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text stay empty. No upload.",
+      "description": "Extract the text of a PDF as a TXT file, free in your browser. Text layer only; scanned PDFs without text cannot be converted. No upload.",
       "lead": "To search a document, feed it to a speech tool or reuse a quote, plain text from a PDF is often all you need.",
       "body": [
-        "Pageturn pulls the text layer out of every page with the PDF engine inside your browser and writes it in reading order as one UTF-8 file. Pages are separated by blank lines.",
+        "Pageturn pulls the text layer out of every page with the PDF engine inside your browser and writes it in reading order as one UTF-8 file. Lines are joined into paragraphs, with a blank line between them.",
         "No file leaves your computer, which matters when the PDF is a contract, a report or a school paper."
       ],
       "carries": [
-        "All selectable text, page by page",
-        "Line and paragraph breaks where the PDF encodes them",
+        "All selectable text, in page order",
+        "Paragraphs, with words split at a line end joined again",
         "Unicode characters"
       ],
       "limits": [
-        "A PDF made of scanned images has no text layer, so the result is empty.",
+        "A PDF made of scanned images has no text layer, so there is nothing to save.",
         "Tables, columns and footnotes come out in the order the PDF stores them, which can look jumbled."
       ],
       "faq": [
@@ -606,17 +606,13 @@
     {
       "from": "pdf",
       "to": "md",
-      "description": "Convert a PDF to Markdown by extracting its text layer in your browser. Free, private, no upload. Scans without text stay empty.",
+      "description": "Convert a PDF to Markdown by extracting its text layer in your browser. Free, private, no upload. Scans without text cannot be converted.",
       "lead": "Notes tools and documentation sites like Markdown. Getting the text of a PDF into that shape saves a lot of copy and paste.",
       "body": [
-        "Pageturn extracts the text layer, joins lines into paragraphs and separates pages and sections with blank lines. The output is a single Markdown file ready for a notes app or a repository.",
+        "Pageturn extracts the text layer, joins lines into paragraphs and separates them with blank lines. The output is a single Markdown file ready for a notes app or a repository.",
         "Treat it as a strong first draft: PDF stores positioned text rather than structure, so headings and lists often need a quick tidy."
       ],
-      "carries": [
-        "Paragraph text in reading order",
-        "Blank-line separation of pages and sections",
-        "Unicode characters"
-      ],
+      "carries": ["Paragraph text in reading order", "A heading for every 20 pages", "Unicode characters"],
       "limits": [
         "Headings, lists and tables are not reliably detected in PDF text.",
         "Images are left out and scanned pages give no text."
@@ -642,13 +638,13 @@
       "description": "Turn the text of a PDF into a simple HTML page in your browser. Text layer only, no upload. Free and private.",
       "lead": "An HTML page reads on any screen, can be linked to and is easy to paste into a CMS. This turns a PDF's words into exactly that.",
       "body": [
-        "Pageturn extracts the text layer, groups lines into paragraphs and writes a plain HTML document with the pages one after another. It opens in any browser, offline, and wraps to the window width.",
+        "Pageturn extracts the text layer, groups lines into paragraphs and writes a plain HTML document with the text in page order. It opens in any browser, offline, and wraps to the window width.",
         "It does not reproduce the PDF's design. For that, keep the PDF."
       ],
-      "carries": ["Paragraph text in reading order", "Page separation", "Unicode characters"],
+      "carries": ["Paragraph text in reading order", "A contents list", "Unicode characters"],
       "limits": [
         "Layout, fonts, images and tables of the PDF are not reproduced.",
-        "Scanned PDFs without a text layer give an empty page."
+        "Scanned PDFs without a text layer cannot be converted."
       ],
       "faq": [
         {
@@ -661,7 +657,7 @@
         },
         {
           "q": "What if my PDF is a scan?",
-          "a": "The result is empty, because there is no text to extract without OCR."
+          "a": "Pageturn tells you that the file holds only pictures and saves nothing. Without OCR there is no text to extract."
         }
       ]
     },
@@ -697,11 +693,11 @@
     {
       "from": "djvu",
       "to": "txt",
-      "description": "Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text give an empty file.",
+      "description": "Extract the text layer of a DjVu file as plain TXT in your browser. Free, private. Scans without text cannot be converted.",
       "lead": "Some DjVu files carry a hidden text layer from OCR. This pulls it out so you can search it, copy it or feed it to other tools.",
       "body": [
         "Pageturn reads the text stored in each DjVu page and writes it as UTF-8, one page after another. Nothing is recognised from the images, only existing text is read.",
-        "If the file is a bare scan without OCR, the TXT will be empty."
+        "If the file is a bare scan without OCR, Pageturn says so and saves nothing."
       ],
       "carries": ["The OCR text of each page", "Page order", "Unicode characters"],
       "limits": [
@@ -710,7 +706,7 @@
       ],
       "faq": [
         {
-          "q": "Why is my TXT empty?",
+          "q": "Why does it say my DjVu holds only pictures?",
           "a": "Your DjVu is a plain scan with no text layer. It would need an OCR tool first."
         },
         {
@@ -726,7 +722,7 @@
     {
       "from": "djvu",
       "to": "epub",
-      "description": "Convert DjVu to EPUB by taking its text layer, in your browser. Reflowable result. Scans without text stay empty. Free, private.",
+      "description": "Convert DjVu to EPUB by taking its text layer, in your browser. Reflowable result. Scans without text cannot be converted. Free.",
       "lead": "Scanned DjVu books cannot be resized on a phone. If the file has OCR text, an EPUB made from it can.",
       "body": [
         "Pageturn reads the DjVu's text layer and builds EPUB chapters from it, producing a reflowable book you can read with any font size on an e-reader or phone.",
@@ -738,7 +734,7 @@
         "A generated title from the file name"
       ],
       "limits": [
-        "Without an OCR text layer the EPUB is empty.",
+        "A DjVu without an OCR text layer cannot be converted to EPUB.",
         "Images and page layout are not included.",
         "Recognition errors in the original text are not corrected."
       ],
@@ -978,7 +974,7 @@
       },
       {
         "q": "Does it handle scanned PDFs?",
-        "a": "Only their text layer is read, so a scan without text gives an empty result."
+        "a": "Only their text layer is read, so a scan without text cannot be converted to a text format. Pageturn tells you when that is the case."
       }
     ]
   }

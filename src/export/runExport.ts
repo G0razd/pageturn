@@ -1,4 +1,5 @@
 import type { Book } from "../book/types.ts";
+import { t } from "../i18n/translate.ts";
 import { copyAllText, downloadBlob } from "./download.ts";
 import { buildEpub } from "./epub.ts";
 import { exportFileName, exportFileType, exportFormats } from "./formats.ts";
@@ -9,7 +10,7 @@ import { pagedExportBook, reflowExportBook } from "./model.ts";
 import type { ExportBook } from "./model.ts";
 import { printBook, printRenderedPages } from "./print.ts";
 import { loadPrintSetup, type PrintSetup } from "./printOptions.ts";
-import { bookToText, extractPageTexts } from "./text.ts";
+import { bookToText, extractPageTexts, hasText } from "./text.ts";
 import type { ProgressOptions } from "./text.ts";
 
 export interface ExportOptions extends ProgressOptions {
@@ -21,6 +22,8 @@ export type ExportResult =
   | { kind: "copied"; characters: number }
   | { kind: "downloaded"; fileName: string; bytes: number }
   | { kind: "printed" };
+
+const TEXT_ONLY = new Set<ExportFormat>(["copy", "txt", "md"]);
 
 async function toExportBook(book: Book, options: ProgressOptions): Promise<ExportBook> {
   if (book.kind === "reflow") return reflowExportBook(book);
@@ -51,6 +54,8 @@ export async function runExport(
     return { kind: "printed" };
   }
   const exportBook = await toExportBook(book, progress);
+  if ((book.kind === "paged" || TEXT_ONLY.has(format)) && !hasText(exportBook))
+    throw new Error(t("export.noText"));
   if (format === "copy") {
     const text = bookToText(exportBook);
     await copyAllText(text);
