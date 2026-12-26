@@ -320,6 +320,8 @@ export const ja: Messages = {
   "error.emptyHtml": "この HTML ファイルは空です。",
   "error.emptyText": "このテキストファイルは空です。",
   "book.missingChapter": "この章はファイルに含まれていません。",
+  "book.protected":
+    "この本はコピー防止（DRM）で保護されているため、Pageturn では開けません。入手元のストアまたは図書館のアプリで開いてください。",
   "word.empty": "この文書は空です。",
   "word.encrypted":
     "この Word 文書はパスワードで保護されています。Word でパスワードを解除してから開き直してください。",

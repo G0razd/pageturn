@@ -323,6 +323,8 @@ export const tr: Messages = {
   "error.emptyHtml": "Bu HTML dosyası boş.",
   "error.emptyText": "Bu metin dosyası boş.",
   "book.missingChapter": "Bu bölüm dosyada yok.",
+  "book.protected":
+    "Bu kitap kopya korumalı (DRM), bu yüzden Pageturn onu açamıyor. Kitabı aldığınız mağazanın veya kütüphanenin uygulamasında açın.",
   "word.empty": "Bu belge boş.",
   "word.encrypted": "Bu Word belgesi parola korumalı. Word'de parolayı kaldırıp yeniden açın.",
   "word.oldDoc":

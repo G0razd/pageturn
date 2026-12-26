@@ -325,6 +325,8 @@ export const pt: Messages = {
   "error.emptyHtml": "Este arquivo HTML está vazio.",
   "error.emptyText": "Este arquivo de texto está vazio.",
   "book.missingChapter": "Este capítulo está faltando no arquivo.",
+  "book.protected":
+    "Este livro é protegido contra cópia (DRM), por isso o Pageturn não consegue abri-lo. Abra-o no aplicativo da loja ou biblioteca de onde ele veio.",
   "word.empty": "Este documento está vazio.",
   "word.encrypted":
     "Este documento do Word está protegido por senha. Remova a senha no Word e abra-o novamente.",

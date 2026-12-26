@@ -1,6 +1,7 @@
 import { EPUB } from "foliate-js/epub.js";
 import { reflowBook } from "./foliate.ts";
 import { defineGroupBy } from "./groupBy.ts";
+import { protectedBook, protectedFiles } from "./protection.ts";
 import { plainSvgLinks } from "./svgLinks.ts";
 import type { ReflowBook } from "./types.ts";
 import { unzipFile } from "./zip.ts";
@@ -31,6 +32,12 @@ export async function openEpub(file: Blob): Promise<ReflowBook> {
     },
     getSize: (name) => entry(name)?.length ?? 0,
   }).init();
+  const encryption = entry("META-INF/encryption.xml");
+  const locked = new Set(encryption && protectedFiles(decoder.decode(encryption)).map(entry));
+  const chapters = book.sections.map(({ id }) => entry(String(id)));
+  if (chapters.some((chapter) => chapter && locked.has(chapter))) throw protectedBook();
+  const { resources } = book;
+  resources.spine = resources.spine.filter(({ idref }) => resources.getItemByID(idref));
   for (const section of book.sections)
     if (!entry(String(section.id))?.length) section.load = async () => null;
   return reflowBook(book, "epub");

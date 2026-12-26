@@ -8,6 +8,7 @@ interface Item {
   href: string;
   type?: string;
   linear?: "no";
+  unlisted?: boolean;
 }
 
 const CONTAINER =
@@ -20,9 +21,8 @@ const nav = (list: string) =>
   `<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc"><ol>${list}</ol></nav></body></html>`;
 
 const packageFile = (spine: Item[]) => {
-  const items = spine.map(
-    ({ href, type = "application/xhtml+xml" }, index) =>
-      `<item id="s${index}" href="${href}" media-type="${type}"/>`,
+  const items = spine.map(({ href, type = "application/xhtml+xml", unlisted }, index) =>
+    unlisted ? "" : `<item id="s${index}" href="${href}" media-type="${type}"/>`,
   );
   const refs = spine.map(
     ({ linear }, index) => `<itemref idref="s${index}"${linear ? ` linear="${linear}"` : ""}/>`,
@@ -162,5 +162,42 @@ describe("a section outside the reading order", () => {
   it("stays out when nothing links to it", async () => {
     const book = await open(spine, { ...files, "one.xhtml": page("<p>The lantern burned.</p>") });
     expect(texts(book)).toEqual(["The lantern burned.", "Morning came."]);
+  });
+});
+
+describe("a reading order that names an item the book does not have", () => {
+  const spine: Item[] = [
+    { href: "one.xhtml" },
+    { href: "ghost.xhtml", unlisted: true },
+    { href: "two.xhtml" },
+    { href: "three.xhtml" },
+  ];
+  const files = {
+    "one.xhtml": page(
+      '<p>The lantern burned. <a href="two.xhtml">on</a> <a href="three.xhtml#end">end</a></p>',
+    ),
+    "two.xhtml": page('<p>Morning came. <a href="one.xhtml">back</a></p>'),
+    "three.xhtml": page('<p id="end">The lamp went out.</p>'),
+  };
+  const toc =
+    '<li><a href="one.xhtml">One</a></li><li><a href="two.xhtml">Two</a></li><li><a href="three.xhtml">Three</a></li>';
+
+  it("opens the chapter each contents entry names", async () => {
+    const book = await open(spine, files, toc);
+    expect(texts(book)).toEqual(["The lantern burned. on end", "Morning came. back", "The lamp went out."]);
+    expect(book.toc.map(({ label, target }) => [label, target])).toEqual([
+      ["One", { unit: 0 }],
+      ["Two", { unit: 1 }],
+      ["Three", { unit: 2 }],
+    ]);
+  });
+
+  it("opens the chapter each link names", async () => {
+    const book = await open(spine, files, toc);
+    expect(linksOf(book, 0)).toEqual([
+      { text: "on", href: "#c1", unit: "1" },
+      { text: "end", href: "#c2-end", unit: "2" },
+    ]);
+    expect(linksOf(book, 1)).toEqual([{ text: "back", href: "#c0", unit: "0" }]);
   });
 });

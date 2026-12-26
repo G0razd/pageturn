@@ -324,6 +324,8 @@ export const id: Messages = {
   "error.emptyHtml": "Berkas HTML ini kosong.",
   "error.emptyText": "Berkas teks ini kosong.",
   "book.missingChapter": "Bab ini tidak ada di dalam berkas.",
+  "book.protected":
+    "Buku ini dilindungi dari penyalinan (DRM), jadi Pageturn tidak dapat membukanya. Buka di aplikasi toko atau perpustakaan asal buku ini.",
   "word.empty": "Dokumen ini kosong.",
   "word.encrypted": "Dokumen Word ini dilindungi kata sandi. Hapus kata sandi di Word, lalu buka lagi.",
   "word.oldDoc":

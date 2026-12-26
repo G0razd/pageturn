@@ -316,6 +316,8 @@ export const ko: Messages = {
   "error.emptyHtml": "이 HTML 파일이 비어 있습니다.",
   "error.emptyText": "이 텍스트 파일이 비어 있습니다.",
   "book.missingChapter": "이 챕터가 파일에 없습니다.",
+  "book.protected":
+    "이 책은 복사 방지(DRM)가 적용되어 있어 Pageturn에서 열 수 없습니다. 책을 받은 서점이나 도서관의 앱에서 여세요.",
   "word.empty": "이 문서는 비어 있습니다.",
   "word.encrypted": "이 Word 문서는 암호로 보호되어 있습니다. Word에서 암호를 제거한 다음 다시 여세요.",
   "word.oldDoc":

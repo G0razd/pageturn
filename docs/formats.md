@@ -66,6 +66,14 @@ already rewritten to blob URLs. We then:
    showed 3,085 of its 21,884 words. A body with no such table comes out unchanged. A real data table that large
    loses its column spans.
 
+A copy-protected (DRM) book is refused with `book.protected` before a chapter is read, so it is neither saved nor
+converted (`protection.ts`): a MOBI or AZW3 whose PalmDOC `encryption` field is not 0, and an EPUB whose
+`META-INF/encryption.xml` lists a chapter with any algorithm but the two for fonts. An EPUB that encrypts only other
+files opens. The protection is only recognised, never removed. Tests: `test/protection.test.ts`.
+
+An EPUB's reading order can name an item that is not in the manifest. foliate leaves it out of `sections` but counts it
+in `resources.spine`, so `openEpub` drops it there too; links and contents entries then open the chapter they name.
+
 A contents entry without text (an empty link, a link that holds only a picture) is listed as "Untitled".
 
 A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets index into it, and `textRange`

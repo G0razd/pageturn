@@ -328,6 +328,8 @@ export const fr: Messages = {
   "error.emptyHtml": "Ce fichier HTML est vide.",
   "error.emptyText": "Ce fichier texte est vide.",
   "book.missingChapter": "Ce chapitre est absent du fichier.",
+  "book.protected":
+    "Ce livre est protégé contre la copie (DRM), Pageturn ne peut donc pas l’ouvrir. Ouvrez-le dans l’application de la librairie ou de la bibliothèque d’où il vient.",
   "word.empty": "Ce document est vide.",
   "word.encrypted":
     "Ce document Word est protégé par un mot de passe. Supprimez le mot de passe dans Word, puis rouvrez-le.",

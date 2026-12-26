@@ -322,6 +322,8 @@ export const en = {
   "error.emptyHtml": "This HTML file is empty.",
   "error.emptyText": "This text file is empty.",
   "book.missingChapter": "This chapter is missing from the file.",
+  "book.protected":
+    "This book is copy-protected (DRM), so Pageturn cannot open it. Open it in the app of the shop or library it came from.",
   "word.empty": "This document is empty.",
   "word.encrypted":
     "This Word document is password protected. Remove the password in Word and open it again.",

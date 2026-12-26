@@ -327,6 +327,8 @@ export const de: Messages = {
   "error.emptyHtml": "Diese HTML-Datei ist leer.",
   "error.emptyText": "Diese Textdatei ist leer.",
   "book.missingChapter": "Dieses Kapitel fehlt in der Datei.",
+  "book.protected":
+    "Dieses Buch ist kopiergeschützt (DRM), deshalb kann Pageturn es nicht öffnen. Öffne es in der App des Shops oder der Bibliothek, von der du es hast.",
   "word.empty": "Dieses Dokument ist leer.",
   "word.encrypted":
     "Dieses Word-Dokument ist kennwortgeschützt. Entfernen Sie das Kennwort in Word und öffnen Sie es erneut.",

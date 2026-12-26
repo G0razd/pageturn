@@ -10,6 +10,7 @@ import { thumbnail } from "../src/library/thumbnail.ts";
 import { onLaunchFiles } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import { fetchBook, type FetchedBook } from "../src/remote/fetchBook.ts";
+import { mobiFile } from "./mobiFile.ts";
 
 vi.mock("../src/book/open.ts", async (original) => ({
   ...(await original<typeof import("../src/book/open.ts")>()),
@@ -236,4 +237,17 @@ it("drops a shelf book that still asks when another file arrives", async () => {
   await settle();
   expect(window.location.hash).toBe("#/library");
   expect(page()).not.toContain("Opening");
+});
+
+it("says that a protected book cannot be opened and keeps it off the shelf", async () => {
+  const real = await vi.importActual<typeof import("../src/book/open.ts")>("../src/book/open.ts");
+  vi.mocked(openBook).mockImplementation(real.openBook);
+  await act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](mobiFile(2)));
+  await vi.waitFor(async () => {
+    await settle();
+    expect(document.querySelector('[role="alert"]')).not.toBeNull();
+  });
+  expect(page()).toContain("This book is copy-protected (DRM)");
+  expect(saveBook).not.toHaveBeenCalled();
+  expect(shown()).toBeNull();
 });

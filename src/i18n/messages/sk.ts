@@ -349,6 +349,8 @@ export const sk: Messages = {
   "error.emptyHtml": "Tento súbor HTML je prázdny.",
   "error.emptyText": "Tento textový súbor je prázdny.",
   "book.missingChapter": "Táto kapitola v súbore chýba.",
+  "book.protected":
+    "Táto kniha je chránená proti kopírovaniu (DRM), takže ju Pageturn nemôže otvoriť. Otvorte ju v aplikácii obchodu alebo knižnice, odkiaľ ju máte.",
   "word.empty": "Tento dokument je prázdny.",
   "word.encrypted": "Tento dokument Wordu je chránený heslom. Odstráňte heslo vo Worde a otvorte ho znova.",
   "word.oldDoc":

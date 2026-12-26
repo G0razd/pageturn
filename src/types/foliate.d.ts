@@ -52,13 +52,20 @@ declare module "foliate-js/mobi.js" {
 declare module "foliate-js/epub.js" {
   import type { FoliateBook } from "foliate-js/mobi.js";
 
+  export interface EpubBook extends FoliateBook {
+    resources: {
+      spine: { idref: string | null }[];
+      getItemByID(id: string | null): object | undefined;
+    };
+  }
+
   export class EPUB {
     constructor(loader: {
       loadText(name: string): string | null | Promise<string | null>;
       loadBlob(name: string): Blob | null | Promise<Blob | null>;
       getSize(name: string): number;
     });
-    init(): Promise<FoliateBook>;
+    init(): Promise<EpubBook>;
   }
 }
 

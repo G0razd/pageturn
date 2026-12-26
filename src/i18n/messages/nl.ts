@@ -326,6 +326,8 @@ export const nl: Messages = {
   "error.emptyHtml": "Dit HTML-bestand is leeg.",
   "error.emptyText": "Dit tekstbestand is leeg.",
   "book.missingChapter": "Dit hoofdstuk ontbreekt in het bestand.",
+  "book.protected":
+    "Dit boek is beveiligd tegen kopiëren (DRM), dus Pageturn kan het niet openen. Open het in de app van de winkel of bibliotheek waar het vandaan komt.",
   "word.empty": "Dit document is leeg.",
   "word.encrypted":
     "Dit Word-document is beveiligd met een wachtwoord. Verwijder het wachtwoord in Word en open het opnieuw.",

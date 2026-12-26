@@ -348,6 +348,8 @@ export const pl: Messages = {
   "error.emptyHtml": "Ten plik HTML jest pusty.",
   "error.emptyText": "Ten plik tekstowy jest pusty.",
   "book.missingChapter": "W pliku brakuje tego rozdziału.",
+  "book.protected":
+    "Ta książka jest zabezpieczona przed kopiowaniem (DRM), więc Pageturn nie może jej otworzyć. Otwórz ją w aplikacji sklepu lub biblioteki, z której pochodzi.",
   "word.empty": "Ten dokument jest pusty.",
   "word.encrypted": "Ten dokument Worda jest chroniony hasłem. Usuń hasło w Wordzie i otwórz go ponownie.",
   "word.oldDoc":
