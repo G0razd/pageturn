@@ -95,22 +95,28 @@ export function SelectionBar({
       pointerDown = true;
       setSnapshot(null);
     };
-    const onPointerUp = () => {
+    const onPointerEnd = () => {
       if (!pointerDown) return;
       pointerDown = false;
       settle();
     };
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      setSnapshot(null);
+    };
     document.addEventListener("selectionchange", onSelectionChange);
     document.addEventListener("pointerdown", onPointerDown, true);
-    document.addEventListener("pointerup", onPointerUp, true);
-    window.addEventListener("scroll", dismissBar, true);
+    document.addEventListener("pointerup", onPointerEnd, true);
+    document.addEventListener("pointercancel", onPointerEnd, true);
+    window.addEventListener("scroll", onScroll, true);
     window.addEventListener("resize", dismissBar);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("selectionchange", onSelectionChange);
       document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("pointerup", onPointerUp, true);
-      window.removeEventListener("scroll", dismissBar, true);
+      document.removeEventListener("pointerup", onPointerEnd, true);
+      document.removeEventListener("pointercancel", onPointerEnd, true);
+      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", dismissBar);
     };
   }, [dismissBar, reader]);

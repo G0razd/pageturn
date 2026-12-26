@@ -88,6 +88,14 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.book3d.enlarged .book3d-pages {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+:root:has(.book3d.enlarged) {
+  overscroll-behavior-x: none;
+}
+
 .book3d-page {
   position: absolute;
   top: 0;

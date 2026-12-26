@@ -16,6 +16,7 @@ import {
   tapDirection,
   type FlipRoles,
 } from "./spreads.ts";
+import { isEnlarged, mayTurn } from "./zoom.ts";
 
 export interface PageSource {
   count: number;
@@ -134,6 +135,8 @@ export class BookEngine {
     this.host.addEventListener("pointercancel", this.onPointerCancel);
     this.host.addEventListener("click", this.onClick);
     this.host.addEventListener("pointerleave", this.onPagesLeave);
+    window.visualViewport?.addEventListener("resize", this.onZoom);
+    this.onZoom();
     this.setParallax(options.parallax);
 
     this.settle(this.spread);
@@ -190,6 +193,7 @@ export class BookEngine {
     this.host.removeEventListener("pointercancel", this.onPointerCancel);
     this.host.removeEventListener("click", this.onClick);
     this.host.removeEventListener("pointerleave", this.onPagesLeave);
+    window.visualViewport?.removeEventListener("resize", this.onZoom);
     this.setParallax(false);
     for (const [index, mounted] of this.mounted) this.source.clear?.(index, mounted.page);
     this.mounted.clear();
@@ -495,6 +499,8 @@ export class BookEngine {
     void this.source.fill(index, page);
   }
 
+  private readonly onZoom = () => this.host.classList.toggle("enlarged", isEnlarged(zoomScale()));
+
   private pointerX(clientX: number): number {
     const rect = this.pages.getBoundingClientRect();
     return rect.width > 0 ? (clientX - rect.left) / rect.width : 0.5;
@@ -583,7 +589,8 @@ export class BookEngine {
     const x = this.pointerX(event.clientX);
     const direction: 1 | -1 = x >= 0.5 ? 1 : -1;
     const zone = this.source.spread ? MOUSE_GRAB_ZONE / 2 : MOUSE_GRAB_ZONE;
-    const grab = event.pointerType !== "mouse" || (direction === 1 ? x > 1 - zone : x < zone);
+    const inZone = this.touch || (direction === 1 ? x > 1 - zone : x < zone);
+    const grab = inZone && mayTurn(this.touch, zoomScale());
     this.press = {
       pointerId: event.pointerId,
       x0: event.clientX,
@@ -725,7 +732,7 @@ export class BookEngine {
       this.options.onPageClick(event);
       return;
     }
-    if (window.getSelection()?.toString()) return;
+    if (window.getSelection()?.toString() || !mayTurn(this.touch, zoomScale())) return;
     const direction = tapDirection(this.pointerX(event.clientX), {
       spread: this.source.spread,
       focus: this.options.focus(),
@@ -763,6 +770,10 @@ function div(className: string): HTMLDivElement {
   const element = document.createElement("div");
   element.className = className;
   return element;
+}
+
+function zoomScale(): number {
+  return window.visualViewport?.scale ?? 1;
 }
 
 function clampUnit(value: number): number {

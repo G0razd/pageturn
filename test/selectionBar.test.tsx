@@ -42,6 +42,13 @@ function show(selectionActions: SelectionAction[]) {
   );
 }
 
+const point = (type: string) =>
+  act(() => {
+    reader.dispatchEvent(new MouseEvent(type, { bubbles: true }));
+  });
+
+const wait = () => act(() => void vi.advanceTimersByTime(300));
+
 function select(from: string, to: string) {
   const range = document.createRange();
   range.setStart(document.querySelector(from)!.firstChild!, 0);
@@ -96,4 +103,35 @@ it("gives no span for a selection over two chapters, and leaves the key of an un
   expect(run).not.toHaveBeenCalled();
   expect(readerKey).toHaveBeenCalledTimes(1);
   window.removeEventListener("keydown", readerKey);
+});
+
+it("shows the bar after a long press that the browser ends with pointercancel", () => {
+  show([]);
+  point("pointerdown");
+  select("em", "em");
+  expect(buttons()).toEqual([]);
+  point("pointercancel");
+  wait();
+  expect(buttons()).toEqual(["Copy"]);
+});
+
+it("stays hidden while a finger or the mouse is selecting", () => {
+  show([]);
+  point("pointerdown");
+  select("em", "em");
+  select("em", '[data-unit="4"] p');
+  expect(buttons()).toEqual([]);
+  point("pointerup");
+  wait();
+  expect(buttons()).toEqual(["Copy"]);
+});
+
+it("stays hidden when the cancelled press was the start of a scroll", () => {
+  show([]);
+  select("em", "em");
+  point("pointerdown");
+  point("pointercancel");
+  act(() => void window.dispatchEvent(new Event("scroll")));
+  wait();
+  expect(buttons()).toEqual([]);
 });

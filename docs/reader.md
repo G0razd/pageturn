@@ -69,7 +69,9 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   `preventDefault`ed so the stage does not also toggle them; `tapDirection`).
   Links, a text selection and a drag never turn on click. Touch drags anywhere, and
   the way the finger moves decides the direction (`dragDirection`); a mouse drags from the outer 18 % of the page. A drag scrubs the same animations (`currentTime`), and on release completes past 35 % or on a flick,
-  else plays back.
+  else plays back. While the page is enlarged with two fingers (`zoom.ts`, `visualViewport.scale` above 1.05), a touch
+  neither drags nor turns, and the host's `enlarged` class adds `pan-x` to `touch-action`, so one finger moves the
+  enlarged page; the root then gets `overscroll-behavior-x: none`, or a drag past the left edge goes Back and closes the book. The mouse and links work as before.
 - **3D**: the book sits on a leather board with page-stack edges whose depth follows the pages read and left
   (`stackDepth`), a floor shadow, and tilts toward the mouse (`--tilt-x` / `--tilt-y`, updated once per frame only
   while the mouse moves; no idle loop). It enters with a short 3D swing. Light mode, reduced motion and phones
@@ -317,7 +319,7 @@ uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is fals
 
 Selecting text in the book view (`.flip-page`), the scroll view (`.pt-scroll-article`) or the PDF text layer (`.textLayer`)
 shows `plugins/SelectionBar.tsx` (mounted once in `Reader.tsx`) after the selection settles (220 ms, and after the
-pointer is released): Define, Explain (both from `lookup/plugin.tsx`, see [plugins.md](plugins.md)), Copy. It sits above the selection, below when there is no room, and below on touch so it
+pointer is released, or cancelled: Android ends a long press with `pointercancel`): Define, Explain (both from `lookup/plugin.tsx`, see [plugins.md](plugins.md)), Copy. It sits above the selection, below when there is no room, and below on touch so it
 stays clear of the native menu (`placeFloating`). It hides on collapse, scroll, resize, a new press and `Esc`;
 `D` / `E` run Define / Explain while it shows. Define needs at most 3 words (48 characters), Explain at most 8 (120).
 
