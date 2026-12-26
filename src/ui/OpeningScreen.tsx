@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useT } from "../i18n/I18nProvider.tsx";
 import { ProgressCard } from "../reader/LayoutProgress.tsx";
 import { themeStyle, useSettings } from "../reader/settings.ts";
 
@@ -33,10 +34,26 @@ export function OpeningFrame({
   );
 }
 
-export function OpeningScreen({ text, fraction = null }: { text: string; fraction?: number | null }) {
+export function OpeningScreen({
+  text,
+  fraction = null,
+  onCancel,
+}: {
+  text: string;
+  fraction?: number | null;
+  onCancel?(): void;
+}) {
+  const t = useT();
   return (
     <OpeningFrame title="Pageturn">
-      <ProgressCard text={text} fraction={fraction} />
+      <div className="pt-opening-status">
+        <ProgressCard text={text} fraction={fraction} />
+        {onCancel && (
+          <button className="pt-button secondary" onClick={onCancel}>
+            {t("export.cancel")}
+          </button>
+        )}
+      </div>
     </OpeningFrame>
   );
 }

@@ -347,6 +347,12 @@ export const cs: Messages = {
     "Tento soubor pochází z Wordu 95 nebo staršího. Uložte ho ve Wordu jako .docx a otevřete ho zde.",
   "word.docNotice":
     "Toto je starý soubor Wordu .doc, proto se zobrazuje jen jeho text. Uložte ho ve Wordu jako .docx a uvidíte nadpisy, tabulky i obrázky.",
+  "password.title": "Toto PDF je chráněné heslem",
+  "password.label": "Heslo",
+  "password.wrong": "S tímto heslem se PDF neotevřelo. Zkontrolujte velká písmena a zadejte heslo znovu.",
+  "password.note":
+    "Heslo se použije jen v tomto zařízení a neuloží se. Při dalším otevření PDF ho zadáte znovu.",
+  "pdf.encrypted": "Toto PDF je chráněné heslem. Uložte si kopii bez hesla a otevřete ji.",
   "error.djvuDecoder": "Dekodér DjVu se nepodařilo načíst.",
   "error.invalidLink": "Zadejte odkaz, který začíná na http:// nebo https://.",
   "error.unreachable": "Odkaz není dostupný. Zkontrolujte adresu a připojení.",

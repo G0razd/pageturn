@@ -327,6 +327,13 @@ export const fr: Messages = {
     "Ce fichier provient de Word 95 ou d’une version plus ancienne. Enregistrez-le au format .docx dans Word pour l’ouvrir ici.",
   "word.docNotice":
     "Ceci est un ancien fichier Word .doc : seul son texte est affiché. Enregistrez-le au format .docx dans Word pour voir les titres, les tableaux et les images.",
+  "password.title": "Ce PDF demande un mot de passe",
+  "password.label": "Mot de passe",
+  "password.wrong":
+    "Le PDF ne s’est pas ouvert avec ce mot de passe. Vérifiez les majuscules et saisissez-le à nouveau.",
+  "password.note":
+    "Le mot de passe sert uniquement sur cet appareil et n’est pas enregistré. Vous le saisirez à nouveau à la prochaine ouverture du PDF.",
+  "pdf.encrypted": "Ce PDF demande un mot de passe. Enregistrez une copie sans mot de passe et ouvrez-la.",
   "error.djvuDecoder": "Le décodeur DjVu n’a pas pu être chargé.",
   "error.invalidLink": "Saisissez un lien commençant par http:// ou https://.",
   "error.unreachable": "Le lien est inaccessible. Vérifiez l’adresse et votre connexion.",

@@ -323,6 +323,12 @@ export const id: Messages = {
     "File ini berasal dari Word 95 atau yang lebih lama. Simpan sebagai .docx di Word untuk membukanya di sini.",
   "word.docNotice":
     "Ini file Word .doc lama, jadi hanya teksnya yang ditampilkan. Simpan sebagai .docx di Word untuk melihat judul, tabel, dan gambar.",
+  "password.title": "PDF ini memerlukan kata sandi",
+  "password.label": "Kata sandi",
+  "password.wrong": "PDF tidak terbuka dengan kata sandi itu. Periksa huruf besarnya, lalu ketik lagi.",
+  "password.note":
+    "Kata sandi hanya digunakan di perangkat ini dan tidak disimpan. Saat membuka PDF ini lagi, Anda perlu mengetiknya kembali.",
+  "pdf.encrypted": "PDF ini memerlukan kata sandi. Simpan salinan tanpa kata sandi, lalu buka salinan itu.",
   "error.djvuDecoder": "Dekoder DjVu tidak dapat dimuat.",
   "error.invalidLink": "Masukkan tautan yang diawali http:// atau https://.",
   "error.unreachable": "Tautan tidak dapat dijangkau. Periksa alamat dan koneksi Anda.",

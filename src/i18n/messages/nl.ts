@@ -324,6 +324,13 @@ export const nl: Messages = {
   "word.oldDoc": "Dit bestand komt uit Word 95 of ouder. Sla het in Word op als .docx om het hier te openen.",
   "word.docNotice":
     "Dit is een oud Word-.doc-bestand, dus alleen de tekst wordt getoond. Sla het in Word op als .docx om koppen, tabellen en afbeeldingen te zien.",
+  "password.title": "Deze pdf vraagt om een wachtwoord",
+  "password.label": "Wachtwoord",
+  "password.wrong":
+    "De pdf ging niet open met dit wachtwoord. Controleer de hoofdletters en typ het opnieuw.",
+  "password.note":
+    "Het wachtwoord wordt alleen op dit apparaat gebruikt en niet opgeslagen. De volgende keer dat je de pdf opent, typ je het opnieuw.",
+  "pdf.encrypted": "Deze pdf vraagt om een wachtwoord. Sla een kopie zonder wachtwoord op en open die.",
   "error.djvuDecoder": "De DjVu-decoder kon niet worden geladen.",
   "error.invalidLink": "Voer een link in die begint met http:// of https://.",
   "error.unreachable": "De link is niet bereikbaar. Controleer het adres en je verbinding.",

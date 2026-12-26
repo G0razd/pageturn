@@ -43,7 +43,8 @@ The reader fills its parent, so the parent needs a height. `examples/react` is a
 Text size and spacing in `settings` count only with `layout: "custom"`. A size of `"auto"` follows the reader's own size; `original` and `fit` bring their own
 ([reader.md](reader.md)).
 
-`openBook(blob, name)` opens a book without the component and `exportBook(book, format)` saves it as another format
+`openBook(blob, name, askPassword?)` opens a book without the component (`askPassword(wrong)` returns a promise of the
+password of a protected PDF; without it such a PDF is refused, and the component itself asks the reader) and `exportBook(book, format)` saves it as another format
 (`txt`, `md`, `html`, `epub`, or `copy` to the clipboard). `pdf-print` prints every book except a PDF; a PDF has
 `pdf-original`, which saves the file you pass as `originalFile`.
 

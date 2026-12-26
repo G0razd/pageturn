@@ -11,7 +11,9 @@ import { useT } from "../i18n/I18nProvider.tsx";
 import { LanguageSwitcher } from "../i18n/LanguageSwitcher.tsx";
 import { useSettings } from "../reader/settings.ts";
 import { Icon } from "../ui/Icon.tsx";
+import { PasswordForm } from "../ui/PasswordForm.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
+import { usePasswordQuestion } from "../ui/usePasswordQuestion.ts";
 import { convertFile } from "./convertFile.ts";
 import { usePreviewBook } from "./usePreviewBook.ts";
 import { CONVERT_TARGETS, type ConvertRoute, type ConvertTarget } from "./route.ts";
@@ -35,6 +37,7 @@ export function Converter({ route }: { route: ConvertRoute }) {
   const [target, setTarget] = useState<ConvertTarget>(route.to ?? "epub");
   const [dragging, setDragging] = useState(false);
   const { state, start, cancel, reset } = useExport();
+  const { question, askUntil } = usePasswordQuestion();
   const running = state.status === "running";
   const print = usePrintSetup();
   const printing = target === "pdf" && picked?.format !== "pdf";
@@ -134,7 +137,13 @@ export function Converter({ route }: { route: ConvertRoute }) {
             onClick={() =>
               picked &&
               start(target, (context) =>
-                convertFile(picked.file, picked.file.name, target, context, print.setup),
+                convertFile(
+                  picked.file,
+                  picked.file.name,
+                  target,
+                  { ...context, askPassword: askUntil(context.signal, cancel) },
+                  print.setup,
+                ),
               )
             }
           >
@@ -152,7 +161,7 @@ export function Converter({ route }: { route: ConvertRoute }) {
         {printing && previewHtml && <PrintPreview html={previewHtml} setup={print.setup} />}
 
         {unsupported && <p className="pt-error">{t("convert.unsupported")}</p>}
-        <ExportStatus state={state} onCancel={cancel} />
+        {question ? <PasswordForm question={question} /> : <ExportStatus state={state} onCancel={cancel} />}
       </main>
 
       <SiteFooter />

@@ -347,6 +347,12 @@ export const pl: Messages = {
     "Ten plik pochodzi z Worda 95 lub starszego. Zapisz go w Wordzie jako .docx, aby otworzyć go tutaj.",
   "word.docNotice":
     "To stary plik Worda .doc, więc wyświetlany jest tylko jego tekst. Zapisz go w Wordzie jako .docx, aby zobaczyć nagłówki, tabele i obrazy.",
+  "password.title": "Ten plik PDF wymaga hasła",
+  "password.label": "Hasło",
+  "password.wrong": "Plik PDF nie otworzył się z tym hasłem. Sprawdź wielkie litery i wpisz hasło ponownie.",
+  "password.note":
+    "Hasło jest używane tylko na tym urządzeniu i nie jest zapisywane. Przy następnym otwarciu pliku PDF wpiszesz je ponownie.",
+  "pdf.encrypted": "Ten plik PDF wymaga hasła. Zapisz kopię bez hasła i otwórz ją.",
   "error.djvuDecoder": "Nie udało się załadować dekodera DjVu.",
   "error.invalidLink": "Wpisz link zaczynający się od http:// lub https://.",
   "error.unreachable": "Link jest nieosiągalny. Sprawdź adres i połączenie.",

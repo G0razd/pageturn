@@ -310,6 +310,11 @@ export const zh: Messages = {
   "word.oldDoc": "此文件来自 Word 95 或更早版本。请在 Word 中另存为 .docx 后在此打开。",
   "word.docNotice":
     "这是旧版 Word .doc 文件，因此只显示文字。请在 Word 中另存为 .docx 以查看标题、表格和图片。",
+  "password.title": "此 PDF 需要密码",
+  "password.label": "密码",
+  "password.wrong": "使用此密码无法打开 PDF。请检查大小写后重新输入。",
+  "password.note": "密码仅在此设备上使用，不会保存。下次打开此 PDF 时需要重新输入。",
+  "pdf.encrypted": "此 PDF 需要密码。请保存一份不带密码的副本，然后打开该副本。",
   "error.djvuDecoder": "无法加载 DjVu 解码器。",
   "error.invalidLink": "请输入以 http:// 或 https:// 开头的链接。",
   "error.unreachable": "无法访问该链接。请检查地址和网络连接。",

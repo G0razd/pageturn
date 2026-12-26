@@ -320,6 +320,14 @@ export const ja: Messages = {
     "このファイルは Word 95 以前の形式です。ここで開くには Word で .docx として保存してください。",
   "word.docNotice":
     "古い Word の .doc ファイルのため、本文のみを表示しています。見出し・表・画像を表示するには Word で .docx として保存してください。",
+  "password.title": "この PDF にはパスワードが必要です",
+  "password.label": "パスワード",
+  "password.wrong":
+    "このパスワードでは PDF を開けませんでした。大文字と小文字を確認して、もう一度入力してください。",
+  "password.note":
+    "パスワードはこのデバイスでのみ使用され、保存されません。次に PDF を開くときは、もう一度入力します。",
+  "pdf.encrypted":
+    "この PDF にはパスワードが必要です。パスワードなしのコピーを保存して、そちらを開いてください。",
   "error.djvuDecoder": "DjVu デコーダーを読み込めませんでした。",
   "error.invalidLink": "http:// または https:// で始まるリンクを入力してください。",
   "error.unreachable": "リンク先に接続できませんでした。アドレスとネットワーク接続を確認してください。",

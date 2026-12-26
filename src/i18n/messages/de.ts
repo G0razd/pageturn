@@ -326,6 +326,13 @@ export const de: Messages = {
     "Diese Datei stammt aus Word 95 oder älter. Speichern Sie sie in Word als .docx, um sie hier zu öffnen.",
   "word.docNotice":
     "Dies ist eine alte Word-.doc-Datei, daher wird nur ihr Text angezeigt. Speichern Sie sie in Word als .docx, um Überschriften, Tabellen und Bilder zu sehen.",
+  "password.title": "Dieses PDF braucht ein Passwort",
+  "password.label": "Passwort",
+  "password.wrong":
+    "Mit diesem Passwort ließ sich das PDF nicht öffnen. Prüfe die Großschreibung und gib es noch einmal ein.",
+  "password.note":
+    "Das Passwort wird nur auf diesem Gerät verwendet und nicht gespeichert. Beim nächsten Öffnen gibst du es wieder ein.",
+  "pdf.encrypted": "Dieses PDF braucht ein Passwort. Speichere eine Kopie ohne Passwort und öffne diese.",
   "error.djvuDecoder": "Der DjVu-Decoder konnte nicht geladen werden.",
   "error.invalidLink": "Gib einen Link ein, der mit http:// oder https:// beginnt.",
   "error.unreachable": "Der Link ist nicht erreichbar. Prüfe die Adresse und deine Verbindung.",
