@@ -65,5 +65,5 @@ export function useOpening({ initialText, canLeave, onLeave, onError }: OpeningO
     [askUntil, canLeave, leave],
   );
 
-  return { opening, question, askUntil, run, abandon, leave };
+  return { opening, question, run, abandon, leave };
 }

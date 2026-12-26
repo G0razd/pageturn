@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
-import { act } from "react";
+import { act, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../src/App.tsx";
 import { openBook } from "../src/book/open.ts";
 import type { AskPassword, Book } from "../src/book/types.ts";
 import { saveBook } from "../src/library/store.ts";
+import { thumbnail } from "../src/library/thumbnail.ts";
+import { onLaunchFiles } from "../src/pwa.ts";
+import type { Reader } from "../src/reader/Reader.tsx";
 import { fetchBook, type FetchedBook } from "../src/remote/fetchBook.ts";
 
 vi.mock("../src/book/open.ts", async (original) => ({
@@ -14,8 +17,9 @@ vi.mock("../src/book/open.ts", async (original) => ({
   openBook: vi.fn(),
 }));
 vi.mock("../src/remote/fetchBook.ts", () => ({ fetchBook: vi.fn() }));
+vi.mock("../src/pwa.ts", () => ({ onLaunchFiles: vi.fn() }));
 vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
-vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined }));
+vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: vi.fn(async () => undefined) }));
 vi.mock("../src/library/store.ts", async (original) => ({
   ...(await original<typeof import("../src/library/store.ts")>()),
   listBooks: async () => [],
@@ -25,7 +29,11 @@ vi.mock("../src/library/store.ts", async (original) => ({
   saveBook: vi.fn(async (_file: Blob, name: string) => ({ id: name, location: { unit: 0, progress: 0 } })),
 }));
 vi.mock("../src/reader/Reader.tsx", () => ({
-  Reader: ({ bookId }: { bookId: string }) => <p id="reader">{bookId}</p>,
+  Reader: ({ bookId, initial, onProgress }: ComponentProps<typeof Reader>) => (
+    <button id="reader" data-unit={initial.unit} onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5)}>
+      {bookId}
+    </button>
+  ),
 }));
 
 let root: Root;
@@ -45,6 +53,9 @@ function type(selector: string, value: string) {
   return act(async () => field.dispatchEvent(new Event("input", { bubbles: true })));
 }
 
+const launchFile = (name: string) =>
+  act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](new File(["x"], name)));
+
 async function openLink(url: string) {
   await type('input[type="url"]', url);
   await press("Open");
@@ -60,6 +71,8 @@ beforeEach(async () => {
     removeEventListener: () => undefined,
   }));
   downloads = [];
+  vi.mocked(saveBook).mockClear();
+  vi.mocked(thumbnail).mockClear();
   vi.mocked(openBook)
     .mockReset()
     .mockImplementation(async () => book());
@@ -149,6 +162,7 @@ it("asks for the password of a book, again after a wrong one, and opens it", asy
   await press("Open");
   await settle();
   expect(shown()).toBe("locked.pdf");
+  expect(thumbnail).not.toHaveBeenCalled();
 });
 
 it("leaves the password question without an error", async () => {
@@ -192,4 +206,34 @@ it("asks for the password in the converter and lets the reader stop there", asyn
   await press("Cancel");
   expect(document.querySelector('input[type="password"]')).toBeNull();
   expect(page()).toContain("Cancelled.");
+});
+
+it("returns to the page being read when another file is cancelled", async () => {
+  await launchFile("first.epub");
+  await settle();
+  expect(thumbnail).toHaveBeenCalledTimes(1);
+  await act(async () => document.querySelector<HTMLButtonElement>("#reader")!.click());
+  vi.mocked(openBook).mockImplementation(lockedBook);
+  await launchFile("locked.pdf");
+  expect(page()).toContain("This PDF needs a password");
+  await press("Cancel");
+  await settle();
+  expect(shown()).toBe("first.epub");
+  expect(document.querySelector<HTMLElement>("#reader")!.dataset.unit).toBe("50");
+});
+
+it("drops a shelf book that still asks when another file arrives", async () => {
+  vi.mocked(openBook).mockImplementation(lockedBook);
+  await act(async () => {
+    window.location.hash = "#/read/shelf";
+  });
+  await settle();
+  vi.mocked(openBook).mockImplementation(() => new Promise(() => undefined));
+  await launchFile("second.epub");
+  expect(document.querySelector('input[type="password"]')).toBeNull();
+  expect(page()).toContain("Opening “second.epub”…");
+  await press("Cancel");
+  await settle();
+  expect(window.location.hash).toBe("#/library");
+  expect(page()).not.toContain("Opening");
 });

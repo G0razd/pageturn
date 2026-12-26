@@ -8,7 +8,7 @@ export interface PasswordQuestion {
 }
 
 export function usePasswordQuestion() {
-  const [questions, setQuestions] = useState<PasswordQuestion[]>([]);
+  const [question, setQuestion] = useState<PasswordQuestion | null>(null);
 
   const askUntil = useCallback(
     (signal: AbortSignal, leave?: () => void): AskPassword =>
@@ -17,25 +17,24 @@ export function usePasswordQuestion() {
           signal.throwIfAborted();
           const close = () => {
             signal.removeEventListener("abort", giveUp);
-            setQuestions((open) => open.filter((other) => other !== question));
+            setQuestion(null);
           };
           const giveUp = () => {
             close();
             reject(signal.reason);
           };
-          const question: PasswordQuestion = {
+          setQuestion({
             wrong,
             answer(password) {
               close();
               resolve(password);
             },
             leave,
-          };
+          });
           signal.addEventListener("abort", giveUp);
-          setQuestions((open) => [...open, question]);
         }),
     [],
   );
 
-  return { question: questions.at(-1) ?? null, askUntil };
+  return { question, askUntil };
 }

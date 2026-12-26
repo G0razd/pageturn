@@ -93,15 +93,22 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [install, setInstall] = useState<InstallPrompt | null>(null);
 
-  const { opening, question, askUntil, run, abandon, leave } = useOpening({
+  const place = useRef<Location | null>(null);
+  const waitingForRoute = route !== null && reading?.id !== route;
+
+  const { opening, question, run, abandon, leave } = useOpening({
     initialText: launch && !embedded ? t("app.downloading") : null,
     canLeave: !embedded,
     onLeave() {
+      if (waitingForRoute) window.location.hash = LIBRARY;
       if (!parseLaunchParams(window.location.search, window.location.hash)) return;
       window.history.replaceState(null, "", `${window.location.pathname}${LIBRARY}`);
       setHash(LIBRARY);
     },
-    onError: (failure) => setError(message(failure)),
+    onError(failure) {
+      setError(message(failure));
+      if (waitingForRoute) window.location.hash = "#/";
+    },
   });
 
   const refresh = useCallback(() => {
@@ -146,7 +153,11 @@ export function App() {
       task.show(t("app.opening", { name }));
       let id = entryId(name, file.size);
       if (!options.embed) bringBack((entry) => entry.id === id);
-      const book = await openBook(file, name, task.askPassword);
+      let locked = false;
+      const book = await openBook(file, name, (wrong) => {
+        locked = true;
+        return task.askPassword(wrong);
+      });
       let saved: LibraryEntry | undefined;
       if (options.embed) {
         setReading({
@@ -159,7 +170,7 @@ export function App() {
         return;
       }
       try {
-        const cover = await thumbnail(book);
+        const cover = locked ? undefined : await thumbnail(book);
         if (signal.aborted) return book.destroy();
         const entry = await saveBook(file, name, book, cover, options.sourceUrl);
         id = entry.id;
@@ -173,6 +184,7 @@ export function App() {
         return book.destroy();
       }
       const { start, other } = startPlace(saved, options.at);
+      place.current = null;
       setReading({
         id,
         book,
@@ -235,34 +247,24 @@ export function App() {
       return;
     }
     if (reading?.id === route) return;
-    const control = new AbortController();
-    const { signal } = control;
-    const askPassword = askUntil(signal, () => {
-      window.location.hash = LIBRARY;
-    });
     setError(null);
-    void (async () => {
-      try {
-        const entry = await getEntry(route).catch(() => undefined);
-        const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
-        if (!stored) throw new Error(t("app.bookMissing"));
-        const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book", askPassword);
-        if (signal.aborted) return book.destroy();
-        setReading({
-          id: route,
-          book,
-          file: stored,
-          initial: entry?.location ?? { unit: 0, progress: 0 },
-          sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
-        });
-      } catch (failure) {
-        if (signal.aborted) return;
-        setError(message(failure));
-        window.location.hash = "#/";
-      }
-    })();
-    return () => control.abort();
-  }, [route, reading, refresh, askUntil]);
+    void run(`${t("app.openingBook")}…`, async ({ signal, askPassword }) => {
+      const entry = await getEntry(route).catch(() => undefined);
+      const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
+      signal.throwIfAborted();
+      if (!stored) throw new Error(t("app.bookMissing"));
+      const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book", askPassword);
+      if (signal.aborted) return book.destroy();
+      place.current = null;
+      setReading({
+        id: route,
+        book,
+        file: stored,
+        initial: entry?.location ?? { unit: 0, progress: 0 },
+        sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
+      });
+    });
+  }, [route, reading, refresh, run]);
 
   if (embedded) {
     if (!reading) return <EmbedStatus busy={opening?.text ?? null} question={question} error={error} />;
@@ -293,13 +295,14 @@ export function App() {
         key={reading.id}
         book={reading.book}
         bookId={reading.id}
-        initial={reading.initial}
+        initial={place.current ?? reading.initial}
         onBack={() => {
           window.location.hash = LIBRARY;
         }}
-        onProgress={(location, fraction) =>
-          void saveProgress(reading.id, location, fraction).catch(() => undefined)
-        }
+        onProgress={(location, fraction) => {
+          place.current = location;
+          void saveProgress(reading.id, location, fraction).catch(() => undefined);
+        }}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
         plugins={reading.offer && [...BUILT_IN_PLUGINS, placeOfferPlugin(reading.offer)]}

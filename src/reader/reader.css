@@ -1174,6 +1174,19 @@
   font-size: 0.9rem;
 }
 
+.pt-opening .pt-book-area {
+  align-items: start;
+  overflow: auto;
+}
+
+.pt-opening .pt-book-area > * {
+  margin-block: auto;
+}
+
+.pt-opening .pt-book-area > .pt-password {
+  padding-block: 16px;
+}
+
 .pt-opening-status {
   display: grid;
   justify-items: center;

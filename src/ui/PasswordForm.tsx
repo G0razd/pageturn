@@ -30,11 +30,11 @@ export function PasswordForm({
         autoFocus={takeFocus || question.wrong}
         value={password}
         aria-invalid={question.wrong}
-        aria-describedby={`${id}-note`}
+        aria-describedby={question.wrong ? `${id}-wrong ${id}-note` : `${id}-note`}
         onChange={(event) => setPassword(event.target.value)}
       />
       {question.wrong && (
-        <p className="pt-error" role="alert">
+        <p id={`${id}-wrong`} className="pt-error" role="alert">
           {t("password.wrong")}
         </p>
       )}
