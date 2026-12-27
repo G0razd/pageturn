@@ -133,6 +133,19 @@ describe("deriveFileName", () => {
     expect(deriveFileName("https://x.org/a.epub", null, "application/pdf")).toBe("a.epub");
   });
 
+  it("names a text link without a known ending as a text file", () => {
+    const name = (url: string) => deriveFileName(url, null, "text/plain; charset=UTF-8");
+    expect(name("https://www.gutenberg.org/ebooks/1342.txt.utf-8")).toBe("1342.txt");
+    expect(name("https://x.org/cache/pg1342.txt.utf8")).toBe("pg1342.txt");
+    expect(name("https://x.org/read/1342")).toBe("1342.txt");
+    expect(name("https://x.org/download.php?id=3")).toBe("download.php.txt");
+  });
+
+  it("keeps the ending of a book that is served as text", () => {
+    expect(deriveFileName("https://x.org/Alice.EPUB", null, "text/plain")).toBe("Alice.EPUB");
+    expect(deriveFileName("https://x.org/alice.fb2", null, "text/plain")).toBe("alice.fb2");
+  });
+
   it("strips path separators from the name", () => {
     expect(deriveFileName("https://x.org/dl", 'attachment; filename="../a/b.epub"', null)).toBe(
       "..-a-b.epub",

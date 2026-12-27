@@ -1,3 +1,5 @@
+import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
+
 const TYPE_EXTENSIONS: Record<string, string> = {
   "application/pdf": ".pdf",
   "application/epub+zip": ".epub",
@@ -27,11 +29,21 @@ const fromPath = (url: URL) => {
   return last ? decode(last) : null;
 };
 
+const hasKnownEnding = (name: string) =>
+  ACCEPTED_EXTENSIONS.some((extension) => name.toLowerCase().endsWith(extension));
+
+const asTextName = (name: string) => {
+  const plain = name.replace(/\.utf-?8$/i, "");
+  return hasKnownEnding(plain) ? plain : `${plain}.txt`;
+};
+
 export function deriveFileName(url: string, disposition: string | null, contentType: string | null) {
   const base = (fromDisposition(disposition) ?? fromPath(new URL(url)) ?? "book")
     .replace(/[^\p{L}\p{N} ._()-]+/gu, "-")
     .trim();
+  const type = (contentType ?? "").split(";")[0]!.trim().toLowerCase();
+  if (type === "text/plain") return asTextName(base);
   if (/\.[a-z0-9]{2,5}$/i.test(base)) return base;
-  const extension = TYPE_EXTENSIONS[(contentType ?? "").split(";")[0]!.trim().toLowerCase()];
+  const extension = TYPE_EXTENSIONS[type];
   return extension ? `${base}${extension}` : base;
 }

@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import { embedPictures, type PageFolder } from "./archivePictures.ts";
 import { BookError } from "./bookError.ts";
 import { headingText, untitledSection } from "./headings.ts";
 import { keepPlaces, linkChapters, splitAtHeadings } from "./htmlBook.ts";
@@ -8,12 +9,13 @@ import type { Chapter, ReflowBook } from "./types.ts";
 
 const SPLIT_SELECTOR = "h1, h2";
 
-export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
+export async function openHtml(file: Blob, name: string, folder?: PageFolder): Promise<ReflowBook> {
   const doc = new DOMParser().parseFromString(
     decodeHtml(new Uint8Array(await file.arrayBuffer())),
     "text/html",
   );
   const title = doc.title.trim() || name.replace(/\.[^.]+$/, "") || "Untitled";
+  const urls = folder ? embedPictures(doc.body, folder) : [];
   keepPlaces(doc.body, SPLIT_SELECTOR);
   const body = document.createElement("div");
   body.innerHTML = sanitizeHtml(doc.body.innerHTML);
@@ -38,6 +40,8 @@ export async function openHtml(file: Blob, name: string): Promise<ReflowBook> {
     css: "",
     chapters,
     toc: chapters.map((chapter, unit) => ({ label: chapter.title, target: { unit }, children: [] })),
-    destroy() {},
+    destroy() {
+      for (const url of urls) URL.revokeObjectURL(url);
+    },
   };
 }

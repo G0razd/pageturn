@@ -55,7 +55,6 @@ export const ACCEPTED_EXTENSIONS = [
 
 const SNIFF_BYTES = 2048;
 const ZIP_NAME_OFFSET = 30;
-const IMAGE_ENTRY = /\.(?:jpe?g|png|gif|webp|bmp|avif|svg)$/i;
 const XML_PROLOG = String.raw`(?:<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*`;
 const FICTION_BOOK = new RegExp(String.raw`^${XML_PROLOG}<FictionBook[\s>]`);
 const HTML_DOCUMENT = new RegExp(String.raw`^${XML_PROLOG}<(?:!doctype\s+html|html[\s>])`, "i");
@@ -106,7 +105,7 @@ export async function detectFormat(file: Blob, name: string): Promise<BookFormat
     if (WORD_NAME.test(name)) return "docx";
     const entryName = ascii(ZIP_NAME_OFFSET, ZIP_NAME_OFFSET + (head[26]! | (head[27]! << 8)));
     if (/\.fb2$/i.test(entryName) || /\.(?:fbz|fb2\.zip)$/i.test(name)) return "fbz";
-    if (IMAGE_ENTRY.test(entryName) || /\.cbz$/i.test(name)) return "cbz";
+    if (/\.cbz$/i.test(name)) return "cbz";
     return (await zipEntryNames(file)).includes(WORD_ENTRY) ? "docx" : "zip";
   }
   if (ascii(0, 8) === CFB_MAGIC) return "doc";

@@ -3,7 +3,7 @@
 `openBook(file, name)` (`src/book/open.ts`) sniffs the bytes first and the extension second (`detectFormat`). The
 first 2 KB decide: `%PDF-` → PDF, `AT&TFORM` with `DJVU` or `DJVM` at offset 12 → DjVu, `BOOKMOBI` at offset 60 → MOBI (`.azw3` by name → `azw3`), `Rar!` → RAR, a ZIP
 (`PK`) → EPUB (first entry `mimetype` = `application/epub+zip`, or a `.epub` name), FBZ (first entry `.fb2`, or
-a `.fbz` / `.fb2.zip` name), CBZ (first entry an image, or a `.cbz` name), ODT (first entry `mimetype` = `application/vnd.oasis.opendocument.text`, or a `.odt` name), DOCX (a `.docx` / `.docm` / `.dotx` / `.dotm` name, or a `word/document.xml` entry in the ZIP central directory) or else the generic ZIP. `D0 CF 11 E0` (a compound file) → legacy Word `.doc`; `{\rtf` → RTF. Text content with no
+a `.fbz` / `.fb2.zip` name), CBZ (a `.cbz` name), ODT (first entry `mimetype` = `application/vnd.oasis.opendocument.text`, or a `.odt` name), DOCX (a `.docx` / `.docm` / `.dotx` / `.dotm` name, or a `word/document.xml` entry in the ZIP central directory) or else the generic ZIP, also when its first entry is a picture (see Archives). `D0 CF 11 E0` (a compound file) → legacy Word `.doc`; `{\rtf` → RTF. Text content with no
 NUL bytes, or UTF-16 with a byte order mark (HTML and TXT only) → FB2 (`<FictionBook` root; a `.fb2` name with any XML), HTML (`<!doctype html` / `<html` root; a `.html`,
 `.htm`, `.xhtml` name with markup) or TXT (`.txt`, `.text` name only). Anything else is rejected. The format modules
 are lazy-loaded chunks (`ACCEPTED_EXTENSIONS` lists the extensions the file pickers offer).
@@ -217,25 +217,33 @@ the book has none and an export says so instead of claiming English (`reader.md`
 One file is one book. The body goes through `sanitizeHtml` (styles are dropped), is cut into chapters at every `h1` /
 `h2` with DOM ranges, ids are prefixed per chapter and `#` links are rewired to `data-unit` / `data-anchor` like in
 `foliate.ts`. Before that `htmlBook.ts#keepPlaces` gives each `<a name>` an `id` and prefixes every place with `pt-`, so the
-sanitizer keeps names such as `title`. The title is `<title>`, else the file name. Relative images do not resolve (only `data:` and `blob:`).
+sanitizer keeps names such as `title`. The title is `<title>`, else the file name. A single file cannot reach its relative
+images (only `data:` and `blob:` show). A page from an archive comes with its folder, and `archivePictures.ts` swaps each
+`img` or SVG `image` found in the archive for a blob URL, revoked by `destroy()`: the path is read from the page's own
+folder, `%` escapes are decoded and letter case is ignored.
 
 ## Archives: ZIP, RAR, CBR (`archive.ts`, `zip.ts`, `rar.ts`)
 
 ZIP (fflate, `zip.ts#openZip`) and RAR (`node-unrar-js`, MIT, wasm loaded with a Vite `?url` import, `rar.ts`, a lazy
 chunk) both produce `entries: Map<path, bytes>` and share `archive.ts#openArchive`. `.cbr` is a RAR and goes the same
-way, so the book type is decided after listing the entries:
+way, so the book type is decided after listing the entries (a ZIP named `.cbz` skips this and is always a comic):
 
 1. An e-book inside (`epub`, `mobi`, `azw3`, `azw`, `prc`, `fb2`, `pdf`, `djvu`, `djv`, `cbz`; the largest if several) is opened
    through `openBook`.
-2. More than half the files are images → comic (`openComic`).
-3. More than half are `.txt` / `.html` files → a page-per-file text book: pages are natural-sorted by path, and
+2. One main page (`mainPage`): the only HTML file, or the only `.txt` when there is no HTML, with more letters than all
+   other `.txt` files together. HTML opens through `openHtml` with its pictures, TXT as in rule 4. Beside pictures the
+   page needs 5,000 letters, or, for HTML, 50 letters a picture while it shows more than half of them. So a short note or
+   a picture index in a comic does not count.
+3. More than half the files are images → comic (`openComic`).
+4. More than half are `.txt` / `.html` files → a page-per-file text book: pages are natural-sorted by path, and
    `text.ts#reflowOcrPages` joins the OCR lines: a line break inside a paragraph is a space, a line ending in `-` before a
    lowercase letter joins without the hyphen, a paragraph starts after a blank line, after a short (< 60% of the median
    line) sentence-ending line, or before a line opening with a dialogue dash or quote (`“ „ " – — » >> ,,`). A page
    number on the first or last line of a page is dropped. A bare number alone between blank lines becomes a `# N`
    heading, and `Kapitola N` / roman numerals stay on their own line, so `splitText` makes chapters of them. HTML pages
    are reduced to their text first. Hidden files are ignored.
-4. Otherwise an error lists what was found (`3 × .xyz`).
+5. The first file is an image → comic.
+6. Otherwise an error lists what was found (`3 × .xyz`).
 
 The RAR wasm (~200 kB) is excluded from the workbox precache and cached at runtime (`cacheName: "wasm"`). A ZIP or
 RAR with a password says so (`error.archiveLocked`, see below).
