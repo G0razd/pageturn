@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import { Blob as NodeBlob } from "node:buffer";
 import { describe, expect, it, vi } from "vitest";
 import { inertFile, inertSvg, isInertType, withInertFiles } from "../src/book/bookFiles.ts";
 import type { ReflowBook } from "../src/book/types.ts";
 
 const SVG = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
 
-vi.stubGlobal("Blob", (await new Response().blob()).constructor);
+vi.stubGlobal("Blob", NodeBlob);
 
 describe("inertSvg", () => {
   it("removes everything that can run a script", () => {
