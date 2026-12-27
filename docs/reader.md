@@ -393,10 +393,13 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
 - **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it
   builds a file: for a PDF or DjVu in every text format, for a comic in copy, TXT and Markdown.
 - **Text** (`text.ts`): blocks come from the DOM (block elements, also inside inline ones; `br` is a line break; a
-  table row is one line with a tab between cells, `|` in Markdown), titles are headings, a blank line
-  separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
+  table row is one line with a tab between cells, `|` in Markdown), titles are headings (`model.ts#titlesInText`: not
+  the page ranges of a PDF or DjVu, which only the contents list shows, nor a first chapter named like the book), a
+  blank line separates paragraphs, then `plainCopyText` cleans it. `extractPageTexts` reads every page, calls
   `onProgress(done, total)` and throws on `signal` abort. **Markdown** (`markdown.ts`): headings, emphasis, links
-  (only http, mailto, tel), nested lists, blockquotes, code; images are dropped unless `imageName` names them.
+  (only http, mailto, tel), nested lists, blockquotes, code; a heading is always one line, and text that
+  Markdown would read as markup (`<`, or `#`, `>`, `-`, `+`, `1.` at the start of a line) gets a backslash; images are
+  dropped unless `imageName` names them.
 - **HTML** (`html.ts`): one file, default css then the book css, title, toc, chapters; `blob:` images are fetched
   and inlined as data URLs, failed ones removed. Each chapter section has the class `book-content`, so the scoped book
   css applies. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first

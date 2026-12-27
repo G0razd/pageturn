@@ -612,7 +612,11 @@
         "Pageturn extracts the text layer, joins lines into paragraphs and separates them with blank lines. The output is a single Markdown file ready for a notes app or a repository.",
         "Treat it as a strong first draft: PDF stores positioned text rather than structure, so headings and lists often need a quick tidy."
       ],
-      "carries": ["Paragraph text in reading order", "A heading for every 20 pages", "Unicode characters"],
+      "carries": [
+        "Paragraph text in reading order",
+        "The title of the file as a heading",
+        "Unicode characters"
+      ],
       "limits": [
         "Headings, lists and tables are not reliably detected in PDF text.",
         "Images are left out and scanned pages give no text."

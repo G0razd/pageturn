@@ -2,6 +2,7 @@ import { runningHeads } from "../book/runningHeads.ts";
 import { joinSplitChapters } from "../book/splitChapters.ts";
 import type { PageParagraph } from "../book/text.ts";
 import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
+import { plainCopyText } from "../reader/copyText.ts";
 import { escapeHtml } from "./escape.ts";
 import { blobImageUrls } from "./images.ts";
 import { isPicturesOnly } from "./printOptions.ts";
@@ -19,6 +20,7 @@ export interface ExportTocItem {
 interface ExportChapter {
   title: string;
   html: string;
+  isPageRange?: boolean;
   head?: string;
   repeatsCover?: boolean;
 }
@@ -112,10 +114,22 @@ export function pagedExportBook(book: PagedBook, pages: string[]): ExportBook {
     author: book.author,
     language: book.language,
     css: "",
-    chapters: parts.map(({ start, end, html }) => ({ title: `${start + 1}-${end}`, html: html.join("\n") })),
+    chapters: parts.map(({ start, end, html }) => ({
+      title: `${start + 1}-${end}`,
+      html: html.join("\n"),
+      isPageRange: true,
+    })),
     toc: mapPages(book.toc),
     coverUrl: book.coverUrl,
   };
+}
+
+export function titlesInText({ title, chapters }: ExportBook): string[] {
+  const bookTitle = plainCopyText(title);
+  return chapters.map((chapter, index) => {
+    const chapterTitle = plainCopyText(chapter.title);
+    return chapter.isPageRange || (index === 0 && chapterTitle === bookTitle) ? "" : chapterTitle;
+  });
 }
 
 export function tocWithFallback(book: ExportBook): ExportTocItem[] {

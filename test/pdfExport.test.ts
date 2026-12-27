@@ -60,9 +60,9 @@ describe("the text of a PDF", () => {
   it("has the paragraphs of the book in every text format", async () => {
     const book = await openBook(pdfFile(NOVEL), "harbour.pdf");
     const text = NOVEL_PARAGRAPHS.join("\n\n");
-    expect(await saved(book, "txt")).toBe(`harbour\n\n1-2\n\n${text}`);
+    expect(await saved(book, "txt")).toBe(`harbour\n\n${text}`);
     vi.clearAllMocks();
-    expect(await saved(book, "md")).toBe(`# harbour\n\n## 1-2\n\n${text}\n`);
+    expect(await saved(book, "md")).toBe(`# harbour\n\n${text}\n`);
     vi.clearAllMocks();
     const html = NOVEL_PARAGRAPHS.map((paragraph) => `<p>${paragraph}</p>`).join("\n");
     expect(await saved(book, "html")).toContain(html);
@@ -72,7 +72,7 @@ describe("the text of a PDF", () => {
     expect(chapter.match(/<p[ >]/g)).toHaveLength(4);
     expect(chapter).toContain(NOVEL_PARAGRAPHS[2]);
     await runExport(book, "copy");
-    expect(copyAllText).toHaveBeenCalledWith(`harbour\n\n1-2\n\n${text}`);
+    expect(copyAllText).toHaveBeenCalledWith(`harbour\n\n${text}`);
   });
 });
 
@@ -268,9 +268,9 @@ describe("the contents list of a PDF export", () => {
 
   it("names the pages of a chapter that takes in the end of the book", async () => {
     const book = await openBook(pdfFile(pages), "long.pdf");
-    const text = await saved(book, "txt");
-    expect(text).toContain("\n\n21-41\n\nSecond words");
-    expect(text).not.toContain("41-41");
+    await runExport(book, "epub");
+    const nav = strFromU8(unzipSync(await savedBytes())["OEBPS/nav.xhtml"]!);
+    expect(nav.match(/\d+-\d+(?=<\/a>)/g)).toEqual(["1-20", "21-41"]);
   });
 });
 
@@ -302,7 +302,7 @@ describe("a file without text", () => {
 
   it("saves a book with text on some pages and the original of a scan", async () => {
     const book = await openBook(pdfFile([[], ["Only here."], []]), "mixed.pdf");
-    expect(await saved(book, "txt")).toBe("mixed\n\n1-3\n\nOnly here.");
+    expect(await saved(book, "txt")).toBe("mixed\n\nOnly here.");
     vi.clearAllMocks();
     const scan = await openBook(pdfFile([[]]), "scan.pdf");
     await runExport(scan, "pdf-original", { originalFile: new Blob(["pdf"]) });

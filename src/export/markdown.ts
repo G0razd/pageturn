@@ -1,6 +1,6 @@
 import { BLOCK_TAGS, SKIPPED_TAGS, hasBlocks, isDataTable, parseBody, rawText, tableRows } from "./dom.ts";
 import { plainCopyText } from "../reader/copyText.ts";
-import type { ExportBook } from "./model.ts";
+import { titlesInText, type ExportBook } from "./model.ts";
 
 export interface MarkdownOptions {
   imageName?: (src: string, index: number) => string | null;
@@ -12,7 +12,15 @@ interface Context {
 }
 
 const HEADING = /^h([1-6])$/;
-const ESCAPED = /([\\*_`[\]])/g;
+const ESCAPED = /([\\*_`[\]<])/g;
+const LINE_MARK = /^(?:(\d{1,9})(?=[.)](?:\s|$))|(?=[#>]|[+-](?:\s|$)|--+$|=+$|~~~))/;
+const CODE_BREAK = "\r";
+
+const escapeInline = (text: string) => text.replace(ESCAPED, "\\$1");
+
+const escapeLineStart = (line: string) => line.replace(LINE_MARK, "$1\\");
+
+const singleLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 function wrap(content: string, mark: string): string {
   const core = content.trim();
@@ -40,7 +48,7 @@ function decorate(element: Element, content: string): string {
 
 function inline(node: Node, context: Context): string {
   if (node.nodeType === Node.TEXT_NODE) {
-    return (node.textContent ?? "").replace(/\s+/g, " ").replace(ESCAPED, "\\$1");
+    return escapeInline((node.textContent ?? "").replace(/\s+/g, " "));
   }
   if (!(node instanceof Element)) return "";
   const tag = node.localName;
@@ -49,9 +57,9 @@ function inline(node: Node, context: Context): string {
   if (tag === "img") {
     const name = context.options.imageName?.(node.getAttribute("src") ?? "", context.images++);
     if (!name) return "";
-    return `![${(node.getAttribute("alt") ?? "").replace(ESCAPED, "\\$1")}](${name})`;
+    return `![${escapeInline(node.getAttribute("alt") ?? "")}](${name})`;
   }
-  if (tag === "code") return `\`${rawText(node)}\``;
+  if (tag === "code") return `\`${rawText(node).replaceAll("\n", CODE_BREAK)}\``;
   const content = decorate(node, inlineContent(node, context));
   return BLOCK_TAGS.has(tag) ? ` ${content} ` : content;
 }
@@ -62,10 +70,12 @@ function inlineContent(parent: Element, context: Context): string {
     .join("");
 }
 
+const tidyLines = (lines: string[]) => lines.map((line) => line.replace(/ {2,}/g, " ").trim()).join("  \n");
+
 function paragraph(buffer: string): string {
   return buffer
     .split("\n")
-    .map((line) => line.replace(/ {2,}/g, " ").trim())
+    .map((line) => escapeLineStart(tidyLines(line.split(CODE_BREAK))))
     .join("  \n")
     .trim();
 }
@@ -83,8 +93,8 @@ function list(node: Element, ordered: boolean, context: Context, style: Decorate
 
 function table(node: HTMLTableElement, context: Context, style: Decorate): string[] {
   const caption = node.caption ? blocks(node.caption, context, style) : [];
-  const rows = tableRows(node, (cell) => style(inlineContent(cell, context)).replace(/\s+/g, " ").trim());
-  return [...caption, rows.map((row) => row.join(" | ")).join("  \n")];
+  const rows = tableRows(node, (cell) => singleLine(style(inlineContent(cell, context))));
+  return [...caption, rows.map((row) => escapeLineStart(row.join(" | "))).join("  \n")];
 }
 
 function quote(text: string): string {
@@ -98,7 +108,7 @@ function block(node: Element, context: Context, style: Decorate): string[] {
   const tag = node.localName;
   const level = HEADING.exec(tag)?.[1];
   if (level) {
-    const text = paragraph(style(inlineContent(node, context)));
+    const text = singleLine(style(inlineContent(node, context)));
     return text ? [`${"#".repeat(Number(level))} ${text}`] : [];
   }
   if (tag === "ul" || tag === "ol") return [list(node, tag === "ol", context, style)];
@@ -144,12 +154,15 @@ export function htmlToMarkdown(html: string, options: MarkdownOptions = {}): str
   return blocks(parseBody(html), { options, images: 0 }).join("\n\n");
 }
 
+const titleText = (text: string) => escapeInline(singleLine(plainCopyText(text)));
+
 export function bookToMarkdown(book: ExportBook): string {
-  const parts: string[] = [`# ${plainCopyText(book.title)}`];
-  if (book.author) parts.push(`*${plainCopyText(book.author)}*`);
-  for (const chapter of book.chapters) {
+  const parts: string[] = [`# ${titleText(book.title)}`];
+  if (book.author) parts.push(`*${titleText(book.author)}*`);
+  const titles = titlesInText(book);
+  for (const [index, chapter] of book.chapters.entries()) {
     const body = htmlToMarkdown(chapter.html);
-    if (chapter.title && !body.startsWith("#")) parts.push(`## ${plainCopyText(chapter.title)}`);
+    if (titles[index] && !body.startsWith("#")) parts.push(`## ${titleText(titles[index])}`);
     if (body) parts.push(body);
   }
   return `${parts.join("\n\n")}\n`;

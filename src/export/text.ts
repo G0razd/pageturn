@@ -1,7 +1,7 @@
 import type { PagedBook } from "../book/types.ts";
 import { plainCopyText } from "../reader/copyText.ts";
 import { BLOCK_TAGS, SKIPPED_TAGS, isDataTable, parseBody, rawText, tableRows } from "./dom.ts";
-import type { ExportBook } from "./model.ts";
+import { titlesInText, type ExportBook } from "./model.ts";
 
 export interface ProgressOptions {
   onProgress?: (done: number, total: number) => void;
@@ -56,9 +56,10 @@ const cellText = (cell: Element) => singleLine(textBlocks(cell).join(" "));
 
 export function bookToText(book: ExportBook): string {
   const parts = [plainCopyText(book.title), plainCopyText(book.author)];
-  for (const chapter of book.chapters) {
+  const titles = titlesInText(book);
+  for (const [index, chapter] of book.chapters.entries()) {
     const blocks = textBlocks(parseBody(chapter.html));
-    const title = plainCopyText(chapter.title);
+    const title = titles[index]!;
     if (withoutSpaces(blocks[0] ?? "") !== withoutSpaces(title)) parts.push(title);
     parts.push(...blocks);
   }

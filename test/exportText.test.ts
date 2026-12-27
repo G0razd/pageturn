@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+import { unzipSync } from "fflate";
 import { describe, expect, it, vi } from "vitest";
+import { documentBook } from "../src/book/htmlBook.ts";
 import { parseRtf } from "../src/book/rtf.ts";
 import type { PagedBook } from "../src/book/types.ts";
-import { htmlToMarkdown } from "../src/export/markdown.ts";
-import { pagedExportBook } from "../src/export/model.ts";
+import { buildEpub } from "../src/export/epub.ts";
+import { buildHtmlDocument } from "../src/export/html.ts";
+import { bookToMarkdown, htmlToMarkdown } from "../src/export/markdown.ts";
+import { pagedExportBook, reflowExportBook } from "../src/export/model.ts";
 import type { ExportBook } from "../src/export/model.ts";
 import { bookToText, extractPageTexts } from "../src/export/text.ts";
 
@@ -122,11 +126,98 @@ describe("htmlToMarkdown", () => {
     expect(htmlToMarkdown("<p>2 * 3 [x]</p>")).toBe("2 \\* 3 \\[x\\]");
   });
 
+  it("writes a heading with line breaks on one line", () => {
+    expect(htmlToMarkdown("<h2>Chapter 1<br>The <i>Start<br></i>of it</h2><p>Text</p>")).toBe(
+      "## Chapter 1 The *Start* of it\n\nText",
+    );
+    expect(htmlToMarkdown("<h2><code>a<br>b</code></h2>")).toBe("## `a b`");
+  });
+
+  it.each([
+    ["# 5", "\\# 5"],
+    ["#tag", "\\#tag"],
+    ["&gt; quoted", "\\> quoted"],
+    ["+ more", "\\+ more"],
+    ["- Yes", "\\- Yes"],
+    ["-", "\\-"],
+    ["---", "\\---"],
+    ["===", "\\==="],
+    ["~~~", "\\~~~"],
+    ["1986. A year", "1986\\. A year"],
+    ["2) Second", "2\\) Second"],
+    ["<b>-</b> Yes", "**-** Yes"],
+    ["<span>-</span> <i>Yes</i>", "\\- *Yes*"],
+    ["One<br>- Two", "One  \n\\- Two"],
+    ["The &lt;name&gt; tag", "The \\<name> tag"],
+  ])("keeps the line %s as plain text", (html, markdown) => {
+    expect(htmlToMarkdown(`<p>${html}</p>`)).toBe(markdown);
+  });
+
+  it.each(["-5 degrees", "1986 was - a year", "3.14 is pi", "A # and a > b + c = d", "+1", "~ten"])(
+    "leaves the line %s without backslashes",
+    (line) => {
+      expect(htmlToMarkdown(`<p>${line}</p>`)).toBe(line);
+    },
+  );
+
+  it("keeps line starts as plain text inside lists, quotes and tables", () => {
+    expect(htmlToMarkdown("<ul><li>- a</li></ul><blockquote># b</blockquote>")).toBe("- \\- a\n\n> \\# b");
+    expect(htmlToMarkdown("<table><tr><td>-</td><td>1</td></tr><tr><td>2.</td><td>x</td></tr></table>")).toBe(
+      "\\- | 1  \n2\\. | x",
+    );
+  });
+
+  it("leaves code as it is", () => {
+    expect(htmlToMarkdown("<p><code>ls &lt;dir&gt;<br># note<br>- x</code></p>")).toBe(
+      "`ls <dir>  \n# note  \n- x`",
+    );
+    expect(htmlToMarkdown("<pre># note\n- &lt;x&gt;</pre>")).toBe("```\n# note\n- <x>\n```");
+  });
+
   it("drops images unless a name is given", () => {
     const html = '<p>a<img src="blob:1" alt="Pic"></p>';
     expect(htmlToMarkdown(html)).toBe("a");
     expect(htmlToMarkdown(html, { imageName: (_, index) => `image-${index + 1}.png` })).toBe(
       "a![Pic](image-1.png)",
+    );
+  });
+});
+
+describe("bookToMarkdown", () => {
+  it("keeps markup characters visible in titles and the author", () => {
+    const named = {
+      ...book,
+      title: "The <b> tag",
+      author: "A <a>",
+      chapters: [{ title: "On <i>", html: "" }],
+    };
+    expect(bookToMarkdown(named)).toBe("# The \\<b> tag\n\n*A \\<a>*\n\n## On \\<i>\n");
+  });
+
+  it("writes the chapter title above text that only looks like a heading", () => {
+    const chapters = [{ title: "One", html: "<p># 5</p>" }];
+    expect(bookToMarkdown({ ...book, author: "", chapters })).toBe("# Test Book\n\n## One\n\n\\# 5\n");
+  });
+});
+
+describe("a document without a title or headings", () => {
+  const exported = (html: string) =>
+    reflowExportBook(documentBook(html, { format: "rtf", title: "my table", author: "" }, "Empty"));
+
+  it("has its file name once at the top", () => {
+    const plain = exported(parseRtf(RTF_TABLE).html);
+    expect(bookToText(plain)).toBe("my table\n\nBefore\n\nName\tAge\nJohn\t42\n\nAfter");
+    expect(bookToMarkdown(plain)).toBe("# my table\n\nBefore\n\nName | Age  \nJohn | 42\n\nAfter\n");
+  });
+
+  it("keeps a later chapter title that equals the book title", () => {
+    const chapters = [
+      { title: "One", html: "<p>a</p>" },
+      { title: "Test Book", html: "<p>b</p>" },
+    ];
+    expect(bookToText({ ...book, author: "", chapters })).toBe("Test Book\n\nOne\n\na\n\nTest Book\n\nb");
+    expect(bookToMarkdown({ ...book, author: "", chapters })).toBe(
+      "# Test Book\n\n## One\n\na\n\n## Test Book\n\nb\n",
     );
   });
 });
@@ -184,5 +275,21 @@ describe("paged text", () => {
     expect(exported.chapters.map((chapter) => chapter.title)).toEqual(["1-20", "21-21"]);
     expect(exported.chapters[1]?.html).toBe('<p><a id="page-21"></a>P21.</p>');
     expect(exported.toc[0]).toMatchObject({ chapter: 1, anchor: "page-21" });
+  });
+
+  it("has page ranges in the contents list only, never in the text", async () => {
+    const pages = Array.from({ length: 21 }, (_, index) => `P${index + 1}.`);
+    const exported = pagedExportBook({ ...makePaged(21), toc: [] }, pages);
+    const paragraphs = pages.join("\n\n");
+    expect(bookToText(exported)).toBe(`Scan\n\n${paragraphs}`);
+    expect(bookToMarkdown(exported)).toBe(`# Scan\n\n${paragraphs}\n`);
+    const entries = (markup: string) =>
+      Array.from(
+        new DOMParser().parseFromString(markup, "text/html").querySelectorAll("nav a"),
+        (link) => link.textContent,
+      );
+    expect(entries(await buildHtmlDocument(exported))).toEqual(["1-20", "21-21"]);
+    const files = unzipSync(await buildEpub(exported));
+    expect(entries(new TextDecoder().decode(files["OEBPS/nav.xhtml"]))).toEqual(["1-20", "21-21"]);
   });
 });
