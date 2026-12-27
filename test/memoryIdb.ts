@@ -4,15 +4,22 @@ type Store = Run & { database: string; records: Records };
 
 export const databases = new Map<string, Records>();
 
-export const during = { fileDeletion: async (): Promise<unknown> => undefined };
+export const during = {
+  fileDeletion: async (): Promise<unknown> => undefined,
+  fileWrite: (): void => undefined,
+};
 
 export const fullDatabases = new Set<string>();
+
+export const unreadableDatabases = new Set<string>();
 
 export const fileWrites: string[] = [];
 
 export function emptyDatabases() {
   during.fileDeletion = async () => undefined;
+  during.fileWrite = () => undefined;
   fullDatabases.clear();
+  unreadableDatabases.clear();
   fileWrites.length = 0;
   for (const records of databases.values()) records.clear();
 }
@@ -21,6 +28,7 @@ function write({ database, records }: Pick<Store, "database" | "records">, id: s
   if (database === "pageturn-files") fileWrites.push(id);
   if (fullDatabases.has(database)) throw new DOMException("no room", "QuotaExceededError");
   records.set(id, value);
+  if (database === "pageturn-files") during.fileWrite();
 }
 
 function createStore(database: string): Store {
@@ -41,7 +49,10 @@ function createStore(database: string): Store {
 export const memoryIdb = {
   createStore,
   promisifyRequest: () => undefined,
-  get: async (id: string, store: Store) => store.records.get(id),
+  get: async (id: string, { database, records }: Store) => {
+    if (unreadableDatabases.has(database)) throw new DOMException("unreadable", "UnknownError");
+    return records.get(id);
+  },
   set: async (id: string, value: unknown, store: Store) => write(store, id, value),
   values: async (store: Store) => [...store.records.values()],
   del: async (id: string, store: Store) => {

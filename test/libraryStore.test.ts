@@ -12,7 +12,14 @@ import {
   saveBook,
   saveProgress,
 } from "../src/library/store.ts";
-import { databases, during, emptyDatabases, fileWrites, fullDatabases } from "./memoryIdb.ts";
+import {
+  databases,
+  during,
+  emptyDatabases,
+  fileWrites,
+  fullDatabases,
+  unreadableDatabases,
+} from "./memoryIdb.ts";
 
 vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
 
@@ -128,11 +135,27 @@ describe("saving a book when the storage is full", () => {
     expect(storedFiles()).toEqual(["alice-epub-5"]);
   });
 
-  it("deletes no stored file when the shelf cannot be read", async () => {
+  it("deletes no file of a book that another tab put on the shelf meanwhile", async () => {
+    const shelved = { id: "bob-epub-5", name: "bob.epub" };
+    during.fileWrite = () => {
+      databases.get("pageturn-library")!.set("bob-epub-5", shelved);
+      fullDatabases.add("pageturn-library");
+    };
+    expect((await save("bob.epub")).entry.id).toBe("bob-epub-5");
+    expect(storedFiles()).toEqual(["alice-epub-5", "bob-epub-5"]);
+  });
+
+  it("deletes no file that was stored before it", async () => {
     databases.get("pageturn-library")!.clear();
     fullDatabases.add("pageturn-library");
     expect((await save()).kept).toBe(false);
     expect(storedFiles()).toEqual(["alice-epub-5"]);
+  });
+
+  it("does not call a changed file of the same size kept when it does not fit", async () => {
+    fullDatabases.add("pageturn-files");
+    expect((await saveBook(new Blob(["alicE"]), "alice.epub", BOOK)).kept).toBe(false);
+    expect(await loadFile(ID)).toBe(FILE);
   });
 
   it("does not call a removed book kept when it cannot be brought back", async () => {
@@ -147,6 +170,21 @@ describe("saving a book when the storage is full", () => {
     databases.get("pageturn-files")!.clear();
     fullDatabases.add("pageturn-files");
     expect((await save()).kept).toBe(false);
+  });
+});
+
+describe("saving a book that is already stored", () => {
+  it("stores a changed file of the same size", async () => {
+    const changed = new Blob(["alicE"]);
+    expect((await saveBook(changed, "alice.epub", BOOK)).kept).toBe(true);
+    expect(await loadFile(ID)).toBe(changed);
+  });
+
+  it("leaves the saved place alone when the shelf cannot be read", async () => {
+    unreadableDatabases.add("pageturn-library");
+    expect((await saveBook(FILE, "alice.epub", BOOK)).kept).toBe(false);
+    unreadableDatabases.clear();
+    expect((await getEntry(ID))?.location).toEqual({ unit: 7, progress: 0.5 });
   });
 });
 

@@ -105,9 +105,9 @@ export const zh: Messages = {
   "shelf.remove": "移除 {title}",
   "shelf.removed": "已移除：{title}",
   "shelf.safariPhone":
-    "如果你连续七天使用 Safari 而没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。要避免这种情况，请点击“分享”，再选择“添加到主屏幕”。主屏幕上的应用有自己的书库，一开始是空的，请在其中重新打开你的书。",
+    "如果你累计使用 Safari 七天都没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。要避免这种情况，请点击“分享”，再选择“添加到主屏幕”。主屏幕上的应用有自己的书库，一开始是空的，请在其中重新打开你的书。",
   "shelf.safariMac":
-    "如果你连续七天使用 Safari 而没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。请保留图书文件，以便重新打开。",
+    "如果你累计使用 Safari 七天都没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。请保留图书文件，以便重新打开。",
   "place.kept": "已从上次读到的位置打开。",
   "place.goToLink": "前往链接中的页面",
   "place.goToPreview": "前往预览中的页面",

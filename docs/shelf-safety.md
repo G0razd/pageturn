@@ -21,10 +21,11 @@ The bin on a shelf cover hides the book at once and deletes it `UNDO_MS` (8 seco
 
 `library/store.ts#saveBook` never throws. It returns the entry, with the place the reader already had, and `kept`.
 
-- A file that is already stored is not written again, so a known book needs no new room and opens at its saved place even
+- A file that is already stored, byte for byte, is not written again, so a known book needs no new room and opens at its saved place even
   when every write fails.
 - `kept` is false when the book is not on the shelf with its file afterwards: a new book that did not fit, a removed one
   that could not be brought back, or one whose file is gone. When only the shelf entry did not fit, the new file is deleted.
+- When the shelf cannot be read, nothing is written, so a saved place is never replaced by an empty one.
 - `App.tsx` then keeps the file in memory (`unsaved`) until the page is closed or reloaded, and shows `app.notKept` over
   the book until the reader closes it, also when the book is opened again from the browser history.
 

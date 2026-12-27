@@ -46,7 +46,32 @@ export async function loadFile(id: string): Promise<Blob | undefined> {
 
 const missing = () => undefined;
 
-const hasFile = async (id: string) => (await get<Blob>(id, files)) !== undefined;
+const COMPARED_BYTES = 1 << 20;
+
+async function sameBytes(a: Blob, b: Blob) {
+  if (a.size !== b.size) return false;
+  for (let from = 0; from < a.size; from += COMPARED_BYTES) {
+    const parts = [a, b].map((blob) => blob.slice(from, from + COMPARED_BYTES).arrayBuffer());
+    const [left, right] = (await Promise.all(parts)).map((part) => new Uint8Array(part));
+    if (left!.some((byte, index) => byte !== right![index])) return false;
+  }
+  return true;
+}
+
+async function holdsFile(id: string, file: Blob) {
+  try {
+    const stored = await get<Blob>(id, files);
+    return stored !== undefined && (await sameBytes(stored, file));
+  } catch {
+    return false;
+  }
+}
+
+const isOffShelf = (id: string) =>
+  getEntry(id).then(
+    (entry) => entry === undefined,
+    () => false,
+  );
 
 export async function saveBook(
   file: Blob,
@@ -56,10 +81,8 @@ export async function saveBook(
   sourceUrl?: string,
 ): Promise<SavedBook> {
   const id = entryId(name, file.size);
-  await restoreBook(id).catch(missing);
-  const existing = await getEntry(id).catch(missing);
   const now = Date.now();
-  const entry: LibraryEntry = {
+  const entryAfter = (existing?: LibraryEntry): LibraryEntry => ({
     id,
     name,
     title: book.title,
@@ -72,18 +95,26 @@ export async function saveBook(
     location: existing?.location,
     fraction: existing?.fraction,
     sourceUrl: sourceUrl ?? existing?.sourceUrl,
-  };
+  });
+  await restoreBook(id).catch(missing);
+  let existing: LibraryEntry | undefined;
+  try {
+    existing = await getEntry(id);
+  } catch {
+    return { entry: entryAfter(), kept: false };
+  }
+  const entry = entryAfter(existing);
   let added = false;
   try {
-    if (!(await hasFile(id))) {
+    if (!(await holdsFile(id, file))) {
       await set(id, file, files);
       added = true;
     }
     await set(id, entry, entries);
   } catch {
-    if (added && !existing) await del(id, files).catch(missing);
+    if (added && (await isOffShelf(id))) await del(id, files).catch(missing);
     const onShelf = existing !== undefined && existing.removedAt === undefined;
-    return { entry, kept: onShelf && (await hasFile(id).catch(() => false)) };
+    return { entry, kept: onShelf && (await holdsFile(id, file)) };
   }
   void navigator.storage?.persist?.().catch(() => false);
   return { entry, kept: true };

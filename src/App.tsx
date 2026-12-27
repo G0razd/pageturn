@@ -173,12 +173,15 @@ export function App() {
         });
         return;
       }
+      const sourceUrl = options.sourceUrl ?? unsaved.get(id)?.sourceUrl;
       const cover = locked ? undefined : await thumbnail(book);
       if (signal.aborted) return book.destroy();
-      const { entry, kept } = await saveBook(file, name, book, cover, options.sourceUrl);
+      const { entry, kept } = await saveBook(file, name, book, cover, sourceUrl);
       id = entry.id;
-      if (kept) rememberReturning();
-      else unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
+      if (kept) {
+        rememberReturning();
+        unsaved.delete(id);
+      } else unsaved.set(id, { file, name, sourceUrl });
       if (signal.aborted) {
         refresh();
         return book.destroy();
@@ -191,7 +194,7 @@ export function App() {
         file,
         initial: start,
         offer: other && { other, from: options.sourceUrl ? "link" : "preview" },
-        sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
+        sourceUrl,
       });
       if (!kept) setProblem({ text: t("app.notKept"), over: id });
       setRoute(id);

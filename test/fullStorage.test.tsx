@@ -6,6 +6,8 @@ import { App } from "../src/App.tsx";
 import type { Book } from "../src/book/types.ts";
 import { onLaunchFiles } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
+import { deleteBook } from "../src/library/store.ts";
+import { prepareBlobs } from "./blobs.ts";
 import { emptyDatabases, fileWrites, fullDatabases } from "./memoryIdb.ts";
 
 vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
@@ -62,6 +64,7 @@ async function openAlice() {
 const fillStorage = () => ["pageturn-library", "pageturn-files"].forEach((name) => fullDatabases.add(name));
 
 beforeEach(async () => {
+  prepareBlobs();
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   vi.stubGlobal("matchMedia", () => ({
     matches: true,
@@ -118,4 +121,17 @@ it("says nothing about a book that was stored", async () => {
   await go("#/read/alice-epub-5");
   expect(reader()).not.toBeNull();
   expect(notice()).toBeNull();
+});
+
+it("forgets the copy in memory once the book is stored", async () => {
+  fillStorage();
+  await openAlice();
+  await go("#/library");
+  fullDatabases.clear();
+  await openAlice();
+  expect(notice()).toBeNull();
+  await go("#/library");
+  await deleteBook("alice-epub-5");
+  await go("#/read/alice-epub-5");
+  expect(reader()).toBeNull();
 });
