@@ -83,11 +83,8 @@ describe("who the proxy answers", () => {
     }
   });
 
-  it("answers the app itself, also inside an embed on another site", async () => {
-    const { answered } = call(BOOK, {
-      "Sec-Fetch-Site": "same-origin",
-      Referer: "https://pageturn.test/?embed=1",
-    });
+  it("answers the app itself", async () => {
+    const { answered } = call(BOOK, { "Sec-Fetch-Site": "same-origin" });
     expect((await answered).status).toBe(200);
     expect(await (await answered).text()).toBe("body");
   });

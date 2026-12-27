@@ -117,9 +117,10 @@
   refused, over 100 MB, a web page instead of a book, interrupted.
 - **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): it serves only the app itself (`remote/proxyAccess.ts`). A
   request whose `Sec-Fetch-Site` header is present and is not `same-origin` gets 403 and nothing is downloaded, so
-  another website cannot use it, and its address opened in a tab does not download either. A request without the
+  another website cannot use it from a browser that sends the header, and its address opened in a tab does not download either. A request without the
   header passes: browsers from before the header (Safari below 16.4) and scripts such as `check:free-books` do not
-  send it. An embed calls the proxy from Pageturn's own origin, so it works on any site. The proxy also refuses its
+  send it. An embed calls the proxy from Pageturn's own origin, so it works on any site; an iframe with
+  `sandbox` needs `allow-same-origin`, or the browser marks its requests as coming from another site. The proxy also refuses its
   own host and every `pageturn-ebook-reader*.vercel.app` deployment. The link's validation lives in `remote/allowedUrl.ts`. Only
   http/https, no credentials, no `localhost`, single-label, `.local`, `.localhost`, `.internal` hosts, and no
   private, loopback, link-local, CGNAT or multicast IPv4/IPv6 literals (IPv4-mapped IPv6 included). Known pirate
