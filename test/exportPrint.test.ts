@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { openComic } from "../src/book/comic.ts";
 import type { ReflowBook } from "../src/book/types.ts";
 import { reflowExportBook, type ExportBook } from "../src/export/model.ts";
 import {
@@ -244,9 +245,23 @@ describe("buildPrintDocument", () => {
   });
 
   it("prints rendered pages on the chosen paper", () => {
-    const html = buildPagesDocument(["data:a"], { ...OPTIONS, paper: "a5" });
+    const html = buildPagesDocument("Scan <1>", ["data:a"], { ...OPTIONS, paper: "a5" });
     expect(html).toContain("@page { size: 148mm 210mm; margin: 0; }");
     expect(html).toContain('<img alt="" src="data:a">');
+    expect(html).toContain("<title>Scan &lt;1&gt;</title>");
+  });
+
+  it.each([undefined, "", " ", "und", "und-Latn"])("claims no language when it is %j", (language) => {
+    const html = buildPrintDocument({ ...book, language }, SETUP, { contents: "Contents" });
+    expect(html).toContain("<!DOCTYPE html>\n<html>\n");
+    expect(html).toContain("hyphens: manual; -webkit-hyphens: manual; overflow-wrap");
+    expect(html).not.toContain("hyphens: auto");
+  });
+
+  it("hyphenates in the language the book names", () => {
+    const html = buildPrintDocument({ ...book, language: "cs" }, SETUP, { contents: "Contents" });
+    expect(html).toContain('<html lang="cs">');
+    expect(html).toContain("hyphens: auto; -webkit-hyphens: auto; overflow-wrap");
   });
 });
 
@@ -265,6 +280,52 @@ describe("preview", () => {
     expect(html).toContain('<div class="pv-head right">From toc</div>');
     expect(html).toContain('<div class="pv-head">Alice</div>');
     expect(html).toContain('<div class="pv-foot">4</div>');
+  });
+});
+
+describe("comics", () => {
+  const openPages = async () => {
+    let count = 0;
+    vi.stubGlobal("URL", { createObjectURL: () => `blob:page-${++count}`, revokeObjectURL: () => undefined });
+    const entries = new Map(
+      ["003.jpg", "001.jpg", "004.jpg", "002.jpg"].map((name) => [name, new Uint8Array(1)]),
+    );
+    return reflowExportBook(await openComic(entries, "Hero.cbz"));
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("prints each picture once on its own page and nothing else", async () => {
+    const html = buildPrintDocument(await openPages(), SETUP, { contents: "Contents" });
+    const body = new DOMParser().parseFromString(html, "text/html").body;
+    expect(Array.from(body.querySelectorAll("img"), (image) => image.getAttribute("src"))).toEqual([
+      "blob:page-1",
+      "blob:page-2",
+      "blob:page-3",
+      "blob:page-4",
+    ]);
+    expect(body.querySelectorAll(".pt-print-page")).toHaveLength(4);
+    expect(body.children).toHaveLength(4);
+    expect(body.textContent!.trim()).toBe("");
+    expect(html).toContain("@page { size: 210mm 297mm; margin: 0; }");
+    expect(html).not.toContain("@top-");
+    expect(html).toContain("<title>Hero</title>");
+  });
+
+  it("previews the first pictures without a title page, header or page number", async () => {
+    const html = buildPreviewDocument(await openPages(), SETUP);
+    const body = new DOMParser().parseFromString(html, "text/html").body;
+    expect(
+      Array.from(body.querySelectorAll(".pv-page > .pv-cover > img"), (image) => image.getAttribute("src")),
+    ).toEqual(["blob:page-1", "blob:page-2", "blob:page-3"]);
+    expect(body.querySelectorAll(".pv-page")).toHaveLength(3);
+    expect(body.textContent!.trim()).toBe("");
+  });
+
+  it("keeps the text of every other book", () => {
+    const reflow = { kind: "reflow", format: "epub", title: "B", author: "", css: "", toc: [] };
+    const chapters = [{ title: "One", html: '<p>Text</p><img src="blob:a">', text: "Text" }];
+    expect(reflowExportBook({ ...reflow, chapters } as unknown as ReflowBook).pageImages).toBeUndefined();
   });
 });
 

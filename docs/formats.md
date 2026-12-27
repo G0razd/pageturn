@@ -198,6 +198,7 @@ resolvable targets, which `reflowBook` cannot link. `openComic` builds the `Refl
 by path (`naturalCompare`; hidden files and `__MACOSX` skipped), each becomes one chapter holding
 `<img class="pt-full-image">` with a blob URL (`css` makes it fill the page), the TOC lists the file names and the cover
 is the first image. Chapter `text` is empty, so search finds nothing in a comic.
+Printed to PDF, a comic is its pictures only (`reader.md`, "Export and convert").
 
 ## Plain text (`text.ts`, `txt.ts`)
 
@@ -208,7 +209,8 @@ windows-1252, whichever has more of its own accented letters. `splitText` cuts c
 50k characters at paragraph boundaries (an oversized paragraph is cut at line breaks). Paragraphs come from blank lines; in a text with
 few of them `paragraphs.ts#separateParagraphs` makes each line a paragraph when lines are not wrapped, else each indent;
 single newlines become `<br>` only in blocks whose lines are all short (poetry), otherwise a space. Everything is
-HTML-escaped (`sectionHtml`). `txt.ts#textBook` turns the sections into a `ReflowBook` (`format: "txt"`).
+HTML-escaped (`sectionHtml`). `txt.ts#textBook` turns the sections into a `ReflowBook` (`format: "txt"`). TXT and DOC files name no language, so
+the book has none and an export says so instead of claiming English (`reader.md`, "Unknown language").
 
 ## HTML (`html.ts`)
 

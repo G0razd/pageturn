@@ -49,6 +49,25 @@ html, body { background: transparent !important; }
 `;
 }
 
+const picturePage = (url: string) =>
+  `<div class="pv-page"><div class="pv-cover"><img alt="" src="${escapeHtml(url)}"></div></div>`;
+
+function textPages(book: ExportBook, setup: PrintSetup): string[] {
+  const sections = printSections(book);
+  const index = previewSectionIndex(sections);
+  const section = sections[index];
+  const titlePage = `<div class="pv-page"><div class="pv-area"><div class="pt-print-titlepage"><h1>${escapeHtml(book.title)}</h1>${book.author ? `<p>${escapeHtml(book.author)}</p>` : ""}</div></div></div>`;
+  const front = book.coverUrl ? picturePage(book.coverUrl) : titlePage;
+  if (!section) return [front];
+  const firstNumber = (book.coverUrl ? 2 : 1) + (setup.options.toc ? 1 : 0) + index + 1;
+  const title = bookHead(book.title);
+  return [
+    front,
+    contentPage(setup, title, section, firstNumber, false),
+    contentPage(setup, title, section, firstNumber + 1, true),
+  ];
+}
+
 function contentPage(
   setup: PrintSetup,
   title: string,
@@ -68,29 +87,11 @@ function contentPage(
 
 export function buildPreviewDocument(book: ExportBook, setup: PrintSetup): string {
   const geometry = pageGeometry(setup.options);
-  const sections = printSections(book);
-  const index = previewSectionIndex(sections);
-  const section = sections[index];
-  const titlePage = `<div class="pv-page"><div class="pv-area"><div class="pt-print-titlepage"><h1>${escapeHtml(book.title)}</h1>${book.author ? `<p>${escapeHtml(book.author)}</p>` : ""}</div></div></div>`;
-  const front = book.coverUrl
-    ? `<div class="pv-page"><div class="pv-cover"><img alt="" src="${escapeHtml(book.coverUrl)}"></div></div>`
-    : titlePage;
-  const firstNumber = (book.coverUrl ? 2 : 1) + (setup.options.toc ? 1 : 0) + index + 1;
-  const title = bookHead(book.title);
-  const pages = section
-    ? [
-        contentPage(setup, title, section, firstNumber, false),
-        contentPage(setup, title, section, firstNumber + 1, true),
-      ]
-    : [];
-  const css = [printBodyCss(setup, geometry), book.css, previewCss(setup, geometry)].join("\n");
-  return [
-    documentHead(book, css),
-    '<body><div class="pv">',
-    front,
-    ...pages,
-    "</div></body>",
-    "</html>",
-    "",
-  ].join("\n");
+  const pages = book.pageImages?.slice(0, PREVIEW_PAGES).map(picturePage) ?? textPages(book, setup);
+  const css = [printBodyCss(setup, geometry, book.language), book.css, previewCss(setup, geometry)].join(
+    "\n",
+  );
+  return [documentHead(book, css), '<body><div class="pv">', ...pages, "</div></body>", "</html>", ""].join(
+    "\n",
+  );
 }

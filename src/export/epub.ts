@@ -1,5 +1,6 @@
 import { zipSync } from "fflate";
 import { escapeHtml, stripInvalidXml } from "./escape.ts";
+import { knownLanguage } from "./language.ts";
 import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import type { ExportBook, ExportTocItem } from "./model.ts";
 import { bodyCss, withoutDeadAddresses } from "./bookCss.ts";
@@ -139,7 +140,7 @@ ${spine.join("\n")}
 }
 
 export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise<Uint8Array> {
-  const language = book.language?.trim() || "en";
+  const language = knownLanguage(book.language) ?? "und";
   const find = placeFinder(book.chapters);
   const urls = book.chapters.flatMap((chapter) => blobImageUrls(chapter.html));
   if (book.coverUrl) urls.push(book.coverUrl);

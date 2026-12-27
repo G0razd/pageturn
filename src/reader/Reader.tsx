@@ -7,6 +7,7 @@ import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 import { formatPercent } from "../i18n/translate.ts";
 import { ExportPanel } from "../export/ExportPanel.tsx";
 import { exportFormats } from "../export/formats.ts";
+import { isPicturesOnly } from "../export/printOptions.ts";
 import { runExport } from "../export/runExport.ts";
 import { useExport } from "../export/useExport.ts";
 import { ShareMenu } from "../share/ShareMenu.tsx";
@@ -583,6 +584,7 @@ export function Reader({
       >
         <ExportPanel
           formats={formats}
+          pagesOnly={isPicturesOnly(book.format)}
           state={exporter.state}
           onRun={(format) =>
             exporter.start(format, (context) => runExport(book, format, { originalFile, ...context }))

@@ -21,11 +21,13 @@ const LABELS: Record<ExportFormat, MessageKey> = {
 
 export function ExportPanel({
   formats,
+  pagesOnly,
   state,
   onRun,
   onCancel,
 }: {
   formats: ExportFormat[];
+  pagesOnly: boolean;
   state: ExportState;
   onRun(format: ExportFormat): void;
   onCancel(): void;
@@ -51,7 +53,9 @@ export function ExportPanel({
         ))}
       </ul>
       {printable && <p className="pt-muted pt-export-note">{t("export.pdfNote")}</p>}
-      {printable && <PrintOptionsForm options={print.setup.options} onChange={print.update} />}
+      {printable && (
+        <PrintOptionsForm options={print.setup.options} onChange={print.update} pagesOnly={pagesOnly} />
+      )}
       <ExportStatus state={state} onCancel={onCancel} />
       <a className="pt-link-button pt-export-convert" href={CONVERT_HASH}>
         <Icon name="convert" /> {t("export.convertAnother")}

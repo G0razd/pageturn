@@ -54,6 +54,12 @@ describe("buildHtmlDocument", () => {
     expect(html).toContain('class="pt-cover"');
   });
 
+  it("names the language of the book, and none when it is unknown", async () => {
+    stubFetch();
+    expect(await buildHtmlDocument(book)).toContain('<html lang="cs">');
+    expect(await buildHtmlDocument({ ...book, language: undefined })).toContain("<!DOCTYPE html>\n<html>\n");
+  });
+
   it("keeps the book css inside the style element", async () => {
     stubFetch();
     const css = 'p::after { content: "</sty</stylele><i>x</i>" }';
@@ -119,6 +125,16 @@ describe("buildEpub", () => {
     expect(opf.querySelector("meta[property='dcterms:modified']")?.textContent).toMatch(
       /^\d{4}-\d\d-\d\dT[\d:]+Z$/,
     );
+  });
+
+  it("marks a book of unknown language as undetermined", async () => {
+    stubFetch();
+    const files = unzipSync(await buildEpub({ ...book, language: undefined }));
+    const file = (path: string) => new TextDecoder().decode(files[`OEBPS/${path}`]);
+    expect(file("content.opf")).toContain("<dc:language>und</dc:language>");
+    expect(file("content.opf")).toContain('xml:lang="und"');
+    expect(file("nav.xhtml")).toContain('lang="und"');
+    expect(file("chapter-1.xhtml")).toContain('lang="und"');
   });
 
   it("stores the image bytes under the manifest paths", async () => {

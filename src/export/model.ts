@@ -3,6 +3,8 @@ import { joinSplitChapters } from "../book/splitChapters.ts";
 import type { PageParagraph } from "../book/text.ts";
 import type { PagedBook, ReflowBook, TocItem } from "../book/types.ts";
 import { escapeHtml } from "./escape.ts";
+import { blobImageUrls } from "./images.ts";
+import { isPicturesOnly } from "./printOptions.ts";
 import { pageParagraphs } from "./pageParagraphs.ts";
 
 const PAGES_PER_CHAPTER = 20;
@@ -29,6 +31,7 @@ export interface ExportBook {
   chapters: ExportChapter[];
   toc: ExportTocItem[];
   coverUrl?: string;
+  pageImages?: string[];
 }
 
 function mapToc(items: TocItem[], chapterOf: (unit: number) => number | null): ExportTocItem[] {
@@ -56,6 +59,7 @@ export function reflowExportBook(book: ReflowBook): ExportBook {
     })),
     toc: mapToc(book.toc, (unit) => chapterOf[unit] ?? null),
     coverUrl: book.coverUrl,
+    pageImages: isPicturesOnly(book.format) ? chapters.flatMap(({ html }) => blobImageUrls(html)) : undefined,
   };
 }
 

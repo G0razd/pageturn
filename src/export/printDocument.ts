@@ -3,6 +3,7 @@ import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { SPLIT_ABOVE } from "../book/splitChapters.ts";
 import { parseBody } from "./dom.ts";
 import { escapeHtml, styleText } from "./escape.ts";
+import { htmlTag, knownLanguage } from "./language.ts";
 import { placeFinder, rewriteLinks, type LinkPlace } from "./links.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import { pageGeometry, type PageGeometry, type PrintOptions, type PrintSetup } from "./printOptions.ts";
@@ -188,13 +189,18 @@ export function printPageCss(
   return rules.join("\n");
 }
 
-export function printBodyCss(setup: PrintSetup, geometry: PageGeometry): string {
+export function printBodyCss(
+  setup: PrintSetup,
+  geometry: PageGeometry,
+  language: string | undefined,
+): string {
   const { font, lineHeight, paragraphSpacing, justify, hyphenate } = setup.typography;
+  const hyphens = hyphenate && knownLanguage(language) ? "auto" : "manual";
   const contentHeight = geometry.height - geometry.top - geometry.bottom - 2;
   return `
 html, body { margin: 0; padding: 0; background: #fff; color: #000; }
 body { font-family: ${font}; }
-.book-content { font-family: ${font}; font-size: ${geometry.fontSize}pt; line-height: ${lineHeight}; text-align: ${justify ? "justify" : "start"}; hyphens: ${hyphenate ? "auto" : "manual"}; -webkit-hyphens: ${hyphenate ? "auto" : "manual"}; overflow-wrap: break-word; font-optical-sizing: auto; }
+.book-content { font-family: ${font}; font-size: ${geometry.fontSize}pt; line-height: ${lineHeight}; text-align: ${justify ? "justify" : "start"}; hyphens: ${hyphens}; -webkit-hyphens: ${hyphens}; overflow-wrap: break-word; font-optical-sizing: auto; }
 .book-content p { margin: 0 0 ${paragraphSpacing}em; orphans: 3; widows: 3; }
 .book-content h1, .book-content h2, .book-content h3, .book-content h4 { font-family: ${font}; line-height: 1.25; text-align: center; text-wrap: balance; margin: 1.2em 0 0.8em; break-after: avoid; hyphens: manual; }
 .book-content img, .book-content svg { max-width: 100%; max-height: ${mm(contentHeight)}; height: auto; object-fit: contain; break-inside: avoid; }
@@ -274,7 +280,7 @@ function sectionMarkup(section: PrintSection, index: number): string {
 export function documentHead(book: ExportBook, css: string): string {
   return [
     "<!DOCTYPE html>",
-    `<html lang="${escapeHtml(book.language || "en")}">`,
+    htmlTag(book.language),
     "<head>",
     '<meta charset="utf-8">',
     `<title>${escapeHtml(book.title)}</title>`,
@@ -285,6 +291,7 @@ export function documentHead(book: ExportBook, css: string): string {
 }
 
 export function buildPrintDocument(book: ExportBook, setup: PrintSetup, labels: PrintLabels): string {
+  if (book.pageImages) return buildPagesDocument(book.title, book.pageImages, setup.options);
   const geometry = pageGeometry(setup.options);
   const sections = printSections(book);
   const find = placeFinder(book.chapters);
@@ -296,7 +303,7 @@ export function buildPrintDocument(book: ExportBook, setup: PrintSetup, labels: 
       sections.map((section) => section.head),
       setup.typography.font,
     ),
-    printBodyCss(setup, geometry),
+    printBodyCss(setup, geometry, book.language),
     book.css,
   ].join("\n");
   const toc = setup.options.toc ? tocMarkup(printTocLines(book, sections, labels.contents)) : "";
@@ -321,17 +328,18 @@ export function buildPrintDocument(book: ExportBook, setup: PrintSetup, labels: 
     .join("\n");
 }
 
-export function buildPagesDocument(images: string[], options: PrintOptions): string {
+export function buildPagesDocument(title: string, images: string[], options: PrintOptions): string {
   const { width, height } = pageGeometry(options);
   const css = `@page { size: ${mm(width)} ${mm(height)}; margin: 0; }
 html, body { margin: 0; padding: 0; background: #fff; }
-.pt-print-page { height: ${mm(height - 1)}; display: flex; align-items: center; justify-content: center; break-after: page; }
-.pt-print-page img { max-width: 100%; max-height: 100%; object-fit: contain; }`;
+.pt-print-page { height: ${mm(height - 1)}; break-after: page; }
+.pt-print-page img { display: block; width: 100%; height: 100%; object-fit: contain; }`;
   return [
     "<!DOCTYPE html>",
     "<html>",
     "<head>",
     '<meta charset="utf-8">',
+    `<title>${escapeHtml(title)}</title>`,
     `<style>${css}</style>`,
     "</head>",
     "<body>",

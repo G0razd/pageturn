@@ -96,5 +96,5 @@ export async function printRenderedPages(
     onProgress?.(index + 1, book.pageCount);
   }
   signal?.throwIfAborted();
-  await printHtml(buildPagesDocument(images, setup.options), signal);
+  await printHtml(buildPagesDocument(book.title, images, setup.options), signal);
 }

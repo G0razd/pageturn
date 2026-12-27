@@ -1,6 +1,7 @@
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { withoutDeadAddresses } from "./bookCss.ts";
 import { escapeHtml, styleText } from "./escape.ts";
+import { htmlTag } from "./language.ts";
 import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts";
 import {
@@ -61,7 +62,7 @@ export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal):
   const css = `${DEFAULT_CSS}\n${UNWRAPPED_TABLE_CSS}\n${withoutDeadAddresses(book.css)}`;
   return [
     "<!DOCTYPE html>",
-    `<html lang="${escapeHtml(book.language || "en")}">`,
+    htmlTag(book.language),
     "<head>",
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',

@@ -399,12 +399,14 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone
   opens the start of its chapter; one with no chapter either loses its `href`. Print does the same with `#<id>` or
   `#pt-s<n>`, the first section of the chapter.
+- **Unknown language** (`language.ts`): no exporter guesses. A book with no language, or with `und`, gives HTML and print
+  pages without `lang`, printed with manual hyphens only, and an EPUB marked `und`, because EPUB requires the field.
 - **PDF** (`print.ts`, `printDocument.ts`, `printOptions.ts`): the book is printed from a hidden iframe (a blob URL
   of one built HTML document, in a sandbox without scripts: `createPrintFrame`), after its images decode and its fonts load (3 s cap); the iframe goes on `afterprint`,
   and `afterPrint(callback)` runs a callback then (or at once when nothing is printing). The document is a real book:
   a cover page (the cover image filling the page, `object-fit: contain`, margin 0), a title page, an optional contents
   page (links, no page numbers: no browser supports `target-counter`), then the text inside `.book-content` with the viewer's typography
-  (reader font, line height, paragraph spacing, justify, hyphenation in the book's `lang`; 11pt, 10pt on A5 and
+  (reader font, line height, paragraph spacing, justify, hyphenation in the book's `lang`, off when it is unknown; 11pt, 10pt on A5 and
   6x9) and the book css after it, as in the viewer. Pages have mirrored margins (inner wider than outer:
   `@page` sets the right page, `@page :left` swaps them). Tables may break across pages (a Gutenberg illustration
   table with `break-inside: avoid` left most of a page empty); only figures avoid breaks, and runs of three or more
@@ -426,7 +428,8 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   the first browser language, else A4), margins normal or narrow (`pageGeometry`: top, inner, outer, bottom; A5 normal 22/22/18/22 mm), header, footer, contents; stored
   with the typography as `pageturn-print` by `usePrintSetup`, and `runExport` reads that store when the caller
   passes no `print` setup (the reader does not). DjVu pages are drawn to canvases and printed one image per page on
-  the chosen paper (`buildPagesDocument`).
+  the chosen paper (`buildPagesDocument`). A comic (`ExportBook.pageImages`) prints the same way from its own pictures:
+  each fills a page as far as its shape allows, with no cover page, title page, contents, header or margins.
   - **Browser support.** Chromium 131+ (Chrome, Edge) prints the margin boxes and named pages. Chromium has no
     `:nth()` page selector and `:first` matches only the first page of the document, so a chapter's opening page
     still shows its running head; `break-before: right` acts as a plain page break, so chapters start on a new page,
@@ -434,10 +437,11 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
     footer.
 - **Print options and preview** (`PrintOptionsForm.tsx`, `PrintPreview.tsx`, `printPreview.ts`): the export panel
   shows the options under the formats when `pdf-print` is offered; the converter shows them for a PDF target (paper
-  only for DjVu, none for a PDF source, which downloads the original). For a reflow source the converter opens the
+  only for DjVu and comics, `isPicturesOnly`, none for a PDF source, which downloads the original). For a reflow source the converter opens the
   book a second time (`usePreviewBook`, destroyed when the file changes) and renders `buildPreviewDocument` in a
   scaled `sandbox="allow-same-origin"` iframe: the cover or title page, then the first two pages of the first
-  section with 400 or more characters, with the same body css and drawn header and footer. Its page numbers assume
+  section with 400 or more characters, with the same body css and drawn header and footer. A comic shows its first three
+  pictures. Its page numbers assume
   one page per earlier section, so they are approximate; the page break is cut at the content height, not at a line.
 - `download.ts`: `downloadBlob`, `copyAllText` (clipboard API, textarea fallback).
 
@@ -457,7 +461,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/pdfExport.test.ts`, `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/convertRoute.test.ts`.
+Tests: `test/pdfExport.test.ts`, `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/printOptionsForm.test.tsx`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 

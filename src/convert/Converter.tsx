@@ -3,6 +3,7 @@ import { cleanFileName } from "../book/displayTitle.ts";
 import { ACCEPTED_EXTENSIONS, detectFormat } from "../book/open.ts";
 import { ExportStatus } from "../export/ExportStatus.tsx";
 import { PrintOptionsForm } from "../export/PrintOptionsForm.tsx";
+import { isPicturesOnly } from "../export/printOptions.ts";
 import { PrintPreview } from "../export/PrintPreview.tsx";
 import { buildPreviewDocument } from "../export/printPreview.ts";
 import { usePrintSetup } from "../export/usePrintSetup.ts";
@@ -155,7 +156,7 @@ export function Converter({ route }: { route: ConvertRoute }) {
           <PrintOptionsForm
             options={print.setup.options}
             onChange={print.update}
-            pagesOnly={picked?.format === "djvu"}
+            pagesOnly={isPicturesOnly(picked?.format) || !!previewBook?.pageImages}
           />
         )}
         {printing && previewHtml && <PrintPreview html={previewHtml} setup={print.setup} />}

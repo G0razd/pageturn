@@ -72,6 +72,8 @@ const LETTER_REGIONS = new Set([
 
 const STORAGE_KEY = "pageturn-print";
 
+export const isPicturesOnly = (format: string | null | undefined) => format === "cbz" || format === "djvu";
+
 export function defaultPaper(languages: readonly string[]): PaperSize {
   const region = languages[0]
     ?.split(/[-_]/)
