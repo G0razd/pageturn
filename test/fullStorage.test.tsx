@@ -1,0 +1,121 @@
+// @vitest-environment jsdom
+import { act, type ComponentProps } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { App } from "../src/App.tsx";
+import type { Book } from "../src/book/types.ts";
+import { onLaunchFiles } from "../src/pwa.ts";
+import type { Reader } from "../src/reader/Reader.tsx";
+import { emptyDatabases, fileWrites, fullDatabases } from "./memoryIdb.ts";
+
+vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
+vi.mock("../src/book/open.ts", async (original) => ({
+  ...(await original<typeof import("../src/book/open.ts")>()),
+  openBook: async () =>
+    ({
+      kind: "paged",
+      title: "Alice",
+      author: "",
+      format: "epub",
+      destroy: () => undefined,
+    }) as unknown as Book,
+}));
+vi.mock("../src/pwa.ts", () => ({ onLaunchFiles: vi.fn() }));
+vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
+vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined }));
+vi.mock("../src/reader/Reader.tsx", () => ({
+  Reader: ({ initial, onProgress, problem }: ComponentProps<typeof Reader>) => (
+    <div id="reader" data-unit={initial.unit}>
+      <button id="read-on" onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5)} />
+      {problem && (
+        <p role="alert">
+          {problem.text}
+          <button id="close" onClick={problem.onClose} />
+        </p>
+      )}
+    </div>
+  ),
+}));
+
+const NOT_KEPT = "Your browser could not store this book.";
+
+let root: Root;
+
+const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+const click = (selector: string) =>
+  act(async () => document.querySelector<HTMLButtonElement>(selector)!.click());
+const reader = () => document.querySelector<HTMLElement>("#reader");
+const notice = () => document.querySelector('[role="alert"]')?.textContent ?? null;
+
+async function go(hash: string) {
+  await act(async () => {
+    window.location.hash = hash;
+  });
+  await settle();
+}
+
+async function openAlice() {
+  await act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](new File(["alice"], "alice.epub")));
+  await settle();
+}
+
+const fillStorage = () => ["pageturn-library", "pageturn-files"].forEach((name) => fullDatabases.add(name));
+
+beforeEach(async () => {
+  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+  vi.stubGlobal("matchMedia", () => ({
+    matches: true,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  emptyDatabases();
+  window.location.hash = "#/library";
+  document.body.innerHTML = '<div id="ui"></div>';
+  root = createRoot(document.querySelector("#ui")!);
+  await act(async () => root.render(<App />));
+  await settle();
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  vi.unstubAllGlobals();
+});
+
+it("opens a book of the library at its saved place when the storage is full", async () => {
+  await openAlice();
+  await click("#read-on");
+  await go("#/library");
+  fillStorage();
+  await openAlice();
+  expect(reader()?.dataset.unit).toBe("50");
+  expect(notice()).toBeNull();
+  expect(fileWrites).toEqual(["alice-epub-5"]);
+});
+
+it("says that a book which could not be stored will not be kept, until the reader closes it", async () => {
+  fillStorage();
+  await openAlice();
+  expect(reader()?.dataset.unit).toBe("0");
+  expect(notice()).toContain(NOT_KEPT);
+  await click("#close");
+  expect(notice()).toBeNull();
+});
+
+it("says so again when that book is opened from the browser history", async () => {
+  fillStorage();
+  await openAlice();
+  await go("#/library");
+  expect(notice()).toBeNull();
+  await go("#/read/alice-epub-5");
+  expect(notice()).toContain(NOT_KEPT);
+});
+
+it("says nothing about a book that was stored", async () => {
+  await openAlice();
+  expect(reader()).not.toBeNull();
+  expect(notice()).toBeNull();
+  await go("#/library");
+  await go("#/read/alice-epub-5");
+  expect(reader()).not.toBeNull();
+  expect(notice()).toBeNull();
+});

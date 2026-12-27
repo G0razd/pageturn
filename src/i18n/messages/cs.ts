@@ -6,6 +6,8 @@ export const cs: Messages = {
   "app.downloadingSample": "Stahuji ukázkovou knihu…",
   "app.sampleFailed": "Ukázkovou knihu se nepodařilo stáhnout (HTTP {status}).",
   "app.bookMissing": "Tato kniha už není ve vaší knihovně. Otevřete soubor znovu.",
+  "app.notKept":
+    "Prohlížeč tuto knihu nedokázal uložit. Teď ji můžete číst, ale v knihovně pak nezůstane kniha ani místo, kde jste skončili. Uvolněte v zařízení místo a otevřete knihu znovu.",
   "app.openingBook": "Otevírám knihu",
 
   "layout.typesetting": "Sazba stránek",
@@ -116,6 +118,10 @@ export const cs: Messages = {
   "shelf.noMatch": "Hledání a filtru neodpovídá žádná kniha.",
   "shelf.remove": "Odebrat {title}",
   "shelf.removed": "Odebráno: {title}",
+  "shelf.safariPhone":
+    "Safari může vaši knihovnu i rozečtená místa smazat, když ho sedm dní používáte a Pageturn při tom neotevřete. Předejdete tomu tak, že klepnete na Sdílet a pak na Přidat na plochu. Aplikace na ploše začíná s vlastní prázdnou knihovnou, takže v ní knihy otevřete znovu.",
+  "shelf.safariMac":
+    "Safari může vaši knihovnu i rozečtená místa smazat, když ho sedm dní používáte a Pageturn při tom neotevřete. Soubory s knihami si nechte, abyste je mohli otevřít znovu.",
   "place.kept": "Otevřeno tam, kde jste skončili.",
   "place.goToLink": "Přejít na stránku z odkazu",
   "place.goToPreview": "Přejít na stránku z ukázky",

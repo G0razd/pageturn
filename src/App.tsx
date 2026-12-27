@@ -163,7 +163,6 @@ export function App() {
         locked = true;
         return task.askPassword(wrong);
       });
-      let saved: LibraryEntry | undefined;
       if (options.embed) {
         setReading({
           id,
@@ -174,21 +173,17 @@ export function App() {
         });
         return;
       }
-      try {
-        const cover = locked ? undefined : await thumbnail(book);
-        if (signal.aborted) return book.destroy();
-        const entry = await saveBook(file, name, book, cover, options.sourceUrl);
-        id = entry.id;
-        saved = entry;
-        rememberReturning();
-      } catch {
-        unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
-      }
+      const cover = locked ? undefined : await thumbnail(book);
+      if (signal.aborted) return book.destroy();
+      const { entry, kept } = await saveBook(file, name, book, cover, options.sourceUrl);
+      id = entry.id;
+      if (kept) rememberReturning();
+      else unsaved.set(id, { file, name, sourceUrl: options.sourceUrl });
       if (signal.aborted) {
         refresh();
         return book.destroy();
       }
-      const { start, other } = startPlace(saved, options.at);
+      const { start, other } = startPlace(entry, options.at);
       place.current = null;
       setReading({
         id,
@@ -198,6 +193,7 @@ export function App() {
         offer: other && { other, from: options.sourceUrl ? "link" : "preview" },
         sourceUrl: options.sourceUrl ?? unsaved.get(id)?.sourceUrl,
       });
+      if (!kept) setProblem({ text: t("app.notKept"), over: id });
       setRoute(id);
       window.location.hash = `#/read/${id}`;
     },
@@ -255,7 +251,8 @@ export function App() {
     setProblem(null);
     void run(`${t("app.openingBook")}…`, async ({ signal, askPassword }) => {
       const entry = await getEntry(route).catch(() => undefined);
-      const stored = (await loadFile(route).catch(() => undefined)) ?? unsaved.get(route)?.file;
+      const kept = await loadFile(route).catch(() => undefined);
+      const stored = kept ?? unsaved.get(route)?.file;
       signal.throwIfAborted();
       if (!stored) throw new Error(t("app.bookMissing"));
       const book = await openBook(stored, entry?.name ?? unsaved.get(route)?.name ?? "book", askPassword);
@@ -268,6 +265,7 @@ export function App() {
         initial: entry?.location ?? { unit: 0, progress: 0 },
         sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
       });
+      if (!kept) setProblem({ text: t("app.notKept"), over: route });
     });
   }, [route, reading, refresh, run]);
 

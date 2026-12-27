@@ -27,7 +27,10 @@ vi.mock("../src/library/store.ts", async (original) => ({
   purgeExpired: async () => undefined,
   getEntry: async () => undefined,
   loadFile: async (id: string) => (id === "shelf" ? new Blob(["x"]) : undefined),
-  saveBook: vi.fn(async (_file: Blob, name: string) => ({ id: name, location: { unit: 0, progress: 0 } })),
+  saveBook: vi.fn(async (_file: Blob, name: string) => ({
+    entry: { id: name, location: { unit: 0, progress: 0 } },
+    kept: true,
+  })),
 }));
 vi.mock("../src/reader/Reader.tsx", () => ({
   Reader: ({ bookId, initial, onProgress }: ComponentProps<typeof Reader>) => (

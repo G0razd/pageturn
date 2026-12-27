@@ -18,6 +18,11 @@ export interface LibraryEntry {
   removedAt?: number;
 }
 
+export interface SavedBook {
+  entry: LibraryEntry;
+  kept: boolean;
+}
+
 const entries = createStore("pageturn-library", "entries");
 const files = createStore("pageturn-files", "files");
 
@@ -39,16 +44,20 @@ export async function loadFile(id: string): Promise<Blob | undefined> {
   return get<Blob>(id, files);
 }
 
+const missing = () => undefined;
+
+const hasFile = async (id: string) => (await get<Blob>(id, files)) !== undefined;
+
 export async function saveBook(
   file: Blob,
   name: string,
   book: Book,
   cover?: string,
   sourceUrl?: string,
-): Promise<LibraryEntry> {
+): Promise<SavedBook> {
   const id = entryId(name, file.size);
-  await restoreBook(id);
-  const existing = await getEntry(id);
+  await restoreBook(id).catch(missing);
+  const existing = await getEntry(id).catch(missing);
   const now = Date.now();
   const entry: LibraryEntry = {
     id,
@@ -64,10 +73,20 @@ export async function saveBook(
     fraction: existing?.fraction,
     sourceUrl: sourceUrl ?? existing?.sourceUrl,
   };
-  await set(id, file, files);
-  await set(id, entry, entries);
+  let added = false;
+  try {
+    if (!(await hasFile(id))) {
+      await set(id, file, files);
+      added = true;
+    }
+    await set(id, entry, entries);
+  } catch {
+    if (added && !existing) await del(id, files).catch(missing);
+    const onShelf = existing !== undefined && existing.removedAt === undefined;
+    return { entry, kept: onShelf && (await hasFile(id).catch(() => false)) };
+  }
   void navigator.storage?.persist?.().catch(() => false);
-  return entry;
+  return { entry, kept: true };
 }
 
 export async function saveProgress(id: string, location: Location, fraction: number) {

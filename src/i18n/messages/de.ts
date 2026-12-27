@@ -6,6 +6,8 @@ export const de: Messages = {
   "app.downloadingSample": "Beispielbuch wird heruntergeladen …",
   "app.sampleFailed": "Das Beispielbuch konnte nicht heruntergeladen werden (HTTP {status}).",
   "app.bookMissing": "Dieses Buch ist nicht mehr in deiner Bibliothek. Öffne die Datei erneut.",
+  "app.notKept":
+    "Dein Browser konnte dieses Buch nicht speichern. Du kannst es jetzt lesen, aber das Buch und deine Lesestelle sind später nicht in deiner Bibliothek. Gib Speicherplatz auf diesem Gerät frei und öffne das Buch dann erneut.",
   "app.openingBook": "Buch wird geöffnet",
 
   "layout.typesetting": "Seiten werden gesetzt",
@@ -107,6 +109,10 @@ export const de: Messages = {
   "shelf.noMatch": "Kein Buch passt zu Suche und Filter.",
   "shelf.remove": "{title} entfernen",
   "shelf.removed": "Entfernt: {title}",
+  "shelf.safariPhone":
+    "Safari kann deine Bibliothek und deine Lesestellen löschen, wenn du sieben Tage lang surfst, ohne Pageturn zu öffnen. So verhinderst du das: Tippe auf Teilen und dann auf Zum Home-Bildschirm. Die App dort beginnt mit einer eigenen, leeren Bibliothek. Öffne deine Bücher darin noch einmal.",
+  "shelf.safariMac":
+    "Safari kann deine Bibliothek und deine Lesestellen löschen, wenn du sieben Tage lang surfst, ohne Pageturn zu öffnen. Bewahre die Dateien deiner Bücher auf, damit du sie wieder öffnen kannst.",
   "place.kept": "An deiner letzten Stelle geöffnet.",
   "place.goToLink": "Zur Seite aus dem Link",
   "place.goToPreview": "Zur Seite aus der Vorschau",

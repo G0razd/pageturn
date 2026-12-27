@@ -6,6 +6,8 @@ export const ko: Messages = {
   "app.downloadingSample": "샘플 책 다운로드 중…",
   "app.sampleFailed": "샘플 책을 다운로드하지 못했습니다(HTTP {status}).",
   "app.bookMissing": "이 책은 더 이상 라이브러리에 없습니다. 파일을 다시 여세요.",
+  "app.notKept":
+    "브라우저가 이 책을 저장하지 못했습니다. 지금은 읽을 수 있지만, 나중에는 책도 읽던 위치도 라이브러리에 없습니다. 이 기기의 저장 공간을 확보한 다음 책을 다시 여세요.",
   "app.openingBook": "책 여는 중",
 
   "layout.typesetting": "페이지 조판 중",
@@ -104,6 +106,10 @@ export const ko: Messages = {
   "shelf.noMatch": "검색 및 필터와 일치하는 책이 없습니다.",
   "shelf.remove": "{title} 삭제",
   "shelf.removed": "삭제됨: {title}",
+  "shelf.safariPhone":
+    "Pageturn을 열지 않고 Safari를 7일 동안 사용하면 Safari가 라이브러리와 읽던 위치를 삭제할 수 있습니다. 이를 막으려면 공유를 탭한 다음 홈 화면에 추가를 선택하세요. 홈 화면의 앱은 별도의 빈 라이브러리로 시작하므로, 그 앱에서 책을 다시 여세요.",
+  "shelf.safariMac":
+    "Pageturn을 열지 않고 Safari를 7일 동안 사용하면 Safari가 라이브러리와 읽던 위치를 삭제할 수 있습니다. 다시 열 수 있도록 책 파일을 보관하세요.",
   "place.kept": "마지막으로 읽던 곳에서 열었습니다.",
   "place.goToLink": "링크의 페이지로 이동",
   "place.goToPreview": "미리보기의 페이지로 이동",

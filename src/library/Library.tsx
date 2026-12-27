@@ -14,6 +14,7 @@ import { ContinueShelf } from "./ContinueShelf.tsx";
 import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
 import { RemovedNotice } from "./RemovedNotice.tsx";
+import { SafariNotice } from "./SafariNotice.tsx";
 import { LIBRARY_HASH } from "./shelf.ts";
 import { HOME_HASH } from "./start.ts";
 import type { LibraryEntry } from "./store.ts";
@@ -180,6 +181,7 @@ export function Library({
               {error}
             </p>
           )}
+          {loaded && books.length > 0 && <SafariNotice />}
           {loaded && books.length > 0 && (
             <ContinueShelf
               books={shelf}

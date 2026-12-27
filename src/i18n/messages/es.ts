@@ -6,6 +6,8 @@ export const es: Messages = {
   "app.downloadingSample": "Descargando el libro de muestra…",
   "app.sampleFailed": "No se pudo descargar el libro de muestra (HTTP {status}).",
   "app.bookMissing": "Este libro ya no está en tu biblioteca. Vuelve a abrir el archivo.",
+  "app.notKept":
+    "Tu navegador no ha podido guardar este libro. Puedes leerlo ahora, pero después ni el libro ni la página en la que ibas estarán en tu biblioteca. Libera espacio en este dispositivo y vuelve a abrir el libro.",
   "app.openingBook": "Abriendo libro",
 
   "layout.typesetting": "Maquetando páginas",
@@ -107,6 +109,10 @@ export const es: Messages = {
   "shelf.noMatch": "Ningún libro coincide con la búsqueda y el filtro.",
   "shelf.remove": "Quitar {title}",
   "shelf.removed": "Eliminado: {title}",
+  "shelf.safariPhone":
+    "Safari puede borrar tu biblioteca y las páginas en las que ibas tras siete días de navegación sin abrir Pageturn. Para evitarlo, toca Compartir y luego Añadir a pantalla de inicio. Allí la app empieza con su propia biblioteca vacía, así que vuelve a abrir tus libros en ella.",
+  "shelf.safariMac":
+    "Safari puede borrar tu biblioteca y las páginas en las que ibas tras siete días de navegación sin abrir Pageturn. Conserva los archivos de tus libros para poder abrirlos de nuevo.",
   "place.kept": "Abierto donde lo dejaste.",
   "place.goToLink": "Ir a la página del enlace",
   "place.goToPreview": "Ir a la página de la vista previa",
