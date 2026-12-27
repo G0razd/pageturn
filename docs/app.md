@@ -115,14 +115,20 @@
   leaves 3 seconds later: Safari fails a running download when the page reloads, and that reload must still find the
   link. An embed keeps its address, and a `#/read/<id>` address wins over `?url=`. The library keeps `sourceUrl` in `LibraryEntry`. Errors name the cause: not found,
   refused, over 100 MB, a web page instead of a book, interrupted.
-- **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): validation lives in `remote/allowedUrl.ts`. Only
+- **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): it serves only the app itself (`remote/proxyAccess.ts`). A
+  request whose `Sec-Fetch-Site` header is present and is not `same-origin` gets 403 and nothing is downloaded, so
+  another website cannot use it from a browser that sends the header, and its address opened in a tab does not download either. A request without the
+  header passes: browsers from before the header (Safari below 16.4) and scripts such as `check:free-books` do not
+  send it. An embed calls the proxy from Pageturn's own origin, so it works on any site; an iframe with
+  `sandbox` needs `allow-same-origin`, or the browser marks its requests as coming from another site. The proxy also refuses its
+  own host and every `pageturn-ebook-reader*.vercel.app` deployment. The link's validation lives in `remote/allowedUrl.ts`. Only
   http/https, no credentials, no `localhost`, single-label, `.local`, `.localhost`, `.internal` hosts, and no
   private, loopback, link-local, CGNAT or multicast IPv4/IPv6 literals (IPv4-mapped IPv6 included). Known pirate
   libraries are refused whatever the domain ending: a host label that is a name in `PIRATE_LIBRARY_NAMES` or starts
   with that name and a hyphen (`zlibrary-global.se`), or a host in `PIRATE_LIBRARY_DOMAINS`; add a new mirror there. Redirects are
   followed manually, at most 5, each hop re-checked. The body is streamed with a 100 MB cap (Content-Length check
   plus a counting `TransformStream`, which resets the connection past the cap). Content-Type and
-  Content-Length pass through; `Access-Control-Allow-Origin: *`, `Cache-Control: public, max-age=3600`. Every answer,
+  Content-Length pass through, with `Cache-Control: public, max-age=3600` and no `Access-Control-Allow-Origin`. Every answer,
   errors included, is a download and never a page: `Content-Disposition: attachment` with the host's file name,
   `Content-Security-Policy: sandbox; default-src 'none'` and `X-Content-Type-Options: nosniff`.
   Hosts that resolve to private addresses cannot be detected on the edge. Tests: `test/{remote,fetchProxy}.test.ts`.
