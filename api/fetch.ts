@@ -1,10 +1,10 @@
 import { MAX_REMOTE_BYTES, allowedUrl } from "../src/remote/allowedUrl";
+import { calledByAnotherSite, isOwnAddress } from "../src/remote/proxyAccess";
 
 export const config = { runtime: "edge" };
 
 const MAX_REDIRECTS = 5;
 const DOWNLOAD_ONLY_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
   "Content-Security-Policy": "sandbox; default-src 'none'",
   "X-Content-Type-Options": "nosniff",
 };
@@ -32,6 +32,11 @@ const resolve = (location: string, base: URL) => {
   }
 };
 
+const downloadable = (raw: string, proxy: URL) => {
+  const url = allowedUrl(raw);
+  return url && !isOwnAddress(url, proxy) ? url : null;
+};
+
 const limitBytes = (limit: number) => {
   let seen = 0;
   return new TransformStream<Uint8Array, Uint8Array>({
@@ -45,7 +50,10 @@ const limitBytes = (limit: number) => {
 
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== "GET") return fail(405, "Only GET is supported.");
-  const requested = allowedUrl(new URL(req.url).searchParams.get("url") ?? "");
+  if (calledByAnotherSite(req.headers))
+    return fail(403, "Only Pageturn itself can download through this address.");
+  const proxy = new URL(req.url);
+  const requested = downloadable(proxy.searchParams.get("url") ?? "", proxy);
   if (!requested) return fail(400, "This link is not allowed.");
 
   let target: URL = requested;
@@ -59,7 +67,7 @@ export default async function handler(req: Request): Promise<Response> {
     if (upstream.status < 300 || upstream.status >= 400) break;
     const location = upstream.headers.get("location");
     await upstream.body?.cancel();
-    const next = location ? allowedUrl(resolve(location, target)) : null;
+    const next = location ? downloadable(resolve(location, target), proxy) : null;
     if (!next) return fail(400, "The link redirects somewhere that is not allowed.");
     target = next;
     upstream = null;
@@ -78,7 +86,6 @@ export default async function handler(req: Request): Promise<Response> {
 
   const headers = new Headers({
     ...DOWNLOAD_ONLY_HEADERS,
-    "Access-Control-Expose-Headers": "Content-Length, Content-Disposition",
     "Cache-Control": "public, max-age=3600",
     "Content-Disposition": asAttachment(upstream.headers.get("content-disposition")),
   });
