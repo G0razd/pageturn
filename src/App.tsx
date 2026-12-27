@@ -5,6 +5,7 @@ import { parseConvertRoute } from "./convert/route.ts";
 import { useDocumentLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import type { Book, Location } from "./book/types.ts";
+import { enterBook, isBook, leaveBook } from "./library/bookHistory.ts";
 import { SAMPLE } from "./library/hero.ts";
 import { Library } from "./library/Library.tsx";
 import { isDeepLink, isReturning, rememberReturning, splashRemaining, startView } from "./library/start.ts";
@@ -109,14 +110,14 @@ export function App() {
     initialText: launch && !embedded ? t("app.downloading") : null,
     canLeave: !embedded,
     onLeave() {
-      if (waitingForRoute) window.location.hash = LIBRARY;
+      if (waitingForRoute) leaveBook(LIBRARY);
       if (!hasLaunchLink()) return;
       window.history.replaceState(null, "", `${window.location.pathname}${LIBRARY}`);
       setHash(LIBRARY);
     },
     onError(failure) {
       setProblem({ text: message(failure), over: waitingForRoute ? null : route });
-      if (waitingForRoute) window.location.hash = "#/";
+      if (waitingForRoute) leaveBook("#/");
       window.setTimeout(forgetLaunchLink, FAILED_LINK_KEPT_MS);
     },
   });
@@ -128,8 +129,9 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => {
+    const onHash = ({ oldURL }: HashChangeEvent) => {
       if (!embedded) abandon();
+      if (!isBook(new URL(oldURL).hash)) setProblem((shown) => (shown?.over === null ? null : shown));
       setRoute(readRoute());
       setHash(window.location.hash);
       setConvert(readConvert());
@@ -218,7 +220,7 @@ export function App() {
       if (!kept) setProblem({ text: t("app.notKept"), over: id });
       setRoute(id);
       forgetLaunchLink();
-      window.location.hash = `#/read/${id}`;
+      enterBook(id, isReturning());
     },
     [bringBack, refresh, keepPlaces],
   );
@@ -333,7 +335,7 @@ export function App() {
         bookId={reading.id}
         initial={place.current ?? reading.initial}
         onBack={() => {
-          window.location.hash = LIBRARY;
+          leaveBook(LIBRARY);
         }}
         onProgress={(location, fraction) => {
           place.current = location;
@@ -355,7 +357,8 @@ export function App() {
   if (!libraryLoaded || !splashDone) return <Splash />;
 
   const shelf = books.filter((entry) => !removed.some(({ id }) => id === entry.id));
-  const view = startView(hash, shelf.length > 0 || isReturning());
+  const returning = shelf.length > 0 || isReturning();
+  const view = startView(hash, returning);
 
   return (
     <Library
@@ -368,11 +371,11 @@ export function App() {
       onOpenUrl={(url) => void openRemote(url)}
       onOpenFree={(url) => {
         const saved = shelf.find((entry) => entry.sourceUrl === url);
-        if (saved) window.location.hash = `#/read/${saved.id}`;
+        if (saved) enterBook(saved.id, returning);
         else void openRemote(url);
       }}
       onOpenEntry={(entry) => {
-        window.location.hash = `#/read/${entry.id}`;
+        enterBook(entry.id, returning);
       }}
       removed={removed}
       onRemove={remove}
