@@ -8,6 +8,13 @@
   reading" (latest first) above the full shelf. The landing page stays one click away ("About Pageturn" in the
   library header, `#/home`). Deep links win: `#/read/`, `#/convert`, `#/open?url=`, `?url=` and `launchQueue` files
   render before the start view (`isDeepLink`). Tests: `test/start.test.ts`.
+- **Back button** (`library/bookHistory.ts`): a book is one history entry, added by `enterBook` and left by `leaveBook`;
+  never set `location.hash` to a book or on the way out of one. `enterBook` keeps a mark in the entry's `history.state`
+  (how many books lie over each other, and whether the shelf is below them), so it survives a reload. `wayOut` reads it:
+  from the shelf, the arrow goes back in the history; from a link, a bookmark, the landing page or the converter, the
+  book's entry is replaced by the library. A book that fails to open leaves the same way, so Back never returns to a
+  closed or deleted book; its message goes away with the next move. Both ways fire `hashchange`, which the update check needs.
+  Tests: `test/bookHistory.test.ts`, `test/backButton.test.tsx`.
 - **Opening a file or a link** (`remote/useOpening.ts`): each open, a shelf book included, is one `run` with its own `AbortController`. Cancel
   on the opening screen, a hash change (browser Back) and a newer open all abort it; an aborted open shows no error and
   never opens its book later. Cancel goes back to the view the reader came from, and to `#/library` for a launch link,
