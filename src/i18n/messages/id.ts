@@ -6,6 +6,8 @@ export const id: Messages = {
   "app.downloadingSample": "Mengunduh buku contoh…",
   "app.sampleFailed": "Buku contoh tidak dapat diunduh (HTTP {status}).",
   "app.bookMissing": "Buku ini sudah tidak ada di perpustakaan Anda. Buka kembali berkasnya.",
+  "app.notKept":
+    "Browser Anda tidak dapat menyimpan buku ini. Anda bisa membacanya sekarang, tetapi nanti buku ini dan posisi baca Anda tidak akan ada di perpustakaan. Kosongkan ruang di perangkat ini, lalu buka lagi bukunya.",
   "app.openingBook": "Membuka buku",
 
   "layout.typesetting": "Menata halaman",
@@ -107,6 +109,10 @@ export const id: Messages = {
   "shelf.noMatch": "Tidak ada buku yang cocok dengan pencarian dan filter.",
   "shelf.remove": "Hapus {title}",
   "shelf.removed": "Dihapus: {title}",
+  "shelf.safariPhone":
+    "Safari bisa menghapus perpustakaan dan posisi baca Anda setelah tujuh hari menjelajah tanpa membuka Pageturn. Untuk mencegahnya, ketuk Bagikan, lalu Tambah ke Layar Utama. Di sana aplikasi dimulai dengan perpustakaannya sendiri yang kosong, jadi buka lagi buku Anda di dalamnya.",
+  "shelf.safariMac":
+    "Safari bisa menghapus perpustakaan dan posisi baca Anda setelah tujuh hari menjelajah tanpa membuka Pageturn. Simpan berkas buku Anda agar bisa dibuka lagi.",
   "place.kept": "Dibuka di tempat terakhir Anda membaca.",
   "place.goToLink": "Buka halaman dari tautan",
   "place.goToPreview": "Buka halaman dari pratinjau",

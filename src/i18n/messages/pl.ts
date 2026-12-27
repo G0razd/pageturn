@@ -6,6 +6,8 @@ export const pl: Messages = {
   "app.downloadingSample": "Pobieranie przykładowej książki…",
   "app.sampleFailed": "Nie udało się pobrać przykładowej książki (HTTP {status}).",
   "app.bookMissing": "Tej książki nie ma już w Twojej bibliotece. Otwórz plik ponownie.",
+  "app.notKept":
+    "Przeglądarka nie mogła zapisać tej książki. Możesz ją teraz czytać, ale później w bibliotece nie będzie ani książki, ani miejsca, w którym kończysz. Zwolnij miejsce na tym urządzeniu, a potem otwórz książkę ponownie.",
   "app.openingBook": "Otwieranie książki",
 
   "layout.typesetting": "Skład stron",
@@ -115,6 +117,10 @@ export const pl: Messages = {
   "shelf.noMatch": "Żadna książka nie pasuje do wyszukiwania i filtra.",
   "shelf.remove": "Usuń: {title}",
   "shelf.removed": "Usunięto: {title}",
+  "shelf.safariPhone":
+    "Safari może usunąć Twoją bibliotekę i zapamiętane miejsca w książkach po siedmiu dniach przeglądania bez otwierania Pageturn. Aby temu zapobiec, dotknij Udostępnij, a potem Dodaj do ekranu początkowego. Aplikacja zaczyna tam z własną, pustą biblioteką, więc otwórz w niej swoje książki ponownie.",
+  "shelf.safariMac":
+    "Safari może usunąć Twoją bibliotekę i zapamiętane miejsca w książkach po siedmiu dniach przeglądania bez otwierania Pageturn. Zachowaj pliki książek, aby móc otworzyć je ponownie.",
   "place.kept": "Otwarto w miejscu, w którym skończono czytać.",
   "place.goToLink": "Przejdź do strony z linku",
   "place.goToPreview": "Przejdź do strony z podglądu",

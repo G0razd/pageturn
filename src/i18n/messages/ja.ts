@@ -6,6 +6,8 @@ export const ja: Messages = {
   "app.downloadingSample": "サンプルの本をダウンロード中…",
   "app.sampleFailed": "サンプルの本をダウンロードできませんでした（HTTP {status}）。",
   "app.bookMissing": "この本はライブラリにありません。ファイルをもう一度開いてください。",
+  "app.notKept":
+    "ブラウザがこの本を保存できませんでした。今は読めますが、本も読んでいた位置もライブラリには残りません。この端末の空き容量を増やしてから、本をもう一度開いてください。",
   "app.openingBook": "本を開いています",
 
   "layout.typesetting": "ページを組版中",
@@ -105,6 +107,10 @@ export const ja: Messages = {
   "shelf.noMatch": "検索と絞り込みに一致する本はありません。",
   "shelf.remove": "{title} を削除",
   "shelf.removed": "削除しました：{title}",
+  "shelf.safariPhone":
+    "Pageturn を開かずに Safari を 7 日間使うと、ライブラリと読んでいた位置が Safari に削除されることがあります。これを防ぐには、「共有」をタップして「ホーム画面に追加」を選んでください。ホーム画面のアプリは専用の空のライブラリで始まるので、そこで本をもう一度開いてください。",
+  "shelf.safariMac":
+    "Pageturn を開かずに Safari を 7 日間使うと、ライブラリと読んでいた位置が Safari に削除されることがあります。もう一度開けるように、本のファイルは手元に残しておいてください。",
   "place.kept": "前回の続きから開きました。",
   "place.goToLink": "リンクのページへ移動",
   "place.goToPreview": "プレビューのページへ移動",

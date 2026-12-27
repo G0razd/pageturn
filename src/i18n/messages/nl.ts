@@ -6,6 +6,8 @@ export const nl: Messages = {
   "app.downloadingSample": "Voorbeeldboek downloaden…",
   "app.sampleFailed": "Het voorbeeldboek kon niet worden gedownload (HTTP {status}).",
   "app.bookMissing": "Dit boek staat niet meer in je bibliotheek. Open het bestand opnieuw.",
+  "app.notKept":
+    "Je browser kon dit boek niet opslaan. Je kunt het nu lezen, maar het boek en de plek waar je bent staan later niet in je bibliotheek. Maak ruimte vrij op dit apparaat en open het boek dan opnieuw.",
   "app.openingBook": "Boek openen",
 
   "layout.typesetting": "Pagina’s zetten",
@@ -106,6 +108,10 @@ export const nl: Messages = {
   "shelf.noMatch": "Geen boek komt overeen met je zoekopdracht en filter.",
   "shelf.remove": "{title} verwijderen",
   "shelf.removed": "Verwijderd: {title}",
+  "shelf.safariPhone":
+    "Safari kan je bibliotheek en leesplekken verwijderen als je zeven dagen surft zonder Pageturn te openen. Voorkom dit: tik op Deel en dan op Zet op beginscherm. De app begint daar met een eigen, lege bibliotheek, dus open je boeken er opnieuw in.",
+  "shelf.safariMac":
+    "Safari kan je bibliotheek en leesplekken verwijderen als je zeven dagen surft zonder Pageturn te openen. Bewaar de bestanden van je boeken, zodat je ze opnieuw kunt openen.",
   "place.kept": "Geopend waar je was gebleven.",
   "place.goToLink": "Naar de pagina uit de link",
   "place.goToPreview": "Naar de pagina uit het voorbeeld",

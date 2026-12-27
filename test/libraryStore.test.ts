@@ -12,41 +12,16 @@ import {
   saveBook,
   saveProgress,
 } from "../src/library/store.ts";
+import {
+  databases,
+  during,
+  emptyDatabases,
+  fileWrites,
+  fullDatabases,
+  unreadableDatabases,
+} from "./memoryIdb.ts";
 
-const { databases, during } = vi.hoisted(() => ({
-  databases: new Map<string, Map<string, unknown>>(),
-  during: { fileDeletion: async (): Promise<unknown> => undefined },
-}));
-
-vi.mock("idb-keyval", () => {
-  type Records = Map<string, unknown>;
-  type Store = ((mode: string, run: (store: unknown) => unknown) => Promise<unknown>) & { records: Records };
-  const createStore = (name: string): Store => {
-    const records: Records = new Map();
-    databases.set(name, records);
-    const run = async (_mode: string, use: (store: unknown) => unknown) => {
-      let request: { result: unknown; onsuccess?: () => void } | undefined;
-      await use({
-        get: (id: string) => (request = { result: records.get(id) }),
-        put: (value: unknown, id: string) => records.set(id, value),
-        delete: (id: string) => records.delete(id),
-      });
-      request?.onsuccess?.();
-    };
-    return Object.assign(run, { records });
-  };
-  return {
-    createStore,
-    promisifyRequest: () => undefined,
-    get: async (id: string, store: Store) => store.records.get(id),
-    set: async (id: string, value: unknown, store: Store) => void store.records.set(id, value),
-    values: async (store: Store) => [...store.records.values()],
-    del: async (id: string, store: Store) => {
-      store.records.delete(id);
-      await during.fileDeletion();
-    },
-  };
-});
+vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
 
 const BOOK = { title: "Alice", author: "Carroll", format: "epub" } as Book;
 const ID = "alice-epub-5";
@@ -57,8 +32,7 @@ const storedFiles = () => [...databases.get("pageturn-files")!.keys()];
 const shelf = async () => (await listBooks()).map((entry) => entry.id);
 
 beforeEach(async () => {
-  during.fileDeletion = async () => undefined;
-  for (const records of databases.values()) records.clear();
+  emptyDatabases();
   await saveBook(FILE, "alice.epub", BOOK);
   await saveProgress(ID, { unit: 7, progress: 0.5 }, 0.4);
 });
@@ -96,7 +70,7 @@ describe("removing a book", () => {
 
   it("brings it back when the same file is opened again", async () => {
     await markRemoved(ID, REMOVED_AT);
-    expect((await saveBook(FILE, "alice.epub", BOOK)).location).toEqual({ unit: 7, progress: 0.5 });
+    expect((await saveBook(FILE, "alice.epub", BOOK)).entry.location).toEqual({ unit: 7, progress: 0.5 });
     await purgeRemoved(ID, REMOVED_AT);
     expect(await shelf()).toEqual(["alice-epub-5"]);
   });
@@ -135,6 +109,82 @@ describe("removing a book", () => {
     await restoreBook("gone");
     await markRemoved("gone", REMOVED_AT);
     expect(await getEntry("gone")).toBeUndefined();
+  });
+});
+
+describe("saving a book when the storage is full", () => {
+  const save = (name = "alice.epub") => saveBook(FILE, name, BOOK);
+
+  it("keeps a known book with its place and does not write its file again", async () => {
+    fullDatabases.add("pageturn-library").add("pageturn-files");
+    const { entry, kept } = await save();
+    expect(entry.location).toEqual({ unit: 7, progress: 0.5 });
+    expect(kept).toBe(true);
+    expect(fileWrites).toEqual(["alice-epub-5"]);
+  });
+
+  it("does not keep a new book whose file does not fit", async () => {
+    fullDatabases.add("pageturn-files");
+    expect((await save("bob.epub")).kept).toBe(false);
+    expect(await shelf()).toEqual(["alice-epub-5"]);
+  });
+
+  it("leaves no file behind when only the shelf entry does not fit", async () => {
+    fullDatabases.add("pageturn-library");
+    expect((await save("bob.epub")).kept).toBe(false);
+    expect(storedFiles()).toEqual(["alice-epub-5"]);
+  });
+
+  it("deletes no file of a book that another tab put on the shelf meanwhile", async () => {
+    const shelved = { id: "bob-epub-5", name: "bob.epub" };
+    during.fileWrite = () => {
+      databases.get("pageturn-library")!.set("bob-epub-5", shelved);
+      fullDatabases.add("pageturn-library");
+    };
+    expect((await save("bob.epub")).entry.id).toBe("bob-epub-5");
+    expect(storedFiles()).toEqual(["alice-epub-5", "bob-epub-5"]);
+  });
+
+  it("deletes no file that was stored before it", async () => {
+    databases.get("pageturn-library")!.clear();
+    fullDatabases.add("pageturn-library");
+    expect((await save()).kept).toBe(false);
+    expect(storedFiles()).toEqual(["alice-epub-5"]);
+  });
+
+  it("does not call a changed file of the same size kept when it does not fit", async () => {
+    fullDatabases.add("pageturn-files");
+    expect((await saveBook(new Blob(["alicE"]), "alice.epub", BOOK)).kept).toBe(false);
+    expect(await loadFile(ID)).toBe(FILE);
+  });
+
+  it("does not call a removed book kept when it cannot be brought back", async () => {
+    await markRemoved(ID, REMOVED_AT);
+    fullDatabases.add("pageturn-library");
+    const { entry, kept } = await save();
+    expect(entry.location).toEqual({ unit: 7, progress: 0.5 });
+    expect(kept).toBe(false);
+  });
+
+  it("does not call a book kept whose file is gone and does not fit", async () => {
+    databases.get("pageturn-files")!.clear();
+    fullDatabases.add("pageturn-files");
+    expect((await save()).kept).toBe(false);
+  });
+});
+
+describe("saving a book that is already stored", () => {
+  it("stores a changed file of the same size", async () => {
+    const changed = new Blob(["alicE"]);
+    expect((await saveBook(changed, "alice.epub", BOOK)).kept).toBe(true);
+    expect(await loadFile(ID)).toBe(changed);
+  });
+
+  it("leaves the saved place alone when the shelf cannot be read", async () => {
+    unreadableDatabases.add("pageturn-library");
+    expect((await saveBook(FILE, "alice.epub", BOOK)).kept).toBe(false);
+    unreadableDatabases.clear();
+    expect((await getEntry(ID))?.location).toEqual({ unit: 7, progress: 0.5 });
   });
 });
 

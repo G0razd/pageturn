@@ -30,7 +30,10 @@ vi.mock("../src/library/store.ts", async (original) => ({
   listBooks: async () => [],
   purgeExpired: async () => undefined,
   saveProgress: async () => undefined,
-  saveBook: async (_file: Blob, name: string) => ({ id: name, location: { unit: 0, progress: 0 } }),
+  saveBook: async (_file: Blob, name: string) => ({
+    entry: { id: name, location: { unit: 0, progress: 0 } },
+    kept: true,
+  }),
 }));
 vi.mock("../src/textRules/store.ts", () => ({
   listRuleSets: async () => [longerName],

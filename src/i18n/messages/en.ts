@@ -6,6 +6,8 @@ export const en = {
   "app.downloadingSample": "Downloading the sample book…",
   "app.sampleFailed": "The sample could not be downloaded (HTTP {status}).",
   "app.bookMissing": "This book is no longer in your library. Open the file again.",
+  "app.notKept":
+    "Your browser could not store this book. You can read it now, but the book and your place in it will not be in your library later. Free up space on this device, then open the book again.",
   "app.openingBook": "Opening book",
 
   "layout.typesetting": "Typesetting pages",
@@ -107,6 +109,10 @@ export const en = {
   "shelf.noMatch": "No book matches your search and filter.",
   "shelf.remove": "Remove {title}",
   "shelf.removed": "Removed “{title}”",
+  "shelf.safariPhone":
+    "Safari can delete your library and reading places after seven days of browsing without opening Pageturn. To prevent this, tap Share, then Add to Home Screen. The app there starts with its own empty library, so open your books again in it.",
+  "shelf.safariMac":
+    "Safari can delete your library and reading places after seven days of browsing without opening Pageturn. Keep the files of your books, so that you can open them again.",
   "place.kept": "Opened where you left off.",
   "place.goToLink": "Go to the page in the link",
   "place.goToPreview": "Go to the page from the preview",

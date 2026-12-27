@@ -6,6 +6,8 @@ export const tr: Messages = {
   "app.downloadingSample": "Örnek kitap indiriliyor…",
   "app.sampleFailed": "Örnek kitap indirilemedi (HTTP {status}).",
   "app.bookMissing": "Bu kitap artık kitaplığınızda değil. Dosyayı yeniden açın.",
+  "app.notKept":
+    "Tarayıcınız bu kitabı saklayamadı. Kitabı şimdi okuyabilirsiniz, ancak kitap ve kaldığınız yer daha sonra kitaplığınızda olmayacak. Bu cihazda yer açın, ardından kitabı yeniden açın.",
   "app.openingBook": "Kitap açılıyor",
 
   "layout.typesetting": "Sayfalar dizgiye hazırlanıyor",
@@ -106,6 +108,10 @@ export const tr: Messages = {
   "shelf.noMatch": "Aramanıza ve filtrenize uyan kitap yok.",
   "shelf.remove": "{title} kitabını kaldır",
   "shelf.removed": "Kaldırıldı: {title}",
+  "shelf.safariPhone":
+    "Safari, Pageturn'ü açmadan yedi gün gezinirseniz kitaplığınızı ve kaldığınız yerleri silebilir. Bunu önlemek için Paylaş'a, ardından Ana Ekrana Ekle'ye dokunun. Uygulama orada kendi boş kitaplığıyla başlar, bu yüzden kitaplarınızı onun içinde yeniden açın.",
+  "shelf.safariMac":
+    "Safari, Pageturn'ü açmadan yedi gün gezinirseniz kitaplığınızı ve kaldığınız yerleri silebilir. Yeniden açabilmek için kitaplarınızın dosyalarını saklayın.",
   "place.kept": "Kaldığınız yerden açıldı.",
   "place.goToLink": "Bağlantıdaki sayfaya git",
   "place.goToPreview": "Önizlemedeki sayfaya git",

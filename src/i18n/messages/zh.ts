@@ -6,6 +6,8 @@ export const zh: Messages = {
   "app.downloadingSample": "正在下载示例图书…",
   "app.sampleFailed": "无法下载示例图书（HTTP {status}）。",
   "app.bookMissing": "这本书已不在你的书库中。请重新打开该文件。",
+  "app.notKept":
+    "浏览器无法保存这本书。你现在可以阅读，但之后书库里不会有这本书，也不会有你的阅读位置。请在此设备上腾出空间，然后重新打开这本书。",
   "app.openingBook": "正在打开图书",
 
   "layout.typesetting": "正在排版页面",
@@ -102,6 +104,10 @@ export const zh: Messages = {
   "shelf.noMatch": "没有符合搜索和筛选条件的书。",
   "shelf.remove": "移除 {title}",
   "shelf.removed": "已移除：{title}",
+  "shelf.safariPhone":
+    "如果你累计使用 Safari 七天都没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。要避免这种情况，请点击“分享”，再选择“添加到主屏幕”。主屏幕上的应用有自己的书库，一开始是空的，请在其中重新打开你的书。",
+  "shelf.safariMac":
+    "如果你累计使用 Safari 七天都没有打开 Pageturn，Safari 可能会删除你的书库和阅读位置。请保留图书文件，以便重新打开。",
   "place.kept": "已从上次读到的位置打开。",
   "place.goToLink": "前往链接中的页面",
   "place.goToPreview": "前往预览中的页面",

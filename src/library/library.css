@@ -874,6 +874,27 @@
   margin: 16px auto 0;
 }
 
+.pt-safari-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(1148px, calc(100% - 32px));
+  margin: 16px auto 0;
+  padding-block: 4px;
+  padding-inline: 16px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pt-safari-notice p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-block: 8px;
+}
+
 .pt-removed {
   position: fixed;
   inset-inline: 16px;

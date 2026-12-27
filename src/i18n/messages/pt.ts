@@ -6,6 +6,8 @@ export const pt: Messages = {
   "app.downloadingSample": "Baixando o livro de exemplo…",
   "app.sampleFailed": "Não foi possível baixar o livro de exemplo (HTTP {status}).",
   "app.bookMissing": "Este livro não está mais na sua biblioteca. Abra o arquivo novamente.",
+  "app.notKept":
+    "Seu navegador não conseguiu guardar este livro. Você pode ler agora, mas depois nem o livro nem a página em que você parou estarão na sua biblioteca. Libere espaço neste aparelho e abra o livro de novo.",
   "app.openingBook": "Abrindo livro",
 
   "layout.typesetting": "Diagramando páginas",
@@ -106,6 +108,10 @@ export const pt: Messages = {
   "shelf.noMatch": "Nenhum livro corresponde à busca e ao filtro.",
   "shelf.remove": "Remover {title}",
   "shelf.removed": "Removido: {title}",
+  "shelf.safariPhone":
+    "O Safari pode apagar sua biblioteca e as páginas em que você parou após sete dias de navegação sem abrir o Pageturn. Para evitar isso, toque em Compartilhar e depois em Adicionar à Tela de Início. Lá o app começa com uma biblioteca própria e vazia, então abra seus livros de novo nele.",
+  "shelf.safariMac":
+    "O Safari pode apagar sua biblioteca e as páginas em que você parou após sete dias de navegação sem abrir o Pageturn. Guarde os arquivos dos seus livros para poder abri-los de novo.",
   "place.kept": "Aberto onde você parou.",
   "place.goToLink": "Ir para a página do link",
   "place.goToPreview": "Ir para a página da prévia",

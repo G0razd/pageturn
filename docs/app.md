@@ -71,7 +71,8 @@
   `test/shelfLanguages.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
-  settles. When IndexedDB fails (private mode), the book still opens from memory.
+  settles. When IndexedDB fails (full
+  storage, private mode), the book still opens from memory and says that it is not kept (see shelf-safety.md).
 - **Thumbnails**: the cover, or PDF page 1, drawn to a 240 px JPEG data URL.
 - **Shelf** (`library/ContinueShelf.tsx`, `LibraryShelf.tsx`, `Shelf.tsx` shared parts, `BookCover.tsx`,
   `library.css`): the landing page shows a "Continue reading" row (the three latest unfinished books) and a "See all
