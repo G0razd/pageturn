@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildEmbedCode, buildEmbedUrl, buildShareUrl, parseLaunchParams } from "../src/share/links.ts";
+import {
+  addressWithoutLink,
+  buildEmbedCode,
+  buildEmbedUrl,
+  buildShareUrl,
+  isSameLink,
+  parseLaunchParams,
+  parseLaunchTarget,
+} from "../src/share/links.ts";
 
 const ORIGIN = "https://pageturn-ebook-reader.vercel.app";
 const BOOK = "https://example.com/books/a b.epub?x=1&y=2";
@@ -74,5 +82,51 @@ describe("parseLaunchParams", () => {
     expect(
       parseLaunchParams("?url=https%3A%2F%2Fa.com%2F1.pdf", "#/open?url=https%3A%2F%2Fb.com%2F2.pdf")?.url,
     ).toBe("https://b.com/2.pdf");
+  });
+
+  it("lets the book in the address win over the link", () => {
+    expect(parseLaunchParams("?url=https%3A%2F%2Fe.com%2Fa.epub", "#/read/own.epub-12")).toBeNull();
+    expect(parseLaunchParams("?url=https%3A%2F%2Fe.com%2Fa.epub", "#/library")?.url).toBe(
+      "https://e.com/a.epub",
+    );
+  });
+});
+
+describe("parseLaunchTarget", () => {
+  it("reads a share link of this app", () => {
+    expect(parseLaunchTarget(`${ORIGIN}/?url=https%3A%2F%2Fe.com%2Fa.epub&at=3.500`, ORIGIN)).toEqual({
+      url: "https://e.com/a.epub",
+      at: { unit: 3, progress: 0.5 },
+      embed: false,
+    });
+  });
+
+  it("ignores another site, a page without a book link and no address", () => {
+    expect(parseLaunchTarget("https://evil.example/?url=https%3A%2F%2Fe.com%2Fa.epub", ORIGIN)).toBeNull();
+    expect(parseLaunchTarget(`${ORIGIN}/#/library`, ORIGIN)).toBeNull();
+    expect(parseLaunchTarget("not an address", ORIGIN)).toBeNull();
+    expect(parseLaunchTarget(null, ORIGIN)).toBeNull();
+    expect(parseLaunchTarget(undefined, ORIGIN)).toBeNull();
+  });
+});
+
+describe("isSameLink", () => {
+  const link = { url: "https://e.com/a.epub", at: { unit: 3, progress: 0.5 }, embed: false };
+
+  it("compares the book and the place", () => {
+    expect(isSameLink(link, { ...link, at: { unit: 3, progress: 0.5 } })).toBe(true);
+    expect(isSameLink(link, { ...link, url: "https://e.com/b.epub" })).toBe(false);
+    expect(isSameLink(link, { ...link, at: { unit: 4, progress: 0.5 } })).toBe(false);
+    expect(isSameLink(link, { ...link, at: { unit: 3, progress: 0.6 } })).toBe(false);
+    expect(isSameLink(link, { ...link, at: null })).toBe(false);
+    expect(isSameLink(null, link)).toBe(false);
+  });
+});
+
+describe("addressWithoutLink", () => {
+  it("drops the link and keeps any other view", () => {
+    expect(addressWithoutLink("/", "#/open?url=https%3A%2F%2Fe.com%2Fa.epub")).toBe("/");
+    expect(addressWithoutLink("/", "#/library")).toBe("/#/library");
+    expect(addressWithoutLink("/", "")).toBe("/");
   });
 });

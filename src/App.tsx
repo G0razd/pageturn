@@ -21,7 +21,7 @@ import { startPlace } from "./library/startPlace.ts";
 import { thumbnail } from "./library/thumbnail.ts";
 import { useRemovedBooks } from "./library/useRemovedBooks.ts";
 import { BUILT_IN_PLUGINS } from "./plugins/builtIn.ts";
-import { onLaunchFiles } from "./pwa.ts";
+import { onLaunch, startedByNavigation } from "./pwa.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
 import { describeProgress } from "./remote/progress.ts";
@@ -31,7 +31,7 @@ import { Reader } from "./reader/Reader.tsx";
 import { OpeningFrame, OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { PasswordForm } from "./ui/PasswordForm.tsx";
 import { Splash } from "./ui/Splash.tsx";
-import { parseLaunchParams } from "./share/links.ts";
+import { addressWithoutLink, isSameLink, parseLaunchParams } from "./share/links.ts";
 
 interface Reading {
   id: string;
@@ -58,6 +58,7 @@ interface InstallPrompt extends Event {
 }
 
 const LIBRARY = "#/library";
+const FAILED_LINK_KEPT_MS = 3000;
 
 const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? null;
 
@@ -69,6 +70,15 @@ const message = (error: unknown) => (error instanceof Error ? error.message : St
 
 const launch = parseLaunchParams(window.location.search, window.location.hash);
 const embedded = launch?.embed === true;
+const handedOverAtStart = startedByNavigation() ? launch : null;
+
+const hasLaunchLink = () => parseLaunchParams(window.location.search, window.location.hash) !== null;
+
+function forgetLaunchLink() {
+  if (embedded || !hasLaunchLink()) return;
+  const { pathname, hash } = window.location;
+  window.history.replaceState(null, "", addressWithoutLink(pathname, hash));
+}
 
 const reducedMotion = () => {
   try {
@@ -106,13 +116,14 @@ export function App() {
     canLeave: !embedded,
     onLeave() {
       if (waitingForRoute) window.location.hash = LIBRARY;
-      if (!parseLaunchParams(window.location.search, window.location.hash)) return;
+      if (!hasLaunchLink()) return;
       window.history.replaceState(null, "", `${window.location.pathname}${LIBRARY}`);
       setHash(LIBRARY);
     },
     onError(failure) {
       setProblem({ text: message(failure), over: waitingForRoute ? null : route });
       if (waitingForRoute) window.location.hash = "#/";
+      window.setTimeout(forgetLaunchLink, FAILED_LINK_KEPT_MS);
     },
   });
 
@@ -198,6 +209,7 @@ export function App() {
       });
       if (!kept) setProblem({ text: t("app.notKept"), over: id });
       setRoute(id);
+      forgetLaunchLink();
       window.location.hash = `#/read/${id}`;
     },
     [bringBack, refresh],
@@ -224,8 +236,6 @@ export function App() {
           task.signal,
         );
         await showBook(task, blob, name, { sourceUrl: url, at, embed });
-        if (!task.signal.aborted && !embed && window.location.search)
-          window.history.replaceState(null, "", `${window.location.pathname}${window.location.hash}`);
       });
     },
     [run, showBook, bringBack],
@@ -237,8 +247,6 @@ export function App() {
     launched.current = true;
     void openRemote(launch.url, launch.at, launch.embed);
   }, [openRemote]);
-
-  useEffect(() => onLaunchFiles((file) => void openFile(file, file.name)), [openFile]);
 
   useEffect(() => {
     if (embedded) return;
@@ -271,6 +279,18 @@ export function App() {
       if (!kept) setProblem({ text: t("app.notKept"), over: route });
     });
   }, [route, reading, refresh, run]);
+
+  useEffect(
+    () =>
+      onLaunch(
+        (file) => void openFile(file, file.name),
+        (link, first) => {
+          if (first && isSameLink(handedOverAtStart, link)) return;
+          void openRemote(link.url, link.at);
+        },
+      ),
+    [openFile, openRemote],
+  );
 
   if (embedded) {
     if (!reading)

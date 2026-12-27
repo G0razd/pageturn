@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../src/App.tsx";
 import type { ReflowBook } from "../src/book/types.ts";
-import { onLaunchFiles } from "../src/pwa.ts";
+import { onLaunch } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import type { TextRuleSet } from "../src/textRules/rules.ts";
 import { useTextRules, type TextRulesState } from "../src/textRules/useTextRules.ts";
@@ -22,7 +22,7 @@ const longerName: TextRuleSet = {
 
 let rules: TextRulesState;
 
-vi.mock("../src/pwa.ts", () => ({ onLaunchFiles: vi.fn() }));
+vi.mock("../src/pwa.ts", () => ({ onLaunch: vi.fn(), startedByNavigation: () => true }));
 vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
 vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined }));
 vi.mock("../src/library/store.ts", async (original) => ({
@@ -71,7 +71,7 @@ const text = () => document.querySelector("#reader p")?.textContent ?? null;
 const reader = () => document.querySelector<HTMLElement>("#reader");
 
 async function launch(content: string, name: string) {
-  await act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](new File([content], name)));
+  await act(async () => vi.mocked(onLaunch).mock.lastCall![0](new File([content], name)));
   await vi.waitFor(async () => {
     await settle();
     expect(document.body.textContent).not.toContain("Opening");

@@ -21,11 +21,23 @@ const hashParams = (hash: string) => {
 };
 
 export function parseLaunchParams(search: string, hash: string): LaunchParams | null {
+  if (hash.startsWith("#/read/")) return null;
   const params = hashParams(hash) ?? new URLSearchParams(search);
   const url = parseHttpUrl(params.get("url") ?? "");
   if (!url) return null;
   return { url: url.href, at: parseAt(params.get("at")), embed: params.get("embed") === "1" };
 }
+
+export function parseLaunchTarget(target: string | null | undefined, origin: string): LaunchParams | null {
+  const address = parseHttpUrl(target ?? "");
+  return address?.origin === origin ? parseLaunchParams(address.search, address.hash) : null;
+}
+
+export const isSameLink = (one: LaunchParams | null, other: LaunchParams) =>
+  one?.url === other.url && one.at?.unit === other.at?.unit && one.at?.progress === other.at?.progress;
+
+export const addressWithoutLink = (pathname: string, hash: string) =>
+  hashParams(hash) ? pathname : `${pathname}${hash}`;
 
 export function buildShareUrl(origin: string, sourceUrl: string, location?: Location) {
   const base = `${origin}/?url=${encodeURIComponent(sourceUrl)}`;

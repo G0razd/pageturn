@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { App } from "../src/App.tsx";
 import type { Book } from "../src/book/types.ts";
-import { onLaunchFiles } from "../src/pwa.ts";
+import { onLaunch } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import { deleteBook } from "../src/library/store.ts";
 import { prepareBlobs } from "./blobs.ts";
@@ -22,7 +22,7 @@ vi.mock("../src/book/open.ts", async (original) => ({
       destroy: () => undefined,
     }) as unknown as Book,
 }));
-vi.mock("../src/pwa.ts", () => ({ onLaunchFiles: vi.fn() }));
+vi.mock("../src/pwa.ts", () => ({ onLaunch: vi.fn(), startedByNavigation: () => true }));
 vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
 vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined }));
 vi.mock("../src/reader/Reader.tsx", () => ({
@@ -57,7 +57,7 @@ async function go(hash: string) {
 }
 
 async function openAlice() {
-  await act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](new File(["alice"], "alice.epub")));
+  await act(async () => vi.mocked(onLaunch).mock.lastCall![0](new File(["alice"], "alice.epub")));
   await settle();
 }
 

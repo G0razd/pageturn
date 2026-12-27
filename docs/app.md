@@ -85,7 +85,11 @@
   `test/shelf.test.ts`. `ui/SiteFooter.tsx` (feature request, credit, source) closes both views.
 - **PWA** (`vite.config.ts`): vite-plugin-pwa `generateSW` precaches the app, including the pdf.js worker, and
   caches Google Fonts and the sample book at runtime. `file_handlers` plus `launchQueue` (`pwa.ts`) let an
-  installed app open every picker format from the OS (Open with). A new version never reloads an open book
+  installed app open every picker format from the OS (Open with). The running app also gets a clicked share link
+  there: `launch_handler` only focuses the window, so `onLaunch` reads the link from `targetURL` (this site only,
+  never as an embed). The browser also
+  hands over the address the app was started with, but nothing on a reload (measured in Chromium), so only that first
+  copy is skipped. Tests: `test/{appLinks,share}.test.*`. A new version never reloads an open book
   (`registerType: "prompt"`, `src/pwaUpdate.ts`, `test/pwaUpdate.test.ts`): it waits until the reader comes back to the
   library. Hiding the app does not trigger it, because on a phone the file picker hides it too.
 - **File types and icons** (`src/fileTypes.ts`): one table drives the manifest, one `file_handlers` entry per
@@ -103,8 +107,10 @@
 - **Links** (`remote/fetchBook.ts`, `share/links.ts`): `/?url=<encoded link>` and `#/open?url=...` both open a book
   (the hash form wins), with optional `at=<unit>.<0-1000>` to restore the position and `embed=1`. `App.tsx`
   fetches through `fetchBook` (direct `fetch` first, `/api/fetch?url=` after a network or CORS failure), shows
-  bytes loaded in the busy status, and passes the blob to `openFile`. After a normal open the query string is
-  replaced by `#/read/<id>`. The library keeps `sourceUrl` in `LibraryEntry`. Errors name the cause: not found,
+  bytes loaded in the busy status, and passes the blob to `openFile`. The link leaves the address when a book opens,
+  before `#/read/<id>` is added, so browser Back and a later reload do not open it again. After a failed download it
+  leaves 3 seconds later: Safari fails a running download when the page reloads, and that reload must still find the
+  link. An embed keeps its address, and a `#/read/<id>` address wins over `?url=`. The library keeps `sourceUrl` in `LibraryEntry`. Errors name the cause: not found,
   refused, over 100 MB, a web page instead of a book, interrupted.
 - **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): validation lives in `remote/allowedUrl.ts`. Only
   http/https, no credentials, no `localhost`, single-label, `.local`, `.localhost`, `.internal` hosts, and no

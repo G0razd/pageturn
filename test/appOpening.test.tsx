@@ -7,7 +7,7 @@ import { openBook } from "../src/book/open.ts";
 import type { AskPassword, Book } from "../src/book/types.ts";
 import { saveBook } from "../src/library/store.ts";
 import { thumbnail } from "../src/library/thumbnail.ts";
-import { onLaunchFiles } from "../src/pwa.ts";
+import { onLaunch } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import { fetchBook, type FetchedBook } from "../src/remote/fetchBook.ts";
 import { mobiFile } from "./mobiFile.ts";
@@ -18,7 +18,7 @@ vi.mock("../src/book/open.ts", async (original) => ({
   openBook: vi.fn(),
 }));
 vi.mock("../src/remote/fetchBook.ts", () => ({ fetchBook: vi.fn() }));
-vi.mock("../src/pwa.ts", () => ({ onLaunchFiles: vi.fn() }));
+vi.mock("../src/pwa.ts", () => ({ onLaunch: vi.fn(), startedByNavigation: () => true }));
 vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
 vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: vi.fn(async () => undefined) }));
 vi.mock("../src/library/store.ts", async (original) => ({
@@ -58,7 +58,7 @@ function type(selector: string, value: string) {
 }
 
 const launchFile = (name: string) =>
-  act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](new File(["x"], name)));
+  act(async () => vi.mocked(onLaunch).mock.lastCall![0](new File(["x"], name)));
 
 async function openLink(url: string) {
   await type('input[type="url"]', url);
@@ -245,7 +245,7 @@ it("drops a shelf book that still asks when another file arrives", async () => {
 it("says that a protected book cannot be opened and keeps it off the shelf", async () => {
   const real = await vi.importActual<typeof import("../src/book/open.ts")>("../src/book/open.ts");
   vi.mocked(openBook).mockImplementation(real.openBook);
-  await act(async () => vi.mocked(onLaunchFiles).mock.lastCall![0](mobiFile(2)));
+  await act(async () => vi.mocked(onLaunch).mock.lastCall![0](mobiFile(2)));
   await vi.waitFor(async () => {
     await settle();
     expect(document.querySelector('[role="alert"]')).not.toBeNull();
