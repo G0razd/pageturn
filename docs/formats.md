@@ -275,6 +275,14 @@ false for the first question and true after a wrong password; a rejected promise
 `askPassword`, or after leaving, `openBook` throws the translated `pdf.encrypted`. PDFs inside a ZIP or RAR ask too.
 Tests: `test/pdfPassword.test.ts`.
 
+Chinese, Japanese and Korean PDFs may name a standard character map (`90ms-RKSJ-H`, `UniGB-UCS2-H`) instead of
+carrying it, and an Identity-H font of an Adobe CJK collection without a ToUnicode map needs one too. Without the map
+the text is missing on the page, in search and in exports. `scripts/character-maps.mjs` is a Vite plugin that serves
+the maps of the installed `pdfjs-dist`, with their licence, at `/assets/cmaps-<version>/` in the build and on the dev
+server. `main.tsx` passes that address as `pdfCharacterMaps`, and pdf.js fetches a map only when a font asks for it.
+The maps are not precached: the service worker keeps each one once used (`cacheName: "character-maps"`), and the
+version in the address replaces them with pdf.js. Tests: `test/characterMaps.test.ts`.
+
 Both PDF and DjVu open as a `PagedBook` (`kind: "paged"`): `pageCount`, `toc`, `pageText(i)`, `pageAspect(i)` and
 `renderPage(i, canvas, cssWidth, pixelRatio, signal)`. The views and the library thumbnail call it through
 `reader/pageRender.ts#renderBookPage`, which applies the performance pixel ratio and aborts on `cancel()`.

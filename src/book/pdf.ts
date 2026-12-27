@@ -88,7 +88,11 @@ async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl |
 }
 
 async function openDocument(data: Uint8Array, askPassword?: AskPassword): Promise<PDFDocumentProxy> {
-  const task = getDocument({ data });
+  const task = getDocument({
+    data,
+    cMapUrl: assetUrl("pdfCharacterMaps")?.replace(/[/]?$/, "/"),
+    cMapPacked: true,
+  });
   if (askPassword)
     task.onPassword = (answer: (password: unknown) => void, reason: number) =>
       askPassword(reason === PasswordResponses.INCORRECT_PASSWORD).then(answer, () =>

@@ -8,7 +8,10 @@ import { applyUpdateOnReturn } from "./pwaUpdate.ts";
 import "./reader/reader.css";
 import "./styles.css";
 
-configureAssets({ djvuScript: "/vendor/djvu/djvu.js" });
+configureAssets({
+  djvuScript: "/vendor/djvu/djvu.js",
+  pdfCharacterMaps: import.meta.env.CHARACTER_MAPS,
+});
 
 const updateServiceWorker = registerSW({
   immediate: true,

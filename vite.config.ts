@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+import { characterMaps, characterMapsCache } from "./scripts/character-maps.mjs";
 import { featureOn } from "./src/features/flags.ts";
 import { withVisitCounter } from "./src/features/visitCounter.ts";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
@@ -29,6 +30,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    characterMaps(),
     visitCounter(flag(mode, "VITE_VISIT_COUNTER")),
     VitePWA({
       registerType: "prompt",
@@ -84,6 +86,7 @@ export default defineConfig(({ mode }) => ({
             handler: "CacheFirst",
             options: { cacheName: "wasm" },
           },
+          characterMapsCache,
           {
             urlPattern: /\/samples\//,
             handler: "CacheFirst",

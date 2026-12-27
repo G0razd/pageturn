@@ -1,6 +1,7 @@
 import { copyFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { characterMaps } from "./scripts/character-maps.mjs";
 import { collectNotices } from "./scripts/third-party-notices.mjs";
 
 const packageLicences = () => ({
@@ -19,7 +20,7 @@ const packageLicences = () => ({
 export default defineConfig({
   base: "./",
   publicDir: false,
-  plugins: [react(), packageLicences()],
+  plugins: [react(), characterMaps("cmaps/"), packageLicences()],
   build: {
     outDir: "package/dist",
     emptyOutDir: true,

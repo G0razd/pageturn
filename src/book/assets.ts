@@ -1,5 +1,6 @@
 export interface ReaderAssets {
   pdfWorker?: string;
+  pdfCharacterMaps?: string;
   unrarWasm?: string;
   djvuScript?: string;
 }

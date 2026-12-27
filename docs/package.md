@@ -58,6 +58,9 @@ that does not copy such files, serve them yourself:
 configureAssets({ pdfWorker: "/reader/pdf.worker.mjs", unrarWasm: "/reader/unrar.wasm" });
 ```
 
+Some Chinese, Japanese and Korean PDFs need standard character maps, or their text is missing. The package has them in
+`dist/cmaps`: serve that folder, with its `LICENSE`, and set `configureAssets({ pdfCharacterMaps: "/reader/cmaps/" })`.
+
 DjVu needs a script the package does not contain, because DjVu.js is GPL-2.0+ and the package is MIT. Download it from
 [DjVu.js](https://github.com/RussCoder/djvujs), serve it and set `configureAssets({ djvuScript: "/djvu.js" })`.
 
