@@ -128,6 +128,21 @@ describe("holdPlace", () => {
     expect(progressInSection(sections[1]!, 90000)).toBe(1);
   });
 
+  it("does not let the browser move the text while it holds the place", () => {
+    const { scroller, sections } = chapters(13000, 13000);
+    const letGo = holdPlace(scroller, sections[1]!, () => topInSection(sections[1]!, 0.5));
+    expect(scroller.style.getPropertyValue("overflow-anchor")).toBe("none");
+    letGo();
+    expect(scroller.style.getPropertyValue("overflow-anchor")).toBe("");
+  });
+
+  it("leaves the chapter its real height when it lets go before the first frame", () => {
+    const { scroller, sections } = chapters(13000, 8686);
+    const setProperty = vi.spyOn(sections[1]!.style, "setProperty");
+    holdPlace(scroller, sections[1]!, () => topInSection(sections[1]!, 0.5))();
+    expect(setProperty.mock.lastCall).toEqual(["contain-intrinsic-size", "auto 8686px"]);
+  });
+
   it("never scrolls above the start", () => {
     const { scroller, sections } = chapters(300);
     holdPlace(scroller, sections[0]!, () => -72);

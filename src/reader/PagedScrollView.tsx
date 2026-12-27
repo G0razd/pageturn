@@ -6,15 +6,17 @@ import { paintDecorations, textLayersOf, type Decorations } from "./decorations.
 import { renderPageInBox } from "./pageInBox.ts";
 import type { PageRendering } from "./pageRender.ts";
 import { pageStrip, placeTop, stripPlace, type StripPlace } from "./pageStrip.ts";
-import { scrollScreen, type Glide } from "./screenScroll.ts";
+import { GLIDE_MS, scrollScreen, type Glide } from "./screenScroll.ts";
 import "./textLayer.css";
 import { textRange } from "./textRange.ts";
 import { useElementSize } from "./useElementSize.ts";
 import { usePageAspects } from "./usePageAspects.ts";
+import { useScrollMoves } from "./useScrollMoves.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const PAGE_GAP = 16;
 const READING_LINE = 1 / 3;
+const JUMP_MS = 1000;
 
 export function PagedScrollView({
   book,
@@ -30,12 +32,13 @@ export function PagedScrollView({
   light: boolean;
   initial: Location;
   decorations: Decorations;
-  onPosition(position: ViewPosition): void;
+  onPosition(position: ViewPosition, byReader: boolean): void;
   ref?: Ref<ViewHandle>;
 }) {
   const t = useT();
   const scroller = useRef<HTMLDivElement>(null);
   const size = useElementSize(scroller);
+  const moves = useScrollMoves(scroller);
   const aspects = usePageAspects(book);
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
@@ -77,6 +80,7 @@ export function PagedScrollView({
     const page = Math.min(unit, lastPage);
     glide.current = null;
     held.current = page;
+    moves.readerMoves(JUMP_MS);
     if (strip) scroller.current?.scrollTo({ top: strip.tops[page], behavior: smooth ? "smooth" : "auto" });
   };
 
@@ -87,6 +91,7 @@ export function PagedScrollView({
 
   const turnScreen = (direction: 1 | -1) => {
     releasePlace();
+    moves.readerMoves(GLIDE_MS);
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
@@ -114,9 +119,11 @@ export function PagedScrollView({
   useEffect(() => {
     const element = scroller.current;
     if (!element || !strip) return;
-    if (held.current !== null && held.current !== place.current.page)
-      place.current = { page: held.current, share: 0 };
+    const asked = held.current !== null && held.current !== place.current.page ? held.current : null;
+    if (asked !== null) place.current = { page: asked, share: 0 };
     element.scrollTop = placeTop(strip, place.current);
+    if (asked === null) moves.layoutMoved(element.scrollTop);
+    else moves.readerMoves(JUMP_MS);
     const renderings = new Map<number, PageRendering>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -149,12 +156,15 @@ export function PagedScrollView({
         place.current = stripPlace(strip, element.scrollTop, element.clientHeight, held.current);
         const unit = place.current.page;
         const max = element.scrollHeight - element.clientHeight;
-        onPositionRef.current({
-          location: { unit, progress: 0 },
-          page: unit,
-          pages: book.pageCount,
-          fraction: max > 0 ? element.scrollTop / max : 0,
-        });
+        onPositionRef.current(
+          {
+            location: { unit, progress: 0 },
+            page: unit,
+            pages: book.pageCount,
+            fraction: max > 0 ? element.scrollTop / max : 0,
+          },
+          moves.isReader(element.scrollTop, element),
+        );
       });
     };
     element.addEventListener("scroll", onScroll, { passive: true });
@@ -165,7 +175,7 @@ export function PagedScrollView({
       cancelAnimationFrame(frame);
       for (const rendering of renderings.values()) rendering.cancel();
     };
-  }, [book, strip, width, light, paint, revealSought]);
+  }, [book, strip, width, light, paint, revealSought, moves]);
 
   return (
     <div

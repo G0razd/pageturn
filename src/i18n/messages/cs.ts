@@ -8,6 +8,8 @@ export const cs: Messages = {
   "app.bookMissing": "Tato kniha už není ve vaší knihovně. Otevřete soubor znovu.",
   "app.notKept":
     "Prohlížeč tuto knihu nedokázal uložit. Teď ji můžete číst, ale v knihovně pak nezůstane kniha ani místo, kde jste skončili. Uvolněte v zařízení místo a otevřete knihu znovu.",
+  "app.placeNotKept":
+    "Prohlížeč nedokázal uložit místo, kde v knize jste. Když ji teď zavřete, příště se otevře na posledním uloženém místě. Uvolněte v zařízení místo a pak čtěte dál.",
   "app.openingBook": "Otevírám knihu",
 
   "layout.typesetting": "Sazba stránek",

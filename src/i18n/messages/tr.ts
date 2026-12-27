@@ -8,6 +8,8 @@ export const tr: Messages = {
   "app.bookMissing": "Bu kitap artık kitaplığınızda değil. Dosyayı yeniden açın.",
   "app.notKept":
     "Tarayıcınız bu kitabı saklayamadı. Kitabı şimdi okuyabilirsiniz, ancak kitap ve kaldığınız yer daha sonra kitaplığınızda olmayacak. Bu cihazda yer açın, ardından kitabı yeniden açın.",
+  "app.placeNotKept":
+    "Tarayıcınız bu kitapta kaldığınız yeri kaydedemedi. Kitabı şimdi kapatırsanız bir dahaki sefere en son kaydedilen yerde açılır. Bu cihazda yer açın, ardından okumaya devam edin.",
   "app.openingBook": "Kitap açılıyor",
 
   "layout.typesetting": "Sayfalar dizgiye hazırlanıyor",

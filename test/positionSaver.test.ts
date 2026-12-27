@@ -32,4 +32,14 @@ describe("positionSaver", () => {
     saver.flush();
     expect(save.mock.calls).toEqual([[7]]);
   });
+
+  it("saves nothing that was dropped", () => {
+    const save = vi.fn();
+    const saver = positionSaver<number>(save);
+    saver.report(7);
+    saver.drop();
+    vi.advanceTimersByTime(5000);
+    saver.flush();
+    expect(save).not.toHaveBeenCalled();
+  });
 });

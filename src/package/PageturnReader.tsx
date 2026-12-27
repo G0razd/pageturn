@@ -84,7 +84,9 @@ function HostedReader({
           hide={["share", ...hide]}
           contained
           onBack={onBack}
-          onProgress={(location, fraction) => onProgress?.(location, fraction)}
+          onProgress={(location, fraction) => {
+            onProgress?.(location, fraction);
+          }}
         />
       ) : (
         <OpeningStatus opening={opening} />

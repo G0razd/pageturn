@@ -8,6 +8,8 @@ export const sk: Messages = {
   "app.bookMissing": "Táto kniha už nie je vo vašej knižnici. Otvorte súbor znova.",
   "app.notKept":
     "Prehliadač túto knihu nedokázal uložiť. Teraz ju môžete čítať, ale v knižnici potom nezostane kniha ani miesto, kde ste skončili. Uvoľnite v zariadení miesto a otvorte knihu znova.",
+  "app.placeNotKept":
+    "Prehliadač nedokázal uložiť miesto, kde v knihe ste. Ak ju teraz zatvoríte, nabudúce sa otvorí na poslednom uloženom mieste. Uvoľnite v zariadení miesto a potom čítajte ďalej.",
   "app.openingBook": "Otváram knihu",
 
   "layout.typesetting": "Sadzba strán",

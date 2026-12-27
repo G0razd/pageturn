@@ -42,7 +42,7 @@ export function ReflowBookView({
   parallax: boolean;
   initial: Location;
   decorations: Decorations;
-  onPosition(position: ViewPosition): void;
+  onPosition(position: ViewPosition, byReader: boolean): void;
   ref?: Ref<ViewHandle>;
 }) {
   const area = useRef<HTMLDivElement>(null);
@@ -110,20 +110,23 @@ export function ReflowBookView({
     };
   }, [book, size, settledTypography, compact, fontEpoch]);
 
-  const onFlip = (index: number) => {
+  const onFlip = (index: number, byReader: boolean) => {
     if (state.phase !== "ready") return;
     const { map } = state.paginator;
     const { spread } = state.source;
     if (index > 0 && index < map.total)
       location.current = trackLocation(map, location.current, index, spread);
     const page = heldPage(map.indexOf(location.current), index, spread);
-    onPosition({
-      location: location.current,
-      page,
-      pages: state.source.count,
-      fraction: state.source.count > 1 ? index / (state.source.count - 1) : 0,
-      label: state.paginator.headAt(page, state.heads),
-    });
+    onPosition(
+      {
+        location: location.current,
+        page,
+        pages: state.source.count,
+        fraction: state.source.count > 1 ? index / (state.source.count - 1) : 0,
+        label: state.paginator.headAt(page, state.heads),
+      },
+      byReader,
+    );
   };
 
   const navigate = async (request: NavRequest) => {

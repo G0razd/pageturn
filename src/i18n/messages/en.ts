@@ -8,6 +8,8 @@ export const en = {
   "app.bookMissing": "This book is no longer in your library. Open the file again.",
   "app.notKept":
     "Your browser could not store this book. You can read it now, but the book and your place in it will not be in your library later. Free up space on this device, then open the book again.",
+  "app.placeNotKept":
+    "Your browser could not save your place in this book. If you close it now, it will open next time at the last place that was saved. Free up space on this device, then read on.",
   "app.openingBook": "Opening book",
 
   "layout.typesetting": "Typesetting pages",

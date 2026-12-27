@@ -8,6 +8,8 @@ export const id: Messages = {
   "app.bookMissing": "Buku ini sudah tidak ada di perpustakaan Anda. Buka kembali berkasnya.",
   "app.notKept":
     "Browser Anda tidak dapat menyimpan buku ini. Anda bisa membacanya sekarang, tetapi nanti buku ini dan posisi baca Anda tidak akan ada di perpustakaan. Kosongkan ruang di perangkat ini, lalu buka lagi bukunya.",
+  "app.placeNotKept":
+    "Browser Anda tidak dapat menyimpan posisi baca Anda di buku ini. Jika ditutup sekarang, lain kali buku ini akan terbuka di posisi terakhir yang tersimpan. Kosongkan ruang di perangkat ini, lalu lanjutkan membaca.",
   "app.openingBook": "Membuka buku",
 
   "layout.typesetting": "Menata halaman",

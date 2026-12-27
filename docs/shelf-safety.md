@@ -28,6 +28,8 @@ The bin on a shelf cover hides the book at once and deletes it `UNDO_MS` (8 seco
 - When the shelf cannot be read, nothing is written, so a saved place is never replaced by an empty one.
 - `App.tsx` then keeps the file in memory (`unsaved`) until the page is closed or reloaded, and shows `app.notKept` over
   the book until the reader closes it, also when the book is opened again from the browser history.
+- When a stored book opens but its reading place is refused, `app.placeNotKept` is shown once for that opening. Later
+  refusals stay silent, and each move tries again. Tests: `test/fullStorage.test.tsx`.
 
 ## Safari deletes what a website stored
 

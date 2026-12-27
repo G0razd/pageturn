@@ -1,5 +1,5 @@
 const SCREEN_SHARE = 0.85;
-const GLIDE_MS = 600;
+export const GLIDE_MS = 600;
 
 export interface Glide {
   from: number;

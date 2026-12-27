@@ -8,6 +8,8 @@ export const nl: Messages = {
   "app.bookMissing": "Dit boek staat niet meer in je bibliotheek. Open het bestand opnieuw.",
   "app.notKept":
     "Je browser kon dit boek niet opslaan. Je kunt het nu lezen, maar het boek en de plek waar je bent staan later niet in je bibliotheek. Maak ruimte vrij op dit apparaat en open het boek dan opnieuw.",
+  "app.placeNotKept":
+    "Je browser kon niet opslaan waar je bent in dit boek. Als je het nu sluit, opent het de volgende keer op de laatst opgeslagen plek. Maak ruimte vrij op dit apparaat en lees dan verder.",
   "app.openingBook": "Boek openen",
 
   "layout.typesetting": "Pagina’s zetten",

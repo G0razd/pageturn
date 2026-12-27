@@ -8,7 +8,7 @@ import { onLaunch } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import { deleteBook } from "../src/library/store.ts";
 import { prepareBlobs } from "./blobs.ts";
-import { emptyDatabases, fileWrites, fullDatabases } from "./memoryIdb.ts";
+import { databases, emptyDatabases, fileWrites, fullDatabases } from "./memoryIdb.ts";
 
 vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
 vi.mock("../src/book/open.ts", async (original) => ({
@@ -40,6 +40,7 @@ vi.mock("../src/reader/Reader.tsx", () => ({
 }));
 
 const NOT_KEPT = "Your browser could not store this book.";
+const PLACE_NOT_KEPT = "Your browser could not save your place in this book.";
 
 let root: Root;
 
@@ -121,6 +122,40 @@ it("says nothing about a book that was stored", async () => {
   await go("#/read/alice-epub-5");
   expect(reader()).not.toBeNull();
   expect(notice()).toBeNull();
+});
+
+it("says once that the place in a stored book could not be saved", async () => {
+  await openAlice();
+  fillStorage();
+  await click("#read-on");
+  await settle();
+  expect(notice()).toContain(PLACE_NOT_KEPT);
+  await click("#close");
+  await click("#read-on");
+  await settle();
+  expect(notice()).toBeNull();
+});
+
+it("says it again when that book is opened again from the shelf", async () => {
+  await openAlice();
+  await go("#/library");
+  fillStorage();
+  await go("#/read/alice-epub-5");
+  expect(notice()).toBeNull();
+  await click("#read-on");
+  await settle();
+  expect(notice()).toContain(PLACE_NOT_KEPT);
+});
+
+it("does not replace the notice about a book whose file is lost with the one about its place", async () => {
+  await openAlice();
+  await go("#/library");
+  databases.get("pageturn-files")!.clear();
+  fillStorage();
+  await openAlice();
+  await click("#read-on");
+  await settle();
+  expect(notice()).toContain(NOT_KEPT);
 });
 
 it("forgets the copy in memory once the book is stored", async () => {

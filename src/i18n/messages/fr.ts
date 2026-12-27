@@ -8,6 +8,8 @@ export const fr: Messages = {
   "app.bookMissing": "Ce livre n’est plus dans votre bibliothèque. Rouvrez le fichier.",
   "app.notKept":
     "Votre navigateur n’a pas pu enregistrer ce livre. Vous pouvez le lire maintenant, mais ni le livre ni votre page ne seront dans votre bibliothèque plus tard. Libérez de l’espace sur cet appareil, puis rouvrez le livre.",
+  "app.placeNotKept":
+    "Votre navigateur n’a pas pu enregistrer votre page dans ce livre. Si vous le fermez maintenant, il s’ouvrira la prochaine fois au dernier endroit enregistré. Libérez de l’espace sur cet appareil, puis reprenez la lecture.",
   "app.openingBook": "Ouverture du livre",
 
   "layout.typesetting": "Mise en page",

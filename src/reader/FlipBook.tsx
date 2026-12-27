@@ -22,7 +22,7 @@ export function FlipBook({
   ref,
 }: {
   source: PageSource;
-  onFlip(index: number): void;
+  onFlip(index: number, byReader: boolean): void;
   onPageClick?(event: MouseEvent): void;
   turn: PageTurn;
   light: boolean;
@@ -67,7 +67,7 @@ export function FlipBook({
       light: () => lightRef.current || prefersReducedMotion(),
       focus: () => focusRef.current,
       parallax: parallaxRef.current,
-      onFlip: (index) => onFlipRef.current(index),
+      onFlip: (index) => onFlipRef.current(index, engine.current !== null),
       onPageClick: (event) => onClickRef.current?.(event),
     });
     engine.current = book;

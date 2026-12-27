@@ -8,6 +8,8 @@ export const pl: Messages = {
   "app.bookMissing": "Tej książki nie ma już w Twojej bibliotece. Otwórz plik ponownie.",
   "app.notKept":
     "Przeglądarka nie mogła zapisać tej książki. Możesz ją teraz czytać, ale później w bibliotece nie będzie ani książki, ani miejsca, w którym kończysz. Zwolnij miejsce na tym urządzeniu, a potem otwórz książkę ponownie.",
+  "app.placeNotKept":
+    "Przeglądarka nie mogła zapisać miejsca, w którym jesteś w tej książce. Jeśli ją teraz zamkniesz, następnym razem otworzy się w ostatnim zapisanym miejscu. Zwolnij miejsce na tym urządzeniu, a potem czytaj dalej.",
   "app.openingBook": "Otwieranie książki",
 
   "layout.typesetting": "Skład stron",

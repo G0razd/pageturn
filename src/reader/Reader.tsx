@@ -34,7 +34,6 @@ import { PagedBookView } from "./PagedBookView.tsx";
 import { PagedScrollView } from "./PagedScrollView.tsx";
 import { ReflowBookView } from "./ReflowBookView.tsx";
 import { ReflowScrollView } from "./ReflowScrollView.tsx";
-import { positionSaver } from "./positionSaver.ts";
 import { SettingsPanel } from "./SettingsPanel.tsx";
 import { ReaderNotice } from "./ReaderNotice.tsx";
 import { bookTypeCss, resolveAuto, settingsPatch, shownSettings } from "./layoutMode.ts";
@@ -53,6 +52,7 @@ import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
 import { useBoxSize } from "./useBoxSize.ts";
 import { useFullscreen } from "./useFullscreen.ts";
+import { useSavedPlace, type NewerPlace } from "./useSavedPlace.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
 const hiddenActions = (
@@ -66,6 +66,7 @@ export function Reader({
   initial,
   onBack,
   onProgress,
+  newerPlace,
   source,
   originalFile,
   embed,
@@ -78,7 +79,8 @@ export function Reader({
   bookId?: string;
   initial: Location;
   onBack?(): void;
-  onProgress(location: Location, fraction: number): void;
+  onProgress(location: Location, fraction: number): NewerPlace | void;
+  newerPlace?(): NewerPlace;
   source?: { url: string };
   originalFile?: Blob;
   embed?: boolean;
@@ -126,9 +128,7 @@ export function Reader({
     [book, originalFile],
   );
   const view = useRef<ViewHandle>(null);
-  const latest = useRef(initial);
-  const onProgressRef = useRef(onProgress);
-  onProgressRef.current = onProgress;
+  const { latest, report } = useSavedPlace({ view, initial, onProgress, newerPlace });
 
   const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book, textVersion]);
   const unitLabel = useCallback(
@@ -143,28 +143,12 @@ export function Reader({
     [book],
   );
 
-  const [saver] = useState(() =>
-    positionSaver<ViewPosition>((next) => onProgressRef.current(next.location, next.fraction)),
-  );
-
-  useEffect(() => {
-    const onHide = () => {
-      if (document.visibilityState === "hidden") saver.flush();
-    };
-    document.addEventListener("visibilitychange", onHide);
-    return () => {
-      document.removeEventListener("visibilitychange", onHide);
-      saver.flush();
-    };
-  }, [saver]);
-
   const onPosition = useCallback(
-    (next: ViewPosition) => {
-      latest.current = next.location;
-      saver.report(next);
+    (next: ViewPosition, byReader: boolean) => {
+      report(next, byReader);
       setPosition(next);
     },
-    [saver],
+    [report],
   );
 
   const closeOnSmall = () => {

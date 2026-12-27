@@ -1,4 +1,4 @@
-const HOLD_MS = 2000;
+export const HOLD_MS = 2000;
 const SCROLL_ROUNDING = 2;
 const READER_INPUT = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
@@ -30,7 +30,10 @@ export function holdPlace(
     observer.disconnect();
     scroller.removeEventListener("scroll", onScroll);
     for (const type of READER_INPUT) window.removeEventListener(type, expire, true);
+    const height = section.offsetHeight;
     for (const name of Object.keys(DRAWN)) section.style.removeProperty(name);
+    section.style.setProperty("contain-intrinsic-size", `auto ${height}px`);
+    scroller.style.removeProperty("overflow-anchor");
   };
   const expire = () => {
     release();
@@ -38,6 +41,7 @@ export function holdPlace(
   };
   const timer = setTimeout(expire, HOLD_MS);
   for (const [name, value] of Object.entries(DRAWN)) section.style.setProperty(name, value);
+  scroller.style.setProperty("overflow-anchor", "none");
   align();
   for (const sibling of section.parentElement?.children ?? []) observer.observe(sibling);
   for (const type of READER_INPUT) window.addEventListener(type, expire, { capture: true, passive: true });

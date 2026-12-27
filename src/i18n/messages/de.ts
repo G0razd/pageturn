@@ -8,6 +8,8 @@ export const de: Messages = {
   "app.bookMissing": "Dieses Buch ist nicht mehr in deiner Bibliothek. Öffne die Datei erneut.",
   "app.notKept":
     "Dein Browser konnte dieses Buch nicht speichern. Du kannst es jetzt lesen, aber das Buch und deine Lesestelle sind später nicht in deiner Bibliothek. Gib Speicherplatz auf diesem Gerät frei und öffne das Buch dann erneut.",
+  "app.placeNotKept":
+    "Dein Browser konnte deine Lesestelle in diesem Buch nicht speichern. Wenn du es jetzt schließt, öffnet es sich beim nächsten Mal an der zuletzt gespeicherten Stelle. Gib Speicherplatz auf diesem Gerät frei und lies dann weiter.",
   "app.openingBook": "Buch wird geöffnet",
 
   "layout.typesetting": "Seiten werden gesetzt",

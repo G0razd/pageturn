@@ -1,14 +1,16 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react";
 import type { Location, NavRequest, ReflowBook } from "../book/types.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
-import { holdPlace, progressInSection, topInSection } from "./holdPlace.ts";
+import { HOLD_MS, holdPlace, progressInSection, topInSection } from "./holdPlace.ts";
 import { placeAtLine } from "./readingPlace.ts";
-import { scrollScreen, type Glide } from "./screenScroll.ts";
+import { GLIDE_MS, scrollScreen, type Glide } from "./screenScroll.ts";
 import { textRange } from "./textRange.ts";
+import { useScrollMoves } from "./useScrollMoves.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
 const TOP_OFFSET = 72;
 const PLACE_SETTLE_MS = 120;
+const SEEK_MS = 200;
 
 export function ReflowScrollView({
   book,
@@ -22,13 +24,15 @@ export function ReflowScrollView({
   typography: string;
   initial: Location;
   decorations: Decorations;
-  onPosition(position: ViewPosition): void;
+  onPosition(position: ViewPosition, byReader: boolean): void;
   ref?: Ref<ViewHandle>;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const article = useRef<HTMLElement>(null);
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
+  const moves = useScrollMoves(scroller, article);
+  const at = useRef<{ location: Location; asked: boolean }>({ location: initial, asked: true });
   const releasePlace = useRef(() => {});
   const glide = useRef<Glide | null>(null);
   const held = useRef(false);
@@ -90,15 +94,25 @@ export function ReflowScrollView({
 
   const restorePlace = () => {
     glide.current = null;
-    if (place.current) hold(place.current.element, place.current.top);
+    if (!place.current || !scroller.current) return;
+    hold(place.current.element, place.current.top);
+    moves.layoutMoved(scroller.current.scrollTop);
+  };
+
+  const jump = (request: NavRequest) => {
+    moves.readerMoves(HOLD_MS);
+    navigate(request);
   };
 
   const navigate = (request: NavRequest) => {
     glide.current = null;
+    at.current.asked = false;
     if (request.kind === "location") {
       const { unit, progress } = request.location;
       const element = section(unit);
-      if (element) hold(element, () => topInSection(element, progress) - TOP_OFFSET);
+      if (!element) return;
+      at.current = { location: request.location, asked: true };
+      hold(element, () => topInSection(element, progress) - TOP_OFFSET);
     } else if (request.kind === "text") {
       const element = section(request.unit);
       if (!element) return;
@@ -115,15 +129,17 @@ export function ReflowScrollView({
 
   const turnScreen = (direction: 1 | -1) => {
     letGo();
+    moves.readerMoves(GLIDE_MS);
     if (scroller.current) glide.current = scrollScreen(scroller.current, direction, glide.current);
   };
 
   useImperativeHandle(ref, () => ({
-    navigate,
+    navigate: jump,
     next: () => turnScreen(1),
     prev: () => turnScreen(-1),
     seek: (fraction) => {
       letGo();
+      moves.readerMoves(SEEK_MS);
       glide.current = null;
       const element = scroller.current;
       if (element) element.scrollTop = fraction * (element.scrollHeight - element.clientHeight);
@@ -132,6 +148,7 @@ export function ReflowScrollView({
 
   useEffect(() => {
     navigate({ kind: "location", location: initial });
+    moves.layoutMoved(scroller.current?.scrollTop ?? 0);
     return () => {
       letGo();
       place.current = null;
@@ -157,27 +174,38 @@ export function ReflowScrollView({
     if (!element) return;
     let frame = 0;
     let settle: ReturnType<typeof setTimeout> | undefined;
-    const report = () => {
-      frame = 0;
+    let lastByReader = false;
+    const report = (byReader: boolean) => {
+      lastByReader = byReader;
       const top = element.scrollTop + TOP_OFFSET;
       const current = sectionAt(top);
       if (!current) return;
       const max = element.scrollHeight - element.clientHeight;
-      onPositionRef.current({
-        location: {
-          unit: Number(current.dataset.unit),
-          progress: progressInSection(current, top),
-        },
-        fraction: max > 0 ? element.scrollTop / max : 0,
-      });
+      const isAsked = held.current && at.current.asked;
+      if ((byReader && !isAsked) || !section(at.current.location.unit))
+        at.current = {
+          location: { unit: Number(current.dataset.unit), progress: progressInSection(current, top) },
+          asked: false,
+        };
+      onPositionRef.current(
+        { location: at.current.location, fraction: max > 0 ? element.scrollTop / max : 0 },
+        byReader,
+      );
     };
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(report);
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          report(moves.isReader(element.scrollTop, element));
+        });
       clearTimeout(settle);
-      settle = setTimeout(rememberPlace, PLACE_SETTLE_MS);
+      settle = setTimeout(() => {
+        rememberPlace();
+        if (lastByReader) report(true);
+      }, PLACE_SETTLE_MS);
     };
     element.addEventListener("scroll", onScroll, { passive: true });
-    report();
+    report(moves.isReader(element.scrollTop, element));
     return () => {
       element.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
@@ -202,7 +230,7 @@ export function ReflowScrollView({
         ref={article}
         onClick={(event) => {
           const link = internalLink(event.nativeEvent);
-          if (link) navigate({ kind: "target", target: link });
+          if (link) jump({ kind: "target", target: link });
         }}
       >
         {book.chapters.map((chapter, unit) => (

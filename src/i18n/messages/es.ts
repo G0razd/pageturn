@@ -8,6 +8,8 @@ export const es: Messages = {
   "app.bookMissing": "Este libro ya no está en tu biblioteca. Vuelve a abrir el archivo.",
   "app.notKept":
     "Tu navegador no ha podido guardar este libro. Puedes leerlo ahora, pero después ni el libro ni la página en la que ibas estarán en tu biblioteca. Libera espacio en este dispositivo y vuelve a abrir el libro.",
+  "app.placeNotKept":
+    "Tu navegador no ha podido guardar por dónde vas en este libro. Si lo cierras ahora, la próxima vez se abrirá en el último punto guardado. Libera espacio en este dispositivo y sigue leyendo.",
   "app.openingBook": "Abriendo libro",
 
   "layout.typesetting": "Maquetando páginas",

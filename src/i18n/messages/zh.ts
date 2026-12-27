@@ -8,6 +8,8 @@ export const zh: Messages = {
   "app.bookMissing": "这本书已不在你的书库中。请重新打开该文件。",
   "app.notKept":
     "浏览器无法保存这本书。你现在可以阅读，但之后书库里不会有这本书，也不会有你的阅读位置。请在此设备上腾出空间，然后重新打开这本书。",
+  "app.placeNotKept":
+    "浏览器无法保存你在这本书中的阅读位置。如果现在关闭，下次会从上次保存的位置打开。请在此设备上腾出空间，然后继续阅读。",
   "app.openingBook": "正在打开图书",
 
   "layout.typesetting": "正在排版页面",

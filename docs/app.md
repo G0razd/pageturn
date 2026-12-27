@@ -71,7 +71,10 @@
   `test/shelfLanguages.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
-  settles. When IndexedDB fails (full
+  settles. A save carries the place this tab last knew (`placeKeeper.ts`). When another tab has stored a different one,
+  nothing is written and the reader goes to the newer place; the same check runs when a tab comes to the front. Places
+  are compared, not times, so a second tab that only opened the book changes nothing. Tests: `test/placeKeeper.test.ts`.
+  When IndexedDB fails (full
   storage, private mode), the book still opens from memory and says that it is not kept (see shelf-safety.md).
 - **Thumbnails**: the cover, or PDF page 1, drawn to a 240 px JPEG data URL.
 - **Shelf** (`library/ContinueShelf.tsx`, `LibraryShelf.tsx`, `Shelf.tsx` shared parts, `BookCover.tsx`,

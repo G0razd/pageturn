@@ -11,6 +11,14 @@ four views. They all implement `ViewHandle` (`navigate`, `next`, `prev`, `seek`)
 The **location** saved per book is `{ unit, progress }`. Switching views or re-paginating (resize, font size)
 keeps it. `positionSaver.ts` writes it 600 ms after a turn, and
 at once when the page is hidden or the reader closes.
+Every view tells `onPosition` whether the reader moved or only the layout did. `useSavedPlace.ts` saves the place the
+book was opened at, once, and after that only moves of the reader: a new window size, a font or a chapter that is drawn
+late never saves. In book view the first page of a new layout is not a move (`FlipBook.tsx`); in the scroll views
+`scrollMoves.ts` decides, because the browser sends the same scroll event for both. A scroll that comes with a new
+height or width of the text, or that stays where the layout put it, is not the reader. 120 ms after the reader stops, the
+place is measured again, because a chapter reached by a jump gets its real height only then.
+The same hook asks for a newer place when the tab comes back to the front (see app.md, Library) and goes there.
+Tests: `test/{scrollMoves,savedPlace,reflowScrollPlace,pagedScrollPlace,flipReader,positionSaver}.test.*`.
 With two pages shown the place may be on the right one: it stays while its page is on the shown spread (`heldPage`),
 so a new layout never moves it to the left page, and a jump saves the place it went to. The title, the page
 number and the current chapter in the contents follow the place.
@@ -19,6 +27,9 @@ Tests: `test/{layout,spreads,bookEngine}.test.ts`.
 **Jumps in scroll view** (`holdPlace.ts`): a chapter that was never drawn has an estimated height of 2400 px, so every
 jump (saved place, contents, link, search hit) first draws its chapter in full, then scrolls at once, without animation.
 For 2 seconds, or until the reader touches, scrolls or types, it goes back to that place whenever a chapter changes size.
+The browser's own scroll anchoring is off for that time: its correction looked like the reader scrolling, and the hold
+let go too early. A chapter that is let go keeps its real height, so the text below the place does not jump. Until the
+reader scrolls, the place that was asked for is the one reported, not the measured one.
 The paragraph on the reading line (`readingPlace.ts`) is remembered after every scroll. When the text gets another size
 or width (a setting, a turned phone), the view goes back to that paragraph.
 Tests: `test/{holdPlace,readingPlace}.test.ts`.

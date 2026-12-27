@@ -44,6 +44,9 @@ export async function loadFile(id: string): Promise<Blob | undefined> {
   return get<Blob>(id, files);
 }
 
+export const isSamePlace = (a: Location | undefined, b: Location | undefined) =>
+  a?.unit === b?.unit && a?.progress === b?.progress;
+
 const missing = () => undefined;
 
 const COMPARED_BYTES = 1 << 20;
@@ -120,11 +123,6 @@ export async function saveBook(
   return { entry, kept: true };
 }
 
-export async function saveProgress(id: string, location: Location, fraction: number) {
-  const entry = await getEntry(id);
-  if (entry) await set(id, { ...entry, location, fraction, openedAt: Date.now() }, entries);
-}
-
 const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry | null) =>
   entries("readwrite", (store) => {
     const request = store.get(id) as IDBRequest<LibraryEntry | undefined>;
@@ -136,6 +134,24 @@ const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry |
     };
     return promisifyRequest(store.transaction);
   });
+
+export async function saveProgress(
+  id: string,
+  location: Location,
+  fraction: number,
+  known?: Location,
+): Promise<Location | undefined> {
+  let newer: Location | undefined;
+  await changeEntry(id, (entry) => {
+    const stored = entry.location;
+    if (stored && !isSamePlace(stored, known) && !isSamePlace(stored, location)) {
+      newer = stored;
+      return entry;
+    }
+    return { ...entry, location, fraction, openedAt: Date.now() };
+  });
+  return newer;
+}
 
 export const markRemoved = (id: string, removedAt: number) =>
   changeEntry(id, (entry) => ({ ...entry, removedAt }));

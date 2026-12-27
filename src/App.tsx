@@ -8,15 +8,8 @@ import type { Book, Location } from "./book/types.ts";
 import { SAMPLE } from "./library/hero.ts";
 import { Library } from "./library/Library.tsx";
 import { isDeepLink, isReturning, rememberReturning, splashRemaining, startView } from "./library/start.ts";
-import {
-  entryId,
-  getEntry,
-  listBooks,
-  loadFile,
-  saveBook,
-  saveProgress,
-  type LibraryEntry,
-} from "./library/store.ts";
+import { entryId, getEntry, listBooks, loadFile, saveBook, type LibraryEntry } from "./library/store.ts";
+import { placeKeeper, type PlaceKeeper } from "./library/placeKeeper.ts";
 import { startPlace } from "./library/startPlace.ts";
 import { thumbnail } from "./library/thumbnail.ts";
 import { useRemovedBooks } from "./library/useRemovedBooks.ts";
@@ -38,6 +31,7 @@ interface Reading {
   book: Book;
   initial: Location;
   file: Blob;
+  places?: PlaceKeeper;
   sourceUrl?: string;
   offer?: OfferedPlace;
 }
@@ -152,6 +146,19 @@ export function App() {
     };
   }, [abandon]);
 
+  const keepPlaces = useCallback(
+    (id: string, saved: Location | undefined, stored: boolean) =>
+      placeKeeper(id, saved, () => {
+        if (stored) setProblem({ text: t("app.placeNotKept"), over: id });
+      }),
+    [],
+  );
+
+  const followPlace = (newer: Location | undefined) => {
+    if (newer) place.current = newer;
+    return newer;
+  };
+
   const { removed, remove, bringBack, hold } = useRemovedBooks(refresh);
 
   useEffect(refresh, [refresh]);
@@ -204,6 +211,7 @@ export function App() {
         book,
         file,
         initial: start,
+        places: keepPlaces(id, entry.location, kept),
         offer: other && { other, from: options.sourceUrl ? "link" : "preview" },
         sourceUrl,
       });
@@ -212,7 +220,7 @@ export function App() {
       forgetLaunchLink();
       window.location.hash = `#/read/${id}`;
     },
-    [bringBack, refresh],
+    [bringBack, refresh, keepPlaces],
   );
 
   const openFile = useCallback(
@@ -274,11 +282,12 @@ export function App() {
         book,
         file: stored,
         initial: entry?.location ?? { unit: 0, progress: 0 },
+        places: keepPlaces(route, entry?.location, kept !== undefined),
         sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
       });
       if (!kept) setProblem({ text: t("app.notKept"), over: route });
     });
-  }, [route, reading, refresh, run]);
+  }, [route, reading, refresh, run, keepPlaces]);
 
   useEffect(
     () =>
@@ -328,8 +337,9 @@ export function App() {
         }}
         onProgress={(location, fraction) => {
           place.current = location;
-          void saveProgress(reading.id, location, fraction).catch(() => undefined);
+          return reading.places?.save(location, fraction).then(followPlace);
         }}
+        newerPlace={async () => followPlace(await reading.places?.newer())}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
         problem={

@@ -3,6 +3,7 @@ const SAVE_DELAY_MS = 600;
 export interface PositionSaver<Position> {
   report(position: Position): void;
   flush(): void;
+  drop(): void;
 }
 
 export function positionSaver<Position>(save: (position: Position) => void): PositionSaver<Position> {
@@ -21,5 +22,9 @@ export function positionSaver<Position>(save: (position: Position) => void): Pos
       timer = setTimeout(flush, SAVE_DELAY_MS);
     },
     flush,
+    drop() {
+      clearTimeout(timer);
+      pending = null;
+    },
   };
 }

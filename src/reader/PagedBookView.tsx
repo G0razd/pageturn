@@ -37,7 +37,7 @@ export function PagedBookView({
   parallax: boolean;
   initial: Location;
   decorations: Decorations;
-  onPosition(position: ViewPosition): void;
+  onPosition(position: ViewPosition, byReader: boolean): void;
   ref?: Ref<ViewHandle>;
 }) {
   const t = useT();
@@ -136,14 +136,17 @@ export function PagedBookView({
           light={light}
           focus={focus}
           parallax={parallax}
-          onFlip={(index) => {
+          onFlip={(index, byReader) => {
             location.current = { unit: heldPage(location.current.unit, index, source.spread), progress: 0 };
-            onPosition({
-              location: location.current,
-              page: location.current.unit,
-              pages: book.pageCount,
-              fraction: book.pageCount > 1 ? index / (book.pageCount - 1) : 0,
-            });
+            onPosition(
+              {
+                location: location.current,
+                page: location.current.unit,
+                pages: book.pageCount,
+                fraction: book.pageCount > 1 ? index / (book.pageCount - 1) : 0,
+              },
+              byReader,
+            );
           }}
         />
       )}

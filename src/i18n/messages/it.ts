@@ -8,6 +8,8 @@ export const it: Messages = {
   "app.bookMissing": "Questo libro non è più nella tua libreria. Riapri il file.",
   "app.notKept":
     "Il browser non è riuscito a salvare questo libro. Puoi leggerlo adesso, ma in seguito né il libro né il punto in cui eri saranno nella tua libreria. Libera spazio su questo dispositivo, poi riapri il libro.",
+  "app.placeNotKept":
+    "Il browser non è riuscito a salvare il punto in cui sei in questo libro. Se lo chiudi adesso, la prossima volta si aprirà all’ultimo punto salvato. Libera spazio su questo dispositivo, poi continua a leggere.",
   "app.openingBook": "Apertura del libro",
 
   "layout.typesetting": "Impaginazione",
