@@ -5,7 +5,7 @@ backend apart from one small fetch proxy (`api/fetch.ts`). Small, focused pull r
 
 ## Set up
 
-You need Node 22.13 or newer. pnpm comes through corepack, so nothing else is installed globally.
+You need Node 24 or newer. pnpm comes through corepack, so nothing else is installed globally.
 
 ```sh
 corepack enable

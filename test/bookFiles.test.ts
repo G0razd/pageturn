@@ -5,7 +5,8 @@ import type { ReflowBook } from "../src/book/types.ts";
 
 const SVG = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
 
-vi.stubGlobal("Blob", (await new Response().blob()).constructor);
+const nodeBuffer = await vi.importActual<{ Blob: typeof Blob }>("node:buffer");
+vi.stubGlobal("Blob", nodeBuffer.Blob);
 
 describe("inertSvg", () => {
   it("removes everything that can run a script", () => {
