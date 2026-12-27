@@ -1,6 +1,7 @@
 import { t } from "../i18n/translate.ts";
 import { BookError } from "./bookError.ts";
 import { imageTypeOf } from "./comic.ts";
+import { documentFormula } from "./formulas.ts";
 import { DOCUMENT_TITLE_CLASS, documentBook } from "./htmlBook.ts";
 import type { ReflowBook } from "./types.ts";
 import { unzipFile } from "./zip.ts";
@@ -16,6 +17,7 @@ const NS = {
   xlink: "http://www.w3.org/1999/xlink",
   dc: "http://purl.org/dc/elements/1.1/",
   meta: "urn:oasis:names:tc:opendocument:xmlns:meta:1.0",
+  manifest: "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0",
 };
 
 const SKIPPED_BLOCKS = new Set([
@@ -148,6 +150,40 @@ class StyleSheet {
   }
 }
 
+const FORMULA_TYPE = /^application\/(?:vnd\.oasis\.opendocument\.formula|vnd\.sun\.xml\.math)/;
+
+const objectPath = (href: string) => href.replace(/^\.\//, "").replace(/\/$/, "");
+
+class Formulas {
+  missing = false;
+
+  private readonly entries: Record<string, Uint8Array>;
+  private readonly declared: Set<string>;
+
+  constructor(entries: Record<string, Uint8Array>) {
+    this.entries = entries;
+    const files = parseXml(entries["META-INF/manifest.xml"])?.getElementsByTagNameNS(
+      NS.manifest,
+      "file-entry",
+    );
+    this.declared = new Set(
+      Array.from(files ?? [])
+        .filter((file) => FORMULA_TYPE.test(attr(file, NS.manifest, "media-type") ?? ""))
+        .map((file) => objectPath(attr(file, NS.manifest, "full-path") ?? "")),
+    );
+  }
+
+  read(object: Element): Node | null {
+    const path = objectPath(attr(object, NS.xlink, "href") ?? "");
+    const root =
+      Array.from(object.children).find((child) => child.localName === "math") ??
+      parseXml(this.entries[`${path}/content.xml`])?.documentElement;
+    const formula = documentFormula(root);
+    if (!formula && (root?.localName === "math" || this.declared.has(path))) this.missing = true;
+    return formula;
+  }
+}
+
 interface Note {
   id: string;
   body: Element;
@@ -158,10 +194,12 @@ class OdtRenderer {
 
   private readonly styles: StyleSheet;
   private readonly images: Map<string, string>;
+  private readonly formulas: Formulas;
 
-  constructor(styles: StyleSheet, images: Map<string, string>) {
+  constructor(styles: StyleSheet, images: Map<string, string>, formulas: Formulas) {
     this.styles = styles;
     this.images = images;
+    this.formulas = formulas;
   }
 
   blocks(parent: Element, out: Node, listStyle: string | null = null, listLevel = 0) {
@@ -273,6 +311,14 @@ class OdtRenderer {
       }
       if (child.nodeType !== Node.ELEMENT_NODE) continue;
       const element = child as Element;
+      if (is(element, NS.draw, "object")) {
+        const formula = this.formulas.read(element);
+        if (formula) {
+          out.appendChild(formula);
+          return;
+        }
+        continue;
+      }
       if (SKIPPED_INLINE.has(element.localName) || isDescription(element)) continue;
       if (is(element, NS.text, "span")) {
         const own = this.styles.textStyle("text", attr(element, NS.text, "style-name"));
@@ -405,7 +451,8 @@ export async function openOdt(file: Blob, name: string): Promise<ReflowBook> {
     images.set(path, url);
   }
 
-  const renderer = new OdtRenderer(sheet, images);
+  const formulas = new Formulas(entries);
+  const renderer = new OdtRenderer(sheet, images, formulas);
   const body = document.createElement("div");
   renderer.blocks(officeText, body);
   const notes = renderer.notesList();
@@ -419,6 +466,7 @@ export async function openOdt(file: Blob, name: string): Promise<ReflowBook> {
         title: metaText(meta, NS.dc, "title") || name.replace(/\.[^.]+$/, "") || "Untitled",
         author: metaText(meta, NS.meta, "initial-creator") || metaText(meta, NS.dc, "creator"),
         language: metaText(meta, NS.dc, "language") || defaultLanguage(stylesDoc) || undefined,
+        notice: formulas.missing ? t("word.formulaNotice") : undefined,
         urls,
       },
       t("word.empty"),

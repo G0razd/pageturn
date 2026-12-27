@@ -338,6 +338,8 @@ export const nl: Messages = {
   "word.oldDoc": "Dit bestand komt uit Word 95 of ouder. Sla het in Word op als .docx om het hier te openen.",
   "word.docNotice":
     "Dit is een oud Word-.doc-bestand, dus alleen de tekst wordt getoond. Sla het in Word op als .docx om koppen, tabellen en afbeeldingen te zien.",
+  "word.formulaNotice":
+    "Sommige formules in dit bestand kunnen hier niet worden getoond. Open het in Word of LibreOffice om ze te zien.",
   "password.title": "Deze pdf vraagt om een wachtwoord",
   "password.label": "Wachtwoord",
   "password.wrong":

@@ -1,5 +1,6 @@
 import { unzip, type Unzipped } from "fflate";
 import { t } from "../i18n/translate.ts";
+import { readDocxFormulas } from "./docxFormulas.ts";
 import { DOCUMENT_TITLE_CLASS, documentBook } from "./htmlBook.ts";
 import type { ReflowBook } from "./types.ts";
 
@@ -48,6 +49,8 @@ export async function openDocx(file: Blob, name: string): Promise<ReflowBook> {
   const core = parseXml(parts[CORE_PROPERTIES]);
   const styles = parseXml(parts[STYLES]);
 
+  const formulas = await readDocxFormulas(bytes);
+
   const { default: mammoth } = await import("mammoth");
   const urls: string[] = [];
   const convertImage = mammoth.images.imgElement(async (image) => {
@@ -55,10 +58,13 @@ export async function openDocx(file: Blob, name: string): Promise<ReflowBook> {
     urls.push(url);
     return { src: url };
   });
-  const input = { arrayBuffer: buffer, buffer: bytes } as unknown as { arrayBuffer: ArrayBuffer };
+  const { data } = formulas;
+  const input = { arrayBuffer: data.buffer, buffer: data } as unknown as { arrayBuffer: ArrayBuffer };
   const { value } = await mammoth.convertToHtml(input, { styleMap: STYLE_MAP, convertImage });
 
-  const html = value.replace(/<ol>(?=<li id="(?:footnote|endnote)-)/g, '<ol class="pt-doc-notes">');
+  const html = formulas
+    .restore(value)
+    .replace(/<ol>(?=<li id="(?:footnote|endnote)-)/g, '<ol class="pt-doc-notes">');
   try {
     return documentBook(
       html,
@@ -67,6 +73,7 @@ export async function openDocx(file: Blob, name: string): Promise<ReflowBook> {
         title: textOf(core, DUBLIN_CORE, "title") || name.replace(/\.[^.]+$/, "") || "Untitled",
         author: textOf(core, DUBLIN_CORE, "creator"),
         language: textOf(core, DUBLIN_CORE, "language") || defaultLanguage(styles) || undefined,
+        notice: formulas.missing ? t("word.formulaNotice") : undefined,
         urls,
       },
       t("word.empty"),

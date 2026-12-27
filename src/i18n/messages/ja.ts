@@ -333,6 +333,8 @@ export const ja: Messages = {
     "このファイルは Word 95 以前の形式です。ここで開くには Word で .docx として保存してください。",
   "word.docNotice":
     "古い Word の .doc ファイルのため、本文のみを表示しています。見出し・表・画像を表示するには Word で .docx として保存してください。",
+  "word.formulaNotice":
+    "このファイルの一部の数式はここでは表示できません。Word または LibreOffice で開くと表示できます。",
   "password.title": "この PDF にはパスワードが必要です",
   "password.label": "パスワード",
   "password.wrong":

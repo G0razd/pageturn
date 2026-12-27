@@ -334,6 +334,8 @@ export const tr: Messages = {
     "Bu dosya Word 95 veya daha eski bir sürümden. Burada açmak için Word'de .docx olarak kaydedin.",
   "word.docNotice":
     "Bu eski bir Word .doc dosyası, bu yüzden yalnızca metni gösteriliyor. Başlıkları, tabloları ve resimleri görmek için Word'de .docx olarak kaydedin.",
+  "word.formulaNotice":
+    "Bu dosyadaki bazı formüller burada gösterilemiyor. Görmek için dosyayı Word veya LibreOffice'te açın.",
   "password.title": "Bu PDF parola istiyor",
   "password.label": "Parola",
   "password.wrong": "PDF bu parolayla açılmadı. Büyük harfleri kontrol edip parolayı yeniden yazın.",

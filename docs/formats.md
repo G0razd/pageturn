@@ -103,6 +103,8 @@ by `destroy()`.
   plus Title → `h1.pt-doc-title`, Subtitle, heading 7-9 → `h6`, Quote → `blockquote`, underline → `u`. Footnotes and
   endnotes come as mammoth's numbered list (`ol.pt-doc-notes`) at the end; warnings are dropped. Title, author and
   language from `docProps/core.xml` (fflate), language falling back to `w:docDefaults` `w:lang`, title to the file name.
+  Mammoth drops equations, so `docxFormulas.ts` puts a marked run in place of each `m:oMath` before mammoth reads the
+  file and swaps the marks for MathML after. A file without `m:oMath` goes to mammoth as it is.
 - **ODT**: own parser (fflate + DOMParser) over `content.xml`, `styles.xml`, `meta.xml`: `text:h` outline level →
   `h1`-`h6`, Title / Subtitle / Quotations styles through the parent chain, bold, italic, underline, strike and
   super/subscript from automatic and named text styles, lists (numbered or bullet from the list style level), tables
@@ -110,17 +112,24 @@ by `destroy()`.
   in several formats shows the first one the browser can draw; `svg:title` and `svg:desc` become its alt text and never
   stand in the text. A list item that holds only headings (numbered headings) closes the list, so they become chapters.
   The author is `meta:initial-creator`, else `dc:creator` (the last editor). Indexes (table of contents etc.), tracked
-  changes and comments are skipped.
+  changes and comments are skipped. A formula object shows the MathML of its own `content.xml`, never its stand-in
+  picture.
 - **RTF**: own tokenizer. `\'hh` bytes decode in the current font's code page (`\fcharset` / `\cpg`) or `\ansicpg`,
   `\uN` with `\uc` skipping; bold, italic, underline, strike, super/subscript; headings from stylesheet names
   (`heading N`, `Title`) or `\outlinelevel`; tables (`\intbl`, `\cell`, `\row`), list bullets as text (`\listtext`),
-  HYPERLINK fields, bookmarks and footnotes (as notes); title and author from `\info`, language from `\deflang`. Font
+  HYPERLINK fields, bookmarks, footnotes and endnotes (as notes, written `{\footnote …}` by Word or `{\*\footnote …}` by
+  LibreOffice); title and author from `\info`, language from `\deflang`. Font
   and colour tables, pictures, headers and footers are skipped.
 - **DOC** (Word 97-2003): text only. `CompoundFile` reads the CFB container (FAT, DIFAT, mini stream); the FIB gives the
   table stream and the CLX piece table, each piece is UTF-16 or compressed Windows-1252. Field codes are dropped and
   their results kept, paragraph and cell marks become paragraphs, then `txt.ts#textBook` (format `doc`) builds the
   chapters. Title and author come from `SummaryInformation`. The book carries `notice` (`word.docNotice`: formatting is
   lost, save as .docx) for the reader to show. Encrypted files and Word 95 or older are refused with a message.
+
+Formulas (`formulas.ts`): `wordFormula` turns Office Math into MathML, and a part it does not know keeps its text.
+`documentFormula` copies ODT MathML without its `semantics` wrapper and source annotations, which DOMPurify would leave as
+text. A formula that cannot be shown sets `notice` (`word.formulaNotice`): an equation of Word's old editor or MathType in
+a DOCX (`ProgID="Equation.…"`), an ODT formula without readable MathML, any formula in an RTF. A formula wider than the page scrolls sideways in its own line.
 
 Tests: `test/word.test.ts` (synthetic DOCX, ODT, RTF and DOC built in the test).
 

@@ -16,6 +16,7 @@ const DOCUMENT_CSS = [
   `.book-content .${DOCUMENT_TITLE_CLASS} { text-align: center; }`,
   ".book-content .pt-doc-subtitle { text-align: center; font-style: italic; }",
   ".book-content .pt-doc-notes { border-top: 1px solid currentColor; margin-top: 2em; padding-top: 0.5em; font-size: 0.9em; }",
+  ".book-content math { max-width: 100%; overflow: auto hidden; }",
 ].join("\n");
 
 export function splitAtHeadings(body: HTMLElement, selector: string): HTMLElement[] {

@@ -361,6 +361,8 @@ export const ar: Messages = {
   "word.oldDoc": "هذا الملف من Word 95 أو إصدار أقدم. احفظه بتنسيق .docx في Word لفتحه هنا.",
   "word.docNotice":
     "هذا ملف Word قديم بتنسيق .doc، لذا يُعرض نصه فقط. احفظه بتنسيق .docx في Word لرؤية العناوين والجداول والصور.",
+  "word.formulaNotice":
+    "لا يمكن عرض بعض الصيغ الرياضية في هذا الملف هنا. افتحه في Word أو LibreOffice لرؤيتها.",
   "password.title": "يتطلب ملف PDF هذا كلمة مرور",
   "password.label": "كلمة المرور",
   "password.wrong": "لم يُفتح ملف PDF بكلمة المرور هذه. تحقق من الأحرف الكبيرة واكتبها مرة أخرى.",

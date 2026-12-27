@@ -361,6 +361,8 @@ export const sk: Messages = {
     "Tento súbor pochádza z Wordu 95 alebo staršieho. Uložte ho vo Worde ako .docx a otvorte ho tu.",
   "word.docNotice":
     "Toto je starý súbor Wordu .doc, preto sa zobrazuje iba jeho text. Uložte ho vo Worde ako .docx a uvidíte nadpisy, tabuľky aj obrázky.",
+  "word.formulaNotice":
+    "Niektoré vzorce z tohto súboru sa tu nedajú zobraziť. Uvidíte ich, keď súbor otvoríte vo Worde alebo LibreOffice.",
   "password.title": "Toto PDF je chránené heslom",
   "password.label": "Heslo",
   "password.wrong": "S týmto heslom sa PDF neotvorilo. Skontrolujte veľké písmená a zadajte heslo znova.",

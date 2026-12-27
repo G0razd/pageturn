@@ -336,6 +336,8 @@ export const id: Messages = {
     "File ini berasal dari Word 95 atau yang lebih lama. Simpan sebagai .docx di Word untuk membukanya di sini.",
   "word.docNotice":
     "Ini file Word .doc lama, jadi hanya teksnya yang ditampilkan. Simpan sebagai .docx di Word untuk melihat judul, tabel, dan gambar.",
+  "word.formulaNotice":
+    "Beberapa rumus dalam file ini tidak dapat ditampilkan di sini. Buka di Word atau LibreOffice untuk melihatnya.",
   "password.title": "PDF ini memerlukan kata sandi",
   "password.label": "Kata sandi",
   "password.wrong": "PDF tidak terbuka dengan kata sandi itu. Periksa huruf besarnya, lalu ketik lagi.",

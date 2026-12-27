@@ -334,6 +334,8 @@ export const en = {
   "word.oldDoc": "This Word file is from Word 95 or older. Save it as .docx in Word to open it here.",
   "word.docNotice":
     "This is an old Word .doc file, so only its text is shown. Save it as .docx in Word to see its headings, tables and images.",
+  "word.formulaNotice":
+    "Some formulas in this file cannot be shown here. Open it in Word or LibreOffice to see them.",
   "password.title": "This PDF needs a password",
   "password.label": "Password",
   "password.wrong": "The PDF did not open with that password. Check the capital letters and type it again.",

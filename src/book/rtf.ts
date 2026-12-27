@@ -81,6 +81,9 @@ const SKIPPED_DESTINATIONS = new Set([
   "upr",
 ]);
 
+const STARRED_DESTINATIONS = new Set(["fldinst", "bkmkstart", "footnote"]);
+const EQUATION_OBJECT = /^\\objclass\s+Equation\./;
+
 const SYMBOLS: Record<string, string> = {
   emdash: "—",
   endash: "–",
@@ -184,6 +187,7 @@ class RtfParser {
   title = "";
   author = "";
   language = "";
+  formulasMissing = false;
 
   private readonly source: string;
 
@@ -313,7 +317,10 @@ class RtfParser {
   private starred() {
     const match = /^\\([a-zA-Z]+)/.exec(this.source.slice(this.index, this.index + 40));
     const word = match?.[1] ?? "";
-    if (word === "fldinst" || word === "bkmkstart") return;
+    if (STARRED_DESTINATIONS.has(word)) return;
+    if (word === "moMath" && this.state.destination !== "skip") this.formulasMissing = true;
+    if (word === "objclass" && EQUATION_OBJECT.test(this.source.slice(this.index, this.index + 40)))
+      this.formulasMissing = true;
     this.state.destination = "skip";
   }
 
@@ -616,7 +623,13 @@ class RtfParser {
 export function parseRtf(source: string) {
   const parser = new RtfParser(source);
   const html = parser.parse();
-  return { html, title: parser.title.trim(), author: parser.author.trim(), language: parser.language };
+  return {
+    html,
+    title: parser.title.trim(),
+    author: parser.author.trim(),
+    language: parser.language,
+    formulasMissing: parser.formulasMissing,
+  };
 }
 
 export async function openRtf(file: Blob, name: string): Promise<ReflowBook> {
@@ -624,7 +637,7 @@ export async function openRtf(file: Blob, name: string): Promise<ReflowBook> {
   let source = "";
   for (let start = 0; start < bytes.length; start += BYTE_CHUNK)
     source += String.fromCharCode(...bytes.subarray(start, start + BYTE_CHUNK));
-  const { html, title, author, language } = parseRtf(source);
+  const { html, title, author, language, formulasMissing } = parseRtf(source);
   return documentBook(
     html,
     {
@@ -632,6 +645,7 @@ export async function openRtf(file: Blob, name: string): Promise<ReflowBook> {
       title: title || name.replace(/\.[^.]+$/, "") || "Untitled",
       author,
       language: language || undefined,
+      notice: formulasMissing ? t("word.formulaNotice") : undefined,
     },
     t("word.empty"),
   );

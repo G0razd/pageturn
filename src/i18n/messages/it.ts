@@ -338,6 +338,8 @@ export const it: Messages = {
   "word.oldDoc": "Questo file proviene da Word 95 o precedente. Salvalo come .docx in Word per aprirlo qui.",
   "word.docNotice":
     "Questo è un vecchio file Word .doc, quindi viene mostrato solo il testo. Salvalo come .docx in Word per vedere titoli, tabelle e immagini.",
+  "word.formulaNotice":
+    "Alcune formule di questo file non possono essere mostrate qui. Aprilo in Word o LibreOffice per vederle.",
   "password.title": "Questo PDF richiede una password",
   "password.label": "Password",
   "password.wrong": "Il PDF non si è aperto con questa password. Controlla le maiuscole e scrivila di nuovo.",

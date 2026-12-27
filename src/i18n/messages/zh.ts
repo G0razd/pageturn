@@ -320,6 +320,7 @@ export const zh: Messages = {
   "word.oldDoc": "此文件来自 Word 95 或更早版本。请在 Word 中另存为 .docx 后在此打开。",
   "word.docNotice":
     "这是旧版 Word .doc 文件，因此只显示文字。请在 Word 中另存为 .docx 以查看标题、表格和图片。",
+  "word.formulaNotice": "此文件中的部分公式无法在此显示。请在 Word 或 LibreOffice 中打开文件查看。",
   "password.title": "此 PDF 需要密码",
   "password.label": "密码",
   "password.wrong": "使用此密码无法打开 PDF。请检查大小写后重新输入。",

@@ -341,6 +341,8 @@ export const fr: Messages = {
     "Ce fichier provient de Word 95 ou d’une version plus ancienne. Enregistrez-le au format .docx dans Word pour l’ouvrir ici.",
   "word.docNotice":
     "Ceci est un ancien fichier Word .doc : seul son texte est affiché. Enregistrez-le au format .docx dans Word pour voir les titres, les tableaux et les images.",
+  "word.formulaNotice":
+    "Certaines formules de ce fichier ne peuvent pas être affichées ici. Ouvrez-le dans Word ou LibreOffice pour les voir.",
   "password.title": "Ce PDF demande un mot de passe",
   "password.label": "Mot de passe",
   "password.wrong":

@@ -360,6 +360,8 @@ export const pl: Messages = {
     "Ten plik pochodzi z Worda 95 lub starszego. Zapisz go w Wordzie jako .docx, aby otworzyć go tutaj.",
   "word.docNotice":
     "To stary plik Worda .doc, więc wyświetlany jest tylko jego tekst. Zapisz go w Wordzie jako .docx, aby zobaczyć nagłówki, tabele i obrazy.",
+  "word.formulaNotice":
+    "Niektórych wzorów z tego pliku nie można tu wyświetlić. Otwórz go w Wordzie lub LibreOffice, aby je zobaczyć.",
   "password.title": "Ten plik PDF wymaga hasła",
   "password.label": "Hasło",
   "password.wrong": "Plik PDF nie otworzył się z tym hasłem. Sprawdź wielkie litery i wpisz hasło ponownie.",

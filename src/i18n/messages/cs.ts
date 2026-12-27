@@ -360,6 +360,8 @@ export const cs: Messages = {
     "Tento soubor pochází z Wordu 95 nebo staršího. Uložte ho ve Wordu jako .docx a otevřete ho zde.",
   "word.docNotice":
     "Toto je starý soubor Wordu .doc, proto se zobrazuje jen jeho text. Uložte ho ve Wordu jako .docx a uvidíte nadpisy, tabulky i obrázky.",
+  "word.formulaNotice":
+    "Některé vzorce z tohoto souboru tu nejde zobrazit. Uvidíte je, když soubor otevřete ve Wordu nebo LibreOffice.",
   "password.title": "Toto PDF je chráněné heslem",
   "password.label": "Heslo",
   "password.wrong": "S tímto heslem se PDF neotevřelo. Zkontrolujte velká písmena a zadejte heslo znovu.",

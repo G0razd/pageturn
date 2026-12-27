@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { strToU8, zipSync } from "fflate";
+import { strToU8, unzipSync, zipSync } from "fflate";
 import { beforeAll, describe, expect, it } from "vitest";
 import { cleanWordText, readWordDocument } from "../src/book/doc.ts";
 import { detectFormat, openBook } from "../src/book/open.ts";
@@ -86,6 +86,23 @@ function docxFile() {
   });
 }
 
+const M = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"';
+const math = (content: string) => `<m:oMath ${M}>${content}</m:oMath>`;
+const mathRun = (text: string, properties = "") =>
+  `<m:r>${properties && `<m:rPr>${properties}</m:rPr>`}<m:t xml:space="preserve">${text}</m:t></m:r>`;
+const wordRun = (text: string) => run("", text);
+const docxBook = (body: string, footnote?: string) => {
+  const files = unzipSync(docxFile());
+  files["word/document.xml"] = strToU8(`<w:document ${W}><w:body>${body}</w:body></w:document>`);
+  if (footnote)
+    files["word/footnotes.xml"] = strToU8(
+      `<w:footnotes ${W}><w:footnote w:id="1"><w:p>${footnote}</w:p></w:footnote></w:footnotes>`,
+    );
+  return open(zipSync(files), "vzorce.docx");
+};
+const formulaHtml = async (content: string) =>
+  (await docxBook(`<w:p>${math(content)}</w:p>`)).chapters[0]!.html.replace(/^<p><math>|<\/math><\/p>$/g, "");
+
 const ODT_NS = [
   'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"',
   'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"',
@@ -134,7 +151,7 @@ function odtFile() {
   });
 }
 
-const odtOf = (body: string, meta = "", pictures: string[] = []) =>
+const odtOf = (body: string, meta = "", pictures: string[] = [], parts: Record<string, string> = {}) =>
   zipSync({
     mimetype: [strToU8("application/vnd.oasis.opendocument.text"), { level: 0 }],
     "content.xml": strToU8(
@@ -144,6 +161,7 @@ const odtOf = (body: string, meta = "", pictures: string[] = []) =>
       `<office:document-meta ${ODT_NS}><office:meta>${meta}</office:meta></office:document-meta>`,
     ),
     ...Object.fromEntries(pictures.map((path) => [path, PNG])),
+    ...Object.fromEntries(Object.entries(parts).map(([path, text]) => [path, strToU8(text)])),
   });
 const odtBook = (body: string, meta?: string, pictures?: string[]) =>
   open(odtOf(body, meta, pictures), "kniha.odt");
@@ -154,6 +172,11 @@ const odtHeading = (level: number, text: string) => `<text:h text:outline-level=
 const odtItem = (content: string) => `<text:list-item>${content}</text:list-item>`;
 const odtList = (...items: string[]) => `<text:list text:style-name="L1">${items.join("")}</text:list>`;
 const odtNestedList = (...items: string[]) => `<text:list>${items.join("")}</text:list>`;
+
+const odtFormula =
+  '<draw:frame><draw:object xlink:href="./Object 1"/><draw:image xlink:href="./ObjectReplacements/Object 1"/><svg:desc>vzorec</svg:desc></draw:frame>';
+const odtWithFormula = (parts: Record<string, string>) =>
+  open(odtOf(`<text:p>kde ${odtFormula} je rychlost</text:p>`, "", [], parts), "vzorec.odt");
 
 const RTF = String.raw`{\rtf1\ansi\ansicpg1250\deff0\deflang1029{\fonttbl{\f0\fswiss\fcharset238 Arial;}{\f1\fnil\fcharset2 Symbol;}}{\colortbl;\red0\green0\blue0;}{\stylesheet{\s0 Normal;}{\s1\outlinelevel0 heading 1;}{\s2 heading 2;}}{\info{\title Zku\'9aebn\'ed dokument}{\author Ji\'f8\'ed Nov\'e1k}}
 \pard\s1 Prvn\'ed kapitola\par
@@ -362,6 +385,174 @@ describe("DOCX", () => {
   });
 });
 
+describe("DOCX formulas", () => {
+  it("shows an equation in its place in the sentence, with no notice", async () => {
+    const book = await docxBook(
+      `<w:p>${wordRun("kde ")}${math(mathRun("v"))}${wordRun(" je rychlost")}</w:p>`,
+    );
+    expect(book.chapters[0]!.html).toBe("<p>kde <math><mi>v</mi></math> je rychlost</p>");
+    expect(book.notice).toBeUndefined();
+  });
+
+  it("shows an equation on its own line as a block and one in a footnote", async () => {
+    const book = await docxBook(
+      `<w:p><m:oMathPara ${M}>${math(mathRun("x=2,5"))}</m:oMathPara><w:r><w:footnoteReference w:id="1"/></w:r></w:p>`,
+      math(mathRun("y")),
+    );
+    const { html } = book.chapters[0]!;
+    expect(html).toContain('<math display="block"><mi>x</mi><mo>=</mo><mn>2,5</mn></math>');
+    expect(html).toMatch(/pt-doc-notes.*<math><mi>y<\/mi><\/math>/);
+  });
+
+  it("keeps fractions, powers, indexes and roots apart", async () => {
+    const part = (name: string, text: string) => `<m:${name}>${mathRun(text)}</m:${name}>`;
+    const row = (text: string) => `<mrow><mi>${text}</mi></mrow>`;
+    const a = row("a");
+    const b = row("b");
+    const c = row("c");
+    const cases = [
+      [`<m:f>${part("num", "a")}${part("den", "b")}</m:f>`, `<mfrac>${a}${b}</mfrac>`],
+      [
+        `<m:f><m:fPr><m:type m:val="lin"/></m:fPr>${part("num", "a")}${part("den", "b")}</m:f>`,
+        `<mrow>${a}<mo>/</mo>${b}</mrow>`,
+      ],
+      [`<m:sSup>${part("e", "a")}${part("sup", "b")}</m:sSup>`, `<msup>${a}${b}</msup>`],
+      [`<m:sSub>${part("e", "a")}${part("sub", "b")}</m:sSub>`, `<msub>${a}${b}</msub>`],
+      [
+        `<m:sSubSup>${part("e", "a")}${part("sub", "b")}${part("sup", "c")}</m:sSubSup>`,
+        `<msubsup>${a}${b}${c}</msubsup>`,
+      ],
+      [`<m:rad><m:deg/>${part("e", "a")}</m:rad>`, `<msqrt>${a}</msqrt>`],
+      [`<m:rad>${part("deg", "b")}${part("e", "a")}</m:rad>`, `<mroot>${a}${b}</mroot>`],
+    ];
+    for (const [word, expected] of cases) expect(await formulaHtml(word!)).toBe(expected);
+  });
+
+  it("keeps sums, brackets, functions, accents, matrices and equation systems", async () => {
+    const part = (name: string, text: string) => `<m:${name}>${mathRun(text)}</m:${name}>`;
+    const cases = [
+      [
+        `<m:nary><m:naryPr><m:chr m:val="∑"/></m:naryPr>${part("sub", "i")}${part("sup", "n")}${part("e", "a")}</m:nary>`,
+        "<munderover><mo>∑</mo><mrow><mi>i</mi></mrow><mrow><mi>n</mi></mrow></munderover><mrow><mi>a</mi></mrow>",
+      ],
+      [
+        `<m:nary>${part("sub", "a")}${part("sup", "b")}${part("e", "x")}</m:nary>`,
+        "<msubsup><mo>∫</mo><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></msubsup><mrow><mi>x</mi></mrow>",
+      ],
+      [
+        `<m:d>${part("e", "a")}${part("e", "b")}</m:d>`,
+        "<mrow><mo>(</mo><mrow><mi>a</mi></mrow><mo>|</mo><mrow><mi>b</mi></mrow><mo>)</mo></mrow>",
+      ],
+      [
+        `<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/></m:dPr>${part("e", "a")}</m:d>`,
+        "<mrow><mo>{</mo><mrow><mi>a</mi></mrow></mrow>",
+      ],
+      [
+        `<m:func><m:fName>${mathRun("sin", '<m:sty m:val="p"/>')}</m:fName>${part("e", "x")}</m:func>`,
+        '<mrow><mi mathvariant="normal">sin</mi></mrow><mtext>&nbsp;</mtext><mrow><mi>x</mi></mrow>',
+      ],
+      [
+        `<m:acc><m:accPr><m:chr m:val="${String.fromCharCode(0x20d7)}"/></m:accPr>${part("e", "v")}</m:acc>`,
+        '<mover accent="true"><mrow><mi>v</mi></mrow><mo stretchy="false">→</mo></mover>',
+      ],
+      [
+        `<m:m><m:mr>${part("e", "a")}${part("e", "b")}</m:mr></m:m>`,
+        "<mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr></mtable>",
+      ],
+      [
+        `<m:eqArr>${part("e", "x&amp;=1")}</m:eqArr>`,
+        "<mtable><mtr><mtd><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr></mtable>",
+      ],
+    ];
+    for (const [word, expected] of cases) expect(await formulaHtml(word!)).toBe(expected);
+  });
+
+  it("keeps limits, bars, braces, left indexes and plain text", async () => {
+    const part = (name: string, text: string) => `<m:${name}>${mathRun(text)}</m:${name}>`;
+    const row = (text: string) => `<mrow><mi>${text}</mi></mrow>`;
+    const cases = [
+      [
+        `<m:limLow>${part("e", "a")}${part("lim", "b")}</m:limLow>`,
+        `<munder>${row("a")}${row("b")}</munder>`,
+      ],
+      [`<m:limUpp>${part("e", "a")}${part("lim", "b")}</m:limUpp>`, `<mover>${row("a")}${row("b")}</mover>`],
+      [
+        `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr>${part("e", "a")}</m:bar>`,
+        `<mover>${row("a")}<mo>${String.fromCharCode(0xaf)}</mo></mover>`,
+      ],
+      [`<m:groupChr>${part("e", "a")}</m:groupChr>`, `<munder>${row("a")}<mo>⏟</mo></munder>`],
+      [
+        `<m:sPre>${part("sub", "b")}${part("sup", "c")}${part("e", "a")}</m:sPre>`,
+        `<msubsup><mrow></mrow>${row("b")}${row("c")}</msubsup>${row("a")}`,
+      ],
+      [
+        `<m:f><m:fPr><m:type m:val="noBar"/></m:fPr>${part("num", "a")}${part("den", "b")}</m:f>`,
+        `<mfrac linethickness="0">${row("a")}${row("b")}</mfrac>`,
+      ],
+      [mathRun("pro x", "<m:nor/>"), "<mtext>pro&nbsp;x</mtext>"],
+    ];
+    for (const [word, expected] of cases) expect(await formulaHtml(word!)).toBe(expected);
+  });
+
+  it("keeps the text of a formula part it does not know", async () => {
+    expect(await formulaHtml(`<m:novinka><m:e>${mathRun("q")}</m:e></m:novinka>`)).toBe("<mi>q</mi>");
+  });
+
+  it("says that an equation of the old editor cannot be shown", async () => {
+    const book = await docxBook(
+      `<w:p>${wordRun("kde ")}<w:r><w:object><o:OLEObject xmlns:o="urn:schemas-microsoft-com:office:office" Type="Embed" ProgID="Equation.3"/></w:object></w:r></w:p>`,
+    );
+    expect(book.notice).toMatch(/formulas in this file cannot be shown/);
+  });
+
+  it("gives no notice to a document without formulas", async () => {
+    expect((await open(docxFile(), "zprava.docx")).notice).toBeUndefined();
+  });
+});
+
+describe("ODT formulas", () => {
+  it("shows the MathML of a formula without its source notation, with no notice", async () => {
+    const book = await odtWithFormula({
+      "Object 1/content.xml":
+        '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mfrac><mi>s</mi><mi>t</mi></mfrac><annotation encoding="StarMath 5.0">s over t</annotation></semantics></math>',
+    });
+    expect(book.chapters[0]!.html).toBe(
+      '<p>kde <math display="block"><mfrac><mi>s</mi><mi>t</mi></mfrac></math> je rychlost</p>',
+    );
+    expect(book.notice).toBeUndefined();
+  });
+
+  it("reads formulas whose MathML names carry a prefix", async () => {
+    const book = await odtWithFormula({
+      "Object 1/content.xml":
+        '<math:math xmlns:math="http://www.w3.org/1998/Math/MathML"><math:mo math:stretchy="false">v</math:mo></math:math>',
+    });
+    expect(book.chapters[0]!.html).toBe('<p>kde <math><mo stretchy="false">v</mo></math> je rychlost</p>');
+  });
+
+  it("says that a formula cannot be shown when its MathML is empty or absent", async () => {
+    const empty = await odtWithFormula({
+      "Object 1/content.xml": '<math xmlns="http://www.w3.org/1998/Math/MathML"/>',
+    });
+    const absent = await odtWithFormula({
+      "META-INF/manifest.xml":
+        '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"><manifest:file-entry manifest:full-path="Object 1/" manifest:media-type="application/vnd.oasis.opendocument.formula"/></manifest:manifest>',
+    });
+    for (const book of [empty, absent]) {
+      expect(book.chapters[0]!.text).toBe("kde  je rychlost");
+      expect(book.notice).toMatch(/formulas in this file cannot be shown/);
+    }
+  });
+
+  it("gives no notice to a document without formulas or with another kind of object", async () => {
+    expect((await open(odtFile(), "zprava.odt")).notice).toBeUndefined();
+    const chart = await odtWithFormula({
+      "Object 1/content.xml": `<office:document-content ${ODT_NS}/>`,
+    });
+    expect(chart.notice).toBeUndefined();
+  });
+});
+
 describe("ODT", () => {
   it("reads metadata, headings and the Title style", async () => {
     const book = await open(odtFile(), "zprava.odt");
@@ -531,6 +722,36 @@ describe("RTF", () => {
     expect(outline(book.toc)).toEqual([["První kapitola", ["Druhá část"]]]);
     expect(book.chapters[0]!.html).toMatch(/<a href="#c1-note-1"[^>]*data-unit="1"/);
     expect(book.chapters[1]!.text).toContain("Text poznámky.");
+  });
+});
+
+describe("RTF notes and formulas", () => {
+  const rtf = (body: string) => String.raw`{\rtf1\ansi\deff0 ${body}\par}`;
+
+  it("keeps footnotes and endnotes with and without the mark that an older reader may skip them", () => {
+    const plain = parseRtf(rtf(String.raw`Prvni{\footnote\pard Pod carou.} a{\footnote\ftnalt Na konci.}`));
+    const marked = parseRtf(
+      rtf(String.raw`Prvni{\*\footnote\pard Pod carou.} a{\*\footnote\ftnalt Na konci.}`),
+    );
+    expect(marked.html).toBe(
+      '<p>Prvni<sup><a href="#note-1" id="note-ref-1">[1]</a></sup> a<sup><a href="#note-2" id="note-ref-2">[2]</a></sup></p><ol class="pt-doc-notes"><li id="note-1"><p>Pod carou.</p><p> <a href="#note-ref-1">↑</a></p></li><li id="note-2"><p>Na konci.</p><p> <a href="#note-ref-2">↑</a></p></li></ol>',
+    );
+    expect(plain.html).toBe(marked.html);
+  });
+
+  it("still skips other marked parts and notes in a header", () => {
+    const { html } = parseRtf(rtf(String.raw`Text{\*\ftnsep cara}{\header Zahlavi{\*\footnote Skryta}}`));
+    expect(html).toBe("<p>Text</p>");
+  });
+
+  it("says that a formula cannot be shown, and only then", async () => {
+    const noticeOf = async (body: string) => (await open(latin1(rtf(body)), "vzorec.rtf")).notice;
+    const missing = /formulas in this file cannot be shown/;
+    expect(await noticeOf(String.raw`kde {\mmath{\*\moMath{\mr v}}} je`)).toMatch(missing);
+    expect(await noticeOf(String.raw`kde {\object\objemb{\*\objclass Equation.3}} je`)).toMatch(missing);
+    expect(await noticeOf(String.raw`kde {\object\objemb{\*\objclass Excel.Sheet.8}} je`)).toBeUndefined();
+    expect(await noticeOf(String.raw`Text{\header {\*\moMath v}}`)).toBeUndefined();
+    expect((await open(latin1(RTF), "pokus.rtf")).notice).toBeUndefined();
   });
 });
 

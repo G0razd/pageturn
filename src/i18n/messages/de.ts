@@ -340,6 +340,8 @@ export const de: Messages = {
     "Diese Datei stammt aus Word 95 oder älter. Speichern Sie sie in Word als .docx, um sie hier zu öffnen.",
   "word.docNotice":
     "Dies ist eine alte Word-.doc-Datei, daher wird nur ihr Text angezeigt. Speichern Sie sie in Word als .docx, um Überschriften, Tabellen und Bilder zu sehen.",
+  "word.formulaNotice":
+    "Einige Formeln in dieser Datei können hier nicht angezeigt werden. Öffnen Sie sie in Word oder LibreOffice, um sie zu sehen.",
   "password.title": "Dieses PDF braucht ein Passwort",
   "password.label": "Passwort",
   "password.wrong":

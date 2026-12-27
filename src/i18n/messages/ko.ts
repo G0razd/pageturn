@@ -328,6 +328,8 @@ export const ko: Messages = {
     "이 파일은 Word 95 이하 버전에서 만들어졌습니다. 여기에서 열려면 Word에서 .docx로 저장하세요.",
   "word.docNotice":
     "오래된 Word .doc 파일이라 텍스트만 표시됩니다. 제목, 표, 이미지를 보려면 Word에서 .docx로 저장하세요.",
+  "word.formulaNotice":
+    "이 파일의 일부 수식은 여기에 표시할 수 없습니다. Word나 LibreOffice에서 열면 볼 수 있습니다.",
   "password.title": "이 PDF를 열려면 암호가 필요합니다",
   "password.label": "암호",
   "password.wrong": "이 암호로는 PDF가 열리지 않았습니다. 대문자를 확인하고 다시 입력하세요.",
