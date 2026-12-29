@@ -62,7 +62,7 @@
   shelf order = file order), described by `catalog/books/schema.json` and loaded with an eager `import.meta.glob`
   (the whole list is a few kB). `test/freeBooks.test.ts` checks every file against the schema, unique ids and URLs,
   and the language of each book. `freeBooksFor(locale)` falls back to English for a language with fewer than 4
-  (sk, uk, ru, tr, ar, hi, ko, id). A click opens the book through `openRemote` (Gutenberg sends no CORS header, so
+  (cs, ja, sk, uk, ru, tr, ar, hi, ko, id). A click opens the book through `openRemote` (Gutenberg sends no CORS header, so
   it goes through `/api/fetch`) and saves it with its `sourceUrl`; a book already saved from that URL opens from the
   library instead. "Hide" collapses the shelf to a "Show free books" button, remembered in `localStorage`
   (`pageturn-free-books-hidden`).
@@ -75,8 +75,11 @@
   Every entry was checked (EPUB, cover and the live proxy all 200) before it was added; a new one needs the same
   check: `pnpm check:free-books [lang] [--no-proxy]`
   (`scripts/check-free-books.mjs`) fetches the first bytes of each EPUB (must be a ZIP) and cover (must be an
-  image) and the EPUB through the live proxy, and exits 1 on any dead link. Tests: `test/freeBooks.test.ts`,
-  `test/shelfLanguages.test.ts`.
+  image) and the EPUB through the live proxy, and exits 1 on any dead link. It also reads the Gutenberg record
+  (`cache/epub/<id>/pg<id>.rdf`) and fails when anyone named there died less than 70 full years ago, or has no death
+  year and no entry in `scripts/free-book-exceptions.json` (rules: `scripts/free-book-rights.mjs`). A book taken off
+  the shelf also goes into `remote/removedBooks.ts`, so the proxy stops serving it; copies readers saved stay on their
+  device. Tests: `test/{freeBooks,shelfLanguages,freeBookRights,removedBooks}.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
   (`pageturn-files`). The id (`entryId.ts`) comes from the file name and size; a
   name with letters outside plain Latin also gets a hash of the whole name, and a book saved under its older id is
@@ -137,7 +140,8 @@
   http/https, no credentials, no `localhost`, single-label, `.local`, `.localhost`, `.internal` hosts, and no
   private, loopback, link-local, CGNAT or multicast IPv4/IPv6 literals (IPv4-mapped IPv6 included). Known pirate
   libraries are refused whatever the domain ending: a host label that is a name in `PIRATE_LIBRARY_NAMES` or starts
-  with that name and a hyphen (`zlibrary-global.se`), or a host in `PIRATE_LIBRARY_DOMAINS`; add a new mirror there. Redirects are
+  with that name and a hyphen (`zlibrary-global.se`), or a host in `PIRATE_LIBRARY_DOMAINS`; add a new mirror there. Books in
+  `remote/removedBooks.ts` answer 410 on every Gutenberg address, which the app shows as a link that was not found. Redirects are
   followed manually, at most 5, each hop re-checked. The body is streamed with a 100 MB cap (Content-Length check
   plus a counting `TransformStream`, which resets the connection past the cap). Content-Type and
   Content-Length pass through, with `Cache-Control: public, max-age=3600` and no `Access-Control-Allow-Origin`. Every answer,

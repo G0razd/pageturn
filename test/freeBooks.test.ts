@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { freeBooksFor } from "../src/catalog/freeBooks.ts";
+import { booksIn, freeBooksFor } from "../src/catalog/freeBooks.ts";
 import { LOCALES } from "../src/i18n/locales.ts";
 
 interface SchemaNode {
@@ -73,15 +73,14 @@ function schemaErrors(value: unknown, node: SchemaNode, at = "$"): string[] {
 
 describe("freeBooksFor", () => {
   it("gives a language its own books when it has enough", () => {
-    const czech = freeBooksFor("cs");
-    expect(czech.language).toBe("cs");
-    expect(czech.books[0]?.title).toBe("R.U.R.");
+    const dutch = freeBooksFor("nl");
+    expect(dutch.language).toBe("nl");
+    expect(dutch.books[0]?.title).toBe("Max Havelaar");
     expect(freeBooksFor("de").books[0]?.title).toBe("Die Verwandlung");
-    expect(freeBooksFor("ja").books[0]?.title).toBe("羅生門");
   });
 
   it("falls back to English where a language has too few", () => {
-    for (const locale of ["sk", "uk", "ru", "tr", "ar", "hi", "ko", "id"] as const) {
+    for (const locale of ["cs", "ja", "sk", "uk", "ru", "tr", "ar", "hi", "ko", "id"] as const) {
       const shelf = freeBooksFor(locale);
       expect(shelf.language).toBe("en");
       expect(shelf.books[0]?.title).toBe("The Adventures of Sherlock Holmes");
@@ -98,7 +97,7 @@ describe("freeBooksFor", () => {
   });
 
   it("opens a book by the EPUB link from its data file", () => {
-    const czech = freeBooksFor("cs").books[0];
+    const czech = booksIn("cs")[0];
     expect(czech?.url).toBe("https://www.gutenberg.org/cache/epub/13083/pg13083-images-3.epub");
     expect(czech?.cover).toBe("https://www.gutenberg.org/cache/epub/13083/pg13083.cover.medium.jpg");
   });

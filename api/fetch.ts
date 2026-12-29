@@ -1,5 +1,6 @@
 import { MAX_REMOTE_BYTES, allowedUrl } from "../src/remote/allowedUrl";
 import { calledByAnotherSite, isOwnAddress } from "../src/remote/proxyAccess";
+import { isRemovedBook } from "../src/remote/removedBooks";
 
 export const config = { runtime: "edge" };
 
@@ -37,6 +38,8 @@ const downloadable = (raw: string, proxy: URL) => {
   return url && !isOwnAddress(url, proxy) ? url : null;
 };
 
+const removed = () => fail(410, "This book is no longer available here.");
+
 const limitBytes = (limit: number) => {
   let seen = 0;
   return new TransformStream<Uint8Array, Uint8Array>({
@@ -55,6 +58,7 @@ export default async function handler(req: Request): Promise<Response> {
   const proxy = new URL(req.url);
   const requested = downloadable(proxy.searchParams.get("url") ?? "", proxy);
   if (!requested) return fail(400, "This link is not allowed.");
+  if (isRemovedBook(requested)) return removed();
 
   let target: URL = requested;
   let upstream: Response | null = null;
@@ -69,6 +73,7 @@ export default async function handler(req: Request): Promise<Response> {
     await upstream.body?.cancel();
     const next = location ? downloadable(resolve(location, target), proxy) : null;
     if (!next) return fail(400, "The link redirects somewhere that is not allowed.");
+    if (isRemovedBook(next)) return removed();
     target = next;
     upstream = null;
   }
