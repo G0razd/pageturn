@@ -22,6 +22,7 @@ describe("isRemovedBook", () => {
       "https://aleph.gutenberg.org/4/7/7/5/47754/47754-h.zip",
       "https://gutenberg.pglaf.org/cache/epub/47754/pg47754.epub",
       "https://www.gutenberg.org/ebooks/%34775%34.epub.images",
+      "https://www.gutenberg.org/ebooks/%34775%34.epub.images/%FF",
     ])
       expect(removed(url), url).toBe(true);
   });
