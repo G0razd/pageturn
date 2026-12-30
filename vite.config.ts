@@ -3,11 +3,12 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { characterMaps, characterMapsCache } from "./scripts/character-maps.mjs";
 import { featureOn } from "./src/features/flags.ts";
+import { missingOperator } from "./src/features/operator.ts";
 import { withVisitCounter } from "./src/features/visitCounter.ts";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
 
 const SEO_PAGE_PATH =
-  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|support|convert|blog|[a-z]{2}\/[a-z0-9-]+|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
+  /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|support|privacy|terms|convert|blog|[a-z]{2}\/[a-z0-9-]+|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
 
 const DESCRIPTION =
   "Free online e-book reader for MOBI, EPUB, AZW3, PDF and DjVu: animated page-flip book, continuous web view, images, chapters, links and full-text search. Private, works offline.";
@@ -19,12 +20,27 @@ const visitCounter = (enabled: boolean): Plugin => ({
 
 const flag = (mode: string, name: string) => featureOn(loadEnv(mode, ".", "VITE_")[name]);
 
+const LEGAL_PAGES = {
+  privacy: "privacy/index.html",
+  terms: "terms/index.html",
+  privacyCs: "cs/ochrana-soukromi/index.html",
+  termsCs: "cs/podminky/index.html",
+};
+
+function legalPages(mode: string) {
+  const env = loadEnv(mode, ".", "VITE_");
+  const missing = missingOperator(env);
+  if (missing.length > 0) throw new Error(`Accounts and the sign-up list also need ${missing.join(" and ")}`);
+  return env.VITE_SYNC_URL ? LEGAL_PAGES : {};
+}
+
 export default defineConfig(({ mode }) => ({
   build: {
     rollupOptions: {
       input: {
         main: "index.html",
         ...(flag(mode, "VITE_SUPPORT_PAGE") ? { support: "support/index.html" } : {}),
+        ...legalPages(mode),
       },
     },
   },

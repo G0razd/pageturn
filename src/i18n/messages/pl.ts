@@ -51,7 +51,7 @@ export const pl: Messages = {
   "home.titleStart": "Czytaj ",
   "home.titleEnd": ", EPUB, PDF i DjVu jak prawdziwą książkę.",
   "home.lead":
-    "Otwórz plik z Kindle, PDF lub DjVu i przewracaj strony w pełni animowanym efektem – albo czytaj go jako jedną ciągłą stronę internetową. Obrazy, rozdziały, linki i wyszukiwanie w całym tekście w komplecie. Nic nie jest przesyłane.",
+    "Otwórz plik z Kindle, PDF lub DjVu i przewracaj strony w pełni animowanym efektem – albo czytaj go jako jedną ciągłą stronę internetową. Obrazy, rozdziały, linki i wyszukiwanie w całym tekście w komplecie. Twoja książka nie jest przesyłana.",
   "home.openBook": "Otwórz książkę",
   "home.sample": "Wypróbuj Alicję w Krainie Czarów (po angielsku)",
   "home.openInReader": "Otwórz w czytniku",
@@ -83,13 +83,13 @@ export const pl: Messages = {
 
   "faq.open.q": "Jak otworzyć plik MOBI online?",
   "faq.open.a":
-    "Upuść plik .mobi, .epub, .azw3, .pdf lub .djvu na tej stronie albo kliknij „Otwórz książkę”. Otworzy się od razu w przeglądarce – nic nie jest przesyłane.",
+    "Upuść plik .mobi, .epub, .azw3, .pdf lub .djvu na tej stronie albo kliknij „Otwórz książkę”. Otworzy się od razu w przeglądarce – plik nie jest przesyłany.",
   "faq.phone.q": "Czy działa na telefonie?",
   "faq.phone.a":
     "Tak. Na telefonie widzisz jedną stronę naraz i przewracasz ją gestem przesunięcia albo używasz widoku z ciągłym przewijaniem. Dodaj Pageturn do ekranu głównego, by używać go jak aplikacji.",
   "faq.upload.q": "Czy moja książka jest gdzieś przesyłana?",
   "faq.upload.a":
-    "Nie. Pageturn działa w całości w Twojej przeglądarce. Otwarte książki są zapisywane tylko w pamięci tej przeglądarki, abyś mógł kontynuować od miejsca, w którym skończyłeś.",
+    "Nie. Pageturn otwiera plik bezpośrednio w Twojej przeglądarce. Otwarte książki są zapisywane tylko w pamięci tej przeglądarki, abyś mógł kontynuować od miejsca, w którym skończyłeś.",
   "faq.formats.q": "Jakie formaty są obsługiwane?",
   "faq.formats.a": "Książki Kindle MOBI, AZW3 (KF8), AZW i PRC bez DRM oraz EPUB, PDF i DjVu. FB2 wkrótce.",
   "faq.free.q": "Czy to jest darmowe?",
@@ -458,6 +458,9 @@ export const pl: Messages = {
   "sync.email": "Twój e-mail",
   "sync.age": "Mam co najmniej 16 lat",
   "sync.sendCode": "Wyślij kod",
+  "sync.accept": "Prosząc o kod, akceptujesz warunki korzystania.",
+  "sync.terms": "Warunki korzystania",
+  "sync.privacy": "Prywatność",
   "sync.sending": "Wysyłanie…",
   "sync.codeSent": "Wysłaliśmy 6-cyfrowy kod na adres {email}. Jest ważny 10 minut.",
   "sync.code": "Kod z e-maila",

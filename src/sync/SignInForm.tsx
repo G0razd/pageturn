@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
+import { privacyHref, termsHref } from "../ui/siteLinks.ts";
 import type { SyncClient } from "./client.ts";
 import { useAction } from "./useAction.ts";
 
@@ -46,6 +47,16 @@ export function SignInForm({ client, ended }: { client: SyncClient; ended: strin
           {t(problem)}
         </p>
       )}
+      <p className="pt-muted">
+        {t("sync.accept")}{" "}
+        <a href={termsHref(locale)} target="_blank" rel="noopener">
+          {t("sync.terms")}
+        </a>
+        {" · "}
+        <a href={privacyHref(locale)} target="_blank" rel="noopener">
+          {t("sync.privacy")}
+        </a>
+      </p>
       <button className="pt-button" type="submit" disabled={busy}>
         {t(busy ? "sync.sending" : "sync.sendCode")}
       </button>

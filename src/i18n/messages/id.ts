@@ -51,7 +51,7 @@ export const id: Messages = {
   "home.titleStart": "Baca buku ",
   "home.titleEnd": ", EPUB, PDF, dan DjVu seperti buku sungguhan.",
   "home.lead":
-    "Buka berkas Kindle, PDF, atau DjVu dan balik halamannya dengan animasi penuh, atau baca sebagai satu halaman web yang menyambung. Gambar, bab, tautan, dan pencarian teks lengkap sudah termasuk. Tidak ada yang diunggah.",
+    "Buka berkas Kindle, PDF, atau DjVu dan balik halamannya dengan animasi penuh, atau baca sebagai satu halaman web yang menyambung. Gambar, bab, tautan, dan pencarian teks lengkap sudah termasuk. Buku Anda tidak diunggah.",
   "home.openBook": "Buka buku",
   "home.sample": "Coba Alice in Wonderland (bahasa Inggris)",
   "home.openInReader": "Buka di pembaca",
@@ -84,13 +84,13 @@ export const id: Messages = {
 
   "faq.open.q": "Bagaimana cara membuka berkas MOBI secara online?",
   "faq.open.a":
-    "Jatuhkan berkas .mobi, .epub, .azw3, .pdf, atau .djvu ke halaman ini atau tekan “Buka buku”. Berkas langsung terbuka di browser Anda — tidak ada yang diunggah.",
+    "Jatuhkan berkas .mobi, .epub, .azw3, .pdf, atau .djvu ke halaman ini atau tekan “Buka buku”. Berkas langsung terbuka di browser Anda — berkas tidak diunggah.",
   "faq.phone.q": "Apakah bisa dipakai di ponsel?",
   "faq.phone.a":
     "Bisa. Di ponsel Anda melihat satu halaman sekali tampil dan membaliknya dengan menggeser, atau memakai tampilan gulir menyambung. Tambahkan ke layar utama agar bisa dipakai seperti aplikasi.",
   "faq.upload.q": "Apakah buku saya diunggah ke suatu tempat?",
   "faq.upload.a":
-    "Tidak. Pageturn berjalan sepenuhnya di browser Anda. Buku yang Anda buka hanya disimpan di penyimpanan browser ini agar Anda bisa melanjutkan dari tempat terakhir.",
+    "Tidak. Pageturn membuka berkas langsung di browser Anda. Buku yang Anda buka hanya disimpan di penyimpanan browser ini agar Anda bisa melanjutkan dari tempat terakhir.",
   "faq.formats.q": "Format apa saja yang didukung?",
   "faq.formats.a":
     "Buku Kindle MOBI, AZW3 (KF8), AZW, dan PRC tanpa DRM, serta EPUB, PDF, dan DjVu. FB2 segera menyusul.",
@@ -433,6 +433,9 @@ export const id: Messages = {
   "sync.email": "Email Anda",
   "sync.age": "Saya berusia 16 tahun atau lebih",
   "sync.sendCode": "Kirimi saya kode",
+  "sync.accept": "Dengan meminta kode, Anda menyetujui ketentuan penggunaan.",
+  "sync.terms": "Ketentuan penggunaan",
+  "sync.privacy": "Privasi",
   "sync.sending": "Mengirim…",
   "sync.codeSent": "Kami mengirim kode 6 digit ke {email}. Kode berlaku 10 menit.",
   "sync.code": "Kode dari email",

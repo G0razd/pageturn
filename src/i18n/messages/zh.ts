@@ -51,7 +51,7 @@ export const zh: Messages = {
   "home.titleStart": "像真书一样阅读 ",
   "home.titleEnd": "、EPUB、PDF 和 DjVu 电子书",
   "home.lead":
-    "打开 Kindle、PDF 或 DjVu 文件，用完整的翻页动画逐页翻阅，也可以当作一整页连续的网页来阅读。图片、章节、链接和全文搜索一应俱全。不会上传任何内容。",
+    "打开 Kindle、PDF 或 DjVu 文件，用完整的翻页动画逐页翻阅，也可以当作一整页连续的网页来阅读。图片、章节、链接和全文搜索一应俱全。不会上传你的书。",
   "home.openBook": "打开图书",
   "home.sample": "试读《爱丽丝梦游仙境》（英文）",
   "home.openInReader": "在阅读器中打开",
@@ -79,13 +79,13 @@ export const zh: Messages = {
 
   "faq.open.q": "如何在线打开 MOBI 文件？",
   "faq.open.a":
-    "将 .mobi、.epub、.azw3、.pdf 或 .djvu 文件拖到本页面，或点击“打开图书”。文件会立即在浏览器中打开，不会上传任何内容。",
+    "将 .mobi、.epub、.azw3、.pdf 或 .djvu 文件拖到本页面，或点击“打开图书”。文件会立即在浏览器中打开，且不会被上传。",
   "faq.phone.q": "手机上能用吗？",
   "faq.phone.a":
     "可以。手机上一次显示一页，滑动即可翻页，也可以使用连续滚动视图。添加到主屏幕后，就能像应用一样使用。",
   "faq.upload.q": "我的书会被上传到某个地方吗？",
   "faq.upload.a":
-    "不会。Pageturn 完全在你的浏览器中运行。你打开过的书只保存在此浏览器的存储中，方便你从上次读到的地方继续。",
+    "不会。Pageturn 直接在你的浏览器中打开文件。你打开过的书只保存在此浏览器的存储中，方便你从上次读到的地方继续。",
   "faq.formats.q": "支持哪些格式？",
   "faq.formats.a":
     "支持无 DRM 的 MOBI、AZW3（KF8）、AZW 和 PRC Kindle 图书，以及 EPUB、PDF 和 DjVu。FB2 即将支持。",
@@ -412,6 +412,9 @@ export const zh: Messages = {
   "sync.email": "您的邮箱",
   "sync.age": "我已年满 16 岁",
   "sync.sendCode": "发送验证码",
+  "sync.accept": "获取验证码即表示你接受使用条款。",
+  "sync.terms": "使用条款",
+  "sync.privacy": "隐私",
   "sync.sending": "正在发送…",
   "sync.codeSent": "我们已将 6 位验证码发送至 {email}，10 分钟内有效。",
   "sync.code": "邮件中的验证码",

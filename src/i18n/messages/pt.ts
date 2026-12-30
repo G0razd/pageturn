@@ -51,7 +51,7 @@ export const pt: Messages = {
   "home.titleStart": "Leia livros ",
   "home.titleEnd": ", EPUB, PDF e DjVu como se fossem de papel.",
   "home.lead":
-    "Abra um arquivo Kindle, PDF ou DjVu e vire as páginas com uma animação completa, ou leia tudo como uma única página web contínua. Imagens, capítulos, links e busca em todo o texto incluídos. Nada é enviado.",
+    "Abra um arquivo Kindle, PDF ou DjVu e vire as páginas com uma animação completa, ou leia tudo como uma única página web contínua. Imagens, capítulos, links e busca em todo o texto incluídos. Seu livro não é enviado.",
   "home.openBook": "Abrir um livro",
   "home.sample": "Experimente Alice no País das Maravilhas (em inglês)",
   "home.openInReader": "Abrir no leitor",
@@ -83,13 +83,13 @@ export const pt: Messages = {
 
   "faq.open.q": "Como abro um arquivo MOBI online?",
   "faq.open.a":
-    "Solte o arquivo .mobi, .epub, .azw3, .pdf ou .djvu nesta página ou clique em “Abrir um livro”. Ele abre na hora no navegador, sem enviar nada.",
+    "Solte o arquivo .mobi, .epub, .azw3, .pdf ou .djvu nesta página ou clique em “Abrir um livro”. Ele abre na hora no navegador, sem enviar o arquivo.",
   "faq.phone.q": "Funciona no celular?",
   "faq.phone.a":
     "Sim. No celular você vê uma página por vez e vira com um toque deslizante, ou usa a rolagem contínua. Adicione à tela inicial para usar como um app.",
   "faq.upload.q": "Meu livro é enviado para algum lugar?",
   "faq.upload.a":
-    "Não. O Pageturn roda inteiramente no seu navegador. Os livros que você abre ficam guardados só no armazenamento deste navegador, para você continuar de onde parou.",
+    "Não. O Pageturn abre o arquivo direto no seu navegador. Os livros que você abre ficam guardados só no armazenamento deste navegador, para você continuar de onde parou.",
   "faq.formats.q": "Quais formatos são aceitos?",
   "faq.formats.a":
     "Livros Kindle MOBI, AZW3 (KF8), AZW e PRC sem DRM, além de EPUB, PDF e DjVu. O FB2 vem em breve.",
@@ -435,6 +435,9 @@ export const pt: Messages = {
   "sync.email": "Seu e-mail",
   "sync.age": "Tenho 16 anos ou mais",
   "sync.sendCode": "Enviar um código",
+  "sync.accept": "Ao pedir o código, você aceita os termos de uso.",
+  "sync.terms": "Termos de uso",
+  "sync.privacy": "Privacidade",
   "sync.sending": "Enviando…",
   "sync.codeSent": "Enviamos um código de 6 dígitos para {email}. Ele vale por 10 minutos.",
   "sync.code": "Código do e-mail",

@@ -9,7 +9,7 @@ Open a Kindle (`.mobi`, `.azw3`, `.azw`, `.prc`), EPUB, PDF or DjVu (`.djvu`, `.
 - **Images**: covers, illustrations and inline figures from MOBI/KF8 and EPUB files are shown where they belong.
 - **Full-text search**: case- and accent-insensitive, with the match highlighted on the page.
 - **Chapters and links**: table of contents, footnotes and cross-references work in both views.
-- **Private and offline**: nothing is uploaded. It's an installable PWA, keeps your books in the browser, and
+- **Private and offline**: your books are not uploaded. It's an installable PWA, keeps your books in the browser, and
   remembers where you stopped. Installed on desktop Chrome/Edge, it opens `.mobi`/`.azw3`/`.epub`/`.pdf`/`.djvu` files from the OS.
 
 FB2 is next.

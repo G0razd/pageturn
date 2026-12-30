@@ -9,6 +9,8 @@ import {
   spayd,
   supportReference,
 } from "./payment.ts";
+import { signupError } from "./signup.ts";
+import { signupList, signupProblem } from "./signupList.ts";
 
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -104,6 +106,11 @@ byId("payment-copy").addEventListener("click", async () => {
 byId("transfer-back").addEventListener("click", () => showStep(amountStep, "Step 1 of 3: choose an amount"));
 byId("transfer-sent").addEventListener("click", () => showStep(thanksStep, "Step 3 of 3: thank you"));
 
+if (import.meta.env.VITE_SYNC_URL) {
+  byId("signup-soon").hidden = true;
+  byId("signup-ready").hidden = false;
+}
+
 const signupForm = byId<HTMLFormElement>("signup-form");
 const signupStatus = byId("signup-status");
 const signupEmail = byId<HTMLInputElement>("signup-email");
@@ -114,14 +121,24 @@ const SIGNUP_FIELDS: Record<string, { field: HTMLInputElement; message: string }
   consent: { field: signupConsent, message: "Tick the box to confirm you want one launch email." },
 };
 
+const list = signupList({
+  VITE_SIGN_UPS_URL: import.meta.env.VITE_SIGN_UPS_URL,
+  VITE_OPERATOR_NAME: import.meta.env.VITE_OPERATOR_NAME,
+  VITE_OPERATOR_EMAIL: import.meta.env.VITE_OPERATOR_EMAIL,
+});
+if (list.note) byId("signup-note").textContent = list.note;
+
 async function sendSignup(): Promise<string | null> {
+  const input = { email: signupEmail.value.trim(), consent: signupConsent.checked };
+  const invalid = signupError(input);
+  if (invalid) return invalid;
   try {
-    const response = await fetch("/api/sync-signup", {
+    const response = await fetch(list.address, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: signupEmail.value, consent: signupConsent.checked }),
+      body: JSON.stringify(input),
     });
-    if (response.status === 201) return null;
+    if (response.ok) return null;
     const body = (await response.json().catch(() => ({}))) as { error?: string };
     return body.error ?? "unavailable";
   } catch {
@@ -138,12 +155,12 @@ signupForm.addEventListener("submit", async (event) => {
   const error = await sendSignup();
   signupSubmit.disabled = false;
   if (error === null) {
-    signupStatus.textContent = "Thank you. In this test build your address is kept only in temporary memory.";
+    signupStatus.textContent = list.thanks;
     signupForm.reset();
     return;
   }
   const invalid = SIGNUP_FIELDS[error];
-  signupStatus.textContent = invalid?.message ?? "Sign-up is not available right now.";
+  signupStatus.textContent = invalid?.message ?? signupProblem(error);
   if (invalid) {
     invalid.field.setAttribute("aria-invalid", "true");
     invalid.field.focus();

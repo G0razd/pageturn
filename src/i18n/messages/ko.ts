@@ -51,7 +51,7 @@ export const ko: Messages = {
   "home.titleStart": "진짜 책처럼 읽으세요: ",
   "home.titleEnd": ", EPUB, PDF, DjVu",
   "home.lead":
-    "Kindle, PDF, DjVu 파일을 열고 생생한 애니메이션으로 페이지를 넘기거나, 하나로 이어진 웹 페이지처럼 읽어 보세요. 이미지, 챕터, 링크, 전체 텍스트 검색까지 모두 지원합니다. 아무것도 업로드되지 않습니다.",
+    "Kindle, PDF, DjVu 파일을 열고 생생한 애니메이션으로 페이지를 넘기거나, 하나로 이어진 웹 페이지처럼 읽어 보세요. 이미지, 챕터, 링크, 전체 텍스트 검색까지 모두 지원합니다. 책은 업로드되지 않습니다.",
   "home.openBook": "책 열기",
   "home.sample": "『이상한 나라의 앨리스』 체험하기 (영어)",
   "home.openInReader": "리더에서 열기",
@@ -81,13 +81,13 @@ export const ko: Messages = {
 
   "faq.open.q": "MOBI 파일을 온라인으로 어떻게 여나요?",
   "faq.open.a":
-    ".mobi, .epub, .azw3, .pdf, .djvu 파일을 이 페이지에 놓거나 “책 열기”를 누르세요. 브라우저에서 바로 열리며 아무것도 업로드되지 않습니다.",
+    ".mobi, .epub, .azw3, .pdf, .djvu 파일을 이 페이지에 놓거나 “책 열기”를 누르세요. 브라우저에서 바로 열리며 파일은 업로드되지 않습니다.",
   "faq.phone.q": "휴대폰에서도 작동하나요?",
   "faq.phone.a":
     "네. 휴대폰에서는 한 번에 한 페이지씩 표시되고 스와이프로 넘기거나 연속 스크롤 보기를 쓸 수 있습니다. 홈 화면에 추가하면 앱처럼 사용할 수 있습니다.",
   "faq.upload.q": "내 책이 어딘가에 업로드되나요?",
   "faq.upload.a":
-    "아니요. Pageturn은 전적으로 브라우저 안에서 실행됩니다. 연 책은 이어서 읽을 수 있도록 이 브라우저의 저장소에만 보관됩니다.",
+    "아니요. Pageturn은 파일을 브라우저에서 바로 엽니다. 연 책은 이어서 읽을 수 있도록 이 브라우저의 저장소에만 보관됩니다.",
   "faq.formats.q": "어떤 형식을 지원하나요?",
   "faq.formats.a":
     "DRM이 없는 MOBI, AZW3(KF8), AZW, PRC Kindle 책과 EPUB, PDF, DjVu를 지원합니다. FB2는 곧 지원될 예정입니다.",
@@ -424,6 +424,9 @@ export const ko: Messages = {
   "sync.email": "이메일 주소",
   "sync.age": "만 16세 이상입니다",
   "sync.sendCode": "코드 받기",
+  "sync.accept": "코드를 요청하면 이용약관에 동의하는 것입니다.",
+  "sync.terms": "이용약관",
+  "sync.privacy": "개인정보 보호",
   "sync.sending": "보내는 중…",
   "sync.codeSent": "{email}(으)로 6자리 코드를 보냈습니다. 10분 동안 쓸 수 있습니다.",
   "sync.code": "이메일로 받은 코드",

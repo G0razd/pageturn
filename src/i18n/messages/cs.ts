@@ -51,7 +51,7 @@ export const cs: Messages = {
   "home.titleStart": "Přečtěte si ",
   "home.titleEnd": ", EPUB, PDF a DjVu jako opravdovou knihu.",
   "home.lead":
-    "Otevřete soubor z Kindlu, PDF nebo DjVu a listujte v něm plně animovaným překlápěním stránek – nebo si ho přečtěte jako jednu souvislou webovou stránku. Obrázky, kapitoly, odkazy i fulltextové vyhledávání jsou samozřejmostí. Nic se nenahrává.",
+    "Otevřete soubor z Kindlu, PDF nebo DjVu a listujte v něm plně animovaným překlápěním stránek – nebo si ho přečtěte jako jednu souvislou webovou stránku. Obrázky, kapitoly, odkazy i fulltextové vyhledávání jsou samozřejmostí. Vaše kniha se nikam nenahrává.",
   "home.openBook": "Otevřít knihu",
   "home.sample": "Vyzkoušet Alenku v říši divů (anglicky)",
   "home.openInReader": "Otevřít ve čtečce",
@@ -83,13 +83,13 @@ export const cs: Messages = {
 
   "faq.open.q": "Jak otevřu soubor MOBI online?",
   "faq.open.a":
-    "Přetáhněte soubor .mobi, .epub, .azw3, .pdf nebo .djvu na tuto stránku nebo stiskněte „Otevřít knihu“. Otevře se hned v prohlížeči – nic se nenahrává.",
+    "Přetáhněte soubor .mobi, .epub, .azw3, .pdf nebo .djvu na tuto stránku nebo stiskněte „Otevřít knihu“. Otevře se hned v prohlížeči – soubor se nikam nenahrává.",
   "faq.phone.q": "Funguje to na telefonu?",
   "faq.phone.a":
     "Ano. Na telefonu uvidíte jednu stránku najednou a listujete přejetím prstu, případně si zapnete souvislé rolování. Přidejte si Pageturn na plochu a používejte ho jako aplikaci.",
   "faq.upload.q": "Nahrává se moje kniha někam?",
   "faq.upload.a":
-    "Ne. Pageturn běží celý ve vašem prohlížeči. Otevřené knihy se ukládají jen do úložiště tohoto prohlížeče, abyste mohli pokračovat tam, kde jste skončili.",
+    "Ne. Pageturn otevírá soubor přímo ve vašem prohlížeči. Otevřené knihy se ukládají jen do úložiště tohoto prohlížeče, abyste mohli pokračovat tam, kde jste skončili.",
   "faq.formats.q": "Jaké formáty jsou podporované?",
   "faq.formats.a":
     "Knihy pro Kindle MOBI, AZW3 (KF8), AZW a PRC bez DRM, dále EPUB, PDF a DjVu. FB2 přibude brzy.",
@@ -457,6 +457,9 @@ export const cs: Messages = {
   "sync.email": "Váš e-mail",
   "sync.age": "Je mi 16 nebo více let",
   "sync.sendCode": "Poslat kód",
+  "sync.accept": "Vyžádáním kódu přijímáte podmínky používání.",
+  "sync.terms": "Podmínky používání",
+  "sync.privacy": "Ochrana soukromí",
   "sync.sending": "Odesílání…",
   "sync.codeSent": "Na adresu {email} jsme poslali šestimístný kód. Platí 10 minut.",
   "sync.code": "Kód z e-mailu",

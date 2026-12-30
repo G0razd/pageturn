@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Pageturn</title>
+    <meta
+      name="description"
+      content="What Pageturn stores about you, with sync and without it, who else sees it, and how to delete it."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <link rel="stylesheet" href="/seo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/about/">Pageturn</a>
+      <a class="button small" href="/">Open the reader</a>
+    </header>
+    <main>
+      <h1>Privacy</h1>
+
+      <p class="note">Version of 30 December 2026</p>
+      <p class="lead">
+        Your book files stay on your devices. If you turn sync on, we store your e-mail address, the list of
+        your books and your place in each of them.
+      </p>
+      <p>
+        Pageturn is run by %VITE_OPERATOR_NAME%, who is responsible for your data. Write to
+        <a href="mailto:%VITE_OPERATOR_EMAIL%">%VITE_OPERATOR_EMAIL%</a> about anything on this page.
+      </p>
+
+      <h2>Reading without an account</h2>
+      <p>Books, places and settings are kept in your browser. We cannot see them. We set no cookies.</p>
+      <p>
+        Some things still go over the internet. Every site named here sees your IP address when your browser
+        asks it for something:
+      </p>
+      <ul>
+        <li>
+          <strong>The app itself.</strong> Our host, Vercel, sees your IP address and what your browser asked
+          for, and keeps it for a short time in its technical logs.
+        </li>
+        <li>
+          <strong>Visits.</strong> We count visits to the app, and to these pages, with Vercel Web Analytics:
+          the time, the page you came from, your approximate location, browser, operating system and type of
+          device. The address is counted without the link or the name of your book. To tell visits apart,
+          Vercel turns technical details of your request into a code and discards it after 24 hours. We use
+          the numbers to see whether anyone reads here; this is our legitimate interest.
+        </li>
+        <li><strong>Fonts.</strong> The app loads its fonts from Google.</li>
+        <li>
+          <strong>Free books and links.</strong> The covers of the free books load from Project Gutenberg when
+          you open the library. A free book or a link you open is downloaded from the site that holds it. If
+          that site refuses the browser, the download goes through our server, which does not keep the book;
+          the link can stay in the technical logs. A book can also contain pictures kept on another site, and
+          these load from there.
+        </li>
+        <li>
+          <strong>Define and Explain.</strong> When you press one of them, the selected words go to
+          Wiktionary, Wikipedia or the Free Dictionary API.
+        </li>
+      </ul>
+
+      <h2>With sync turned on</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>What we store</th>
+            <th>Why</th>
+            <th>For how long</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>E-mail address, and that you confirmed you are 16 or older</td>
+            <td>to sign you in, and to show that we asked about your age</td>
+            <td>until you delete the account</td>
+          </tr>
+          <tr>
+            <td>
+              For each book: title, author, file name, format, size, when you added and opened it, and your
+              place with its time
+            </td>
+            <td>to show it on your other devices</td>
+            <td>
+              title, author, file name and place until you remove the book; the rest until you delete the
+              account
+            </td>
+          </tr>
+          <tr>
+            <td>A mark calculated from each book file</td>
+            <td>to recognise the same file on your other device</td>
+            <td>
+              until you delete the account; it stays after you remove a book, so that the removal reaches your
+              other devices
+            </td>
+          </tr>
+          <tr>
+            <td>
+              A sign-in record for each device, without its name, and when your account was made and last
+              synced
+            </td>
+            <td>to keep you signed in</td>
+            <td>
+              the record until you sign out, otherwise until 180 days after the last use; the times until you
+              delete the account
+            </td>
+          </tr>
+          <tr>
+            <td>
+              When you ask for a code: your e-mail address, and the code and your IP address, these two only
+              as a hash
+            </td>
+            <td>to stop people guessing codes and sending unwanted e-mails</td>
+            <td>at most 2 days</td>
+          </tr>
+          <tr>
+            <td>
+              If you joined the list for news about sync: your e-mail address, and your IP address only as a
+              hash
+            </td>
+            <td>
+              to send you one message when sync starts (your consent, which you can take back by e-mail), and
+              to stop abuse
+            </td>
+            <td>the address until that message is sent, the hash at most 2 days</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The same file gets a different mark in every account. We can still see the titles and file names
+        themselves. Sync never sends the book file, its cover or the link it came from.
+      </p>
+      <p>
+        Titles of books can say something about your health, faith or politics. We do not sort readers by
+        them, show them to anyone or use them for advertising. If you do not want us to have them, read
+        without sync.
+      </p>
+      <p>
+        We store the account and the books because sync cannot work without them (the contract you make with
+        us by signing in). The protection against guessing codes is our legitimate interest.
+      </p>
+
+      <h2>Companies that process data for us</h2>
+      <ul>
+        <li>
+          <strong>Vercel</strong> (USA) runs the site and the sync service. The service runs in Frankfurt.
+        </li>
+        <li><strong>Neon</strong>, part of Databricks (USA), keeps the database in Frankfurt.</li>
+        <li>
+          <strong>Resend</strong> (USA) sends the e-mails with sign-in codes, so it sees your address and the
+          code.
+        </li>
+      </ul>
+      <p>
+        These companies may also handle data in the USA. Our contracts with them contain the European
+        Commission's standard clauses for such transfers. We do not sell your data or give it to anyone else,
+        unless the law orders us to.
+      </p>
+
+      <h2>See, download or delete it</h2>
+      <p>Open <a href="/#/sync">Sync settings</a>:</p>
+      <ul>
+        <li>
+          <strong>Download my data</strong> saves your e-mail address, your books and your places to a file.
+          Write to us for a copy of the rest.
+        </li>
+        <li>
+          <strong>Delete my account</strong> deletes it from our database at once. Database backups keep it
+          for up to 7 more days. The books on your devices stay.
+        </li>
+      </ul>
+      <p>
+        You can also ask us by e-mail for a copy, a correction or deletion, ask us to limit how we use your
+        data, or object to it. We answer within one month. If you think we handle your data wrongly, you can
+        complain to the Czech <a href="https://uoou.gov.cz/">Office for Personal Data Protection</a> or to the
+        authority in your country.
+      </p>
+
+      <h2>Changes</h2>
+      <p>If we start to store something new about you, we will tell you by e-mail before it happens.</p>
+    </main>
+    <footer class="site-footer">
+      <nav>
+        <a href="/terms/">Terms of use</a><a href="/cs/ochrana-soukromi/" hreflang="cs" lang="cs">Česky</a>
+      </nav>
+    </footer>
+  </body>
+</html>
