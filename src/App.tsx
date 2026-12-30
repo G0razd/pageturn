@@ -388,7 +388,10 @@ export function App() {
         }
         setProblem(null);
         void run(t("app.downloadingSample"), async (task) => {
-          const response = await fetch(SAMPLE.url, { signal: task.signal });
+          const response = await fetch(SAMPLE.url, { signal: task.signal }).catch((failure: unknown) => {
+            if (task.signal.aborted) throw failure;
+            throw new Error(t("error.unreachable"), { cause: failure });
+          });
           if (!response.ok) throw new Error(t("app.sampleFailed", { status: response.status }));
           await showBook(task, await response.blob(), SAMPLE.name);
         });

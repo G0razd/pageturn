@@ -24,6 +24,8 @@ const LOADERS: Record<Exclude<Locale, "en">, () => Promise<Messages>> = {
 
 const loaded: Partial<Record<Locale, Messages>> = { en };
 
+export const hasMessages = (locale: Locale) => loaded[locale] !== undefined;
+
 export const messagesOf = (locale: Locale): Messages => loaded[locale] ?? en;
 
 export const registerMessages = (messages: Partial<Record<Locale, Messages>>) => {
