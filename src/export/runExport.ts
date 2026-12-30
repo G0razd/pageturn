@@ -21,7 +21,8 @@ export interface ExportOptions extends ProgressOptions {
 export type ExportResult =
   | { kind: "copied"; characters: number }
   | { kind: "downloaded"; fileName: string; bytes: number }
-  | { kind: "printed" };
+  | { kind: "printed" }
+  | { kind: "unsaved" };
 
 const TEXT_ONLY = new Set<ExportFormat>(["copy", "txt", "md"]);
 
@@ -32,7 +33,7 @@ async function toExportBook(book: Book, options: ProgressOptions): Promise<Expor
 
 async function download(book: Book, format: ExportFormat, blob: Blob): Promise<ExportResult> {
   const fileName = exportFileName(book.title, exportFileType(format)?.extension ?? "txt");
-  downloadBlob(blob, fileName);
+  if (!(await downloadBlob(blob, fileName))) return { kind: "unsaved" };
   return { kind: "downloaded", fileName, bytes: blob.size };
 }
 

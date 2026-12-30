@@ -7,7 +7,9 @@ mod saver;
 use inbox::Inbox;
 use receiver::Receiver;
 use saver::Saver;
-use tauri::{AppHandle, Manager};
+use tauri::AppHandle;
+#[cfg(desktop)]
+use tauri::Manager;
 use tauri_plugin_opener::OpenerExt;
 
 #[tauri::command]

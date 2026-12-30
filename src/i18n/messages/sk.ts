@@ -351,6 +351,8 @@ export const sk: Messages = {
     "„{name}“ nie je podporovaný súbor knihy (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT alebo HTML).",
   "error.damaged":
     "Tento súbor je poškodený alebo neúplný, takže ho Pageturn nemôže otvoriť. Stiahnite alebo skopírujte ho znova a otvorte novú kópiu.",
+  "error.unreadable":
+    "Pageturn nedokázal prečítať, čo iná aplikácia poslala. Uložte knihu do zariadenia ako súbor a otvorte ju tu.",
   "error.archiveLocked":
     "Tento archív je chránený heslom. Rozbaľte ho pomocou hesla a otvorte knihu, ktorá je vnútri.",
   "error.archiveEmpty": "prázdny",
@@ -441,7 +443,8 @@ export const sk: Messages = {
   "send.sending": "Odosielanie…",
   "send.save": "Uložiť knihy do súboru",
   "send.stay": "Vaše knihy zostanú aj tu.",
-  "send.sent": "Aplikácia má vaše knihy. Vráťte sa do nej a čítajte ďalej.",
+  "send.sent": "Knihy dorazili do aplikácie. Vráťte sa do nej a dokončite prenos.",
+  "send.unreadable": "Prehliadač nedokázal načítať vaše knihy. Načítajte stránku znova a skúste to ešte raz.",
   "send.failed":
     "Knihy do aplikácie nedorazili. Skúste to znova, keď je aplikácia otvorená, alebo ich uložte do súboru a ten v aplikácii otvorte.",
   "bring.offer":

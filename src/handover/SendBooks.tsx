@@ -19,12 +19,11 @@ async function sendPack(pack: Blob, { port, key }: SendRoute) {
 export function SendBooks({ target }: { target: SendRoute | null }) {
   const t = useT();
   const [library, setLibrary] = useState<PackContents | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
   const [state, setState] = useState<Sending>("ready");
 
   useEffect(() => {
-    void collectLibrary().then(setLibrary, () =>
-      setLibrary({ books: [], missing: [], settings: {}, ruleSets: [] }),
-    );
+    void collectLibrary().then(setLibrary, () => setUnreadable(true));
   }, []);
 
   const send = () => {
@@ -36,7 +35,7 @@ export function SendBooks({ target }: { target: SendRoute | null }) {
     );
   };
 
-  const save = () => library && downloadBlob(writePack(library), `pageturn-books${PACK_EXTENSION}`);
+  const save = () => library && void downloadBlob(writePack(library), `pageturn-books${PACK_EXTENSION}`);
 
   const count = library?.books.length ?? 0;
   const size = library?.books.reduce((sum, { file }) => sum + file.size, 0) ?? 0;
@@ -52,9 +51,14 @@ export function SendBooks({ target }: { target: SendRoute | null }) {
           <LanguageSwitcher />
         </nav>
       </header>
-      <main className="pt-handover" aria-busy={!library || state === "sending"}>
+      <main className="pt-handover" aria-busy={(!library && !unreadable) || state === "sending"}>
         <Icon name="book" />
         <h1>{t("send.title")}</h1>
+        {unreadable && (
+          <p className="pt-error" role="alert">
+            {t("send.unreadable")}
+          </p>
+        )}
         {library && count === 0 && <p>{t("send.empty")}</p>}
         {count > 0 && state !== "sent" && (
           <>
@@ -82,7 +86,12 @@ export function SendBooks({ target }: { target: SendRoute | null }) {
         {library && library.missing.length > 0 && (
           <p className="pt-muted">{t("bring.behind", { titles: library.missing.join(", ") })}</p>
         )}
-        {state === "sent" && <p role="status">{t("send.sent")}</p>}
+        {state === "sent" && (
+          <>
+            <p role="status">{t("send.sent")}</p>
+            <p className="pt-muted">{t("send.stay")}</p>
+          </>
+        )}
       </main>
     </div>
   );

@@ -330,6 +330,8 @@ export const fr: Messages = {
     "« {name} » n’est pas un fichier de livre pris en charge (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT ou HTML).",
   "error.damaged":
     "Ce fichier est endommagé ou incomplet, Pageturn ne peut donc pas l’ouvrir. Téléchargez-le ou copiez-le à nouveau, puis ouvrez le nouveau fichier.",
+  "error.unreadable":
+    "Pageturn n’a pas pu lire ce que l’autre application a envoyé. Enregistrez le livre comme fichier sur cet appareil, puis ouvrez-le ici.",
   "error.archiveLocked":
     "Cette archive est protégée par un mot de passe. Décompressez-la avec le mot de passe, puis ouvrez le livre qu’elle contient.",
   "error.archiveEmpty": "vide",
@@ -420,7 +422,8 @@ export const fr: Messages = {
   "send.sending": "Envoi…",
   "send.save": "Enregistrer les livres dans un fichier",
   "send.stay": "Vos livres restent aussi ici.",
-  "send.sent": "L’application a reçu vos livres. Revenez-y pour continuer à lire.",
+  "send.sent": "Vos livres sont arrivés dans l’application. Revenez-y pour terminer.",
+  "send.unreadable": "Ce navigateur n’a pas pu lire vos livres. Rechargez la page et réessayez.",
   "send.failed":
     "Les livres ne sont pas arrivés dans l’application. Réessayez avec l’application ouverte, ou enregistrez-les dans un fichier et ouvrez ce fichier dans l’application.",
   "bring.offer":

@@ -21,7 +21,6 @@ pub struct Incoming {
     id: u32,
     name: String,
     size: u64,
-    sent: bool,
 }
 
 struct Source {
@@ -55,8 +54,9 @@ pub fn new_file(app: &AppHandle) -> std::io::Result<(PathBuf, File)> {
     Ok((path, file))
 }
 
-pub fn add(app: &AppHandle, path: PathBuf, name: String, copied: bool, sent: bool) {
+pub fn add(app: &AppHandle, path: PathBuf, name: String, copied: bool) {
     let Ok(about) = std::fs::metadata(&path) else {
+        add_unreadable(app);
         return;
     };
     if !about.is_file() {
@@ -73,7 +73,17 @@ pub fn add(app: &AppHandle, path: PathBuf, name: String, copied: bool, sent: boo
         id,
         name,
         size: about.len(),
-        sent,
+    });
+    let _ = app.emit("incoming", ());
+}
+
+fn add_unreadable(app: &AppHandle) {
+    let inbox = app.state::<Inbox>();
+    let id = inbox.next.fetch_add(1, Ordering::Relaxed);
+    inbox.waiting.lock().unwrap().push(Incoming {
+        id,
+        name: String::new(),
+        size: 1,
     });
     let _ = app.emit("incoming", ());
 }
@@ -82,8 +92,11 @@ pub fn add(app: &AppHandle, path: PathBuf, name: String, copied: bool, sent: boo
 pub fn add_paths(app: &AppHandle, paths: impl Iterator<Item = String>) {
     for path in paths.filter(|path| !path.starts_with('-')) {
         let path = PathBuf::from(path);
-        if let Some(name) = path.file_name().map(|name| name.to_string_lossy().into_owned()) {
-            add(app, path, name, false, false);
+        if let Some(name) = path
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+        {
+            add(app, path, name, false);
         }
     }
 }
@@ -93,8 +106,8 @@ pub fn add_urls(app: &AppHandle, urls: Vec<tauri::Url>) {
     let app = app.clone();
     std::thread::spawn(move || {
         for url in urls {
-            if let Err(error) = copy_shared(&app, &url) {
-                let _ = app.emit("incoming-failed", error.to_string());
+            if copy_shared(&app, &url).is_err() {
+                add_unreadable(&app);
             }
         }
     });
@@ -104,7 +117,7 @@ pub fn add_urls(app: &AppHandle, urls: Vec<tauri::Url>) {
 fn copy_shared(app: &AppHandle, url: &tauri::Url) -> std::io::Result<()> {
     use tauri_plugin_fs::{FilePath, FsExt, OpenOptions};
     if !matches!(url.scheme(), "content" | "file") {
-        return Ok(());
+        return Err(std::io::ErrorKind::Unsupported.into());
     }
     let mut options = OpenOptions::new();
     options.read(true);
@@ -115,7 +128,7 @@ fn copy_shared(app: &AppHandle, url: &tauri::Url) -> std::io::Result<()> {
         .path()
         .file_name(url.as_str())
         .unwrap_or_else(|| "book".into());
-    add(app, path, name, true, false);
+    add(app, path, name, true);
     Ok(())
 }
 

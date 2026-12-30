@@ -3,22 +3,21 @@ import { BRING_HASH } from "../shell.ts";
 import { onNative, readIncoming, takeIncoming } from "./bridge.ts";
 
 function mailbox<Item>() {
-  let waiting: { item: Item } | null = null;
+  const waiting: Item[] = [];
   let taker: ((item: Item) => void) | null = null;
   return {
     put(item: Item) {
       if (taker) taker(item);
-      else waiting = { item };
+      else waiting.push(item);
     },
     take(next: (item: Item) => void) {
       taker = next;
-      if (waiting) next(waiting.item);
-      waiting = null;
+      waiting.splice(0).forEach((item) => next(item));
       return () => {
         if (taker === next) taker = null;
       };
     },
-    isFull: () => waiting !== null,
+    isFull: () => waiting.length > 0,
   };
 }
 
@@ -42,10 +41,10 @@ export function openPickedBook(file: File) {
 export function watchIncoming() {
   const refuse = () => books.put(null);
   const collect = async () => {
-    for (const incoming of await takeIncoming()) await sort(await readIncoming(incoming));
+    for (const incoming of await takeIncoming())
+      await readIncoming(incoming).then((file) => sort(file), refuse);
   };
   const look = () => void collect().catch(refuse);
   onNative("incoming", look);
-  onNative("incoming-failed", refuse);
   look();
 }

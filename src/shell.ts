@@ -8,8 +8,8 @@ export interface Shell {
   openPicked(file: File): void;
   onBook(open: (file: File | null) => void): () => void;
   download(url: string): string;
-  saveFile?(blob: Blob, name: string): Promise<void>;
-  printHtml?(html: string, title: string): void;
+  saveFile?(blob: Blob, name: string): Promise<boolean>;
+  printHtml?(html: string, title: string): Promise<void>;
 }
 
 export const BRING_HASH = "#/bring";

@@ -324,6 +324,8 @@ export const en = {
     "“{name}” is not a supported book file (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT or HTML).",
   "error.damaged":
     "This file is damaged or incomplete, so Pageturn cannot open it. Download or copy it again, then open the new file.",
+  "error.unreadable":
+    "Pageturn could not read what the other app sent. Save the book as a file on this device, then open it here.",
   "error.archiveLocked":
     "This archive is password protected. Unpack it with the password, then open the book inside.",
   "error.archiveEmpty": "empty",
@@ -409,7 +411,8 @@ export const en = {
   "send.sending": "Sending…",
   "send.save": "Save books to a file",
   "send.stay": "Your books stay here too.",
-  "send.sent": "The app has your books. Go back to it and keep reading.",
+  "send.sent": "Your books have reached the app. Go back to it to finish.",
+  "send.unreadable": "This browser could not read your books. Reload the page and try again.",
   "send.failed":
     "The books did not reach the app. Try again with the app open, or save them to a file and open that file in the app.",
   "bring.offer": "Do you read in the web version of Pageturn? Your books, places and settings can come here.",

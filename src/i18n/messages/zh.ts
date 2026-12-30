@@ -313,6 +313,7 @@ export const zh: Messages = {
   "error.unsupported":
     "“{name}”不是受支持的图书文件（支持 EPUB、MOBI、AZW3、PDF、DjVu、FB2、CBZ、CBR、ZIP、RAR、TXT 或 HTML）。",
   "error.damaged": "此文件已损坏或不完整，Pageturn 无法打开。请重新下载或复制，然后打开新文件。",
+  "error.unreadable": "Pageturn 无法读取其他应用发送的内容。请将图书作为文件保存到此设备，然后在这里打开。",
   "error.archiveLocked": "此压缩包受密码保护。请用密码解压，然后打开其中的图书。",
   "error.archiveEmpty": "空",
   "error.archiveNoBook": "“{name}”中没有可作为图书打开的内容（{contents}）。需要电子书、图片或文本页面。",
@@ -391,7 +392,8 @@ export const zh: Messages = {
   "send.sending": "正在发送…",
   "send.save": "将图书保存为文件",
   "send.stay": "你的图书也会留在这里。",
-  "send.sent": "应用已收到你的图书。返回应用继续阅读吧。",
+  "send.sent": "你的图书已送达应用。返回应用完成操作。",
+  "send.unreadable": "此浏览器无法读取你的图书。请重新加载页面后再试。",
   "send.failed": "图书没有传到应用。请在应用打开时重试，或将图书保存为文件，再用应用打开该文件。",
   "bring.offer": "你在用网页版 Pageturn 阅读吗？可以把图书、阅读位置和设置转移到这里。",
   "bring.button": "从网页版转移图书",

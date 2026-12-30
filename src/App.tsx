@@ -331,7 +331,7 @@ export function App() {
     () =>
       appShell()?.onBook((file) => {
         if (file) void openFile(file, file.name);
-        else setProblem({ text: t("error.damaged"), over: readRoute() });
+        else setProblem({ text: t("error.unreadable"), over: readRoute() });
       }),
     [openFile],
   );

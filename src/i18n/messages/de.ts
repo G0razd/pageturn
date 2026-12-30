@@ -329,6 +329,8 @@ export const de: Messages = {
     "„{name}“ ist keine unterstützte Buchdatei (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT oder HTML).",
   "error.damaged":
     "Diese Datei ist beschädigt oder unvollständig, deshalb kann Pageturn sie nicht öffnen. Lade oder kopiere sie noch einmal und öffne die neue Datei.",
+  "error.unreadable":
+    "Pageturn konnte nicht lesen, was die andere App gesendet hat. Speichere das Buch als Datei auf diesem Gerät und öffne es dann hier.",
   "error.archiveLocked":
     "Dieses Archiv ist mit einem Passwort geschützt. Entpacke es mit dem Passwort und öffne dann das Buch darin.",
   "error.archiveEmpty": "leer",
@@ -418,7 +420,9 @@ export const de: Messages = {
   "send.sending": "Wird gesendet…",
   "send.save": "Bücher in einer Datei speichern",
   "send.stay": "Deine Bücher bleiben auch hier.",
-  "send.sent": "Die App hat deine Bücher. Wechsle zurück zur App und lies weiter.",
+  "send.sent": "Deine Bücher sind in der App angekommen. Wechsle zurück zur App, um abzuschließen.",
+  "send.unreadable":
+    "Dieser Browser konnte deine Bücher nicht lesen. Lade die Seite neu und versuche es noch einmal.",
   "send.failed":
     "Die Bücher sind nicht in der App angekommen. Versuch es bei geöffneter App noch einmal, oder speichere sie in einer Datei und öffne diese in der App.",
   "bring.offer":

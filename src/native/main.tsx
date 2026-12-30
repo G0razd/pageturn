@@ -8,7 +8,8 @@ import { I18nProvider } from "../i18n/I18nProvider.tsx";
 import { allowedUrl } from "../remote/allowedUrl.ts";
 import { configureShell } from "../shell.ts";
 import { BringBooks } from "./BringBooks.tsx";
-import { openOutside, saveFile } from "./bridge.ts";
+import { openOutside, readAsDataUrl, saveFile } from "./bridge.ts";
+import { inlineBlobs } from "./inlineBlobs.ts";
 import { onBook, openPickedBook, watchIncoming } from "./incoming.ts";
 import "../reader/reader.css";
 import "../styles.css";
@@ -38,7 +39,9 @@ configureShell({
     return `https://download.localhost/?url=${encodeURIComponent(url)}`;
   },
   saveFile: ANDROID ? saveFile : undefined,
-  printHtml: ANDROID ? (html, title) => window.PageturnPrinter?.print(html, title) : undefined,
+  printHtml: ANDROID
+    ? async (html, title) => window.PageturnPrinter?.print(await inlineBlobs(html, readAsDataUrl), title)
+    : undefined,
 });
 
 const isOutside = (address: string) => {

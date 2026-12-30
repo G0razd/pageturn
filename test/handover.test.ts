@@ -2,7 +2,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { bringBooks } from "../src/handover/bringBooks.ts";
 import { collectLibrary } from "../src/handover/collect.ts";
 import { isPack, readPack, writePack } from "../src/handover/pack.ts";
-import { getEntry, listBooks, loadFile, type LibraryEntry } from "../src/library/store.ts";
+import type { Book } from "../src/book/types.ts";
+import {
+  getEntry,
+  listBooks,
+  loadFile,
+  saveBook,
+  saveProgress,
+  type LibraryEntry,
+} from "../src/library/store.ts";
 import type { TextRuleSet } from "../src/textRules/rules.ts";
 import { databases, during, emptyDatabases, fullDatabases } from "./memoryIdb.ts";
 
@@ -98,6 +106,13 @@ describe("a handover that breaks half way", () => {
     expect([...databases.get("pageturn-files")!.keys()]).toEqual([]);
   });
 
+  it("leaves out a book whose entry is broken and brings the rest", async () => {
+    const broken = { entry: { id: "x" } as LibraryEntry, file: new Blob([]) };
+    const result = await bringBooks(pack([broken, book("a", "alice")]), ignore);
+    expect(result).toMatchObject({ brought: 1, behind: ["x"] });
+    expect(await shelf()).toEqual(["a"]);
+  });
+
   it("refuses a file that is no pack or ends inside its list of books", async () => {
     await expect(readPack(new Blob(["PK..."]))).rejects.toThrow("Not a Pageturn book pack");
     await expect(readPack(pack([book("a", "alice")]).slice(0, 40))).rejects.toThrow("cut short");
@@ -132,6 +147,26 @@ describe("bringing books to an app that is already used", () => {
     const newer = book("a", "alice", { openedAt: 70, location: { unit: 12, progress: 0 } });
     await bringBooks(pack([newer]), ignore);
     expect((await getEntry("a"))?.location).toEqual({ unit: 12, progress: 0 });
+  });
+
+  it("keeps the app's place when the web app only opened the book", async () => {
+    await bringBooks(pack([book("a", "alice", { openedAt: 70 })]), ignore);
+    expect(await getEntry("a")).toMatchObject({ openedAt: 70, location: { unit: 9, progress: 0 } });
+    const reopened = book("a", "alice", { openedAt: 80, placedAt: 5, location: { unit: 1, progress: 0 } });
+    await bringBooks(pack([reopened]), ignore);
+    expect(await getEntry("a")).toMatchObject({ openedAt: 80, location: { unit: 9, progress: 0 } });
+  });
+
+  it("knows when the place was reached, not only when the book was opened", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(200);
+    await saveBook(new Blob(["alice"]), "a", { title: "A", author: "", format: "epub" } as Book);
+    const id = "a-5";
+    await saveProgress(id, { unit: 2, progress: 0 }, 0.2);
+    vi.spyOn(Date, "now").mockReturnValue(300);
+    await saveBook(new Blob(["alice"]), "a", { title: "A", author: "", format: "epub" } as Book);
+    await saveProgress(id, { unit: 2, progress: 0 }, 0.2, { unit: 2, progress: 0 });
+    expect(await getEntry(id)).toMatchObject({ openedAt: 300, placedAt: 200 });
+    vi.restoreAllMocks();
   });
 
   it("never replaces another book of the same name and size", async () => {

@@ -58,6 +58,18 @@ export const isSamePlace = (a: Location | undefined, b: Location | undefined) =>
 export const placedAtOf = ({ location, fraction, placedAt, openedAt }: LibraryEntry) =>
   location ? (placedAt ?? (fraction ? openedAt : 0)) : 0;
 
+function mergeEntries(mine: LibraryEntry, brought: LibraryEntry): LibraryEntry {
+  const newer = mine.openedAt >= brought.openedAt ? mine : brought;
+  const placed = placedAtOf(mine) >= placedAtOf(brought) ? mine : brought;
+  return {
+    ...newer,
+    cover: newer.cover ?? mine.cover ?? brought.cover,
+    location: placed.location,
+    fraction: placed.fraction,
+    placedAt: placedAtOf(placed),
+  };
+}
+
 const missing = () => undefined;
 
 const COMPARED_BYTES = 1 << 20;
@@ -149,7 +161,7 @@ export async function bringBook(brought: LibraryEntry, file: Blob): Promise<bool
       added = true;
       if (!(await holdsFile(id, file))) throw new Error("The stored file differs");
     }
-    await set(id, existing && existing.openedAt >= brought.openedAt ? existing : brought, entries);
+    await set(id, existing ? mergeEntries(existing, brought) : brought, entries);
   } catch {
     if (added && (await isOffShelf(id))) await del(id, files).catch(missing);
     return false;

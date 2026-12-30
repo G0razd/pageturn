@@ -325,6 +325,8 @@ export const tr: Messages = {
     "“{name}” desteklenen bir kitap dosyası değil (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT veya HTML).",
   "error.damaged":
     "Bu dosya hasarlı veya eksik, bu yüzden Pageturn onu açamıyor. Dosyayı yeniden indirin veya kopyalayın, sonra yeni dosyayı açın.",
+  "error.unreadable":
+    "Pageturn diğer uygulamanın gönderdiğini okuyamadı. Kitabı bu cihaza dosya olarak kaydedin, sonra burada açın.",
   "error.archiveLocked": "Bu arşiv parola korumalı. Arşivi parolayla çıkarın, sonra içindeki kitabı açın.",
   "error.archiveEmpty": "boş",
   "error.archiveNoBook":
@@ -410,7 +412,8 @@ export const tr: Messages = {
   "send.sending": "Gönderiliyor…",
   "send.save": "Kitapları dosyaya kaydet",
   "send.stay": "Kitaplarınız burada da kalır.",
-  "send.sent": "Kitaplarınız uygulamada. Uygulamaya dönüp okumaya devam edin.",
+  "send.sent": "Kitaplarınız uygulamaya ulaştı. Bitirmek için uygulamaya dönün.",
+  "send.unreadable": "Bu tarayıcı kitaplarınızı okuyamadı. Sayfayı yenileyip tekrar deneyin.",
   "send.failed":
     "Kitaplar uygulamaya ulaşmadı. Uygulama açıkken yeniden deneyin ya da kitapları bir dosyaya kaydedip o dosyayı uygulamada açın.",
   "bring.offer":

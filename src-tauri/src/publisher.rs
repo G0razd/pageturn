@@ -25,7 +25,9 @@ mod tests {
     #[test]
     fn only_the_web_app_may_send_books() {
         assert!(is_web_app("https://pageturn-ebook-reader.vercel.app"));
-        assert!(!is_web_app("https://pageturn-ebook-reader.vercel.app.evil.example"));
+        assert!(!is_web_app(
+            "https://pageturn-ebook-reader.vercel.app.evil.example"
+        ));
         assert!(!is_web_app(""));
     }
 }

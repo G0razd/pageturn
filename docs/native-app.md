@@ -30,7 +30,8 @@ A Tauri web view has its own storage, so the app cannot see the books of an inst
 
 The pack (`src/handover/pack.ts`) is a magic line, the length and JSON of a manifest, then the book files one after
 another. `bringBooks` adds books one at a time through `store.ts#bringBook`: file first, checked, then the shelf entry. It
-never replaces a different file with the same id, keeps the newer place, and names every book that stayed behind. The web
+never replaces a different file with the same id, keeps the place that was reached last (`placedAt`, which opening a
+book does not change), and names every book that stayed behind. The web
 app only reads, so a break at any moment leaves its copy whole. Settings are taken only into an empty app.
 
 ## Files from other apps

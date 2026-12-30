@@ -326,6 +326,8 @@ export const id: Messages = {
     "“{name}” bukan berkas buku yang didukung (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT, atau HTML).",
   "error.damaged":
     "Berkas ini rusak atau tidak lengkap, jadi Pageturn tidak dapat membukanya. Unduh atau salin lagi, lalu buka berkas yang baru.",
+  "error.unreadable":
+    "Pageturn tidak dapat membaca kiriman dari aplikasi lain. Simpan buku sebagai file di perangkat ini, lalu buka di sini.",
   "error.archiveLocked":
     "Arsip ini dilindungi kata sandi. Ekstrak dengan kata sandinya, lalu buka buku di dalamnya.",
   "error.archiveEmpty": "kosong",
@@ -409,7 +411,8 @@ export const id: Messages = {
   "send.sending": "Mengirim…",
   "send.save": "Simpan buku ke file",
   "send.stay": "Buku Anda juga tetap ada di sini.",
-  "send.sent": "Aplikasi sudah menerima buku Anda. Kembali ke aplikasi dan lanjutkan membaca.",
+  "send.sent": "Buku Anda sudah sampai di aplikasi. Kembali ke aplikasi untuk menyelesaikannya.",
+  "send.unreadable": "Browser ini tidak dapat membaca buku Anda. Muat ulang halaman dan coba lagi.",
   "send.failed":
     "Buku tidak sampai ke aplikasi. Coba lagi saat aplikasi terbuka, atau simpan buku ke file lalu buka file itu di aplikasi.",
   "bring.offer":

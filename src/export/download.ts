@@ -1,11 +1,8 @@
 import { appShell } from "../shell.ts";
 
-export function downloadBlob(blob: Blob, name: string) {
+export async function downloadBlob(blob: Blob, name: string): Promise<boolean> {
   const saveFile = appShell()?.saveFile;
-  if (saveFile) {
-    void saveFile(blob, name);
-    return;
-  }
+  if (saveFile) return saveFile(blob, name);
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -15,6 +12,7 @@ export function downloadBlob(blob: Blob, name: string) {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return true;
 }
 
 function copyWithTextarea(text: string) {

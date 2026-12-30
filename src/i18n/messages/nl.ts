@@ -328,6 +328,8 @@ export const nl: Messages = {
     "“{name}” is geen ondersteund boekbestand (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT of HTML).",
   "error.damaged":
     "Dit bestand is beschadigd of onvolledig, dus Pageturn kan het niet openen. Download of kopieer het opnieuw en open het nieuwe bestand.",
+  "error.unreadable":
+    "Pageturn kon niet lezen wat de andere app stuurde. Sla het boek als bestand op dit apparaat op en open het dan hier.",
   "error.archiveLocked":
     "Dit archief is beveiligd met een wachtwoord. Pak het uit met het wachtwoord en open daarna het boek dat erin zit.",
   "error.archiveEmpty": "leeg",
@@ -416,7 +418,8 @@ export const nl: Messages = {
   "send.sending": "Versturen…",
   "send.save": "Boeken opslaan in een bestand",
   "send.stay": "Je boeken blijven ook hier.",
-  "send.sent": "De app heeft je boeken. Ga terug naar de app en lees verder.",
+  "send.sent": "Je boeken zijn in de app aangekomen. Ga terug naar de app om af te ronden.",
+  "send.unreadable": "Deze browser kon je boeken niet lezen. Laad de pagina opnieuw en probeer het nog eens.",
   "send.failed":
     "De boeken zijn niet in de app aangekomen. Probeer het opnieuw met de app open, of sla ze op in een bestand en open dat in de app.",
   "bring.offer":

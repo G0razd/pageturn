@@ -318,6 +318,8 @@ export const ko: Messages = {
     "“{name}”은(는) 지원하지 않는 책 파일입니다(EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT, HTML 지원).",
   "error.damaged":
     "이 파일은 손상되었거나 불완전하여 Pageturn에서 열 수 없습니다. 다시 다운로드하거나 복사한 다음 새 파일을 여세요.",
+  "error.unreadable":
+    "다른 앱이 보낸 내용을 읽지 못했습니다. 책을 이 기기에 파일로 저장한 다음 여기에서 여세요.",
   "error.archiveLocked":
     "이 압축 파일은 암호로 보호되어 있습니다. 암호로 압축을 푼 다음 안에 있는 책을 여세요.",
   "error.archiveEmpty": "비어 있음",
@@ -403,7 +405,8 @@ export const ko: Messages = {
   "send.sending": "보내는 중…",
   "send.save": "책을 파일로 저장",
   "send.stay": "책은 여기에도 그대로 남습니다.",
-  "send.sent": "앱에 책이 도착했습니다. 앱으로 돌아가 계속 읽으세요.",
+  "send.sent": "책이 앱에 도착했습니다. 앱으로 돌아가 마무리하세요.",
+  "send.unreadable": "이 브라우저에서 책을 읽지 못했습니다. 페이지를 새로 고친 뒤 다시 시도하세요.",
   "send.failed":
     "책이 앱에 도착하지 않았습니다. 앱을 연 상태에서 다시 시도하거나, 파일로 저장한 뒤 앱에서 그 파일을 여세요.",
   "bring.offer": "Pageturn 웹 버전에서 읽고 계신가요? 책과 읽던 위치, 설정을 이곳으로 가져올 수 있습니다.",

@@ -327,6 +327,8 @@ export const pt: Messages = {
     "“{name}” não é um arquivo de livro compatível (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT ou HTML).",
   "error.damaged":
     "Este arquivo está danificado ou incompleto, por isso o Pageturn não consegue abri-lo. Baixe-o ou copie-o novamente e abra o novo arquivo.",
+  "error.unreadable":
+    "O Pageturn não conseguiu ler o que o outro app enviou. Salve o livro como arquivo neste dispositivo e abra-o aqui.",
   "error.archiveLocked":
     "Este arquivo compactado está protegido por senha. Descompacte-o com a senha e abra o livro que está dentro.",
   "error.archiveEmpty": "vazio",
@@ -415,7 +417,8 @@ export const pt: Messages = {
   "send.sending": "Enviando…",
   "send.save": "Salvar os livros em um arquivo",
   "send.stay": "Seus livros também ficam aqui.",
-  "send.sent": "O app já tem seus livros. Volte para ele e continue lendo.",
+  "send.sent": "Seus livros chegaram ao app. Volte para ele para concluir.",
+  "send.unreadable": "Este navegador não conseguiu ler seus livros. Recarregue a página e tente de novo.",
   "send.failed":
     "Os livros não chegaram ao app. Tente de novo com o app aberto, ou salve-os em um arquivo e abra esse arquivo no app.",
   "bring.offer":

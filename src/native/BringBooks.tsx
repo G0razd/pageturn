@@ -25,6 +25,9 @@ export function BringBooks({ onBrought }: { onBrought(): void }) {
         <>
           <h1>{t("bring.receiving")}</h1>
           <progress value={state.fraction ?? undefined} />
+          <button className="pt-button secondary" onClick={leave}>
+            {t("export.cancel")}
+          </button>
         </>
       )}
       {state.step === "adding" && (

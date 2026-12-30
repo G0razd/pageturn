@@ -39,6 +39,33 @@ export async function isPack(file: Blob) {
   return (await file.slice(0, MAGIC.length).text()) === MAGIC;
 }
 
+const isText = (value: unknown): value is string => typeof value === "string";
+
+function readEntry(value: Partial<LibraryEntry> | null | undefined): LibraryEntry | null {
+  if (!value) return null;
+  const { id, name, title, author, format, size, addedAt, openedAt, cover, location, sourceUrl } = value;
+  const { placedAt, fraction } = value;
+  if (!isText(id) || !id || !isText(name) || !isText(title) || !isText(author) || !isText(format))
+    return null;
+  if (![size, addedAt, openedAt].every(Number.isFinite)) return null;
+  const hasPlace = Number.isFinite(location?.unit) && Number.isFinite(location?.progress);
+  return {
+    id,
+    name,
+    title,
+    author,
+    format,
+    size: size!,
+    addedAt: addedAt!,
+    openedAt: openedAt!,
+    cover: isText(cover) ? cover : undefined,
+    sourceUrl: isText(sourceUrl) ? sourceUrl : undefined,
+    location: hasPlace ? location : undefined,
+    fraction: hasPlace && Number.isFinite(fraction) ? fraction : undefined,
+    placedAt: hasPlace && Number.isFinite(placedAt) ? placedAt : undefined,
+  };
+}
+
 export async function readPack(file: Blob): Promise<PackContents> {
   if (!(await isPack(file)) || file.size < HEADER_BYTES) throw new Error("Not a Pageturn book pack");
   const length = new DataView(await file.slice(MAGIC.length, HEADER_BYTES).arrayBuffer()).getUint32(0);
@@ -48,10 +75,12 @@ export async function readPack(file: Blob): Promise<PackContents> {
   const books: PackContents["books"] = [];
   const missing = [...manifest.missing];
   let from = start;
-  for (const { entry, size } of manifest.books) {
+  for (const { entry: given, size } of manifest.books) {
+    if (!Number.isSafeInteger(size) || size < 0) throw new Error("The book pack is damaged");
     const to = from + size;
-    if (to <= file.size) books.push({ entry, file: file.slice(from, to) });
-    else missing.push(entry.title || entry.name);
+    const entry = readEntry(given);
+    if (entry && to <= file.size) books.push({ entry, file: file.slice(from, to) });
+    else missing.push(String(given?.title || given?.name || given?.id || "?"));
     from = to;
   }
   return { books, missing, settings: manifest.settings, ruleSets: manifest.ruleSets };

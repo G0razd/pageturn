@@ -350,6 +350,8 @@ export const pl: Messages = {
     "„{name}” nie jest obsługiwanym plikiem książki (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT lub HTML).",
   "error.damaged":
     "Ten plik jest uszkodzony lub niekompletny, więc Pageturn nie może go otworzyć. Pobierz lub skopiuj go ponownie i otwórz nowy plik.",
+  "error.unreadable":
+    "Pageturn nie mógł odczytać tego, co wysłała inna aplikacja. Zapisz książkę jako plik na tym urządzeniu, a potem otwórz ją tutaj.",
   "error.archiveLocked":
     "To archiwum jest chronione hasłem. Rozpakuj je za pomocą hasła, a potem otwórz książkę, która jest w środku.",
   "error.archiveEmpty": "pusty",
@@ -440,7 +442,8 @@ export const pl: Messages = {
   "send.sending": "Wysyłanie…",
   "send.save": "Zapisz książki w pliku",
   "send.stay": "Twoje książki zostaną też tutaj.",
-  "send.sent": "Aplikacja ma Twoje książki. Wróć do niej i czytaj dalej.",
+  "send.sent": "Książki dotarły do aplikacji. Wróć do niej, aby dokończyć.",
+  "send.unreadable": "Ta przeglądarka nie mogła odczytać Twoich książek. Odśwież stronę i spróbuj ponownie.",
   "send.failed":
     "Książki nie dotarły do aplikacji. Spróbuj ponownie przy otwartej aplikacji albo zapisz je w pliku i otwórz ten plik w aplikacji.",
   "bring.offer":
