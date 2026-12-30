@@ -9,11 +9,15 @@
       content="Make a PDF from an FB2 book using Save as PDF in your browser. Print or share it. Free, private, no upload."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-pdf/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert FB2 to PDF Online — Free, Private" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert FB2 to PDF Online — Free, Private",
+          "description": "Make a PDF from an FB2 book using Save as PDF in your browser. Print or share it. Free, private, no upload.",
+          "url": "https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -75,8 +88,8 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose PDF as the target format",
-              "text": "Choose PDF as the target format."
+              "name": "Choose PDF as the target format and press Convert",
+              "text": "Choose PDF as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
@@ -85,15 +98,50 @@
               "text": "When the print window opens, set the destination to Save as PDF and press Save."
             }
           ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "FB2 to PDF",
+              "item": "https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">FB2 to PDF</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/fb2-na-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert FB2 to PDF in your browser</h1>
       <p class="lead">
         An FB2 book is a poor gift to someone without the right app, and nobody prints XML. A PDF solves both
@@ -108,7 +156,7 @@
         Pageturn lays the FB2 out as pages, with sections as chapters, the cover first and images where the
         author placed them. The browser's print dialog does the final step: choose Save as PDF.
       </p>
-      <p>Pick the paper size there. A5 with moderate margins suits a novel.</p>
+      <p>Pick the paper size in the PDF layout form before you convert. A5 suits a novel.</p>
       <h2>What carries over</h2>
       <ul>
         <li>Cover and embedded pictures</li>
@@ -124,7 +172,7 @@
       <h2>How to convert FB2 to PDF</h2>
       <ol>
         <li>Open the converter and drop your FB2 file on it, or choose it from your device.</li>
-        <li>Choose PDF as the target format.</li>
+        <li>Choose PDF as the target format and press Convert.</li>
         <li>When the print window opens, set the destination to Save as PDF and press Save.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=fb2&amp;to=pdf">Convert FB2 to PDF</a></p>
@@ -137,10 +185,11 @@
       <p>No. The book is opened and printed inside your browser.</p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/fb2-to-epub/">FB2 to EPUB</a></li>
         <li><a href="/fb2-to-txt/">FB2 to TXT</a></li>
         <li><a href="/mobi-to-pdf/">MOBI to PDF</a></li>
+        <li><a href="/fb2-reader/">FB2 reader</a></li>
       </ul>
     </main>
     <footer class="site-footer">

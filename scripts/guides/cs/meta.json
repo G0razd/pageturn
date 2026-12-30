@@ -1,0 +1,277 @@
+{
+  "ui": {
+    "openReader": "Otevřít čtečku",
+    "breadcrumb": "Drobečková navigace",
+    "languages": "Číst v jazyce",
+    "faq": "Časté otázky",
+    "related": "Související stránky"
+  },
+  "footer": {
+    "nav": "Návody Pageturn",
+    "links": {
+      "/mobi-reader/": "Čtečka MOBI",
+      "/epub-reader/": "Čtečka EPUB",
+      "/azw3-reader/": "Čtečka AZW3",
+      "/pdf-reader/": "Čtečka PDF",
+      "/djvu-reader/": "Čtečka DjVu",
+      "/fb2-reader/": "Čtečka FB2",
+      "/cbz-cbr-comic-reader/": "Čtečka komiksů CBZ a CBR",
+      "/how-to-open-mobi-files/": "Jak otevřít MOBI",
+      "/embed-ebook-reader/": "Čtečka na váš web",
+      "/install-ebook-app/": "Instalace a otevírání ze složky",
+      "/convert/": "Převodník e-knih",
+      "/blog/": "Blog",
+      "/about/": "O Pageturnu"
+    },
+    "madeBy": "S ♥ vytvořil",
+    "source": "Zdrojový kód na GitHubu",
+    "request": "Navrhnout funkci",
+    "closing": "Pageturn je zdarma a s otevřeným kódem (MIT). Soubory neopustí vaše zařízení."
+  },
+  "guides": {
+    "mobi-reader": {
+      "slug": "ctecka-mobi",
+      "title": "Čtečka MOBI online zdarma | Pageturn",
+      "description": "Otevřete a čtěte e-knihy MOBI online zdarma. Otáčení stránek nebo rolování, obsah, hledání a čtení offline. Soubor zůstane u vás.",
+      "faq": [
+        {
+          "q": "Otevřu MOBI i bez Kindlu?",
+          "a": "Ano. Pageturn přečte soubory .mobi, .azw, .prc a .azw3 v prohlížeči na počítači, telefonu i tabletu."
+        },
+        {
+          "q": "Funguje čtečka bez připojení?",
+          "a": "Ano. Jakmile se jednou načte, otevřete uložené knihy i offline. Můžete si ji také nainstalovat jako aplikaci."
+        },
+        {
+          "q": "Otevře i MOBI z odkazu?",
+          "a": "Ano, pokud je soubor veřejně dostupný. Vložte odkaz do pole na úvodní stránce Pageturnu."
+        },
+        {
+          "q": "Přečte knihy s DRM?",
+          "a": "Ne. Kniha zamčená pro určitý obchod nebo zařízení se otevře jen v jeho aplikaci."
+        }
+      ],
+      "related": ["/azw3-reader/", "/how-to-open-mobi-files/", "/mobi-to-epub/", "/mobi-to-pdf/"]
+    },
+    "epub-reader": {
+      "slug": "ctecka-epub",
+      "title": "Čtečka EPUB online zdarma | Pageturn",
+      "description": "Čtěte e-knihy EPUB v prohlížeči zdarma na počítači i telefonu. Otáčení stránek, hledání, čtení offline. Nic se nenahrává.",
+      "faq": [
+        {
+          "q": "Které verze EPUB čtečka přečte?",
+          "a": "EPUB 2 i EPUB 3, pokud nemají ochranu DRM."
+        },
+        {
+          "q": "Přečtu EPUB v telefonu?",
+          "a": "Ano. Čtečka běží v mobilním prohlížeči a můžete si ji přidat na plochu jako aplikaci."
+        },
+        {
+          "q": "Kde se knihy ukládají?",
+          "a": "V úložišti vašeho prohlížeče, v zařízení, na kterém čtete. Na server se neposílají."
+        },
+        {
+          "q": "Otevře EPUB koupený v e-shopu?",
+          "a": "Ano, pokud ho obchod prodává bez DRM. Ochranu, která soubor zašifruje, Pageturn neodstraňuje."
+        },
+        {
+          "q": "Můžu otevřít soubor ACSM?",
+          "a": "Ne. ACSM není kniha, ale poukaz na stažení pro Adobe Digital Editions."
+        }
+      ],
+      "related": ["/epub-to-pdf/", "/mobi-reader/", "/pdf-reader/", "/install-ebook-app/"]
+    },
+    "azw3-reader": {
+      "slug": "ctecka-azw3",
+      "title": "Čtečka AZW3 online zdarma | Pageturn",
+      "description": "Otevřete knihu AZW3 (KF8) pro Kindle v prohlížeči zdarma a bez Kindlu. Otáčení stránek, hledání, čtení offline, bez nahrávání.",
+      "faq": [
+        {
+          "q": "Přečtu AZW3 bez Kindlu?",
+          "a": "Ano, pokud soubor nemá ochranu DRM. Otevřete ho v Pageturnu ve svém prohlížeči."
+        },
+        {
+          "q": "Proč se moje AZW3 neotevře?",
+          "a": "Knihy z obchodu Kindle bývají chráněné DRM a ty Pageturn neotevře. Soubory bez ochrany, třeba vytvořené v Calibre, ano."
+        },
+        {
+          "q": "Čím se liší AZW3 a MOBI?",
+          "a": "AZW3 je novější. Umí bohatší vzhled a vlastní písma, MOBI jen základní formátování."
+        }
+      ],
+      "related": ["/mobi-reader/", "/epub-reader/", "/azw3-to-epub/", "/azw3-to-pdf/"]
+    },
+    "pdf-reader": {
+      "slug": "ctecka-pdf",
+      "title": "Čtečka PDF s otáčením stránek zdarma | Pageturn",
+      "description": "Čtěte PDF v prohlížeči jako knihu s otáčením stránek. Zdarma, bez nahrávání, s hledáním a offline. Otevře i PDF s heslem.",
+      "faq": [
+        {
+          "q": "Proč v PDF nejde hledat?",
+          "a": "Hledání potřebuje textovou vrstvu. Naskenované PDF má jen obrázky stránek, takže v něm není co hledat."
+        },
+        {
+          "q": "Zvládne čtečka velké PDF?",
+          "a": "Stránky se vykreslují postupně, takže se velký soubor nenačítá celý najednou. U opravdu velkých rozhoduje paměť zařízení."
+        },
+        {
+          "q": "Otevře PDF chráněné heslem?",
+          "a": "Ano, když heslo znáte. Pageturn se na něj zeptá při otevření, použije ho jen ve vašem zařízení a neuloží ho."
+        },
+        {
+          "q": "Můžu otevřít PDF z odkazu?",
+          "a": "Ano, pokud je soubor veřejně dostupný. Vložte odkaz do pole na úvodní stránce."
+        }
+      ],
+      "related": ["/djvu-reader/", "/epub-reader/", "/pdf-to-epub/", "/pdf-to-txt/"]
+    },
+    "djvu-reader": {
+      "slug": "ctecka-djvu",
+      "title": "Čtečka DjVu online zdarma | Pageturn",
+      "description": "Otevřete soubory .djvu a .djv v prohlížeči zdarma. Bez doplňku, bez instalace a bez nahrávání, na počítači i telefonu.",
+      "faq": [
+        {
+          "q": "Potřebuju na DjVu doplněk do prohlížeče?",
+          "a": "Ne. Stránky dekóduje sám Pageturn."
+        },
+        {
+          "q": "Dá se v DjVu hledat?",
+          "a": "Jen když soubor obsahuje textovou vrstvu. Mnoho skenů má jen obrázky stránek."
+        },
+        {
+          "q": "Jaké přípony čtečka otevře?",
+          "a": ".djvu i .djv."
+        }
+      ],
+      "related": ["/pdf-reader/", "/djvu-to-pdf/", "/djvu-to-txt/", "/about/"]
+    },
+    "fb2-reader": {
+      "slug": "ctecka-fb2",
+      "title": "Čtečka FB2 online zdarma | Pageturn",
+      "description": "Otevřete e-knihy FB2 a FBZ v prohlížeči zdarma. Bez instalace a nahrávání, s otáčením stránek, hledáním a čtením offline.",
+      "faq": [
+        {
+          "q": "Otevře čtečka i zabalené FB2?",
+          "a": "Ano. Soubory .fbz a .fb2.zip nemusíte rozbalovat."
+        },
+        {
+          "q": "Zobrazí se správně azbuka a čeština?",
+          "a": "Ano. Pageturn přečte kódování, které má soubor uvedené."
+        },
+        {
+          "q": "Přečte FB2 Kindle?",
+          "a": "Ne. Převeďte ho na EPUB a pošlete službou Send to Kindle."
+        }
+      ],
+      "related": ["/epub-reader/", "/mobi-reader/", "/fb2-to-epub/", "/fb2-to-pdf/"]
+    },
+    "cbz-cbr-comic-reader": {
+      "slug": "ctecka-komiksu-cbz-cbr",
+      "title": "Čtečka komiksů CBZ a CBR zdarma | Pageturn",
+      "description": "Čtěte komiksy CBZ a CBR v prohlížeči zdarma. Otáčení stránek, bez instalace a nahrávání, funguje i offline.",
+      "faq": [
+        {
+          "q": "Jaký je rozdíl mezi CBZ a CBR?",
+          "a": "CBZ je archiv ZIP, CBR archiv RAR. V obou jsou obrázky stránek."
+        },
+        {
+          "q": "Otevře čtečka i obyčejný ZIP nebo RAR s obrázky?",
+          "a": "Ano, příponu měnit nemusíte."
+        },
+        {
+          "q": "Funguje to na tabletu?",
+          "a": "Ano, v mobilním prohlížeči. Čtečku si můžete přidat na plochu."
+        }
+      ],
+      "related": ["/pdf-reader/", "/cbz-to-pdf/", "/cbr-to-pdf/", "/djvu-reader/"]
+    },
+    "how-to-open-mobi-files": {
+      "slug": "jak-otevrit-mobi",
+      "title": "Jak otevřít soubor MOBI v počítači i telefonu",
+      "description": "Jak otevřít soubor MOBI ve Windows, na Macu, Androidu i iPhonu bez Kindlu. Postup pro prohlížeč, Calibre a převod na EPUB.",
+      "faq": [
+        {
+          "q": "Proč počítač MOBI neotevře?",
+          "a": "Windows, macOS, Android ani iOS nemají na MOBI vlastní program. Potřebujete aplikaci, nebo čtečku v prohlížeči."
+        },
+        {
+          "q": "Otevřu MOBI na iPhonu?",
+          "a": "Ano. Otevřete Pageturn v Safari, vyberte soubor a čtěte."
+        },
+        {
+          "q": "Jak otevřít AZW3?",
+          "a": "Stejně. Pageturn přečte AZW3 i starší AZW a PRC."
+        },
+        {
+          "q": "Mám MOBI převést na EPUB?",
+          "a": "Jen když knihu chcete v jiné čtečce, třeba v Kobo nebo PocketBooku. Na přečtení v počítači stačí MOBI otevřít."
+        },
+        {
+          "q": "Soubor se neotevře ani v Pageturnu. Co s tím?",
+          "a": "Kniha má nejspíš ochranu DRM, nebo se nestáhla celá. Knihu z obchodu Kindle otevřete v aplikaci Kindle."
+        }
+      ],
+      "related": ["/mobi-reader/", "/azw3-reader/", "/mobi-to-epub/", "/mobi-to-pdf/"]
+    },
+    "embed-ebook-reader": {
+      "slug": "ctecka-e-knih-na-web",
+      "title": "Čtečka e-knih na váš web a odkazy na knihy | Pageturn",
+      "description": "Vložte čtečku e-knih na svůj web přes iframe, nebo pošlete odkaz, který knihu otevře na stejném místě. Zdarma.",
+      "faq": [
+        {
+          "q": "Které formáty jdou otevřít z odkazu?",
+          "a": "Všechny, které Pageturn čte, například EPUB, MOBI, AZW3, PDF, DjVu, FB2 a CBZ."
+        },
+        {
+          "q": "Co obsahuje odkaz ke sdílení?",
+          "a": "Adresu knihy a místo, na kterém se má otevřít."
+        },
+        {
+          "q": "Jak velký soubor může být?",
+          "a": "Nejvýš 100 MB."
+        }
+      ],
+      "related": ["/epub-reader/", "/pdf-reader/", "/about/"]
+    },
+    "about": {
+      "slug": "o-pageturnu",
+      "title": "O Pageturnu: čtečka e-knih zdarma v prohlížeči",
+      "description": "Pageturn je bezplatná čtečka e-knih s otevřeným kódem. Běží v prohlížeči a vaše soubory zůstávají ve vašem zařízení.",
+      "faq": [
+        {
+          "q": "Vidíte, co čtu?",
+          "a": "Ne. Knihy se otevírají ve vašem prohlížeči a k nám se nedostanou."
+        },
+        {
+          "q": "Kde je uložená moje knihovna?",
+          "a": "V úložišti prohlížeče na zařízení, na kterém čtete. Když smažete data webu, smaže se i knihovna, takže si původní soubory nechte."
+        },
+        {
+          "q": "Kam nahlásit chybu?",
+          "a": "Na stránku projektu na GitHubu, kde je i zdrojový kód."
+        }
+      ],
+      "related": ["/epub-reader/", "/mobi-reader/", "/convert/"]
+    },
+    "install-ebook-app": {
+      "slug": "instalace-ctecky-e-knih",
+      "title": "Instalace Pageturnu a otevírání e-knih ze složky",
+      "description": "Nainstalujte si Pageturn jako aplikaci a otevírejte MOBI, EPUB i PDF dvojklikem ze složky. Včetně ikon souborů pro Windows.",
+      "faq": [
+        {
+          "q": "Převezme Pageturn moje soubory z Wordu, ZIP nebo weby?",
+          "a": "Ne. Výchozí se stane jen u typu, který mu sami přiřadíte, nebo který dosud žádný program neměl."
+        },
+        {
+          "q": "Proč mají soubory ve Windows prázdnou ikonu?",
+          "a": "Chrome, Edge a Brave registrují nainstalované webové aplikace bez ikony souboru. Skript na této stránce ikony doplní a umí je zase odebrat."
+        },
+        {
+          "q": "Funguje Otevřít v programu i na telefonu?",
+          "a": "Zatím ne. Android ani iPhone to webovým aplikacím nedovolí, knihu otevřete přímo v Pageturnu."
+        }
+      ],
+      "related": ["/how-to-open-mobi-files/", "/epub-reader/", "/about/"]
+    }
+  }
+}

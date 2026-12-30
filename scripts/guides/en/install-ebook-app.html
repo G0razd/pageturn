@@ -1,0 +1,45 @@
+<h1>Install Pageturn and open e-books from your files</h1>
+<p class="lead">
+  Installed, Pageturn works like a desktop e-book reader: it opens from the Start menu or Dock, works offline,
+  and appears under Open with for every e-book format it reads.
+</p>
+<p><a class="button" href="/">Open Pageturn</a></p>
+<h2>Install it</h2>
+<ol>
+  <li>Open Pageturn in Chrome, Edge or Brave on Windows, macOS, Linux or ChromeOS.</li>
+  <li>Press the install icon at the end of the address bar, or Install app in the browser menu.</li>
+  <li>Open Pageturn once from its new icon, so the browser registers the file types.</li>
+</ol>
+<p class="note">
+  Installed before the newest formats were added? Open Pageturn once and restart it: the browser updates the
+  file types it offers, and asks once whether Pageturn may open files.
+</p>
+<h2>Open a book from your file manager</h2>
+<p>
+  Right-click a book, choose Open with, then Pageturn. These formats are offered: MOBI, AZW, AZW3, PRC, EPUB,
+  FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT and RTF.
+</p>
+<p>
+  Your system decides the default app. To make Pageturn the default for one type, pick Choose another app,
+  select Pageturn and tick Always. ZIP, text and web files keep their current app unless you choose Pageturn
+  for them yourself.
+</p>
+<h2>Give the files a Pageturn icon on Windows</h2>
+<p>
+  Chrome, Edge and Brave register installed web apps on Windows without a file icon, so books that open with
+  Pageturn show a blank page. The Pageturn icon script gives each format its own icon (MOBI, EPUB, PDF and so
+  on). It only changes your own user settings and needs no administrator rights.
+</p>
+<p>Run this in PowerShell after installing Pageturn and opening a book with it once:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://pageturn-ebook-reader.vercel.app/windows/pageturn-file-icons.ps1)))</code></pre>
+<p>
+  Or <a href="/windows/pageturn-file-icons.ps1" download>download the script</a>, read it, and run
+  <code>powershell -ExecutionPolicy Bypass -File pageturn-file-icons.ps1</code>. Add
+  <code>-Remove</code>
+  to go back to the browser's default. Run it again if a browser update resets the icons.
+</p>
+<h2>On phones and tablets</h2>
+<p>
+  Android and iPhone let you install Pageturn on the home screen, but they do not let installed web apps open
+  files from the file manager yet. Open Pageturn and choose the book there; it stays in your library.
+</p>

@@ -82,7 +82,7 @@ updated. Issues: use the forms under **New issue** (bug, feature, new language, 
 2. Copy `src/i18n/messages/en.ts` to `src/i18n/messages/<code>.ts`, change the export to
    `export const <code>: Messages = { … }` with `import type { Messages } from "./en.ts";`, and translate every value.
    Read [src/i18n/messages/README.md](src/i18n/messages/README.md) first (placeholders, plurals, tone).
-3. Register it in `src/i18n/messages/index.ts`.
+3. Register it in `LOADERS` in `src/i18n/messages/index.ts` and in `src/i18n/messages/all.ts`.
 4. Update the language count and list in `test/i18n.test.ts` and `docs/app.md` (Languages).
 5. Run `corepack pnpm i18n:status <code>` to see keys that are missing or still in English, then
    `corepack pnpm test test/i18n.test.ts`.
@@ -166,8 +166,9 @@ Built-ins are never applied by themselves: the panel lists those that match the 
   and run `corepack pnpm seo:converter` ([scripts/converter-pages.mjs](scripts/converter-pages.mjs)).
 - **Blog posts** (`public/**/blog/`) are generated: add the post to `scripts/blog-posts.json` and its texts to
   `scripts/blog/<lang>/`, then run `corepack pnpm seo:blog` ([scripts/blog-pages.mjs](scripts/blog-pages.mjs)).
-- **Guide pages** (`public/<slug>/index.html`) are hand-written: the folder, a `sitemap.xml` entry, the footer link
-  in every page and the slug in `SEO_PAGE_PATH` in `vite.config.ts`; `test/seoPages.test.ts` checks them.
+- **Guide pages** (`public/<slug>/`, `public/cs/<slug>/`) are generated: edit `scripts/guides/<lang>/` and run
+  `corepack pnpm seo:guides` ([scripts/guide-pages.mjs](scripts/guide-pages.mjs)). A new English slug also goes in
+  `SEO_PAGE_PATH` in `vite.config.ts`.
 
 Never hand-edit generated pages; a rerun overwrites them. `docs/app.md` (SEO pages) has the details.
 

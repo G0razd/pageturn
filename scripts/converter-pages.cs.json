@@ -1,0 +1,939 @@
+{
+  "ui": {
+    "pairSlug": "{from}-na-{to}",
+    "pairLabel": "{from} na {to}",
+    "pairTitle": "Převod {from} na {to} online zdarma | Pageturn",
+    "pairHeading": "Převod {from} na {to} v prohlížeči",
+    "button": "Převést {from} na {to}",
+    "note": "Soubor {from} se převede přímo ve vašem prohlížeči a nikam se nenahrává. Zdarma a bez účtu.",
+    "why": "K čemu je převod {from} na {to}",
+    "carries": "Co se převede",
+    "limits": "Co převod neumí",
+    "howTo": "Jak převést {from} na {to}",
+    "steps": [
+      "Otevřete převodník a přetáhněte do něj soubor {from}, nebo ho vyberte ze zařízení.",
+      "Jako cílový formát zvolte {to} a stiskněte Převést."
+    ],
+    "save": {
+      "epub": "EPUB se uloží mezi stažené soubory. Otevřete ho v čtečce Kobo nebo PocketBook, v Apple Books i ve většině aplikací na čtení.",
+      "pdf": "V tiskovém okně, které se otevře, nastavte cíl na Uložit jako PDF a stiskněte Uložit.",
+      "txt": "Textový soubor se uloží mezi stažené. Otevře ho každý editor.",
+      "md": "Soubor Markdown se uloží mezi stažené. Otevřete ho v aplikaci na poznámky nebo v editoru.",
+      "html": "Soubor HTML se uloží mezi stažené. Otevře ho každý prohlížeč, i bez připojení."
+    }
+  },
+  "formats": {
+    "mobi": "MOBI",
+    "azw": "AZW",
+    "azw3": "AZW3",
+    "prc": "PRC",
+    "epub": "EPUB",
+    "fb2": "FB2",
+    "fbz": "FBZ",
+    "pdf": "PDF",
+    "djvu": "DjVu",
+    "cbz": "CBZ",
+    "cbr": "CBR",
+    "txt": "TXT",
+    "html": "HTML",
+    "md": "Markdown"
+  },
+  "hub": {
+    "slug": "prevodnik-e-knih",
+    "title": "Převodník e-knih zdarma: MOBI, EPUB, PDF a další",
+    "description": "Převeďte e-knihu v prohlížeči: MOBI, AZW3, EPUB, FB2, PDF, DjVu a komiksy na EPUB, PDF, TXT, Markdown nebo HTML. Zdarma a bez nahrávání.",
+    "heading": "Převodník e-knih v prohlížeči",
+    "lead": "Vložte knihu, vyberte formát a uložte výsledek. Převod počítá váš prohlížeč, takže soubor neopustí vaše zařízení. Za převod se neplatí a účet není potřeba.",
+    "button": "Otevřít převodník",
+    "note": "Soubor se převede přímo ve vašem prohlížeči a nikam se nenahrává.",
+    "pick": "Vyberte převod",
+    "howTo": "Jak to funguje",
+    "howToName": "Jak převést e-knihu v prohlížeči",
+    "steps": [
+      "Vyberte níže převod, který potřebujete, nebo otevřete převodník a přetáhněte do něj soubor.",
+      "Zvolte cílový formát a stiskněte Převést.",
+      "Výsledek najdete mezi staženými soubory. U PDF nastavte v tiskovém okně cíl na Uložit jako PDF."
+    ],
+    "sections": [
+      {
+        "heading": "Kniha zůstává u vás",
+        "text": "Čtení i zápis souboru obstará kód, který běží v kartě prohlížeče. Žádný server knihu nedostane, takže převod funguje i bez připojení, jakmile se stránka jednou načte."
+      },
+      {
+        "heading": "Formáty",
+        "text": "Převodník čte MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, TXT, HTML, DOCX, DOC, ODT a RTF. Zapisuje EPUB, PDF, TXT, Markdown a HTML. MOBI ani AZW3 nevytvoří; do Kindlu knihu dostanete tak, že ji převedete na EPUB a pošlete službou Send to Kindle."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Je převod opravdu zdarma?",
+        "a": "Ano. Počet ani velikost souborů neomezujeme, u velkých knih rozhoduje paměť vašeho zařízení."
+      },
+      {
+        "q": "Které formáty převodník přečte?",
+        "a": "MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, TXT, HTML a soubory z Wordu a LibreOffice (DOCX, DOC, ODT, RTF)."
+      },
+      {
+        "q": "Do kterých formátů knihu uloží?",
+        "a": "Do EPUB, PDF (přes tiskové okno prohlížeče), TXT, Markdownu a HTML."
+      },
+      {
+        "q": "Vytvoří MOBI nebo AZW3 pro Kindle?",
+        "a": "Ne. Převeďte knihu na EPUB a pošlete ji do Kindlu službou Send to Kindle od Amazonu, která EPUB přijímá."
+      },
+      {
+        "q": "Poradí si s naskenovaným PDF?",
+        "a": "Čte se jen textová vrstva PDF. Sken bez textu na textový formát převést nejde a Pageturn vám to oznámí."
+      }
+    ],
+    "related": ["/mobi-reader/", "/epub-reader/", "/about/"]
+  },
+  "pairs": [
+    {
+      "from": "mobi",
+      "to": "epub",
+      "description": "Převeďte MOBI na EPUB pro Kobo, PocketBook nebo Apple Books. Kapitoly, obálka a obrázky zůstanou. Zdarma, v prohlížeči, bez nahrávání.",
+      "lead": "MOBI je starší formát Amazonu a mimo Kindle ho čte málokterá čtečka. EPUB otevře skoro každá, a proto se MOBI převádí nejčastěji právě na něj.",
+      "body": [
+        "Pageturn otevře MOBI v prohlížeči, sestaví z něj kapitoly a spolu s obálkou a obrázky je uloží jako běžný EPUB. Ten přečte Kobo, PocketBook, Apple Books, Google Play Knihy i čtečky v počítači.",
+        "Hodí se i majitelům Kindlu: Amazon přes službu Send to Kindle soubory MOBI už nepřijímá, EPUB ano."
+      ],
+      "carries": [
+        "Obálka, obrázky a pořadí kapitol",
+        "Obsah sestavený z kapitol knihy",
+        "Název a autor z údajů v souboru",
+        "Odstavce, nadpisy, tučné písmo a kurzíva"
+      ],
+      "limits": [
+        "Knihu s ochranou DRM od Amazonu převodník neotevře, a tedy ani nepřevede.",
+        "Pevné rozvržení, jaké mívají dětské knihy z obchodu Kindle, se změní na běžný plynoucí text."
+      ],
+      "faq": [
+        {
+          "q": "Ztratí se při převodu MOBI na EPUB něco?",
+          "a": "U běžného románu nebo odborné knihy ne: text, obrázky, kapitoly i obálka se převedou. Zjednoduší se jen zvláštní rozvržení určená pro Kindle."
+        },
+        {
+          "q": "Jde to i opačně, z EPUB na MOBI?",
+          "a": "Tady ne. Pageturn zapisuje EPUB, PDF, TXT, Markdown a HTML. Do Kindlu pošlete rovnou EPUB přes Send to Kindle; když potřebujete soubor AZW3 na přenos kabelem, vytvoří ho Calibre."
+        },
+        {
+          "q": "Proč se moje MOBI vůbec neotevře?",
+          "a": "Nejspíš má ochranu DRM. Takovou knihu přečte jen aplikace obchodu, kde jste ji koupili."
+        }
+      ]
+    },
+    {
+      "from": "mobi",
+      "to": "pdf",
+      "description": "Udělejte z e-knihy MOBI soubor PDF přes tiskové okno prohlížeče. Na tisk i k poslání. Zdarma a bez nahrávání.",
+      "lead": "PDF otevře i ten, kdo žádnou čtečku e-knih nemá, a dá se vytisknout. MOBI neumí ani jedno.",
+      "body": [
+        "Pageturn rozvrhne knihu do stránek a předá je tiskovému oknu prohlížeče. Když v něm jako cíl zvolíte Uložit jako PDF, vznikne soubor. PDF tedy zapisuje přímo Chrome, Edge, Firefox nebo Safari.",
+        "Velikost papíru a okraje nastavíte předem v části Rozvržení PDF pod tlačítkem Převést: A4, Letter, A5 nebo 6 × 9 palců, okraje normální nebo úzké. Malý náhled ukáže první strany."
+      ],
+      "carries": [
+        "Každá kapitola začíná na nové straně",
+        "Obrázky na svém místě v textu",
+        "Text v PDF jde označit a prohledat",
+        "Obálka jako první strana",
+        "Čísla stran, záhlaví a obsah, které můžete vypnout"
+      ],
+      "limits": [
+        "PDF má pevné stránky, takže se na telefonu nepřizpůsobí displeji jako MOBI.",
+        "Na výběr jsou papíry A4, Letter, A5 a 6 × 9 palců. Vlastní rozměr zadat nejde."
+      ],
+      "faq": [
+        {
+          "q": "Kde PDF uložím?",
+          "a": "Po stisknutí Převést se otevře tiskové okno. Jako cíl nebo tiskárnu zvolte Uložit jako PDF a potvrďte."
+        },
+        {
+          "q": "Můžu zvolit velikost papíru?",
+          "a": "Ano, ještě před převodem v části Rozvržení PDF. Text se vybrané velikosti přizpůsobí."
+        },
+        {
+          "q": "Bude PDF vypadat jako kniha v Kindlu?",
+          "a": "Ne. Vypadá jako běžná tištěná kniha a použije písmo, se kterým čtete v Pageturnu."
+        }
+      ]
+    },
+    {
+      "from": "mobi",
+      "to": "txt",
+      "description": "Vytáhněte z e-knihy MOBI čistý text do souboru TXT. Zdarma, v prohlížeči, bez nahrávání knihy.",
+      "lead": "Někdy stačí jen slova: k předčítání nahlas, k prohledávání, ke spočítání slov nebo do starého přístroje, který nic jiného nečte.",
+      "body": [
+        "Pageturn zapíše text MOBI kapitolu po kapitole tak, jak jde v knize za sebou, a názvy kapitol nechá na samostatných řádcích. Soubor je v kódování UTF-8, takže čeština zůstane celá.",
+        "Vzhled se zahodí. Pokud chcete zachovat nadpisy a kurzívu, převeďte knihu na Markdown."
+      ],
+      "carries": [
+        "Celý text ve správném pořadí",
+        "Názvy kapitol na vlastních řádcích",
+        "Háčky, čárky i nelatinková písma v UTF-8"
+      ],
+      "limits": [
+        "Obrázky, obálka, obsah a formátování v TXT nejsou.",
+        "Poznámky pod čarou stojí tam, kde je má kniha, většinou na konci kapitoly nebo celé knihy."
+      ],
+      "faq": [
+        {
+          "q": "Zobrazí se správně čeština?",
+          "a": "Ano, soubor je v UTF-8. Pokud starší program ukáže místo háčků nesmysly, nastavte v něm při otevírání kódování UTF-8."
+        },
+        {
+          "q": "Můžu text jen zkopírovat?",
+          "a": "V převodníku ne. Otevřete knihu ve čtečce Pageturn a v nabídce Exportovat zvolte Kopírovat veškerý text."
+        },
+        {
+          "q": "Poznám, kde začíná kapitola?",
+          "a": "Ano. Název kapitoly je na samostatném řádku a za ním následuje prázdný řádek."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "epub",
+      "description": "Převeďte AZW3 (KF8) na EPUB v prohlížeči. Obálka, kapitoly, obrázky i obsah zůstanou. Zdarma a bez nahrávání.",
+      "lead": "AZW3 je uvnitř stejně jako EPUB složené z HTML a CSS. Proto se ze všech formátů pro Kindle převádí na EPUB nejvěrněji.",
+      "body": [
+        "Pageturn knihu rozbalí, srovná její strukturu a zapíše ji znovu jako EPUB. Odsazení, zarovnání, obrázky i obsah zůstanou, takže se výsledek podobá originálu.",
+        "Hotový soubor otevřete v Kobo, PocketBooku, Apple Books nebo v prohlížeči knih v Calibre."
+      ],
+      "carries": [
+        "Obálka, obrázky a kapitoly",
+        "Většina vzhledu: odsazení, zarovnání, styl nadpisů",
+        "Obsah knihy",
+        "Autor, název a jazyk"
+      ],
+      "limits": [
+        "Soubory AZW3 s ochranou DRM se neotevřou.",
+        "Písma vložená v knize se nepřenesou.",
+        "Funkce X-Ray a Whispersync nejsou součástí souboru, takže se převést nedají."
+      ],
+      "faq": [
+        {
+          "q": "Je AZW3 totéž co KF8?",
+          "a": "Ano. AZW3 je přípona souborů ve formátu Kindle Format 8, který nahradil MOBI."
+        },
+        {
+          "q": "Umí převodník AZW3 i vytvořit?",
+          "a": "Ne, jen přečíst. Do Kindlu pošlete EPUB službou Send to Kindle."
+        },
+        {
+          "q": "Zůstanou v knize původní písma?",
+          "a": "Ne. Text se zobrazí písmem, které máte nastavené ve své čtečce."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "pdf",
+      "description": "Uložte knihu AZW3 z Kindlu jako PDF přes tiskové okno prohlížeče. Na tisk i ke sdílení. Zdarma a bez nahrávání.",
+      "lead": "AZW3 na papír nedostanete přímo z Kindlu. Cesta vede přes PDF, a to vám vytvoří prohlížeč.",
+      "body": [
+        "Pageturn knihu vykreslí v prohlížeči a pošle ji do tiskového okna. Zvolte Uložit jako PDF a máte běžný soubor PDF s obrázky a kapitolami na nových stranách.",
+        "Papír a okraje nastavíte před převodem v části Rozvržení PDF. Na tabletu bude mít A5 větší písmo než A4."
+      ],
+      "carries": [
+        "Obálka a obrázky",
+        "Nadpisy, zvýraznění a nová strana pro každou kapitolu",
+        "Text, který jde v PDF označit"
+      ],
+      "limits": [
+        "PDF je rozvržené pro jednu velikost papíru a dodatečně se nepřizpůsobí.",
+        "Složitá rozvržení pro Kindle se vytisknou v jednoduché podobě."
+      ],
+      "faq": [
+        {
+          "q": "Proč se otevře tiskové okno?",
+          "a": "Prohlížeče vytvářejí PDF právě přes tisk. Volba Uložit jako PDF místo tisku na papír zapíše soubor do vašeho počítače."
+        },
+        {
+          "q": "Dá se PDF přizpůsobit čtečce s e-inkem?",
+          "a": "Nejblíž je papír A5 nebo 6 × 9 palců s úzkými okraji. Pro čtečku je ale lepší EPUB, protože v něm změníte velikost písma."
+        },
+        {
+          "q": "Půjde v obsahu klikat na kapitoly?",
+          "a": "Obsah je tvořený odkazy na kapitoly. Jestli budou v uloženém PDF fungovat, záleží na prohlížeči."
+        }
+      ]
+    },
+    {
+      "from": "azw3",
+      "to": "txt",
+      "description": "Získejte čistý text z knihy AZW3 pro Kindle jako soubor TXT. Zdarma, v prohlížeči, bez nahrávání.",
+      "lead": "Text z AZW3 se hodí do programu na předčítání, do slovníčku při učení jazyka nebo pro hledání v celé knize najednou.",
+      "body": [
+        "Pageturn projde kapitoly AZW3 po řadě a zapíše jejich text bez značek. Názvy kapitol zůstanou na samostatných řádcích.",
+        "Obálka, obrázky a písma do TXT nepatří, takže v souboru nebudou."
+      ],
+      "carries": ["Celý text ve správném pořadí", "Názvy kapitol", "Čeština i nelatinková písma v UTF-8"],
+      "limits": ["Bez obrázků, vzhledu a obsahu.", "Z tabulek zbudou řádky s tabulátorem mezi buňkami."],
+      "faq": [
+        {
+          "q": "Dají se zachovat nadpisy?",
+          "a": "V TXT ne. Zvolte jako cíl Markdown, který nadpisy a zvýraznění označí."
+        },
+        {
+          "q": "Otevře TXT i Kindle?",
+          "a": "Text můžete poslat přes Send to Kindle, ale lépe poslouží EPUB: má kapitoly a obsah."
+        },
+        { "q": "Jak velký soubor bude?", "a": "U románu obvykle několik set kilobajtů." }
+      ]
+    },
+    {
+      "from": "azw",
+      "to": "epub",
+      "description": "Převeďte knihu AZW pro Kindle na EPUB zdarma v prohlížeči. Text, obálka i obrázky zůstanou. Soubory s DRM se neotevřou.",
+      "lead": "AZW je přípona, kterou Amazon dal vlastním souborům MOBI. Najdete ji hlavně u knih stažených ze starší knihovny Kindle.",
+      "body": [
+        "Pageturn čte AZW jako MOBI, protože uvnitř jde o stejný formát. Vložte soubor, zvolte EPUB a kniha se zapíše znovu s kapitolami, obálkou a obrázky.",
+        "EPUB pak otevřete v Kobo, PocketBooku, Apple Books i v aplikacích na telefonu."
+      ],
+      "carries": ["Text, nadpisy a pořadí kapitol", "Obálka a obrázky v textu", "Název a autor"],
+      "limits": [
+        "Většina souborů AZW z obchodu Kindle má ochranu DRM a převést nejdou.",
+        "Soubory bez DRM, například vaše vlastní dokumenty, se převedou normálně."
+      ],
+      "faq": [
+        {
+          "q": "Jaký je rozdíl mezi AZW a AZW3?",
+          "a": "AZW je obdoba MOBI, AZW3 obsahuje novější formát KF8. Pageturn přečte oba."
+        },
+        {
+          "q": "Proč se u mého AZW objeví chyba?",
+          "a": "Knihy koupené v obchodě Kindle bývají chráněné DRM. Otevřou se jen soubory bez ochrany."
+        },
+        {
+          "q": "Můžu knihu převést na MOBI?",
+          "a": "Ne, MOBI ani AZW3 převodník nezapisuje. Amazon přes Send to Kindle přijímá EPUB."
+        }
+      ]
+    },
+    {
+      "from": "prc",
+      "to": "epub",
+      "description": "Převeďte staré e-knihy PRC (Palm, Mobipocket) na EPUB. Text, kapitoly a obrázky zůstanou. Zdarma a bez nahrávání.",
+      "lead": "Soubory PRC pocházejí z doby kapesních počítačů Palm a čtečky Mobipocket. Dnešní čtečky je neotevřou, i když v nich je obyčejná kniha.",
+      "body": [
+        "Většina knih PRC jsou soubory MOBI s jinou příponou a Pageturn je tak i čte. Vložte soubor, zvolte EPUB a starou knihu otevřete v současné čtečce.",
+        "Máte-li na starém disku celou sbírku, převádějte soubory jeden po druhém; hromadný převod Pageturn neumí."
+      ],
+      "carries": ["Text a kapitoly", "Obrázky uložené v knize", "Název a autor, pokud v souboru jsou"],
+      "limits": [
+        "Příponu PRC používaly i jiné soubory pro Palm. Převedou se jen knihy typu Mobipocket.",
+        "Velmi staré knihy nemusejí mít obsah; kapitoly se pak hledají podle nadpisů."
+      ],
+      "faq": [
+        {
+          "q": "Je každý soubor .prc kniha?",
+          "a": "Ne. Palm tak označoval i aplikace a databáze. Převést jdou knihy ve formátu Mobipocket."
+        },
+        {
+          "q": "Bude v pořádku čeština?",
+          "a": "Pageturn rozpozná kódování textu a běžné záměny starších českých kódování opraví."
+        },
+        {
+          "q": "Můžu PRC číst bez převodu?",
+          "a": "Ano, otevřete ho rovnou v Pageturnu. Převod potřebujete jen pro jiné zařízení."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "pdf",
+      "description": "Převeďte EPUB na PDF přes tiskové okno prohlížeče. Zvolíte A4 nebo A5, okraje a čísla stran. Zdarma a bez nahrávání.",
+      "lead": "EPUB nemá stránky, text se přelévá podle displeje. Jakmile ho potřebujete vytisknout nebo poslat někomu bez čtečky, hodí se PDF.",
+      "body": [
+        "Pageturn vykreslí EPUB s kapitolami a obrázky a předá stránky tiskovému oknu. Jako cíl zvolte Uložit jako PDF a prohlížeč soubor zapíše.",
+        "Velikost papíru a okraje nastavíte předem v části Rozvržení PDF. Z jednoho EPUB tak uděláte kapesní A5 i A4 do domácí tiskárny."
+      ],
+      "carries": [
+        "Kapitoly na nových stranách, obrázky a obálka",
+        "Vzhled z EPUB kromě písem: text se vysází písmem, se kterým čtete v Pageturnu",
+        "Skutečný text, který jde označit a kopírovat"
+      ],
+      "limits": [
+        "Hotové PDF se už displeji nepřizpůsobí.",
+        "EPUB s pevným rozvržením, třeba obrázkové knihy, se vytiskne tak, jak ho vykreslí prohlížeč."
+      ],
+      "faq": [
+        { "q": "Půjde v PDF hledat?", "a": "Ano. V souboru je text, ne obrázky stránek." },
+        {
+          "q": "Můžu udělat menší stránky pro telefon?",
+          "a": "Nejmenší jsou A5 a 6 × 9 palců. Na telefonu se ale lépe čte přímo EPUB, který se přizpůsobí displeji."
+        },
+        { "q": "Opustí kniha můj počítač?", "a": "Ne. I samotné PDF zapisuje váš prohlížeč." }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "txt",
+      "description": "Uložte EPUB jako prostý text TXT v prohlížeči. Všechny kapitoly po řadě, v UTF-8. Zdarma a bez nahrávání.",
+      "lead": "Z EPUB zbude jen text: pro předčítání, pro hledání, do seznamu slovíček nebo do přístroje, který formátování neumí.",
+      "body": [
+        "Pageturn se drží pořadí kapitol v EPUB a každou zapíše pod jejím názvem. Výsledkem je jediný soubor v UTF-8.",
+        "Obálka, styly ani obsah se nezapisují."
+      ],
+      "carries": ["Text všech kapitol ve správném pořadí", "Názvy kapitol", "UTF-8 pro všechny jazyky"],
+      "limits": [
+        "Obrázky, vzhled a obsah se vynechají.",
+        "Na poznámky nevedou odkazy; najdete je tam, kde je má kniha, obvykle na konci."
+      ],
+      "faq": [
+        {
+          "q": "Dají se převést jen některé kapitoly?",
+          "a": "Ne, uloží se celá kniha. Co nepotřebujete, smažete v editoru."
+        },
+        { "q": "Jak zachovat tučné písmo a nadpisy?", "a": "Zvolte místo TXT formát Markdown." },
+        {
+          "q": "Můžu text jen zkopírovat?",
+          "a": "Ano, ve čtečce: otevřete EPUB v Pageturnu a v nabídce Exportovat zvolte Kopírovat veškerý text."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "md",
+      "description": "Převeďte EPUB na Markdown v prohlížeči. Nadpisy, zvýraznění a seznamy zůstanou. Zdarma a bez nahrávání.",
+      "lead": "Markdown čte Obsidian, generátory webů i textové editory. Z knihy v EPUB se tak stane soubor, který jde upravovat, citovat a verzovat.",
+      "body": [
+        "Pageturn čte EPUB po kapitolách a zapisuje nadpisy křížkem, zvýraznění hvězdičkami a webové odkazy jako odkazy v Markdownu. Odstavce odděluje prázdný řádek.",
+        "Dalším krokem může být poznámkový sešit, repozitář nebo nové vydání vlastní knihy."
+      ],
+      "carries": ["Úrovně nadpisů", "Tučné písmo, kurzíva a citace", "Odkazy na web a seznamy", "Odstavce"],
+      "limits": [
+        "Obrázky v souboru nejsou.",
+        "Odkazy uvnitř knihy, například na poznámky, zůstanou jen jako text.",
+        "Vzhled a složitější tabulky se zjednoduší."
+      ],
+      "faq": [
+        {
+          "q": "Jaký Markdown to je?",
+          "a": "Základní, kterému rozumí většina programů: nadpisy, zvýraznění, seznamy, citace a odkazy."
+        },
+        { "q": "Budou v něm obrázky?", "a": "Ne. Pokud je potřebujete, zvolte HTML nebo EPUB." },
+        {
+          "q": "Vznikne jeden soubor, nebo jeden na kapitolu?",
+          "a": "Jeden soubor pro celou knihu, každá kapitola v něm má svůj nadpis."
+        }
+      ]
+    },
+    {
+      "from": "epub",
+      "to": "html",
+      "description": "Udělejte z EPUB jednu stránku HTML v prohlížeči. Kapitoly, obrázky i odkazy zůstanou. Zdarma a bez nahrávání.",
+      "lead": "EPUB je archiv webových stránek. Tenhle převod z nich složí jedinou, kterou otevře každý prohlížeč.",
+      "body": [
+        "Pageturn spojí kapitoly do jednoho dokumentu HTML, nechá v něm nadpisy, odstavce, zvýraznění, odkazy i obrázky a odstraní skripty. Soubor se otevře i bez připojení.",
+        "Hodí se, když chcete text vložit na web nebo ho poslat někomu, kdo čtečku e-knih nemá."
+      ],
+      "carries": [
+        "Nadpisy, odstavce, seznamy a zvýraznění",
+        "Odkazy mezi kapitolami i uvnitř nich",
+        "Obrázky uložené přímo v souboru HTML",
+        "Pořadí kapitol a obsah s odkazy",
+        "Vzhled od vydavatele kromě písem"
+      ],
+      "limits": [
+        "Skripty a nebezpečné prvky se záměrně odstraní.",
+        "Obrázky jsou uvnitř stránky, takže z ilustrované knihy vznikne velký soubor."
+      ],
+      "faq": [
+        {
+          "q": "Můžu HTML zveřejnit?",
+          "a": "Technicky ano, skripty jsou odstraněné. Práva k textu si ale musíte ohlídat."
+        },
+        { "q": "Funguje stránka bez připojení?", "a": "Ano, je to obyčejný soubor ve vašem zařízení." },
+        {
+          "q": "Kde jsou obrázky?",
+          "a": "Přímo v souboru HTML. Žádnou složku s obrázky k němu nosit nemusíte."
+        }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "epub",
+      "description": "Převeďte FB2 (FictionBook) na EPUB v prohlížeči. Kapitoly, obálka i poznámky zůstanou. Zdarma a bez instalace.",
+      "lead": "FB2 je běžný v ruských a ukrajinských knihovnách, ale Kobo ani Apple Books ho neotevřou. EPUB ano.",
+      "body": [
+        "Pageturn přečte XML uvnitř FB2, z vnořených oddílů udělá kapitoly a přidá obálku a obrázky, které jsou v souboru uložené. Básně, motta a poznámky pod čarou si nechají svou podobu.",
+        "Výsledný EPUB otevřete v Kobo, PocketBooku, Apple Books i na Androidu. Do Kindlu ho pošlete přes Send to Kindle."
+      ],
+      "carries": [
+        "Vnořené oddíly jako kapitoly a podkapitoly",
+        "Obálka a vložené obrázky",
+        "Motta, básně a poznámky pod čarou",
+        "Autor, název a jazyk"
+      ],
+      "limits": [
+        "Anotace, údaje o sérii a žánry se do EPUB nezapíšou.",
+        "MOBI ani AZW3 převodník nevytvoří."
+      ],
+      "faq": [
+        {
+          "q": "Zůstane v pořádku azbuka?",
+          "a": "Ano. EPUB se zapisuje v UTF-8, takže azbuka i čeština zůstanou beze změny."
+        },
+        {
+          "q": "Co soubory .fb2.zip?",
+          "a": "To je FB2 zabalený v archivu, jinak také FBZ. Pageturn ho otevře bez rozbalování."
+        },
+        {
+          "q": "Jak dostanu FB2 do Kindlu?",
+          "a": "Převeďte ho na EPUB a ten pošlete službou Send to Kindle."
+        }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "pdf",
+      "description": "Udělejte z knihy FB2 soubor PDF přes tiskové okno prohlížeče. K tisku i ke sdílení. Zdarma a bez nahrávání.",
+      "lead": "Kdo FB2 nezná, neotevře ho. PDF přečte každý telefon i počítač a jde vytisknout.",
+      "body": [
+        "Pageturn rozvrhne FB2 do stránek: nejdřív obálka, pak oddíly jako kapitoly a obrázky tam, kam patří. Poslední krok je v tiskovém okně, kde zvolíte Uložit jako PDF.",
+        "Velikost papíru vyberte před převodem v části Rozvržení PDF. Pro román se hodí A5."
+      ],
+      "carries": [
+        "Obálka a vložené obrázky",
+        "Oddíly a básně i s řádkováním veršů",
+        "Azbuka, čeština a další písma",
+        "Text, který jde v PDF označit"
+      ],
+      "limits": ["Stránky jsou po uložení pevné.", "Použije se písmo z vašeho nastavení čtečky, ne z knihy."],
+      "faq": [
+        {
+          "q": "Vytiskne se azbuka správně?",
+          "a": "Ano, pokud má váš systém písmo s těmito znaky. Dnešní počítače ho mají."
+        },
+        { "q": "Můžu vytisknout jen část knihy?", "a": "Ano, rozsah stran zadáte v tiskovém okně." },
+        { "q": "Posílá se něco na server?", "a": "Ne. Kniha se otevře i vytiskne ve vašem prohlížeči." }
+      ]
+    },
+    {
+      "from": "fb2",
+      "to": "txt",
+      "description": "Získejte text knihy FB2 jako soubor TXT v prohlížeči. Kapitoly po řadě, v UTF-8. Zdarma a bez nahrávání.",
+      "lead": "FB2 obaluje každý odstavec značkami XML. V TXT zbude jen text, který otevře libovolný editor.",
+      "body": [
+        "Pageturn čte oddíly FB2 po řadě a zapisuje jejich názvy a text. Verše zůstanou na vlastních řádcích, odstavce odděluje prázdný řádek.",
+        "Obrázky, obálka ani anotace v TXT nejsou."
+      ],
+      "carries": ["Text všech oddílů", "Názvy oddílů", "Řádky v básních", "Azbuka i čeština v UTF-8"],
+      "limits": [
+        "Obrázky a formátování se vynechají.",
+        "Poznámky pod čarou jsou na konci a nevedou na ně odkazy."
+      ],
+      "faq": [
+        {
+          "q": "Proč UTF-8?",
+          "a": "Zapíše všechna písma. Starší program, který čeká kódování Windows-1250 nebo 1251, je potřeba při otevření přepnout na UTF-8."
+        },
+        {
+          "q": "Bude v textu anotace knihy?",
+          "a": "Ne. Soubor začíná názvem a autorem, pak následují kapitoly."
+        },
+        {
+          "q": "Jak zachovat formátování?",
+          "a": "Převeďte FB2 na EPUB; ten uchová oddíly, zvýraznění i obrázky."
+        }
+      ]
+    },
+    {
+      "from": "fbz",
+      "to": "epub",
+      "description": "Převeďte FBZ (zabalené FB2) na EPUB bez rozbalování. Kapitoly, obálka i poznámky zůstanou. Zdarma a bez nahrávání.",
+      "lead": "FBZ je kniha FB2 zabalená v archivu ZIP. Knižní weby tak zmenšují stahované soubory.",
+      "body": [
+        "Pageturn archiv v prohlížeči rozbalí, přečte knihu uvnitř a uloží ji jako EPUB s kapitolami, obálkou a obrázky. Sami nic rozbalovat nemusíte.",
+        "EPUB otevřete v Kobo, PocketBooku, Apple Books, na Androidu i v počítači."
+      ],
+      "carries": [
+        "Totéž co z FB2: oddíly, básně a poznámky",
+        "Obálka a obrázky",
+        "Azbuka, čeština a další písma"
+      ],
+      "limits": [
+        "Když je v archivu víc knih, převede se první z nich.",
+        "MOBI ani AZW3 nevznikne; do Kindlu pošlete EPUB."
+      ],
+      "faq": [
+        {
+          "q": "Je FBZ totéž co .fb2.zip?",
+          "a": "Ano, jde o dvě přípony pro zabalené FB2. Pageturn přečte obě."
+        },
+        { "q": "Musím soubor nejdřív rozbalit?", "a": "Ne, vložte ho tak, jak je." },
+        {
+          "q": "Co když je archiv poškozený?",
+          "a": "Převodník oznámí, že soubor nejde přečíst. Prázdný EPUB nevytvoří."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "epub",
+      "description": "Převeďte PDF na EPUB, který se přizpůsobí displeji. Převádí se text, ne obrázky; skeny bez textu nejdou. Zdarma, v prohlížeči.",
+      "lead": "Stránka A4 v PDF je na telefonu nečitelně malá. V EPUB si text zvětšíte a řádky se zalomí podle displeje.",
+      "body": [
+        "Pageturn přečte textovou vrstvu PDF stránku po stránce a složí z ní kapitoly EPUB. Ve čtečce pak změníte písmo i jeho velikost.",
+        "Nejlépe to jde u románů a článků v jednom sloupci. Časopisy, učebnice se sloupci a skeny dopadnou hůř, viz omezení níže."
+      ],
+      "carries": [
+        "Text v pořadí, v jakém ho má PDF uložený",
+        "Odstavce složené z řádků, i přes konec strany",
+        "Název z vlastností souboru"
+      ],
+      "limits": [
+        "Převádí se jen textová vrstva. Naskenované PDF bez textu převést nejde a Pageturn oznámí, že obsahuje jen obrázky.",
+        "Obrázky, sloupce, tabulky, záhlaví a zápatí se neobnoví.",
+        "Výstupem je EPUB, ne MOBI ani AZW3."
+      ],
+      "faq": [
+        {
+          "q": "Proč Pageturn píše, že soubor obsahuje jen obrázky?",
+          "a": "Vaše PDF je sken. Nejdřív potřebuje program na rozpoznání textu (OCR), který Pageturn nemá."
+        },
+        { "q": "Zůstanou obrázky?", "a": "Ne, tento převod přenáší jen text." },
+        { "q": "Přečtu výsledek v Kindlu?", "a": "Ano, pošlete EPUB službou Send to Kindle." },
+        {
+          "q": "Proč jsou v textu záhlaví stránek?",
+          "a": "V PDF jsou součástí textu, takže se mohou objevit mezi odstavci. Čísla stran nahoře a dole se většinou vynechají."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "txt",
+      "description": "Vytáhněte text z PDF do souboru TXT zdarma v prohlížeči. Jen textová vrstva, skeny bez textu nejdou. Bez nahrávání.",
+      "lead": "Z PDF se text kopíruje po stránkách a rozpadá se na řádky. Tady dostanete celý dokument najednou, s řádky spojenými do odstavců.",
+      "body": [
+        "Pageturn přečte textovou vrstvu všech stránek a uloží ji jako jeden soubor v UTF-8. Mezi odstavci je prázdný řádek a slova rozdělená na konci řádku se znovu spojí.",
+        "Soubor neopustí váš počítač. To se hodí u smluv, posudků a dalších dokumentů, které na cizí server nepatří."
+      ],
+      "carries": [
+        "Veškerý označitelný text po stránkách",
+        "Odstavce včetně slov rozdělených na konci řádku",
+        "Čeština a další znaky v Unicode"
+      ],
+      "limits": [
+        "Naskenované PDF bez textové vrstvy nemá co uložit.",
+        "Tabulky, sloupce a poznámky vyjdou v pořadí, v jakém je PDF ukládá, a to může být přeházené."
+      ],
+      "faq": [
+        {
+          "q": "Jak poznám, že PDF obsahuje text?",
+          "a": "Zkuste v něm označit slovo myší. Když to jde, text se převede."
+        },
+        { "q": "Přečte Pageturn sken pomocí OCR?", "a": "Ne. Čte jen text, který už v souboru je." },
+        {
+          "q": "Je omezená velikost souboru?",
+          "a": "Pevný limit není. U velmi velkých PDF záleží na paměti vašeho zařízení."
+        }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "md",
+      "description": "Převeďte text PDF na Markdown v prohlížeči. Zdarma a bez nahrávání. Skeny bez textové vrstvy převést nejdou.",
+      "lead": "Do Obsidianu nebo dokumentace se text z PDF kopíruje špatně: každý řádek skončí zalomením. Převod vám ho dá v souvislých odstavcích.",
+      "body": [
+        "Pageturn vytáhne textovou vrstvu, spojí řádky do odstavců a oddělí je prázdným řádkem. Uloží jeden soubor Markdown.",
+        "Berte ho jako první verzi. PDF ukládá text podle polohy na stránce, takže nadpisy a seznamy často doplníte ručně."
+      ],
+      "carries": [
+        "Odstavce ve správném pořadí",
+        "Název souboru jako nadpis",
+        "Čeština a další znaky v Unicode"
+      ],
+      "limits": [
+        "Nadpisy, seznamy a tabulky se v textu PDF spolehlivě poznat nedají.",
+        "Obrázky se vynechají a ze skenů text nezískáte."
+      ],
+      "faq": [
+        {
+          "q": "Budou nadpisy označené křížkem?",
+          "a": "Jen tam, kde se dají rozpoznat. Většina PDF nadpisy neoznačuje, takže nějaké doplníte sami."
+        },
+        { "q": "Zůstane formátování?", "a": "Tučné písmo ani kurzíva se z PDF nepřenesou." },
+        { "q": "Nahrává se dokument někam?", "a": "Ne, PDF se čte v kartě prohlížeče." }
+      ]
+    },
+    {
+      "from": "pdf",
+      "to": "html",
+      "description": "Udělejte z textu PDF jednoduchou stránku HTML v prohlížeči. Jen textová vrstva, bez nahrávání. Zdarma.",
+      "lead": "Text v HTML se přizpůsobí šířce okna a jde rovnou vložit do redakčního systému. PDF neumí ani jedno.",
+      "body": [
+        "Pageturn vytáhne z PDF text, složí řádky do odstavců a zapíše je v pořadí stránek jako obyčejný dokument HTML. Otevřete ho v každém prohlížeči, i bez připojení.",
+        "Grafickou podobu PDF nenapodobuje. Pokud na ní záleží, nechte si PDF."
+      ],
+      "carries": ["Odstavce ve správném pořadí", "Obsah", "Čeština a další znaky v Unicode"],
+      "limits": [
+        "Rozvržení, písma, obrázky ani tabulky z PDF se nepřenesou.",
+        "Naskenované PDF bez textu převést nejde."
+      ],
+      "faq": [
+        { "q": "Zůstane vzhled stránek?", "a": "Ne. Dostanete text k čtení, ne kopii stránek." },
+        { "q": "Můžu výsledek zveřejnit?", "a": "Technicky ano, pokud máte k obsahu práva." },
+        {
+          "q": "Co když je moje PDF sken?",
+          "a": "Pageturn oznámí, že soubor obsahuje jen obrázky, a nic neuloží."
+        }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "pdf",
+      "description": "Převeďte DjVu na PDF v prohlížeči. Stránky zůstanou takové, jak byly naskenované. Zdarma, bez instalace a nahrávání.",
+      "lead": "DjVu bez zvláštního programu neotevře telefon ani tiskárna v copycentru. PDF ano, a naskenované stránky v něm vypadají stejně.",
+      "body": [
+        "Pageturn vykreslí každou stránku DjVu jako obrázek a pošle ji do tiskového okna, kde zvolíte Uložit jako PDF.",
+        "Tlusté knihy chvíli trvají a potřebují paměť, protože se stránky zpracovávají ve vašem zařízení."
+      ],
+      "carries": ["Každá stránka tak, jak byla naskenovaná", "Pořadí stran", "Barevné i šedé skeny"],
+      "limits": [
+        "Stránky v PDF jsou obrázky, takže v něm nejde hledat ani označovat text.",
+        "U velmi velkých knih může prohlížeči dojít paměť."
+      ],
+      "faq": [
+        { "q": "Bude PDF větší než DjVu?", "a": "Obvykle ano. DjVu skeny stlačuje lépe než obrázky v PDF." },
+        {
+          "q": "Jak získám text, ve kterém jde hledat?",
+          "a": "Převeďte DjVu na TXT nebo EPUB. Funguje to, jen když má soubor textovou vrstvu."
+        },
+        {
+          "q": "Jak dlouho to trvá?",
+          "a": "Krátký dokument několik sekund, několik set stran klidně minutu i víc."
+        }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "txt",
+      "description": "Získejte text ze souboru DjVu jako TXT v prohlížeči. Čte se textová vrstva, skeny bez textu nejdou. Zdarma.",
+      "lead": "Některé soubory DjVu mají pod obrázky stránek schovaný rozpoznaný text. Tady ho uložíte zvlášť.",
+      "body": [
+        "Pageturn přečte text uložený u každé stránky a zapíše ho po stránkách v UTF-8. Z obrázků nic nerozpoznává.",
+        "Když je soubor jen sken bez textu, Pageturn to oznámí a nic neuloží."
+      ],
+      "carries": ["Rozpoznaný text každé stránky", "Pořadí stran", "Čeština a další znaky v Unicode"],
+      "limits": [
+        "DjVu bez textové vrstvy nic nevydá, protože Pageturn nemá OCR.",
+        "Chyby z původního rozpoznávání v textu zůstanou."
+      ],
+      "faq": [
+        {
+          "q": "Proč Pageturn píše, že soubor obsahuje jen obrázky?",
+          "a": "Vaše DjVu nemá textovou vrstvu. Nejdřív potřebuje program na rozpoznání textu (OCR)."
+        },
+        { "q": "Dostanu i obrázky?", "a": "Ne. Stránky jako obrázky získáte převodem DjVu na PDF." },
+        { "q": "Nahrává se soubor na server?", "a": "Ne, dekóduje se ve vašem prohlížeči." }
+      ]
+    },
+    {
+      "from": "djvu",
+      "to": "epub",
+      "description": "Převeďte DjVu na EPUB z jeho textové vrstvy. Text se přizpůsobí displeji. Skeny bez textu převést nejdou. Zdarma.",
+      "lead": "Naskenovanou stránku na telefonu jen přibližujete a posouváte. Když má DjVu textovou vrstvu, uděláte z něj EPUB s písmem, které si zvětšíte.",
+      "body": [
+        "Pageturn vezme text uložený v DjVu a složí z něj kapitoly EPUB. Ve čtečce nebo v telefonu pak změníte velikost písma jako u každé jiné knihy.",
+        "Obrázky a podoba skenu v EPUB nebudou. Pokud vám jde o ně, převeďte DjVu na PDF."
+      ],
+      "carries": [
+        "Rozpoznaný text v pořadí stran",
+        "Odstavce, pokud je textová vrstva rozlišuje",
+        "Název podle jména souboru"
+      ],
+      "limits": [
+        "DjVu bez textové vrstvy na EPUB převést nejde.",
+        "Obrázky a rozvržení stran se nepřenesou.",
+        "Chyby z rozpoznávání textu se neopraví."
+      ],
+      "faq": [
+        {
+          "q": "Jak zjistím, jestli má DjVu text?",
+          "a": "Otevřete ho v Pageturnu a zkuste Hledat. Když najde slovo ze stránky, text v souboru je."
+        },
+        { "q": "Můžou v EPUB zůstat obrázky stran?", "a": "Tímto převodem ne. Na to je převod DjVu na PDF." },
+        { "q": "Přečtu výsledek v Kindlu?", "a": "Ano, pošlete EPUB službou Send to Kindle." }
+      ]
+    },
+    {
+      "from": "cbz",
+      "to": "pdf",
+      "description": "Převeďte komiks CBZ na PDF v prohlížeči. Stránky ve správném pořadí a v plné kvalitě. Zdarma a bez nahrávání.",
+      "lead": "CBZ otevře jen aplikace na komiksy. Jako PDF si ho přečte kdokoli a jde vytisknout.",
+      "body": [
+        "Pageturn seřadí obrázky v archivu podle čísel, každý dá na vlastní stranu a předá je tiskovému oknu, kde zvolíte Uložit jako PDF. Velikost papíru nastavíte předem v části Rozvržení PDF.",
+        "Archiv se rozbalí ve vašem zařízení, takže komiks nikam neposíláte."
+      ],
+      "carries": [
+        "Všechny stránky ve správném pořadí",
+        "Obrázky v plném rozlišení",
+        "Dvoustrany jako jedna strana"
+      ],
+      "limits": [
+        "Stránky jsou obrázky, takže v PDF nejde hledat text.",
+        "Velikost PDF roste s obrázky; dlouhý komiks může být velmi velký."
+      ],
+      "faq": [
+        {
+          "q": "Budou stránky ve správném pořadí?",
+          "a": "Řadí se podle názvů souborů a čísla se berou jako čísla, takže strana 2 je před stranou 10."
+        },
+        {
+          "q": "Dá se udělat menší PDF?",
+          "a": "Zvolte papír A5, stránky budou menší. Samotné obrázky se znovu nekomprimují."
+        },
+        {
+          "q": "Funguje to u mangy čtené zprava doleva?",
+          "a": "Pořadí stran se nemění, takže i v PDF půjdou tak, jak jsou v archivu."
+        }
+      ]
+    },
+    {
+      "from": "cbr",
+      "to": "pdf",
+      "description": "Převeďte komiks CBR (archiv RAR) na PDF v prohlížeči. Zdarma, bez nahrávání a bez dalšího programu.",
+      "lead": "CBR je archiv RAR s obrázky a na telefonu ho bez zvláštní aplikace neotevřete. PDF ano.",
+      "body": [
+        "Pageturn si s archivem RAR poradí přímo v prohlížeči, seřadí stránky a předá je tiskovému oknu. V části Rozvržení PDF vyberte papír, stiskněte Převést a zvolte Uložit jako PDF.",
+        "Nemusíte instalovat WinRAR ani nic jiného a archiv nikam neposíláte."
+      ],
+      "carries": [
+        "Stránky seřazené podle názvů souborů",
+        "Obrázky v původní kvalitě",
+        "Obálka jako první strana"
+      ],
+      "limits": [
+        "Archivy chráněné heslem nebo rozdělené na víc částí se neotevřou.",
+        "V PDF jsou jen obrázky, bez textu."
+      ],
+      "faq": [
+        { "q": "Je CBR totéž co RAR?", "a": "Ano, je to přejmenovaný archiv RAR s obrázky." },
+        {
+          "q": "Proč se můj CBR neotevře?",
+          "a": "Může být zaheslovaný nebo rozdělený na části. Nejdřív ho rozbalte a zabalte znovu bez hesla do jednoho archivu."
+        },
+        { "q": "Jde převést CBR na CBZ?", "a": "Tady ne, komiks uložíte jen jako PDF." }
+      ]
+    },
+    {
+      "from": "txt",
+      "to": "epub",
+      "description": "Udělejte z textu TXT e-knihu EPUB v prohlížeči. Kapitoly se poznají podle nadpisů. Zdarma a bez nahrávání.",
+      "lead": "Textový soubor nemá kapitoly a nepamatuje si, kde jste skončili. V EPUB dostane obsah a místo si pohlídá vaše čtečka.",
+      "body": [
+        "Pageturn rozdělí text na kapitoly tam, kde najde nadpis jako Kapitola 3, spojí natvrdo zalomené řádky do odstavců a uloží EPUB s obsahem.",
+        "Tak dostanete do čtečky vlastní rukopis, povídku z internetu nebo starší knihu ve volném díle."
+      ],
+      "carries": [
+        "Kapitoly podle nadpisů",
+        "Odstavce složené ze zalomených řádků",
+        "Čeština i další písma, uložená v UTF-8",
+        "Obsah vytvořený z kapitol"
+      ],
+      "limits": [
+        "V prostém textu nejsou obrázky ani zvýraznění, takže nebudou ani v EPUB.",
+        "Když se žádné nadpisy nenajdou, dlouhý text se rozdělí na podobně velké části.",
+        "Výstupem je EPUB, ne MOBI; do Kindlu ho pošlete přes Send to Kindle."
+      ],
+      "faq": [
+        {
+          "q": "Jak Pageturn pozná kapitoly?",
+          "a": "Podle řádků jako Kapitola 3, Chapter 3 nebo římské číslice IV a podle nadpisů v Markdownu. Před jakýkoli jiný řádek, kterým má kapitola začít, napište křížek a mezeru."
+        },
+        {
+          "q": "Co když je text ve starém kódování?",
+          "a": "Pageturn kódování rozpozná sám. Přečte i soubory ve Windows-1250, ve kterém se dřív ukládala čeština."
+        },
+        {
+          "q": "Můžu přidat obálku?",
+          "a": "V tomto převodníku ne. EPUB nemá obálku ani titulní stranu a jmenuje se podle souboru."
+        }
+      ]
+    },
+    {
+      "from": "txt",
+      "to": "pdf",
+      "description": "Uložte textový soubor TXT jako PDF v prohlížeči. Zvolíte papír, okraje a čísla stran. Zdarma a bez nahrávání.",
+      "lead": "Textové soubory mívají řádky zalomené natvrdo po pár slovech. Pageturn je spojí do odstavců a vysází na stránky.",
+      "body": [
+        "Hotové stránky dostane tiskové okno prohlížeče. Zvolte Uložit jako PDF a dokument je na disku.",
+        "Papír a okraje nastavíte předem v části Rozvržení PDF, text se jim přizpůsobí."
+      ],
+      "carries": ["Celý text", "Odstavce", "Čeština i nelatinková písma"],
+      "limits": [
+        "Prostý text nemá formátování, takže PDF je jen černý text na bílé.",
+        "Dlouhé řádky v kódu nebo tabulkách se zalomí a sloupce se rozpadnou."
+      ],
+      "faq": [
+        {
+          "q": "Můžu změnit písmo?",
+          "a": "Ano, ve čtečce Pageturn. PDF převezme písmo, řádkování i mezery mezi odstavci, které tam máte nastavené."
+        },
+        {
+          "q": "Zůstane zarovnaný zdrojový kód?",
+          "a": "Spíš ne. Převod je určený pro souvislý text; kód raději vytiskněte přímo z editoru."
+        },
+        { "q": "Nahrává se text někam?", "a": "Ne. Soubor se čte i tiskne ve vašem prohlížeči." }
+      ]
+    },
+    {
+      "from": "html",
+      "to": "epub",
+      "description": "Převeďte uloženou stránku HTML na e-knihu EPUB v prohlížeči. Z nadpisů budou kapitoly, skripty zmizí. Zdarma.",
+      "lead": "Dlouhý článek uložený z webu se lépe čte ve čtečce než v prohlížeči plném reklam. Stačí z něj udělat EPUB.",
+      "body": [
+        "Pageturn odstraní ze stránky skripty, rozdělí ji podle hlavních nadpisů na kapitoly a uloží EPUB. Obrázky, které jsou přímo v souboru, v knize zůstanou.",
+        "Hodí se na články uložené příkazem Uložit stránku jako, na vyexportovanou dokumentaci i na dlouhé příspěvky z blogu."
+      ],
+      "carries": [
+        "Nadpisy jako kapitoly",
+        "Odstavce, seznamy, odkazy a zvýraznění",
+        "Obrázky vložené přímo v souboru"
+      ],
+      "limits": [
+        "Skripty, formuláře a sledovací prvky se záměrně odstraní.",
+        "Obrázky, které jsou jen na webu, se nestáhnou.",
+        "Nabídky a postranní sloupce uložené se stránkou zůstanou jako text."
+      ],
+      "faq": [
+        {
+          "q": "Uvidím obrázky, na které stránka jen odkazuje?",
+          "a": "Ne. Pageturn z webu nic nestahuje, zobrazí jen obrázky vložené v souboru."
+        },
+        {
+          "q": "Vyčistí se HTML?",
+          "a": "Ano, skripty a aktivní obsah se odstraní dřív, než se EPUB zapíše."
+        },
+        { "q": "Jak dostanu článek do Kindlu?", "a": "Převeďte ho na EPUB a pošlete službou Send to Kindle." }
+      ]
+    },
+    {
+      "from": "html",
+      "to": "pdf",
+      "description": "Uložte soubor HTML jako PDF v prohlížeči, bez skriptů a vzhledu webu. Zdarma a bez nahrávání.",
+      "lead": "Když tisknete stránku rovnou z webu, vytiskne se i lišta s cookies a menu přes půl strany. Pageturn vzhled webu zahodí a text s obrázky z uloženého souboru vysází jako knihu.",
+      "body": [
+        "Ze souboru zmizí skripty, nadpisy a odstavce se vysází na stránky a ty dostane tiskové okno, kde zvolíte Uložit jako PDF. Papír nastavíte v části Rozvržení PDF.",
+        "Hodí se na uložené články, dokumentaci a účtenky."
+      ],
+      "carries": [
+        "Nadpisy, odstavce, seznamy a zvýraznění",
+        "Odkazy jako čitelný text",
+        "Obrázky vložené v souboru"
+      ],
+      "limits": [
+        "Vzhled webu nahradí jednoduchá knižní sazba. Texty nabídek uložené se stránkou zůstanou.",
+        "Co stránka načítá skriptem až po otevření, v uloženém souboru není, a tedy ani v PDF."
+      ],
+      "faq": [
+        { "q": "Proč PDF nevypadá jako původní stránka?", "a": "Převod bere obsah a vzhled webu vynechává." },
+        { "q": "Stáhnou se obrázky z webu?", "a": "Ne. V PDF budou jen ty, které jsou vložené v souboru." },
+        { "q": "Nahrává se soubor někam?", "a": "Ne. Čte se a tiskne ve vašem prohlížeči." }
+      ]
+    }
+  ]
+}

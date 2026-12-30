@@ -37,7 +37,8 @@
   closed on its cover (centred: the spread is shifted by a quarter until the first turn) and floats gently while
   idle (paused on hover, off under reduced motion). A spread in the desktop hero column, one page in a portrait
   stage under 820 px. The page first paints the static CSS 3D cover (`public/samples/alice-in-wonderland-cover.jpg`,
-  280x400) in the same box; after `requestIdleCallback` it fetches the sample and dynamically imports
+  280x400) in the same box; once the
+  visitor points at the book or presses "Next page" it fetches the 1.9 MB sample and dynamically imports
   `HeroLiveBook`, which opens and paginates the book and fades in over the cover, so nothing moves. The book is a
   miniature of the real one: it is laid out at a fixed full reader page (`heroGeometry`, the reader's `pageGeometry`
   at 1100x760 for a spread or 620x760 for one page, default typography, running heads, case, edges and floor
@@ -151,24 +152,35 @@
 
 ## SEO pages
 
-- Static, pre-rendered HTML pages in `public/<slug>/index.html` (copied as-is into `dist`, so they need no JS):
-  `mobi-reader`, `epub-reader`, `azw3-reader`, `pdf-reader`, `djvu-reader`, `fb2-reader`, `cbz-cbr-comic-reader`,
-  `how-to-open-mobi-files`, `embed-ebook-reader`, `about`. Shared styling is `public/seo.css` (the app's palette,
-  light and dark). Each page has a unique title and description, canonical, Open Graph/Twitter tags, FAQPage and
-  SoftwareApplication JSON-LD, an "Open a ... file" button to `/`, related links and a shared footer nav.
-- `vercel.json` has no rewrites, so Vercel serves `/<slug>/` from its own file. In `vite.config.ts` the slugs are in
-  `SEO_PAGE_PATH` (`navigateFallbackDenylist`) so an installed PWA does not answer them with the SPA, and
-  `globIgnores` keeps the pages and `seo.css` out of the precache.
-- A new page needs its folder, a `sitemap.xml` entry, a footer link in every page and its slug in `SEO_PAGE_PATH`.
-  Tests: `test/seoPages.test.ts`.
-- Converter landing pages: the hub `convert` and 29 pair pages `<from>-to-<to>` (`mobi-to-epub`, `pdf-to-txt`, ...) are generated, not hand-edited. Content is `scripts/converter-pages.json`; `pnpm seo:converter` (`scripts/converter-pages.mjs`) writes the pages, the `sitemap.xml` entries and the "E-book converter" footer link of the older pages, formatted with prettier so a rerun changes nothing. `SEO_PAGE_PATH` matches `convert` and any `-to-` slug. Each pair's call to action is `/#/convert?from=<from>&to=<to>`. Tests: `test/converterPages.test.ts`.
-- Converter sitemap entries stay where they are on a rerun (inserted at the first converter entry), so `seo:converter`
-  and `seo:blog` can run in any order and a rerun of either changes nothing.
+- Static HTML pages in `public/`, copied as-is into `dist`, so they need no JS. **All of them are generated, never
+  hand-edited**, and formatted with prettier so a rerun changes nothing:
+
+  | Pages                                   | Command              | Content                                                                    |
+  | --------------------------------------- | -------------------- | -------------------------------------------------------------------------- |
+  | 11 guides (`mobi-reader`, `about`, ...) | `pnpm seo:guides`    | `scripts/guides.json`, `scripts/guides/<lang>/` (`meta.json`, `<id>.html`) |
+  | Hub `convert` and 29 `<from>-to-<to>`   | `pnpm seo:converter` | `scripts/converter-pages.json` (English), `converter-pages.<lang>.json`    |
+  | Blog                                    | `pnpm seo:blog`      | `scripts/blog-posts.json`, `scripts/blog/<lang>/`                          |
+
+- The three generators share `scripts/site-data.mjs` (what exists, in which language, at which path),
+  `scripts/site-html.mjs` (head, header, footer, FAQ, breadcrumbs, JSON-LD) and `scripts/sitemap.mjs`, which writes the
+  whole `sitemap.xml` with real `lastmod` dates. A changed title, path or footer label needs all three commands.
+- **Languages**: guides and converter pages exist in English at the root and in Czech under `/cs/` with Czech slugs. A
+  language is built once `scripts/guides/<lang>/meta.json` exists; it then needs all 11 guides and
+  `converter-pages.<lang>.json` with all pairs. Texts link the English path (`/mobi-reader/`); the generator turns it
+  into the page's own language. Add the language to `src/ui/siteLinks.ts`, which gives the app's footer its links.
+- `updated` in `guides.json` and `converter-pages.json`, and a post's `updated` in `blog-posts.json`, set `dateModified`
+  and `lastmod`: change it when the text changes. A claim about the app is tried in the app before it is written.
+- Shared styling is `public/seo.css` (the app's palette, light and dark). `public/404.html` answers unknown addresses
+  (`noindex`). `vercel.json` has no rewrites, so Vercel serves each folder from its own file. In `vite.config.ts`,
+  `SEO_PAGE_PATH` (`navigateFallbackDenylist`) keeps an installed PWA from answering these paths with the app; it
+  matches the English slugs, any `-to-` slug, `blog` and everything under a two-letter language folder. `globIgnores`
+  keeps the pages, `404.html` and `seo.css` out of the precache.
+- Each pair's call to action is `/#/convert?from=<from>&to=<to>`. Tests: `test/seoPages.test.ts` (guides, Czech pages,
+  app footer links), `test/converterPages.test.ts`.
 - **Blog**: static, generated articles. English lives at `/blog/` and `/blog/<slug>/`, every other language at
   `/<lang>/blog/` and `/<lang>/blog/<localized slug>/` (`SEO_PAGE_PATH` matches `blog` and `<xx>/blog`; `globIgnores`
   keeps `blog/**` and `*/blog/**` out of the precache). `pnpm seo:blog` (`scripts/blog-pages.mjs`) writes the pages,
-  the sitemap entries (with `xhtml:link` alternates) and the "Blog" link in the shared footer, formatted with prettier
-  so a rerun changes nothing; it deletes and rewrites every `blog` folder, so never hand-edit `public/**/blog/`.
+  formatted with prettier so a rerun changes nothing; it deletes and rewrites every `blog` folder, so never hand-edit `public/**/blog/`.
   - `scripts/blog-posts.json` is shared and language-free: the 19 app languages (`code`, `name`, `dir`, same as
     `src/i18n/locales.ts`) and per post its `id` (the English slug), `date`, `related` post ids, `guides` (hrefs of
     static pages) and `cta` (an app link: `/`, `/#/convert?...` or `/?url=...`). Posts are listed newest first, ties
@@ -182,8 +194,9 @@
   - Every page has `<html lang>` (`dir="rtl"` for Arabic), canonical, hreflang alternates for each existing
     translation plus `x-default` (English), a language switcher, breadcrumbs, `BlogPosting` (`Blog` on the index)
     and `BreadcrumbList` JSON-LD, two calls to action into the app and the header's "Open the reader" button. The
-    footer is the shared English footer. Static guide links stay on the English pages.
-  - All 19 app languages have every post; the test fails when one is missing. The app footer's "Blog" link opens
+    footer and the guide links are Czech on Czech pages and English on the rest.
+  - All 19 app languages have the first 11 posts; `send-epub-to-kindle` and `open-epub-files` are English and Czech
+    only, and the test fails on any other gap. The app footer's "Blog" link opens
     the reader's own language (`blogHref` and `BLOG_LOCALES` in `src/ui/SiteFooter.tsx`, `test/siteFooter.test.ts`).
   - Tests: `test/blogPages.test.ts`. A new language: add `scripts/blog/<lang>/`, run `pnpm seo:blog`, add the code to
     `BLOG_LOCALES`, run the tests.
@@ -242,7 +255,7 @@ left), hi, ja, ko, zh (Simplified) and id. There is no i18n dependency; the code
   do not mirror; book pages keep the book's own direction. Book content is never translated.
 - **Not translated**: the static pages in `public/` (SEO), product and format names, units (kB, MB, px).
 - **Add a language**: add `{ code, name, dir }` to `LOCALES`, create `messages/<code>.ts` typed `Messages`,
-  register it in `messages/index.ts`. `test/i18n.test.ts` checks every key, its placeholders and plural forms.
+  register it in `LOADERS` in `messages/index.ts` (each language loads on its own) and in `messages/all.ts` (tests). `test/i18n.test.ts` checks every key, its placeholders and plural forms.
   The full steps are in `CONTRIBUTING.md` (Add a language); translator notes (tone, placeholders, plurals, RTL, what
   not to translate) in `src/i18n/messages/README.md`. `pnpm i18n:status [code]` (`scripts/i18n-status.mjs`) prints
   per locale the keys missing, still identical to English and extra; it exits 1 on missing or extra keys.

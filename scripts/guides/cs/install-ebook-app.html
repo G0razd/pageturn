@@ -1,0 +1,43 @@
+<h1>Instalace Pageturnu a otevírání e-knih ze složky</h1>
+<p class="lead">
+  Nainstalovaný Pageturn spustíte z nabídky Start nebo z Docku, funguje bez připojení a nabízí se v nabídce
+  Otevřít v programu u každého formátu, který čte.
+</p>
+<p><a class="button" href="/">Otevřít Pageturn</a></p>
+<h2>Instalace na počítači</h2>
+<ol>
+  <li>Otevřete Pageturn v prohlížeči Chrome, Edge nebo Brave ve Windows, macOS, Linuxu nebo ChromeOS.</li>
+  <li>Stiskněte ikonu instalace na konci adresního řádku, nebo zvolte instalaci v nabídce prohlížeče.</li>
+  <li>Spusťte Pageturn jednou z nové ikony, aby prohlížeč zaregistroval typy souborů.</li>
+</ol>
+<p class="note">
+  Máte Pageturn nainstalovaný déle a některý formát chybí? Jednou ho otevřete a restartujte. Prohlížeč seznam
+  aktualizuje a jednou se zeptá, jestli smí Pageturn otevírat soubory.
+</p>
+<h2>Otevření knihy ze složky</h2>
+<p>
+  Klikněte na knihu pravým tlačítkem, zvolte Otevřít v programu a pak Pageturn. Nabízí se pro MOBI, AZW, AZW3,
+  PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT a RTF.
+</p>
+<p>
+  Aby se formát v Pageturnu otevíral vždy, zvolte Zvolit jinou aplikaci, vyberte Pageturn a potvrďte volbu
+  Vždy. Archivy, textové soubory a weby zůstanou u svého programu, dokud to sami nezměníte.
+</p>
+<h2>Ikony souborů ve Windows</h2>
+<p>
+  Chrome, Edge a Brave nedávají souborům nainstalovaných webových aplikací ikonu, takže knihy vypadají jako
+  prázdný list. Skript pro PowerShell dá každému formátu vlastní. Mění jen nastavení vašeho uživatelského účtu
+  a nepotřebuje práva správce.
+</p>
+<p>Spusťte ho v PowerShellu, až budete mít Pageturn nainstalovaný a jednou v něm otevřete knihu:</p>
+<pre><code>&amp; ([scriptblock]::Create((irm https://pageturn-ebook-reader.vercel.app/windows/pageturn-file-icons.ps1)))</code></pre>
+<p>
+  Nebo si <a href="/windows/pageturn-file-icons.ps1" download>skript stáhněte</a>, přečtěte a spusťte příkazem
+  <code>powershell -ExecutionPolicy Bypass -File pageturn-file-icons.ps1</code>. S parametrem
+  <code>-Remove</code> vrátí původní stav. Pokud ikony zmizí po aktualizaci prohlížeče, spusťte skript znovu.
+</p>
+<h2>Telefon a tablet</h2>
+<p>
+  Na Androidu i iPhonu si Pageturn přidáte na plochu. Knihy ale otevírejte přímo v něm; zůstanou v jeho
+  knihovně.
+</p>

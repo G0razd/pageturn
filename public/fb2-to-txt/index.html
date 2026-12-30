@@ -9,11 +9,15 @@
       content="Extract the text of an FB2 book as a plain TXT file in your browser. UTF-8, chapters in order, free, no upload."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-txt/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert FB2 to TXT Online — Free, Private" />
     <meta
       property="og:description"
@@ -33,6 +37,15 @@
       [
         {
           "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert FB2 to TXT Online — Free, Private",
+          "description": "Extract the text of an FB2 book as a plain TXT file in your browser. UTF-8, chapters in order, free, no upload.",
+          "url": "https://pageturn-ebook-reader.vercel.app/fb2-to-txt/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
+        {
+          "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
             {
@@ -48,7 +61,7 @@
               "name": "Is the book annotation included?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "The annotation is written at the top as plain text, followed by the chapters."
+                "text": "No. The file starts with the title and author, followed by the chapters."
               }
             },
             {
@@ -75,14 +88,38 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose TXT as the target format",
-              "text": "Choose TXT as the target format."
+              "name": "Choose TXT as the target format and press Convert",
+              "text": "Choose TXT as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Save the text file",
-              "text": "Save the text file, or press Copy all text to keep the book on your clipboard."
+              "name": "The text file is saved to your downloads",
+              "text": "The text file is saved to your downloads. Open it in any editor."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "FB2 to TXT",
+              "item": "https://pageturn-ebook-reader.vercel.app/fb2-to-txt/"
             }
           ]
         }
@@ -91,9 +128,20 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">FB2 to TXT</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/fb2-na-txt/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert FB2 to TXT in your browser</h1>
       <p class="lead">
         FictionBook wraps text in XML tags. If all you need is the words, TXT removes the markup and leaves a
@@ -108,7 +156,7 @@
         Pageturn reads the FB2 sections in order and writes the text with their titles. Poems keep their line
         breaks, and paragraphs are separated by blank lines.
       </p>
-      <p>Images, cover and annotations' styling are not part of a TXT file.</p>
+      <p>Images, the cover and the annotation are not part of the TXT file.</p>
       <h2>What carries over</h2>
       <ul>
         <li>Text of every section</li>
@@ -119,13 +167,13 @@
       <h2>Limits to know about</h2>
       <ul>
         <li>Pictures and formatting are dropped.</li>
-        <li>Footnotes are written where the book refers to them, not linked.</li>
+        <li>Footnotes are written at the end, not linked from the text.</li>
       </ul>
       <h2>How to convert FB2 to TXT</h2>
       <ol>
         <li>Open the converter and drop your FB2 file on it, or choose it from your device.</li>
-        <li>Choose TXT as the target format.</li>
-        <li>Save the text file, or press Copy all text to keep the book on your clipboard.</li>
+        <li>Choose TXT as the target format and press Convert.</li>
+        <li>The text file is saved to your downloads. Open it in any editor.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=fb2&amp;to=txt">Convert FB2 to TXT</a></p>
       <h2>Frequently asked questions</h2>
@@ -135,15 +183,16 @@
         the file.
       </p>
       <h3>Is the book annotation included?</h3>
-      <p>The annotation is written at the top as plain text, followed by the chapters.</p>
+      <p>No. The file starts with the title and author, followed by the chapters.</p>
       <h3>Can I keep the formatting?</h3>
       <p>Convert the FB2 to EPUB instead; that keeps sections, emphasis and images.</p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/fb2-to-epub/">FB2 to EPUB</a></li>
         <li><a href="/fb2-to-pdf/">FB2 to PDF</a></li>
         <li><a href="/mobi-to-txt/">MOBI to TXT</a></li>
+        <li><a href="/fb2-reader/">FB2 reader</a></li>
       </ul>
     </main>
     <footer class="site-footer">

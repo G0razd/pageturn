@@ -9,11 +9,15 @@
       content="Save an HTML file as a PDF in your browser through the print dialog. Clean, sanitised output. Free and private, no upload."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/html-na-pdf/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert HTML to PDF Online — Free, Private" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert HTML to PDF Online — Free, Private",
+          "description": "Save an HTML file as a PDF in your browser through the print dialog. Clean, sanitised output. Free and private, no upload.",
+          "url": "https://pageturn-ebook-reader.vercel.app/html-to-pdf/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -72,8 +85,8 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose PDF as the target format",
-              "text": "Choose PDF as the target format."
+              "name": "Choose PDF as the target format and press Convert",
+              "text": "Choose PDF as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
@@ -82,19 +95,54 @@
               "text": "When the print window opens, set the destination to Save as PDF and press Save."
             }
           ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "HTML to PDF",
+              "item": "https://pageturn-ebook-reader.vercel.app/html-to-pdf/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">HTML to PDF</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/html-na-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert HTML to PDF in your browser</h1>
       <p class="lead">
-        Printing a saved web page straight from the browser often drags along menus and cookie banners. This
-        renders only the content.
+        Printing a saved web page straight from the browser often drags along menus and cookie banners.
+        Pageturn drops the site's design and sets the text and pictures of the saved file as plain pages.
       </p>
       <p><a class="button" href="/#/convert?from=html&amp;to=pdf">Convert HTML to PDF</a></p>
       <p class="note">
@@ -102,8 +150,9 @@
       </p>
       <h2>Why turn HTML into PDF</h2>
       <p>
-        Pageturn cleans the HTML, drops scripts and active elements, lays out the headings and paragraphs in a
-        calm reading style and sends them to the print dialog. Choose Save as PDF and set the paper size.
+        Pageturn cleans the HTML, drops scripts and active elements, lays out the headings and paragraphs and
+        sends them to the print dialog, where you choose Save as PDF. The paper size is in the PDF layout
+        form.
       </p>
       <p>It suits articles, documentation exports and receipts that you saved as a file.</p>
       <h2>What carries over</h2>
@@ -114,7 +163,7 @@
       </ul>
       <h2>Limits to know about</h2>
       <ul>
-        <li>Page-specific design and CSS are replaced by a plain reading style.</li>
+        <li>The site's design is replaced by a plain reading style. Menu texts saved with the page stay.</li>
         <li>
           Content loaded by scripts after the page opened is not in the saved file and so not in the PDF.
         </li>
@@ -122,7 +171,7 @@
       <h2>How to convert HTML to PDF</h2>
       <ol>
         <li>Open the converter and drop your HTML file on it, or choose it from your device.</li>
-        <li>Choose PDF as the target format.</li>
+        <li>Choose PDF as the target format and press Convert.</li>
         <li>When the print window opens, set the destination to Save as PDF and press Save.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=html&amp;to=pdf">Convert HTML to PDF</a></p>
@@ -138,7 +187,7 @@
       <p>No. It is read and printed locally.</p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/html-to-epub/">HTML to EPUB</a></li>
         <li><a href="/mobi-to-pdf/">MOBI to PDF</a></li>
         <li><a href="/azw3-to-pdf/">AZW3 to PDF</a></li>

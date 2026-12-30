@@ -1,0 +1,44 @@
+<h1>Embed an e-book reader and share links</h1>
+<p class="lead">
+  Pageturn can open a book from a web address, share a link that reopens at the same place, and run inside an
+  iframe on your own site.
+</p>
+<p><a class="button" href="/">Open the reader</a></p>
+<p class="note">
+  Your file is opened inside your browser and is never uploaded to a server, so the book stays private.
+</p>
+<h2>Overview</h2>
+<p>
+  If you publish an e-book, a manual or a public-domain text as a file, readers usually have to download it
+  and find an app to open it. With Pageturn you can give them a link instead. The reader loads the file from
+  its address and opens it in the browser.
+</p>
+<p>
+  The same reader can be embedded in a page with an iframe. In embed mode the library, back button and install
+  prompt are hidden, nothing is saved to the visitor's browser, and a small link lets them open the book in
+  the full app.
+</p>
+<h2>Steps</h2>
+<ol>
+  <li>
+    Host your e-book file at a public web address. The server must allow the file to be fetched, or Pageturn
+    falls back to its own proxy.
+  </li>
+  <li>Build the link as the Pageturn address followed by ?url= and the encoded file address.</li>
+  <li>
+    To restore a position, add the at parameter that the share menu generates when you copy a link from the
+    reader.
+  </li>
+  <li>To embed, put the same link with &amp;embed=1 into the src of an iframe on your page.</li>
+  <li>Open the link once yourself to check that the book loads before you publish it.</li>
+</ol>
+<h2>Good to know</h2>
+<ul>
+  <li>
+    The share menu in the reader copies a link with the current position when the book was opened from a web
+    address
+  </li>
+  <li>The same menu offers a ready-made iframe embed code</li>
+  <li>A book opened from a local file cannot be shared, because the file lives only on your device</li>
+  <li>Files over 100 MB, web pages and non-public addresses are refused</li>
+</ul>

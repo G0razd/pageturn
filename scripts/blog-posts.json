@@ -99,6 +99,20 @@
   ],
   "posts": [
     {
+      "id": "send-epub-to-kindle",
+      "date": "2026-12-30",
+      "related": ["open-epub-files", "convert-mobi-to-epub-free", "epub-vs-mobi-vs-azw3"],
+      "guides": ["/mobi-to-epub/", "/fb2-to-epub/", "/epub-reader/"],
+      "cta": "/#/convert?from=mobi&to=epub"
+    },
+    {
+      "id": "open-epub-files",
+      "date": "2026-12-30",
+      "related": ["send-epub-to-kindle", "epub-vs-mobi-vs-azw3", "print-an-ebook-as-pdf"],
+      "guides": ["/epub-reader/", "/epub-to-pdf/", "/install-ebook-app/"],
+      "cta": "/"
+    },
+    {
       "id": "fix-broken-characters-in-ebooks",
       "date": "2026-12-07",
       "related": ["convert-mobi-to-epub-free", "epub-vs-mobi-vs-azw3", "what-is-an-fb2-file"],
@@ -108,21 +122,36 @@
     {
       "id": "read-kindle-books-without-a-kindle",
       "date": "2026-12-07",
-      "related": ["epub-vs-mobi-vs-azw3", "convert-mobi-to-epub-free", "free-public-domain-ebooks"],
+      "related": [
+        "send-epub-to-kindle",
+        "epub-vs-mobi-vs-azw3",
+        "convert-mobi-to-epub-free",
+        "free-public-domain-ebooks"
+      ],
       "guides": ["/mobi-reader/", "/azw3-reader/", "/how-to-open-mobi-files/"],
       "cta": "/"
     },
     {
       "id": "epub-vs-mobi-vs-azw3",
       "date": "2026-12-07",
-      "related": ["convert-mobi-to-epub-free", "read-kindle-books-without-a-kindle", "what-is-an-fb2-file"],
+      "related": [
+        "open-epub-files",
+        "convert-mobi-to-epub-free",
+        "read-kindle-books-without-a-kindle",
+        "what-is-an-fb2-file"
+      ],
       "guides": ["/epub-reader/", "/mobi-reader/", "/azw3-reader/", "/convert/"],
       "cta": "/"
     },
     {
       "id": "convert-mobi-to-epub-free",
       "date": "2026-12-07",
-      "related": ["epub-vs-mobi-vs-azw3", "read-kindle-books-without-a-kindle", "print-an-ebook-as-pdf"],
+      "related": [
+        "send-epub-to-kindle",
+        "epub-vs-mobi-vs-azw3",
+        "read-kindle-books-without-a-kindle",
+        "print-an-ebook-as-pdf"
+      ],
       "guides": ["/mobi-to-epub/", "/azw3-to-epub/", "/convert/"],
       "cta": "/#/convert?from=mobi&to=epub"
     },
@@ -150,7 +179,12 @@
     {
       "id": "free-public-domain-ebooks",
       "date": "2026-12-07",
-      "related": ["read-kindle-books-without-a-kindle", "read-ebooks-offline", "epub-vs-mobi-vs-azw3"],
+      "related": [
+        "open-epub-files",
+        "read-kindle-books-without-a-kindle",
+        "read-ebooks-offline",
+        "epub-vs-mobi-vs-azw3"
+      ],
       "guides": ["/epub-reader/", "/embed-ebook-reader/", "/djvu-reader/"],
       "cta": "/?url=https%3A%2F%2Fpageturn-ebook-reader.vercel.app%2Fsamples%2Falice-in-wonderland.azw3"
     },
@@ -163,7 +197,8 @@
         "read-comics-cbz-cbr-in-the-browser"
       ],
       "guides": ["/install-ebook-app/", "/about/"],
-      "cta": "/"
+      "cta": "/",
+      "updated": "2026-12-30"
     },
     {
       "id": "read-ebooks-offline",
@@ -181,7 +216,8 @@
         "read-djvu-files-on-a-phone"
       ],
       "guides": ["/epub-to-pdf/", "/mobi-to-pdf/", "/convert/"],
-      "cta": "/#/convert?from=epub&to=pdf"
+      "cta": "/#/convert?from=epub&to=pdf",
+      "updated": "2026-12-30"
     }
   ]
 }

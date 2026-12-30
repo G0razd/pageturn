@@ -9,11 +9,15 @@
       content="Read EPUB books online for free in your browser. Animated page turns, scroll view, search and offline mode. Nothing is uploaded."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-epub/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free EPUB Reader Online — Read EPUB in Browser | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free EPUB Reader Online — Read EPUB in Browser | Pageturn",
+          "description": "Read EPUB books online for free in your browser. Animated page turns, scroll view, search and offline mode. Nothing is uploaded.",
+          "url": "https://pageturn-ebook-reader.vercel.app/epub-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -82,30 +95,58 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "EPUB reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/epub-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">EPUB reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-epub/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online EPUB reader</h1>
       <p class="lead">
         Pageturn is a free EPUB reader that runs in your browser. Open an .epub file from your device and read
         it with page turns or a scrolling view.
       </p>
-      <p><a class="button" href="/">Open a EPUB file</a></p>
+      <p><a class="button" href="/">Open an EPUB file</a></p>
       <p class="note">
         Your file is opened inside your browser and is never uploaded to a server, so the book stays private.
       </p>
-      <h2>What is a EPUB file?</h2>
+      <h2>What is an EPUB file?</h2>
       <p>
         EPUB is the open e-book standard maintained by the W3C and used by most e-book stores and libraries
         outside the Kindle ecosystem. Inside, an EPUB is a ZIP archive of XHTML chapters, images and
@@ -117,9 +158,9 @@
         and just want to read them without installing yet another app. Pageturn handles EPUB 2 and EPUB 3
         files and shows them in the same reader it uses for every other format.
       </p>
-      <h2>How to open a EPUB file</h2>
+      <h2>How to open an EPUB file</h2>
       <ol>
-        <li>Press the Open a EPUB file button on this page to go to the reader.</li>
+        <li>Press the Open an EPUB file button on this page to go to the reader.</li>
         <li>Choose your EPUB file from your device, or drag it onto the page.</li>
         <li>Read it as a book with page turns, or switch to the scroll view.</li>
         <li>Use the table of contents and search to move around; your position is saved in the library.</li>
@@ -150,12 +191,15 @@
       <p>Yes. Full-text search finds words across all chapters and jumps to the match.</p>
       <h3>Does it open protected EPUB files from a store?</h3>
       <p>No. Books locked with DRM cannot be opened, because Pageturn does not remove DRM.</p>
-      <p><a class="button" href="/">Open a EPUB file</a></p>
+      <p><a class="button" href="/">Open an EPUB file</a></p>
       <h2>Related pages</h2>
       <ul>
+        <li><a href="/epub-to-pdf/">EPUB to PDF</a></li>
         <li><a href="/mobi-reader/">MOBI reader</a></li>
         <li><a href="/pdf-reader/">PDF reader</a></li>
-        <li><a href="/embed-ebook-reader/">Embed and share links</a></li>
+        <li><a href="/install-ebook-app/">Install and open with</a></li>
+        <li><a href="/blog/open-epub-files/">How to Open an EPUB File on Any Device</a></li>
+        <li><a href="/blog/send-epub-to-kindle/">How to Send an EPUB to Your Kindle</a></li>
       </ul>
     </main>
     <footer class="site-footer">

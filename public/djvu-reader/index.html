@@ -9,11 +9,15 @@
       content="Open DjVu documents online for free in your browser. Page-flip view, no plugin, no upload, works offline. Read .djvu and .djv files."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-djvu/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free DjVu Reader Online — Open DjVu in Browser | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free DjVu Reader Online — Open DjVu in Browser | Pageturn",
+          "description": "Open DjVu documents online for free in your browser. Page-flip view, no plugin, no upload, works offline. Read .djvu and .djv files.",
+          "url": "https://pageturn-ebook-reader.vercel.app/djvu-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -71,20 +84,48 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "DjVu reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/djvu-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">DjVu reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-djvu/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online DjVu reader</h1>
       <p class="lead">
         Pageturn opens .djvu and .djv files in your browser, with no plugin and no upload. Read scanned books
@@ -138,8 +179,10 @@
       <h2>Related pages</h2>
       <ul>
         <li><a href="/pdf-reader/">PDF reader</a></li>
-        <li><a href="/cbz-cbr-comic-reader/">CBZ/CBR comic reader</a></li>
+        <li><a href="/djvu-to-pdf/">DjVu to PDF</a></li>
+        <li><a href="/djvu-to-txt/">DjVu to TXT</a></li>
         <li><a href="/about/">About</a></li>
+        <li><a href="/blog/read-djvu-files-on-a-phone/">How to Read DjVu Files on a Phone</a></li>
       </ul>
     </main>
     <footer class="site-footer">

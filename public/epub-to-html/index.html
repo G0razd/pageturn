@@ -9,11 +9,19 @@
       content="Turn an EPUB into one clean HTML page in your browser. Chapters, headings and links kept. Free, private, nothing uploaded."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-html/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/epub-to-html/"
+    />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert EPUB to HTML Online — Free, Private" />
     <meta
       property="og:description"
@@ -31,6 +39,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert EPUB to HTML Online — Free, Private",
+          "description": "Turn an EPUB into one clean HTML page in your browser. Chapters, headings and links kept. Free, private, nothing uploaded.",
+          "url": "https://pageturn-ebook-reader.vercel.app/epub-to-html/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -56,7 +73,7 @@
               "name": "What about the images?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use EPUB or PDF as the target when you want pictures, since a single plain HTML page does not carry them."
+                "text": "They are inside the HTML file, so there is no folder of pictures to keep next to it."
               }
             }
           ]
@@ -75,14 +92,38 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose HTML as the target format",
-              "text": "Choose HTML as the target format."
+              "name": "Choose HTML as the target format and press Convert",
+              "text": "Choose HTML as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Save the HTML file and open it in any browser",
-              "text": "Save the HTML file and open it in any browser, online or offline."
+              "name": "The HTML file is saved to your downloads",
+              "text": "The HTML file is saved to your downloads. Open it in any browser, online or offline."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "EPUB to HTML",
+              "item": "https://pageturn-ebook-reader.vercel.app/epub-to-html/"
             }
           ]
         }
@@ -91,9 +132,20 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">EPUB to HTML</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/epub-na-html/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert EPUB to HTML in your browser</h1>
       <p class="lead">
         An EPUB is a zip of web pages. Sometimes you want them as one page: for a website, a quick read on any
@@ -105,26 +157,29 @@
       </p>
       <h2>Why turn EPUB into HTML</h2>
       <p>
-        Pageturn merges the chapters into a single HTML document, keeps headings, paragraphs, emphasis and
-        links, and removes scripts and unsafe markup on the way. The page opens in any browser, offline.
+        Pageturn merges the chapters into a single HTML document, keeps headings, paragraphs, emphasis, links
+        and pictures, and removes scripts and unsafe markup on the way. The page opens in any browser,
+        offline.
       </p>
       <p>It is the right target when you want formatting kept but have no use for e-book packaging.</p>
       <h2>What carries over</h2>
       <ul>
         <li>Headings, paragraphs, lists and emphasis</li>
         <li>Links between and within chapters</li>
-        <li>Chapter order</li>
+        <li>Pictures, stored inside the HTML file itself</li>
+        <li>Chapter order and a linked contents list</li>
+        <li>The publisher's CSS styling, except fonts</li>
       </ul>
       <h2>Limits to know about</h2>
       <ul>
         <li>Scripts and unsafe elements are removed on purpose.</li>
-        <li>Publisher CSS is replaced by a plain stylesheet.</li>
+        <li>Pictures are stored inside the page, so an illustrated book makes a large HTML file.</li>
       </ul>
       <h2>How to convert EPUB to HTML</h2>
       <ol>
         <li>Open the converter and drop your EPUB file on it, or choose it from your device.</li>
-        <li>Choose HTML as the target format.</li>
-        <li>Save the HTML file and open it in any browser, online or offline.</li>
+        <li>Choose HTML as the target format and press Convert.</li>
+        <li>The HTML file is saved to your downloads. Open it in any browser, online or offline.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=epub&amp;to=html">Convert EPUB to HTML</a></p>
       <h2>Frequently asked questions</h2>
@@ -136,16 +191,14 @@
       <h3>Will it work offline?</h3>
       <p>Yes, it is a normal file that opens in any browser without a connection.</p>
       <h3>What about the images?</h3>
-      <p>
-        Use EPUB or PDF as the target when you want pictures, since a single plain HTML page does not carry
-        them.
-      </p>
+      <p>They are inside the HTML file, so there is no folder of pictures to keep next to it.</p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/epub-to-pdf/">EPUB to PDF</a></li>
         <li><a href="/epub-to-txt/">EPUB to TXT</a></li>
         <li><a href="/epub-to-md/">EPUB to Markdown</a></li>
+        <li><a href="/epub-reader/">EPUB reader</a></li>
       </ul>
     </main>
     <footer class="site-footer">

@@ -9,11 +9,15 @@
       content="Read PDF files online as a page-flip book. Free, private, no upload, with search and offline use. Open a PDF from your device."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-pdf/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free PDF Reader Online — Flipbook Viewer | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free PDF Reader Online — Flipbook Viewer | Pageturn",
+          "description": "Read PDF files online as a page-flip book. Free, private, no upload, with search and offline use. Open a PDF from your device.",
+          "url": "https://pageturn-ebook-reader.vercel.app/pdf-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -72,7 +85,7 @@
               "name": "Can I read password-protected PDFs?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Pageturn does not offer a password prompt, so encrypted PDFs may not open."
+                "text": "Yes, if you know the password. Pageturn asks for it when you open the file and uses it only on your device."
               }
             }
           ]
@@ -82,20 +95,48 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "PDF reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/pdf-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">PDF reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-pdf/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online PDF reader with page flip</h1>
       <p class="lead">
         Pageturn opens a PDF from your device and shows it as a book with animated page turns. Everything
@@ -149,13 +190,18 @@
         Yes. Add ?url= and the address of the PDF to the Pageturn address, if the file is publicly reachable.
       </p>
       <h3>Can I read password-protected PDFs?</h3>
-      <p>Pageturn does not offer a password prompt, so encrypted PDFs may not open.</p>
+      <p>
+        Yes, if you know the password. Pageturn asks for it when you open the file and uses it only on your
+        device.
+      </p>
       <p><a class="button" href="/">Open a PDF file</a></p>
       <h2>Related pages</h2>
       <ul>
         <li><a href="/djvu-reader/">DjVu reader</a></li>
         <li><a href="/epub-reader/">EPUB reader</a></li>
-        <li><a href="/embed-ebook-reader/">Embed and share links</a></li>
+        <li><a href="/pdf-to-epub/">PDF to EPUB</a></li>
+        <li><a href="/pdf-to-txt/">PDF to TXT</a></li>
+        <li><a href="/blog/print-an-ebook-as-pdf/">How to Print an E-book or Save It as a PDF</a></li>
       </ul>
     </main>
     <footer class="site-footer">

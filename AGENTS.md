@@ -49,7 +49,8 @@ Use the local binaries or the package scripts, never `npx`. `corepack pnpm forma
 - Free books: data in `src/catalog/books/<lang>.json`, schema `src/catalog/books/schema.json`, loaded by
   `src/catalog/freeBooks.ts`. Check new entries with `corepack pnpm check:free-books <lang>` (network) and
   `test/freeBooks.test.ts` (shape, no network).
-- Generated pages, never hand-edited: converter pages (`corepack pnpm seo:converter`, content in
+- Generated pages, never hand-edited: guides (`corepack pnpm seo:guides`, content in `scripts/guides/<lang>/`),
+  converter pages (`corepack pnpm seo:converter`, content in
   `scripts/converter-pages.json`) and the blog (`corepack pnpm seo:blog`, content in `scripts/blog-posts.json` and
   `scripts/blog/<lang>/`). Rerun the generator and its test instead.
 

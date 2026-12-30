@@ -9,11 +9,15 @@
       content="Open AZW3 and KF8 Kindle e-books online for free. No Kindle needed. Page-flip view, search, offline use, files never uploaded."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-azw3/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free AZW3 Reader Online — Open Kindle Files | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free AZW3 Reader Online — Open Kindle Files | Pageturn",
+          "description": "Open AZW3 and KF8 Kindle e-books online for free. No Kindle needed. Page-flip view, search, offline use, files never uploaded.",
+          "url": "https://pageturn-ebook-reader.vercel.app/azw3-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -71,30 +84,58 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "AZW3 reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/azw3-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">AZW3 reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-azw3/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online AZW3 reader</h1>
       <p class="lead">
         Open an AZW3 e-book in your browser without a Kindle device or app. Pageturn reads the file locally
         and shows it as a book you can flip through.
       </p>
-      <p><a class="button" href="/">Open a AZW3 file</a></p>
+      <p><a class="button" href="/">Open an AZW3 file</a></p>
       <p class="note">
         Your file is opened inside your browser and is never uploaded to a server, so the book stays private.
       </p>
-      <h2>What is a AZW3 file?</h2>
+      <h2>What is an AZW3 file?</h2>
       <p>
         AZW3, also called KF8 or Kindle Format 8, is the format Amazon introduced after MOBI. It supports
         richer layout and styling than MOBI, such as better typography and embedded fonts, while keeping the
@@ -106,9 +147,9 @@
         ecosystem. Pageturn parses it in the browser, including combined MOBI and KF8 files, and gives you
         chapters, images and links.
       </p>
-      <h2>How to open a AZW3 file</h2>
+      <h2>How to open an AZW3 file</h2>
       <ol>
-        <li>Press the Open a AZW3 file button on this page to go to the reader.</li>
+        <li>Press the Open an AZW3 file button on this page to go to the reader.</li>
         <li>Choose your AZW3 file from your device, or drag it onto the page.</li>
         <li>Read it as a book with page turns, or switch to the scroll view.</li>
         <li>Use the table of contents and search to move around; your position is saved in the library.</li>
@@ -137,12 +178,14 @@
       </p>
       <h3>Is anything uploaded?</h3>
       <p>No. The file is read on your device only.</p>
-      <p><a class="button" href="/">Open a AZW3 file</a></p>
+      <p><a class="button" href="/">Open an AZW3 file</a></p>
       <h2>Related pages</h2>
       <ul>
         <li><a href="/mobi-reader/">MOBI reader</a></li>
         <li><a href="/epub-reader/">EPUB reader</a></li>
-        <li><a href="/how-to-open-mobi-files/">How to open MOBI files</a></li>
+        <li><a href="/azw3-to-epub/">AZW3 to EPUB</a></li>
+        <li><a href="/azw3-to-pdf/">AZW3 to PDF</a></li>
+        <li><a href="/blog/epub-vs-mobi-vs-azw3/">EPUB vs MOBI vs AZW3: E-book Formats Explained</a></li>
       </ul>
     </main>
     <footer class="site-footer">

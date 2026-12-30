@@ -9,11 +9,15 @@
       content="Turn a plain TXT file into an EPUB e-book in your browser, with chapters detected. Free, private, nothing is uploaded."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/txt-na-epub/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert TXT to EPUB Online — Free, Private" />
     <meta
       property="og:description"
@@ -33,6 +37,15 @@
       [
         {
           "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert TXT to EPUB Online — Free, Private",
+          "description": "Turn a plain TXT file into an EPUB e-book in your browser, with chapters detected. Free, private, nothing is uploaded.",
+          "url": "https://pageturn-ebook-reader.vercel.app/txt-to-epub/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
+        {
+          "@context": "https://schema.org",
           "@type": "FAQPage",
           "mainEntity": [
             {
@@ -40,7 +53,7 @@
               "name": "How are chapters found?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "From lines that look like headings, such as Chapter 3 or Part II. If your file uses another pattern, it stays one section."
+                "text": "From lines that read Chapter 3, Kapitola 3 or a Roman numeral such as IV, and from Markdown headings. Put # and a space in front of any other line that should start a chapter."
               }
             },
             {
@@ -48,7 +61,7 @@
               "name": "My text has odd characters. What now?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Pageturn detects the file's encoding and flags text that looks broken, so you can choose a better one."
+                "text": "Pageturn detects the file's encoding. A file saved in an old Central or Western European encoding is read correctly without any setting."
               }
             },
             {
@@ -56,7 +69,7 @@
               "name": "Can I add a cover?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Not in this converter. The EPUB gets a plain generated title page."
+                "text": "Not in this converter. The EPUB has no cover and no title page; the file name becomes the title."
               }
             }
           ]
@@ -75,14 +88,38 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose EPUB as the target format",
-              "text": "Choose EPUB as the target format."
+              "name": "Choose EPUB as the target format and press Convert",
+              "text": "Choose EPUB as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Save the EPUB when it is ready",
-              "text": "Save the EPUB when it is ready. It opens in Kobo, Apple Books and most e-book apps."
+              "name": "The EPUB is saved to your downloads",
+              "text": "The EPUB is saved to your downloads. It opens in Kobo, Apple Books and most e-book apps."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "TXT to EPUB",
+              "item": "https://pageturn-ebook-reader.vercel.app/txt-to-epub/"
             }
           ]
         }
@@ -91,13 +128,24 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">TXT to EPUB</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/txt-na-epub/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert TXT to EPUB in your browser</h1>
       <p class="lead">
-        A text file has no cover, no chapters and no memory of where you stopped. As an EPUB it gets all of
-        them.
+        A text file has no chapters and no memory of where you stopped. As an EPUB it gets a contents list,
+        and your reading app keeps your place.
       </p>
       <p><a class="button" href="/#/convert?from=txt&amp;to=epub">Convert TXT to EPUB</a></p>
       <p class="note">
@@ -105,9 +153,8 @@
       </p>
       <h2>Why turn TXT into EPUB</h2>
       <p>
-        Pageturn splits the text into chapters where it finds headings such as Chapter or Part, joins
-        hard-wrapped lines into paragraphs and packs everything into an EPUB with a generated title page and
-        contents list.
+        Pageturn splits the text into chapters where it finds headings such as Chapter 3, joins hard-wrapped
+        lines into paragraphs and packs everything into an EPUB with a contents list.
       </p>
       <p>
         It is a tidy way to read a long fan fiction, a public domain book or your own manuscript on an
@@ -117,37 +164,38 @@
       <ul>
         <li>Chapters detected from headings</li>
         <li>Paragraphs rebuilt from wrapped lines</li>
-        <li>UTF-8 text in any language</li>
+        <li>Accented letters and any script, saved as UTF-8</li>
         <li>A contents list generated from the chapters</li>
       </ul>
       <h2>Limits to know about</h2>
       <ul>
         <li>Plain text carries no images, fonts or emphasis, so none appear.</li>
-        <li>If no chapter headings are found the book is one long section.</li>
+        <li>If no chapter headings are found, a long text is cut into parts of similar length.</li>
         <li>Pageturn writes EPUB, not MOBI; for a Kindle use Send to Kindle.</li>
       </ul>
       <h2>How to convert TXT to EPUB</h2>
       <ol>
         <li>Open the converter and drop your TXT file on it, or choose it from your device.</li>
-        <li>Choose EPUB as the target format.</li>
-        <li>Save the EPUB when it is ready. It opens in Kobo, Apple Books and most e-book apps.</li>
+        <li>Choose EPUB as the target format and press Convert.</li>
+        <li>The EPUB is saved to your downloads. It opens in Kobo, Apple Books and most e-book apps.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=txt&amp;to=epub">Convert TXT to EPUB</a></p>
       <h2>Frequently asked questions</h2>
       <h3>How are chapters found?</h3>
       <p>
-        From lines that look like headings, such as Chapter 3 or Part II. If your file uses another pattern,
-        it stays one section.
+        From lines that read Chapter 3, Kapitola 3 or a Roman numeral such as IV, and from Markdown headings.
+        Put # and a space in front of any other line that should start a chapter.
       </p>
       <h3>My text has odd characters. What now?</h3>
       <p>
-        Pageturn detects the file's encoding and flags text that looks broken, so you can choose a better one.
+        Pageturn detects the file's encoding. A file saved in an old Central or Western European encoding is
+        read correctly without any setting.
       </p>
       <h3>Can I add a cover?</h3>
-      <p>Not in this converter. The EPUB gets a plain generated title page.</p>
+      <p>Not in this converter. The EPUB has no cover and no title page; the file name becomes the title.</p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/txt-to-pdf/">TXT to PDF</a></li>
         <li><a href="/mobi-to-epub/">MOBI to EPUB</a></li>
         <li><a href="/azw3-to-epub/">AZW3 to EPUB</a></li>

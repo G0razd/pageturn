@@ -9,11 +9,27 @@
       content="Read CBZ and CBR comic book files online for free. Page-flip view, no install, no upload, works offline. Open comics from your device."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/"
+    />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-komiksu-cbz-cbr/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/"
+    />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free CBZ &amp; CBR Comic Reader Online | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +47,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free CBZ & CBR Comic Reader Online | Pageturn",
+          "description": "Read CBZ and CBR comic book files online for free. Page-flip view, no install, no upload, works offline. Open comics from your device.",
+          "url": "https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -74,20 +99,48 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "CBZ/CBR comic reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">CBZ/CBR comic reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-komiksu-cbz-cbr/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online CBZ and CBR comic reader</h1>
       <p class="lead">
         Open CBZ and CBR comic archives in your browser and read them page by page. Pageturn works offline and
@@ -140,8 +193,14 @@
       <h2>Related pages</h2>
       <ul>
         <li><a href="/pdf-reader/">PDF reader</a></li>
+        <li><a href="/cbz-to-pdf/">CBZ to PDF</a></li>
+        <li><a href="/cbr-to-pdf/">CBR to PDF</a></li>
         <li><a href="/djvu-reader/">DjVu reader</a></li>
-        <li><a href="/about/">About</a></li>
+        <li>
+          <a href="/blog/read-comics-cbz-cbr-in-the-browser/"
+            >How to Read CBZ and CBR Comics in Your Browser</a
+          >
+        </li>
       </ul>
     </main>
     <footer class="site-footer">

@@ -2,255 +2,581 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/mobi-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-mobi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/epub-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/azw3-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-azw3/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pdf-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/djvu-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-djvu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fb2-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-fb2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-komiksu-cbz-cbr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/how-to-open-mobi-files/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/how-to-open-mobi-files/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/jak-otevrit-mobi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/how-to-open-mobi-files/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-e-knih-na-web/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/about/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/o-pageturnu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/install-ebook-app/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/instalace-ctecky-e-knih/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/convert/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/convert/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/prevodnik-e-knih/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/convert/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/mobi-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/mobi-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/mobi-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/azw3-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/azw3-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/azw3-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/azw-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/prc-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/prc-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/prc-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/prc-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/epub-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/epub-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/epub-to-md/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-md/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-md/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-md/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/epub-to-html/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-html/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fb2-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fb2-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fbz-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fbz-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fbz-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fbz-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pdf-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pdf-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pdf-to-md/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-md/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-md/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-md/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pdf-to-html/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-html/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-html/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-html/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/djvu-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/djvu-to-txt/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/djvu-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cbz-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbz-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/cbz-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbz-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cbr-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbr-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/cbr-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbr-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/txt-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/txt-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/txt-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/txt-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/txt-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/txt-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/html-to-epub/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/html-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/html-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/html-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/html-to-pdf/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/html-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-mobi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-mobi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-azw3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-azw3/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-djvu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-djvu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-fb2/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-fb2/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-komiksu-cbz-cbr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-komiksu-cbz-cbr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbz-cbr-comic-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/jak-otevrit-mobi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/how-to-open-mobi-files/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/jak-otevrit-mobi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/how-to-open-mobi-files/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/ctecka-e-knih-na-web/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-e-knih-na-web/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/embed-ebook-reader/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/o-pageturnu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/o-pageturnu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/instalace-ctecky-e-knih/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/instalace-ctecky-e-knih/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/prevodnik-e-knih/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/convert/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/prevodnik-e-knih/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/convert/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/mobi-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/mobi-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/mobi-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/mobi-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/azw3-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/azw3-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/azw3-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw3-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw3-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw3-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/azw-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/azw-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/azw-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/azw-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/prc-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/prc-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/prc-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/prc-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/epub-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/epub-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/epub-na-md/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-md/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-md/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-md/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/epub-na-html/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/epub-na-html/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/epub-to-html/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/fb2-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/fb2-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/fb2-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fb2-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/fbz-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fbz-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/fbz-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fbz-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/pdf-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/pdf-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/pdf-na-md/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-md/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-md/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-md/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/pdf-na-html/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/pdf-to-html/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/pdf-na-html/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/pdf-to-html/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/djvu-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/djvu-na-txt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-txt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-txt/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/djvu-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/djvu-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/djvu-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/djvu-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/cbz-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbz-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/cbz-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbz-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/cbr-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/cbr-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/cbr-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/cbr-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/txt-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/txt-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/txt-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/txt-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/txt-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/txt-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/txt-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/html-na-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/html-to-epub/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/html-na-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/html-to-epub/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/html-na-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/html-na-pdf/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/html-to-pdf/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/</loc>
@@ -274,9 +600,21 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/send-epub-to-kindle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/send-epub-to-kindle/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-dostat-knihu-do-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/send-epub-to-kindle/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/blog/open-epub-files/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/open-epub-files/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-otevrit-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/open-epub-files/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/</loc>
@@ -301,8 +639,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/</loc>
@@ -327,8 +663,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/</loc>
@@ -353,8 +687,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/</loc>
@@ -379,8 +711,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/</loc>
@@ -405,8 +735,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/</loc>
@@ -431,8 +759,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/</loc>
@@ -457,8 +783,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/</loc>
@@ -483,8 +807,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/</loc>
@@ -508,9 +830,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/</loc>
@@ -535,8 +855,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/</loc>
@@ -560,9 +878,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/</loc>
@@ -586,9 +902,21 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-dostat-knihu-do-kindlu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/send-epub-to-kindle/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-dostat-knihu-do-kindlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/send-epub-to-kindle/" />
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-otevrit-epub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/blog/open-epub-files/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/blog/jak-otevrit-epub/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/open-epub-files/" />
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/oprava-rozbite-diakritiky-v-e-knihach/</loc>
@@ -613,8 +941,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-knihy-z-kindlu-bez-kindlu/</loc>
@@ -639,8 +965,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/epub-mobi-nebo-azw3/</loc>
@@ -665,8 +989,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/prevod-mobi-do-epub-zdarma/</loc>
@@ -691,8 +1013,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/jak-cist-djvu-na-telefonu/</loc>
@@ -717,8 +1037,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/co-je-soubor-fb2/</loc>
@@ -743,8 +1061,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/komiksy-cbz-a-cbr-v-prohlizeci/</loc>
@@ -769,8 +1085,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/legalni-e-knihy-zdarma/</loc>
@@ -795,8 +1109,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/ctecka-e-knih-jako-aplikace/</loc>
@@ -820,9 +1132,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/cteni-e-knih-offline/</loc>
@@ -847,8 +1157,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/cs/blog/tisk-e-knihy-do-pdf/</loc>
@@ -872,9 +1180,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/</loc>
@@ -898,9 +1204,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/pokazena-diakritika-v-e-knihach/</loc>
@@ -925,8 +1229,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-knihy-pre-kindle-bez-kindlu/</loc>
@@ -951,8 +1253,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/epub-mobi-alebo-azw3/</loc>
@@ -977,8 +1277,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/prevod-mobi-na-epub-zadarmo/</loc>
@@ -1003,8 +1301,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/ako-citat-djvu-v-telefone/</loc>
@@ -1029,8 +1325,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/co-je-subor-fb2/</loc>
@@ -1055,8 +1349,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/komiksy-cbz-a-cbr-v-prehliadaci/</loc>
@@ -1081,8 +1373,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/e-knihy-zadarmo-volne-diela/</loc>
@@ -1107,8 +1397,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/citacka-e-knih-ako-aplikacia/</loc>
@@ -1132,9 +1420,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/citanie-e-knih-offline/</loc>
@@ -1159,8 +1445,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/sk/blog/tlac-e-knihy-a-ulozenie-do-pdf/</loc>
@@ -1184,9 +1468,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/</loc>
@@ -1210,9 +1492,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/kaputte-buchstaben-in-ebooks-reparieren/</loc>
@@ -1237,8 +1517,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/kindle-buecher-ohne-kindle-lesen/</loc>
@@ -1263,8 +1541,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/epub-mobi-azw3-unterschiede/</loc>
@@ -1289,8 +1565,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/mobi-in-epub-umwandeln-kostenlos/</loc>
@@ -1315,8 +1589,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/djvu-dateien-auf-dem-handy-lesen/</loc>
@@ -1341,8 +1613,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/was-ist-eine-fb2-datei/</loc>
@@ -1367,8 +1637,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/cbz-cbr-comics-im-browser-lesen/</loc>
@@ -1393,8 +1661,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/kostenlose-gemeinfreie-ebooks-legal/</loc>
@@ -1419,8 +1685,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/ebook-reader-als-app-installieren/</loc>
@@ -1444,9 +1708,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/ebooks-offline-im-browser-lesen/</loc>
@@ -1471,8 +1733,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/de/blog/ebook-drucken-oder-als-pdf-speichern/</loc>
@@ -1496,9 +1756,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/</loc>
@@ -1522,9 +1780,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/reparer-lettres-cassees-ebooks/</loc>
@@ -1549,8 +1805,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/lire-livres-kindle-sans-kindle/</loc>
@@ -1575,8 +1829,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/epub-mobi-azw3-differences/</loc>
@@ -1601,8 +1853,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/convertir-mobi-en-epub-gratuit/</loc>
@@ -1627,8 +1877,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/lire-fichiers-djvu-sur-telephone/</loc>
@@ -1653,8 +1901,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/qu-est-ce-qu-un-fichier-fb2/</loc>
@@ -1679,8 +1925,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/lire-bd-cbz-cbr-dans-le-navigateur/</loc>
@@ -1705,8 +1949,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/ebooks-gratuits-domaine-public/</loc>
@@ -1731,8 +1973,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/installer-liseuse-application-ouvrir-avec/</loc>
@@ -1756,9 +1996,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/lire-ebooks-hors-ligne-navigateur/</loc>
@@ -1783,8 +2021,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/fr/blog/imprimer-ebook-ou-enregistrer-en-pdf/</loc>
@@ -1808,9 +2044,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/</loc>
@@ -1834,9 +2068,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/arreglar-caracteres-rotos-en-libros-electronicos/</loc>
@@ -1861,8 +2093,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-kindle-sin-kindle/</loc>
@@ -1887,8 +2117,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/epub-mobi-azw3-diferencias/</loc>
@@ -1913,8 +2141,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/convertir-mobi-a-epub-gratis/</loc>
@@ -1939,8 +2165,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/leer-archivos-djvu-en-el-movil/</loc>
@@ -1965,8 +2189,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/que-es-un-archivo-fb2/</loc>
@@ -1991,8 +2213,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/leer-comics-cbz-cbr-en-el-navegador/</loc>
@@ -2017,8 +2237,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/libros-electronicos-gratis-dominio-publico/</loc>
@@ -2043,8 +2261,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/instalar-lector-de-libros-electronicos-como-app/</loc>
@@ -2068,9 +2284,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/leer-libros-electronicos-sin-conexion/</loc>
@@ -2095,8 +2309,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/es/blog/imprimir-un-libro-electronico-o-guardarlo-como-pdf/</loc>
@@ -2120,9 +2332,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/</loc>
@@ -2146,9 +2356,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/correggere-caratteri-errati-negli-ebook/</loc>
@@ -2173,8 +2381,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/leggere-libri-kindle-senza-kindle/</loc>
@@ -2199,8 +2405,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/epub-mobi-azw3-differenze/</loc>
@@ -2225,8 +2429,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/convertire-mobi-in-epub-gratis/</loc>
@@ -2251,8 +2453,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/leggere-file-djvu-su-telefono/</loc>
@@ -2277,8 +2477,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/cos-e-un-file-fb2/</loc>
@@ -2303,8 +2501,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/leggere-fumetti-cbz-cbr-nel-browser/</loc>
@@ -2329,8 +2525,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/ebook-gratuiti-pubblico-dominio/</loc>
@@ -2355,8 +2549,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/installare-lettore-ebook-come-app/</loc>
@@ -2380,9 +2572,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/leggere-ebook-offline-nel-browser/</loc>
@@ -2407,8 +2597,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/it/blog/stampare-ebook-o-salvarlo-come-pdf/</loc>
@@ -2432,9 +2620,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/</loc>
@@ -2458,9 +2644,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/corrigir-letras-quebradas-em-ebooks/</loc>
@@ -2485,8 +2669,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/ler-livros-do-kindle-sem-kindle/</loc>
@@ -2511,8 +2693,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/epub-mobi-azw3-diferencas/</loc>
@@ -2537,8 +2717,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/converter-mobi-em-epub-gratis/</loc>
@@ -2563,8 +2741,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/ler-arquivos-djvu-no-celular/</loc>
@@ -2589,8 +2765,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/o-que-e-um-arquivo-fb2/</loc>
@@ -2615,8 +2789,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/ler-quadrinhos-cbz-cbr-no-navegador/</loc>
@@ -2641,8 +2813,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/ebooks-gratis-em-dominio-publico/</loc>
@@ -2667,8 +2837,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/instalar-leitor-de-ebooks-como-app/</loc>
@@ -2692,9 +2860,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/ler-ebooks-offline-no-navegador/</loc>
@@ -2719,8 +2885,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pt/blog/imprimir-ebook-ou-salvar-como-pdf/</loc>
@@ -2744,9 +2908,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/</loc>
@@ -2770,9 +2932,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/napraw-zepsute-polskie-litery-w-ebookach/</loc>
@@ -2797,8 +2957,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/jak-czytac-ksiazki-kindle-bez-kindle/</loc>
@@ -2823,8 +2981,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/epub-mobi-azw3-roznice-formatow/</loc>
@@ -2849,8 +3005,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/konwersja-mobi-na-epub-za-darmo/</loc>
@@ -2875,8 +3029,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/jak-czytac-pliki-djvu-na-telefonie/</loc>
@@ -2901,8 +3053,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/czym-jest-plik-fb2/</loc>
@@ -2927,8 +3077,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/komiksy-cbz-cbr-w-przegladarce/</loc>
@@ -2953,8 +3101,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/darmowe-ebooki-domena-publiczna/</loc>
@@ -2979,8 +3125,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/zainstaluj-czytnik-ebookow-jako-aplikacje/</loc>
@@ -3004,9 +3148,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/czytanie-ebookow-offline-w-przegladarce/</loc>
@@ -3031,8 +3173,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/pl/blog/jak-wydrukowac-ebooka-lub-zapisac-jako-pdf/</loc>
@@ -3056,9 +3196,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/</loc>
@@ -3082,9 +3220,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/kapotte-letters-in-ebooks-herstellen/</loc>
@@ -3109,8 +3245,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/kindle-boeken-lezen-zonder-kindle/</loc>
@@ -3135,8 +3269,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/epub-mobi-azw3-verschillen/</loc>
@@ -3161,8 +3293,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/mobi-gratis-naar-epub-converteren/</loc>
@@ -3187,8 +3317,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/djvu-bestanden-lezen-op-telefoon/</loc>
@@ -3213,8 +3341,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/wat-is-een-fb2-bestand/</loc>
@@ -3239,8 +3365,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/cbz-cbr-strips-lezen-in-de-browser/</loc>
@@ -3265,8 +3389,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/gratis-e-books-publiek-domein/</loc>
@@ -3291,8 +3413,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/e-boekenlezer-installeren-als-app/</loc>
@@ -3316,9 +3436,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/e-boeken-offline-lezen-in-de-browser/</loc>
@@ -3343,8 +3461,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/nl/blog/ebook-afdrukken-of-opslaan-als-pdf/</loc>
@@ -3368,9 +3484,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/</loc>
@@ -3394,9 +3508,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-vypravyty-spotvoreni-litery-v-elektronnykh-knyhakh/</loc>
@@ -3421,8 +3533,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-knyhy-kindle-bez-kindle/</loc>
@@ -3447,8 +3557,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/epub-chy-mobi-chy-azw3/</loc>
@@ -3473,8 +3581,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-bezkoshtovno-konvertuvaty-mobi-v-epub/</loc>
@@ -3499,8 +3605,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-fail-djvu-na-telefoni/</loc>
@@ -3525,8 +3629,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/shcho-take-fail-fb2-i-yak-yoho-vidkryty/</loc>
@@ -3551,8 +3653,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-komiksy-cbz-i-cbr-u-brauzeri/</loc>
@@ -3577,8 +3677,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/de-znayty-bezkoshtovni-knyhy-v-suspilnomu-nadbanni/</loc>
@@ -3603,8 +3701,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/vstanovyty-chytalku-yak-zastosunok/</loc>
@@ -3628,9 +3724,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-chytaty-elektronni-knyhy-oflain-u-brauzeri/</loc>
@@ -3655,8 +3749,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/uk/blog/yak-nadrukuvaty-elektronnu-knyhu-abo-zberehty-yak-pdf/</loc>
@@ -3680,9 +3772,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/</loc>
@@ -3706,9 +3796,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/iskazhennye-bukvy-v-elektronnyh-knigah/</loc>
@@ -3733,8 +3821,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-kindle-bez-kindle/</loc>
@@ -3759,8 +3845,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/epub-ili-mobi-ili-azw3/</loc>
@@ -3785,8 +3869,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-konvertirovat-mobi-v-epub-besplatno/</loc>
@@ -3811,8 +3893,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-djvu-na-telefone/</loc>
@@ -3837,8 +3917,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/chto-takoe-fayl-fb2/</loc>
@@ -3863,8 +3941,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-komiksy-cbz-i-cbr-v-brauzere/</loc>
@@ -3889,8 +3965,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/gde-nayti-besplatnye-knigi-legalno/</loc>
@@ -3915,8 +3989,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/ustanovka-chitalki-kak-prilozheniya/</loc>
@@ -3940,9 +4012,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-chitat-knigi-oflayn-v-brauzere/</loc>
@@ -3967,8 +4037,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ru/blog/kak-raspechatat-knigu-ili-sohranit-v-pdf/</loc>
@@ -3992,9 +4060,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/</loc>
@@ -4018,9 +4084,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitaplarda-bozuk-harfleri-duzeltme/</loc>
@@ -4045,8 +4109,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/kindle-olmadan-kindle-kitabi-okuma/</loc>
@@ -4071,8 +4133,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/epub-mobi-azw3-farklari/</loc>
@@ -4097,8 +4157,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/mobi-epub-ucretsiz-donusturme/</loc>
@@ -4123,8 +4181,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/telefonda-djvu-dosyasi-okuma/</loc>
@@ -4149,8 +4205,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/fb2-dosyasi-nedir/</loc>
@@ -4175,8 +4229,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cbz-cbr-cizgi-roman-okuma/</loc>
@@ -4201,8 +4253,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/ucretsiz-kamu-mali-e-kitaplar/</loc>
@@ -4227,8 +4277,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitap-okuyucuyu-uygulama-olarak-yukleme/</loc>
@@ -4252,9 +4300,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/tarayicida-cevrimdisi-e-kitap-okuma/</loc>
@@ -4279,8 +4325,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/tr/blog/e-kitabi-yazdirma-veya-pdf-kaydetme/</loc>
@@ -4304,9 +4348,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/</loc>
@@ -4330,9 +4372,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/islah-huruf-talifa-kutub/</loc>
@@ -4357,8 +4397,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-kindle-bidun-kindle/</loc>
@@ -4383,8 +4421,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/farq-epub-mobi-azw3/</loc>
@@ -4409,8 +4445,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/tahwil-mobi-ila-epub-majjanan/</loc>
@@ -4435,8 +4469,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-djvu-ala-alhatif/</loc>
@@ -4461,8 +4493,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/ma-huwa-malaf-fb2/</loc>
@@ -4487,8 +4517,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-comics-cbz-cbr-mutasaffih/</loc>
@@ -4513,8 +4541,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/kutub-majjaniya-milk-aam/</loc>
@@ -4539,8 +4565,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/tathbit-qari-kutub-ka-tatbiq/</loc>
@@ -4564,9 +4588,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/qiraat-kutub-bidun-ittisal/</loc>
@@ -4591,8 +4613,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ar/blog/tibaat-kitab-iliktroni-kamlaf-pdf/</loc>
@@ -4616,9 +4636,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/</loc>
@@ -4642,9 +4660,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-mein-toote-akshar-theek-karen/</loc>
@@ -4669,8 +4685,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/kindle-ke-bina-kindle-kitaben-padhen/</loc>
@@ -4695,8 +4709,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/epub-mobi-azw3-mein-antar/</loc>
@@ -4721,8 +4733,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/mobi-ko-epub-mein-badlen-muft/</loc>
@@ -4747,8 +4757,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/phone-par-djvu-file-padhen/</loc>
@@ -4773,8 +4781,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/fb2-file-kya-hai-kaise-kholen/</loc>
@@ -4799,8 +4805,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-cbz-cbr-comics-padhen/</loc>
@@ -4825,8 +4829,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/muft-public-domain-ebook-kahan-milen/</loc>
@@ -4851,8 +4853,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-reader-app-ke-roop-mein-install-karen/</loc>
@@ -4876,9 +4876,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/browser-mein-ebook-offline-padhen/</loc>
@@ -4903,8 +4901,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/hi/blog/ebook-print-karen-ya-pdf-banayen/</loc>
@@ -4928,9 +4924,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/</loc>
@@ -4954,9 +4948,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-moji-bake-naoshikata/</loc>
@@ -4981,8 +4973,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/kindle-nashi-de-kindle-bon-wo-yomu/</loc>
@@ -5007,8 +4997,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/epub-mobi-azw3-chigai/</loc>
@@ -5033,8 +5021,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/mobi-epub-muryou-henkan/</loc>
@@ -5059,8 +5045,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/djvu-sumaho-de-yomu/</loc>
@@ -5085,8 +5069,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/fb2-fairu-towa/</loc>
@@ -5111,8 +5093,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/cbz-cbr-komikku-burauza/</loc>
@@ -5137,8 +5117,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/muryou-public-domain-denshi-shoseki/</loc>
@@ -5163,8 +5141,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-app-install/</loc>
@@ -5188,9 +5164,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-offline-yomu/</loc>
@@ -5215,8 +5189,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ja/blog/denshi-shoseki-insatsu-pdf/</loc>
@@ -5240,9 +5212,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/</loc>
@@ -5266,9 +5236,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-kkaejin-geulja-bogu/</loc>
@@ -5293,8 +5261,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/kindle-eobsi-kindle-chaek-ilgi/</loc>
@@ -5319,8 +5285,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/epub-mobi-azw3-bigyo/</loc>
@@ -5345,8 +5309,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/mobi-epub-muryo-byeonhwan/</loc>
@@ -5371,8 +5333,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/hyudaepon-djvu-pail-ilgi/</loc>
@@ -5397,8 +5357,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/fb2-pail-iran/</loc>
@@ -5423,8 +5381,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/beurauja-cbz-cbr-manhwa-ilgi/</loc>
@@ -5449,8 +5405,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/muryo-jeonjachaek-chajneun-got/</loc>
@@ -5475,8 +5429,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-ri-deo-aebeuro-seolchi/</loc>
@@ -5500,9 +5452,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-opeurain-ilgi/</loc>
@@ -5527,8 +5477,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/ko/blog/jeonjachaek-inswae-pdf-jeojang/</loc>
@@ -5552,9 +5500,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/</loc>
@@ -5578,9 +5524,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/xiufu-dianzishu-luanma/</loc>
@@ -5605,8 +5549,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/meiyou-kindle-yuedu-kindle-shu/</loc>
@@ -5631,8 +5573,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/epub-mobi-azw3-qubie/</loc>
@@ -5657,8 +5597,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/mobi-zhuan-epub-mianfei/</loc>
@@ -5683,8 +5621,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/shouji-yuedu-djvu-wenjian/</loc>
@@ -5709,8 +5645,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/shenme-shi-fb2-wenjian/</loc>
@@ -5735,8 +5669,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-yuedu-cbz-cbr-manhua/</loc>
@@ -5761,8 +5693,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/mianfei-gongyou-lingyu-dianzishu/</loc>
@@ -5787,8 +5717,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/</loc>
@@ -5812,9 +5740,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/liulanqi-lixian-yuedu-dianzishu/</loc>
@@ -5839,8 +5765,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/</loc>
@@ -5864,9 +5788,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/</loc>
@@ -5890,9 +5812,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/</loc>
@@ -5917,8 +5837,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbaiki-huruf-rusak-di-ebook/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/fix-broken-characters-in-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/</loc>
@@ -5943,8 +5861,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-buku-kindle-tanpa-kindle/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-kindle-books-without-a-kindle/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/</loc>
@@ -5969,8 +5885,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/perbedaan-epub-mobi-azw3/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/epub-vs-mobi-vs-azw3/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/</loc>
@@ -5995,8 +5909,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/konversi-mobi-ke-epub-gratis/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/convert-mobi-to-epub-free/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/</loc>
@@ -6021,8 +5933,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/membuka-file-djvu-di-hp/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-djvu-files-on-a-phone/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/</loc>
@@ -6047,8 +5957,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/apa-itu-file-fb2/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/what-is-an-fb2-file/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/</loc>
@@ -6073,8 +5981,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-komik-cbz-cbr-di-browser/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-comics-cbz-cbr-in-the-browser/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/</loc>
@@ -6099,8 +6005,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/ebook-gratis-domain-publik/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/free-public-domain-ebooks/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/</loc>
@@ -6124,9 +6028,7 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/anzhuang-dianzishu-yuedu-yingyong/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/pasang-pembaca-ebook-sebagai-aplikasi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/install-an-ebook-reader-app/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/</loc>
@@ -6151,8 +6053,6 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/baca-ebook-offline/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/read-ebooks-offline/" />
     <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/</loc>
@@ -6176,8 +6076,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://pageturn-ebook-reader.vercel.app/zh/blog/dayin-dianzishu-baocun-pdf/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://pageturn-ebook-reader.vercel.app/id/blog/cetak-ebook-atau-simpan-sebagai-pdf/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/blog/print-an-ebook-as-pdf/" />
-    <lastmod>2026-12-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

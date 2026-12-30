@@ -9,11 +9,19 @@
       content="Turn a MOBI book into an EPUB for Kobo, Apple Books and most readers. Chapters, cover and images stay. Free, in your browser, nothing uploaded."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/mobi-na-epub/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/mobi-to-epub/"
+    />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Convert MOBI to EPUB Online — Free, Private" />
     <meta
       property="og:description"
@@ -31,6 +39,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Convert MOBI to EPUB Online — Free, Private",
+          "description": "Turn a MOBI book into an EPUB for Kobo, Apple Books and most readers. Chapters, cover and images stay. Free, in your browser, nothing uploaded.",
+          "url": "https://pageturn-ebook-reader.vercel.app/mobi-to-epub/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -75,14 +92,38 @@
             {
               "@type": "HowToStep",
               "position": 2,
-              "name": "Choose EPUB as the target format",
-              "text": "Choose EPUB as the target format."
+              "name": "Choose EPUB as the target format and press Convert",
+              "text": "Choose EPUB as the target format and press Convert."
             },
             {
               "@type": "HowToStep",
               "position": 3,
-              "name": "Save the EPUB when it is ready",
-              "text": "Save the EPUB when it is ready. It opens in Kobo, Apple Books and most e-book apps."
+              "name": "The EPUB is saved to your downloads",
+              "text": "The EPUB is saved to your downloads. It opens in Kobo, Apple Books and most e-book apps."
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "E-book converter",
+              "item": "https://pageturn-ebook-reader.vercel.app/convert/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "MOBI to EPUB",
+              "item": "https://pageturn-ebook-reader.vercel.app/mobi-to-epub/"
             }
           ]
         }
@@ -91,9 +132,20 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/convert/">Pageturn</a><a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <a href="/convert/">E-book converter</a> ›
+        <span aria-current="page">MOBI to EPUB</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/mobi-na-epub/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Convert MOBI to EPUB in your browser</h1>
       <p class="lead">
         MOBI is Amazon's old format and few devices outside Kindle still love it. EPUB opens almost everywhere
@@ -128,8 +180,8 @@
       <h2>How to convert MOBI to EPUB</h2>
       <ol>
         <li>Open the converter and drop your MOBI file on it, or choose it from your device.</li>
-        <li>Choose EPUB as the target format.</li>
-        <li>Save the EPUB when it is ready. It opens in Kobo, Apple Books and most e-book apps.</li>
+        <li>Choose EPUB as the target format and press Convert.</li>
+        <li>The EPUB is saved to your downloads. It opens in Kobo, Apple Books and most e-book apps.</li>
       </ol>
       <p><a class="button" href="/#/convert?from=mobi&amp;to=epub">Convert MOBI to EPUB</a></p>
       <h2>Frequently asked questions</h2>
@@ -150,10 +202,11 @@
       </p>
       <h2>Related pages</h2>
       <ul>
-        <li><a href="/convert/">All e-book converters</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
         <li><a href="/mobi-to-pdf/">MOBI to PDF</a></li>
         <li><a href="/mobi-to-txt/">MOBI to TXT</a></li>
         <li><a href="/azw3-to-epub/">AZW3 to EPUB</a></li>
+        <li><a href="/mobi-reader/">MOBI reader</a></li>
       </ul>
     </main>
     <footer class="site-footer">
