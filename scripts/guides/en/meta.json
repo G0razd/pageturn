@@ -60,7 +60,7 @@
     "epub-reader": {
       "slug": "epub-reader",
       "title": "Free EPUB Reader Online — Read EPUB in Browser | Pageturn",
-      "description": "Read EPUB books online for free in your browser. Animated page turns, scroll view, search and offline mode. Nothing is uploaded.",
+      "description": "Read EPUB books online for free in your browser. Animated page turns, scroll view, search and offline mode. Your book is not uploaded.",
       "faq": [
         {
           "q": "Which EPUB versions are supported?",
