@@ -4,7 +4,8 @@ import publisher from "../../publisher.json";
 import { App } from "../App.tsx";
 import { configureAssets } from "../book/assets.ts";
 import { PACK_EXTENSION } from "../handover/pack.ts";
-import { I18nProvider } from "../i18n/I18nProvider.tsx";
+import { I18nProvider, initialLocale } from "../i18n/I18nProvider.tsx";
+import { loadMessages } from "../i18n/messages/index.ts";
 import { allowedUrl } from "../remote/allowedUrl.ts";
 import { configureShell } from "../shell.ts";
 import { BringBooks } from "./BringBooks.tsx";
@@ -63,10 +64,13 @@ window.open = (address) => {
 
 watchIncoming();
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <I18nProvider>
-      <App />
-    </I18nProvider>
-  </StrictMode>,
-);
+const render = () =>
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <I18nProvider>
+        <App />
+      </I18nProvider>
+    </StrictMode>,
+  );
+
+void loadMessages(initialLocale()).then(render, render);
