@@ -161,7 +161,12 @@ describe("blog pages", () => {
       if (page.id) {
         const post = blocks.find((block) => block["@type"] === "BlogPosting")!;
         expect(post.datePublished).toBe(EN_CS_ONLY.includes(page.id) ? "2026-12-30" : "2026-12-07");
-        const revised = ["print-an-ebook-as-pdf", "install-an-ebook-reader-app", ...EN_CS_ONLY];
+        const revised = [
+          "convert-mobi-to-epub-free",
+          "print-an-ebook-as-pdf",
+          "install-an-ebook-reader-app",
+          ...EN_CS_ONLY,
+        ];
         expect(post.dateModified).toBe(revised.includes(page.id) ? "2026-12-30" : "2026-12-07");
         expect(post.inLanguage).toBe(page.code);
         expect(post.url).toBe(`${SITE}${page.path}`);

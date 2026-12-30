@@ -153,7 +153,8 @@
         "print-an-ebook-as-pdf"
       ],
       "guides": ["/mobi-to-epub/", "/azw3-to-epub/", "/convert/"],
-      "cta": "/#/convert?from=mobi&to=epub"
+      "cta": "/#/convert?from=mobi&to=epub",
+      "updated": "2026-12-30"
     },
     {
       "id": "read-djvu-files-on-a-phone",
