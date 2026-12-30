@@ -6,6 +6,10 @@ import { openBook } from "../src/book/open.ts";
 import type { ReflowBook } from "../src/book/types.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
 import { prepareBlobs } from "./blobs.ts";
+import { MESSAGES } from "../src/i18n/messages/all.ts";
+import { registerMessages } from "../src/i18n/messages/index.ts";
+
+registerMessages(MESSAGES);
 
 const PIXEL = "R0lGODlhAQABAAAAACwAAAAAAQABAAA=";
 const NAMESPACES =

@@ -1,6 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { DEFAULT_LOCALE, detectLocale, directionOf, type Locale } from "./locales.ts";
 import type { MessageKey } from "./messages/en.ts";
+import { loadMessages } from "./messages/index.ts";
 import { setActiveLocale, translateFor, type MessageParams } from "./translate.ts";
 
 const STORAGE_KEY = "pageturn-locale";
@@ -39,7 +49,7 @@ function rememberLocale(locale: Locale) {
   }
 }
 
-function initialLocale() {
+export function initialLocale() {
   if (typeof navigator === "undefined") return DEFAULT_LOCALE;
   return detectLocale(
     navigator.languages?.length ? navigator.languages : [navigator.language],
@@ -49,13 +59,20 @@ function initialLocale() {
 
 export function I18nProvider({ locale: given, children }: { locale?: Locale; children: ReactNode }) {
   const [chosen, setLocaleState] = useState(initialLocale);
+  const wanted = useRef(chosen);
   const locale = given ?? chosen;
   const fixed = given !== undefined;
   setActiveLocale(locale);
 
   const setLocale = useCallback((next: Locale) => {
     rememberLocale(next);
-    setLocaleState(next);
+    wanted.current = next;
+    loadMessages(next).then(
+      () => {
+        if (wanted.current === next) setLocaleState(next);
+      },
+      () => undefined,
+    );
   }, []);
 
   const value = useMemo<I18n>(

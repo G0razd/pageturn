@@ -1,5 +1,5 @@
 const { en } = await import("../src/i18n/messages/en.ts");
-const { MESSAGES } = await import("../src/i18n/messages/index.ts");
+const { MESSAGES } = await import("../src/i18n/messages/all.ts");
 
 const only = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const verbose = process.argv.includes("--keys") || only.length > 0;
