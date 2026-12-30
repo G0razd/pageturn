@@ -1,6 +1,6 @@
 import { featureOn } from "../features/flags.ts";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
-import { aboutHref, convertHref, readerLinks } from "./siteLinks.ts";
+import { aboutHref, convertHref, privacyHref, readerLinks, termsHref } from "./siteLinks.ts";
 
 const REPOSITORY = "https://github.com/G0razd/pageturn";
 const BLOG_LOCALES = new Set([
@@ -29,6 +29,7 @@ export const blogHref = (locale: string) => (BLOG_LOCALES.has(locale) ? `/${loca
 const FEATURE_REQUEST = `${REPOSITORY}/issues/new?labels=enhancement&title=Feature%20request%3A%20`;
 
 const SUPPORT_PAGE = featureOn(import.meta.env.VITE_SUPPORT_PAGE);
+const SYNC = Boolean(import.meta.env.VITE_SYNC_URL);
 
 export function SiteFooter() {
   const t = useT();
@@ -69,6 +70,14 @@ export function SiteFooter() {
           <>
             {" · "}
             <a href="/support/">{t("footer.support")}</a>
+          </>
+        )}
+        {SYNC && (
+          <>
+            {" · "}
+            <a href={privacyHref(locale)}>{t("sync.privacy")}</a>
+            {" · "}
+            <a href={termsHref(locale)}>{t("sync.terms")}</a>
           </>
         )}
       </p>

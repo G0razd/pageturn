@@ -77,7 +77,13 @@
         </p>
       </section>
 
-      <section aria-labelledby="signup-title">
+      <section id="signup-ready" aria-labelledby="ready-title" hidden>
+        <h2 id="ready-title">Your place on every device</h2>
+        <p>Stop reading on your phone and go on at the same page on your computer. It is free.</p>
+        <p><a class="button" href="/#/sync">Set up sync</a></p>
+      </section>
+
+      <section id="signup-soon" aria-labelledby="signup-title">
         <h2 id="signup-title">Sync across devices is coming</h2>
         <p>Leave your email to get one message when sync launches.</p>
         <form id="signup-form" novalidate>
@@ -100,7 +106,7 @@
           <p><button class="button" type="submit" id="signup-submit">Notify me</button></p>
           <p class="note" id="signup-status" role="status"></p>
         </form>
-        <p class="note">
+        <p class="note" id="signup-note">
           We keep only your email, only to send one launch email. They are never shared and never sold, and
           there are no tracking cookies. This is a test build: addresses are kept only in the preview's
           temporary memory and are gone at the next redeploy, so nothing is left to remove.

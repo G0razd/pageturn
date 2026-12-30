@@ -239,6 +239,9 @@ build at all.
   `VITE_SUPPORT_PAGE` at request time and keeps addresses in an in-memory set (the test store), so they live only in
   that preview instance and are lost on redeploy. Make a preview with the flag on (above) to see it; on the live site
   there is no `/support/` and the endpoint answers 404 and stores nothing. Tests: `test/support.test.ts`.
+- `VITE_SIGN_UPS_URL=<address of the accounts service>` sends the support page's sign-up to a real list
+  (`support/signupList.ts`) instead of the test store, and says who keeps the address. Needs `VITE_OPERATOR_NAME` and
+  `VITE_OPERATOR_EMAIL`. Once `VITE_SYNC_URL` is set the page offers sync itself in place of the form.
 - `VITE_SYNC_URL=<address>` turns on accounts and sync ([sync.md](sync.md)). It holds the address of the accounts service
   instead of `on`, and is set nowhere yet.
 

@@ -51,7 +51,7 @@ export const fr: Messages = {
   "home.titleStart": "Lisez vos livres ",
   "home.titleEnd": ", EPUB, PDF et DjVu comme de vrais livres.",
   "home.lead":
-    "Ouvrez un fichier Kindle, PDF ou DjVu et tournez les pages avec une animation fluide – ou lisez-le comme une seule page web continue. Images, chapitres, liens et recherche plein texte inclus. Rien n’est envoyé.",
+    "Ouvrez un fichier Kindle, PDF ou DjVu et tournez les pages avec une animation fluide – ou lisez-le comme une seule page web continue. Images, chapitres, liens et recherche plein texte inclus. Votre livre n’est pas envoyé.",
   "home.openBook": "Ouvrir un livre",
   "home.sample": "Essayer Alice au pays des merveilles (en anglais)",
   "home.openInReader": "Ouvrir dans la liseuse",
@@ -85,13 +85,13 @@ export const fr: Messages = {
 
   "faq.open.q": "Comment ouvrir un fichier MOBI en ligne ?",
   "faq.open.a":
-    "Déposez le fichier .mobi, .epub, .azw3, .pdf ou .djvu sur cette page ou cliquez sur « Ouvrir un livre ». Il s’ouvre aussitôt dans votre navigateur – rien n’est envoyé.",
+    "Déposez le fichier .mobi, .epub, .azw3, .pdf ou .djvu sur cette page ou cliquez sur « Ouvrir un livre ». Il s’ouvre aussitôt dans votre navigateur – le fichier n’est pas envoyé.",
   "faq.phone.q": "Est-ce que ça marche sur mon téléphone ?",
   "faq.phone.a":
     "Oui. Sur téléphone, vous voyez une page à la fois et tournez les pages d’un glissement, ou vous utilisez l’affichage défilant. Ajoutez Pageturn à l’écran d’accueil pour l’utiliser comme une application.",
   "faq.upload.q": "Mon livre est-il envoyé quelque part ?",
   "faq.upload.a":
-    "Non. Pageturn fonctionne entièrement dans votre navigateur. Les livres ouverts sont conservés uniquement dans le stockage de ce navigateur, pour reprendre là où vous vous êtes arrêté.",
+    "Non. Pageturn ouvre le fichier directement dans votre navigateur. Les livres ouverts sont conservés uniquement dans le stockage de ce navigateur, pour reprendre là où vous vous êtes arrêté.",
   "faq.formats.q": "Quels formats sont pris en charge ?",
   "faq.formats.a":
     "Livres Kindle MOBI, AZW3 (KF8), AZW et PRC sans DRM, ainsi que EPUB, PDF et DjVu. FB2 arrive bientôt.",
@@ -440,6 +440,9 @@ export const fr: Messages = {
   "sync.email": "Votre adresse e-mail",
   "sync.age": "J’ai 16 ans ou plus",
   "sync.sendCode": "M’envoyer un code",
+  "sync.accept": "En demandant le code, vous acceptez les conditions d’utilisation.",
+  "sync.terms": "Conditions d’utilisation",
+  "sync.privacy": "Confidentialité",
   "sync.sending": "Envoi…",
   "sync.codeSent": "Nous avons envoyé un code à 6 chiffres à {email}. Il est valable 10 minutes.",
   "sync.code": "Code reçu par e-mail",

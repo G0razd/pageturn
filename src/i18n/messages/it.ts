@@ -51,7 +51,7 @@ export const it: Messages = {
   "home.titleStart": "Leggi libri ",
   "home.titleEnd": ", EPUB, PDF e DjVu come veri libri.",
   "home.lead":
-    "Apri un file Kindle, PDF o DjVu e sfoglia le pagine con un’animazione completa, oppure leggilo come un’unica pagina web continua. Immagini, capitoli, link e ricerca nel testo inclusi. Non viene caricato nulla.",
+    "Apri un file Kindle, PDF o DjVu e sfoglia le pagine con un’animazione completa, oppure leggilo come un’unica pagina web continua. Immagini, capitoli, link e ricerca nel testo inclusi. Il tuo libro non viene caricato.",
   "home.openBook": "Apri un libro",
   "home.sample": "Prova Alice nel Paese delle Meraviglie (in inglese)",
   "home.openInReader": "Apri nel lettore",
@@ -83,13 +83,13 @@ export const it: Messages = {
 
   "faq.open.q": "Come apro un file MOBI online?",
   "faq.open.a":
-    "Trascina il file .mobi, .epub, .azw3, .pdf o .djvu su questa pagina oppure premi «Apri un libro». Si apre subito nel browser: non viene caricato nulla.",
+    "Trascina il file .mobi, .epub, .azw3, .pdf o .djvu su questa pagina oppure premi «Apri un libro». Si apre subito nel browser: il file non viene caricato.",
   "faq.phone.q": "Funziona sul telefono?",
   "faq.phone.a":
     "Sì. Sul telefono vedi una pagina alla volta e la giri con uno swipe, oppure usi la vista a scorrimento continuo. Aggiungilo alla schermata Home per usarlo come un’app.",
   "faq.upload.q": "Il mio libro viene caricato da qualche parte?",
   "faq.upload.a":
-    "No. Pageturn funziona interamente nel tuo browser. I libri che apri restano solo nella memoria di questo browser, così puoi riprendere da dove avevi lasciato.",
+    "No. Pageturn apre il file direttamente nel tuo browser. I libri che apri restano solo nella memoria di questo browser, così puoi riprendere da dove avevi lasciato.",
   "faq.formats.q": "Quali formati sono supportati?",
   "faq.formats.a":
     "Libri Kindle MOBI, AZW3 (KF8), AZW e PRC senza DRM, oltre a EPUB, PDF e DjVu. FB2 arriverà presto.",
@@ -436,6 +436,9 @@ export const it: Messages = {
   "sync.email": "La tua e-mail",
   "sync.age": "Ho almeno 16 anni",
   "sync.sendCode": "Inviami un codice",
+  "sync.accept": "Richiedendo il codice accetti le condizioni d’uso.",
+  "sync.terms": "Condizioni d’uso",
+  "sync.privacy": "Privacy",
   "sync.sending": "Invio…",
   "sync.codeSent": "Abbiamo inviato un codice di 6 cifre a {email}. Vale 10 minuti.",
   "sync.code": "Codice ricevuto per e-mail",

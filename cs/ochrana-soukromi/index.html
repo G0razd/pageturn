@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ochrana soukromí · Pageturn</title>
+    <meta
+      name="description"
+      content="Co o vás Pageturn ukládá se synchronizací a bez ní, kdo další to vidí a jak to smazat."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1d1915" />
+    <link rel="stylesheet" href="/seo.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/cs/o-pageturnu/">Pageturn</a>
+      <a class="button small" href="/">Otevřít čtečku</a>
+    </header>
+    <main>
+      <h1>Ochrana soukromí</h1>
+
+      <p class="note">Znění z 30. prosince 2026</p>
+      <p class="lead">
+        Soubory s knihami zůstávají ve vašich zařízeních. Když zapnete synchronizaci, ukládáme váš e-mail,
+        seznam vašich knih a místo, kde jste v každé z nich skončili.
+      </p>
+      <p>
+        Pageturn provozuje %VITE_OPERATOR_NAME% a odpovídá za vaše údaje. S čímkoli z této stránky pište na
+        <a href="mailto:%VITE_OPERATOR_EMAIL%">%VITE_OPERATOR_EMAIL%</a>.
+      </p>
+
+      <h2>Čtení bez účtu</h2>
+      <p>
+        Knihy, rozečtená místa i nastavení jsou uložené ve vašem prohlížeči a my je nevidíme. Cookies
+        nepoužíváme.
+      </p>
+      <p>
+        Některé údaje se přesto posílají přes internet. Každý web, který tu jmenujeme, vidí vaši IP adresu,
+        když od něj prohlížeč něco chce:
+      </p>
+      <ul>
+        <li>
+          <strong>Samotná aplikace.</strong> Náš hosting Vercel vidí vaši IP adresu a to, co si prohlížeč
+          vyžádal, a krátce to uchovává v technických záznamech.
+        </li>
+        <li>
+          <strong>Návštěvy.</strong> Návštěvy aplikace a těchto stránek počítáme pomocí Vercel Web Analytics:
+          čas, stránku, ze které přicházíte, přibližnou polohu, prohlížeč, operační systém a typ zařízení.
+          Adresa se počítá bez odkazu na knihu a bez jejího názvu. Aby šlo návštěvy rozlišit, vytvoří Vercel z
+          technických údajů vašeho připojení kód a po 24 hodinách ho zahodí. Z čísel zjišťujeme, jestli tu
+          někdo čte; to je náš oprávněný zájem.
+        </li>
+        <li><strong>Písma.</strong> Aplikace načítá písma od Googlu.</li>
+        <li>
+          <strong>Volně dostupné knihy a odkazy.</strong> Obálky volně dostupných knih se při otevření
+          knihovny načítají z Projektu Gutenberg. Volně dostupná kniha nebo odkaz, který otevřete, se stahuje
+          z webu, kde leží. Když ten web prohlížeč odmítne, jde stahování přes náš server, který si knihu
+          neukládá; odkaz může zůstat v technických záznamech. Kniha také může obsahovat obrázky uložené na
+          jiném webu a ty se načtou odtamtud.
+        </li>
+        <li>
+          <strong>Definice a Vysvětlit.</strong> Když jedno z těchto tlačítek stisknete, odešlou se označená
+          slova do anglického Wikislovníku, Wikipedie nebo služby Free Dictionary API.
+        </li>
+      </ul>
+
+      <h2>Se zapnutou synchronizací</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Co ukládáme</th>
+            <th>Proč</th>
+            <th>Jak dlouho</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>E-mail a potvrzení, že je vám aspoň 16 let</td>
+            <td>kvůli přihlášení a jako doklad, že jsme se na věk zeptali</td>
+            <td>dokud účet nesmažete</td>
+          </tr>
+          <tr>
+            <td>
+              U každé knihy název, autora, jméno souboru, formát, velikost, kdy jste ji přidali a otevřeli a
+              kde a kdy jste skončili
+            </td>
+            <td>aby se ukázala na dalších zařízeních</td>
+            <td>
+              název, autora, jméno souboru a místo, dokud knihu neodeberete; zbytek, dokud nesmažete účet
+            </td>
+          </tr>
+          <tr>
+            <td>Značku vypočítanou ze souboru každé knihy</td>
+            <td>abychom na druhém zařízení poznali stejný soubor</td>
+            <td>
+              dokud účet nesmažete; zůstává i po odebrání knihy, aby se odebrání dostalo na další zařízení
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Záznam o přihlášení každého zařízení bez jeho názvu a čas založení účtu a poslední synchronizace
+            </td>
+            <td>abyste se nemuseli přihlašovat pokaždé znovu</td>
+            <td>
+              záznam do odhlášení, nebo 180 dní bez použití, pokud jste se odhlásili bez připojení; časy,
+              dokud nesmažete účet
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Když si vyžádáte kód: váš e-mail a k němu kód a vaši IP adresu, tyto dva údaje jen jako otisk
+              (hash)
+            </td>
+            <td>aby nikdo nemohl kódy hádat a rozesílat nevyžádané e-maily</td>
+            <td>nejdéle 2 dny</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Stejný soubor má v každém účtu jinou značku. Samotné názvy knih a jména souborů ale vidíme.
+        Synchronizace nikdy neposílá soubor s knihou, její obálku ani odkaz, ze kterého pochází.
+      </p>
+      <p>
+        Názvy knih mohou prozradit něco o vašem zdraví, víře nebo politických názorech. Čtenáře podle nich
+        netřídíme, nikomu je neukazujeme a nepoužíváme je k reklamě. Pokud nechcete, abychom je měli, čtěte
+        bez synchronizace.
+      </p>
+      <p>
+        Účet a seznam knih ukládáme proto, že bez nich synchronizace nefunguje (jde o plnění smlouvy, kterou s
+        námi přihlášením uzavíráte). Ochrana před hádáním kódů je náš oprávněný zájem.
+      </p>
+
+      <h2>Které firmy pro nás údaje zpracovávají</h2>
+      <ul>
+        <li>
+          <strong>Vercel</strong> (USA) provozuje web i synchronizační službu. Služba běží ve Frankfurtu.
+        </li>
+        <li><strong>Neon</strong> ze skupiny Databricks (USA) uchovává databázi ve Frankfurtu.</li>
+        <li>
+          <strong>Resend</strong> (USA) rozesílá e-maily s přihlašovacím kódem, takže vidí vaši adresu i kód.
+        </li>
+      </ul>
+      <p>
+        Tyto firmy mohou údaje zpracovávat i v USA. Smlouvy s nimi obsahují standardní doložky Evropské komise
+        pro takové předávání. Vaše údaje neprodáváme a nikomu dalšímu je nedáváme, ledaže nám to nařídí zákon.
+      </p>
+
+      <h2>Jak údaje zobrazit, stáhnout nebo smazat</h2>
+      <p>Otevřete <a href="/#/sync">nastavení synchronizace</a>:</p>
+      <ul>
+        <li>
+          <strong>Stáhnout moje údaje</strong> uloží do souboru váš e-mail, knihy a místa v nich. O kopii
+          zbytku nám napište.
+        </li>
+        <li>
+          <strong>Smazat účet</strong> smaže údaje z naší databáze hned. V zálohách databáze zůstanou ještě
+          nejvýš 7 dní. Knihy ve vašich zařízeních zůstanou.
+        </li>
+      </ul>
+      <p>
+        O kopii, opravu nebo výmaz údajů můžete požádat i e-mailem. Stejně tak můžete žádat o omezení jejich
+        zpracování nebo proti němu vznést námitku. Odpovíme do měsíce. Pokud si myslíte, že s údaji zacházíme
+        špatně, můžete si stěžovat u <a href="https://uoou.gov.cz/">Úřadu pro ochranu osobních údajů</a> nebo
+        u úřadu v zemi, kde žijete.
+      </p>
+
+      <h2>Změny</h2>
+      <p>Než o vás začneme ukládat něco nového, napíšeme vám to e-mailem.</p>
+    </main>
+    <footer class="site-footer">
+      <nav>
+        <a href="/cs/podminky/">Podmínky používání</a><a href="/privacy/" hreflang="en" lang="en">English</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -51,7 +51,7 @@ export const de: Messages = {
   "home.titleStart": "Lies ",
   "home.titleEnd": ", EPUB, PDF und DjVu wie ein echtes Buch.",
   "home.lead":
-    "Öffne eine Kindle-, PDF- oder DjVu-Datei und blättere mit einer vollständig animierten Umblätter-Animation – oder lies sie als eine durchgehende Webseite. Bilder, Kapitel, Links und Volltextsuche inklusive. Es wird nichts hochgeladen.",
+    "Öffne eine Kindle-, PDF- oder DjVu-Datei und blättere mit einer vollständig animierten Umblätter-Animation – oder lies sie als eine durchgehende Webseite. Bilder, Kapitel, Links und Volltextsuche inklusive. Dein Buch wird nicht hochgeladen.",
   "home.openBook": "Buch öffnen",
   "home.sample": "Alice im Wunderland ausprobieren (auf Englisch)",
   "home.openInReader": "Im Reader öffnen",
@@ -84,13 +84,13 @@ export const de: Messages = {
 
   "faq.open.q": "Wie öffne ich eine MOBI-Datei online?",
   "faq.open.a":
-    "Ziehe die Datei (.mobi, .epub, .azw3, .pdf oder .djvu) auf diese Seite oder klicke auf „Buch öffnen“. Sie öffnet sich sofort im Browser – nichts wird hochgeladen.",
+    "Ziehe die Datei (.mobi, .epub, .azw3, .pdf oder .djvu) auf diese Seite oder klicke auf „Buch öffnen“. Sie öffnet sich sofort im Browser – die Datei wird nicht hochgeladen.",
   "faq.phone.q": "Funktioniert es auf dem Handy?",
   "faq.phone.a":
     "Ja. Auf dem Handy siehst du jeweils eine Seite und blätterst per Wischen, oder du nutzt die durchgehende Scroll-Ansicht. Füge Pageturn zum Startbildschirm hinzu, um es wie eine App zu nutzen.",
   "faq.upload.q": "Wird mein Buch irgendwohin hochgeladen?",
   "faq.upload.a":
-    "Nein. Pageturn läuft komplett in deinem Browser. Geöffnete Bücher werden nur im Speicher dieses Browsers abgelegt, damit du dort weiterlesen kannst, wo du aufgehört hast.",
+    "Nein. Pageturn öffnet die Datei direkt in deinem Browser. Geöffnete Bücher werden nur im Speicher dieses Browsers abgelegt, damit du dort weiterlesen kannst, wo du aufgehört hast.",
   "faq.formats.q": "Welche Formate werden unterstützt?",
   "faq.formats.a":
     "Kindle-Bücher im Format MOBI, AZW3 (KF8), AZW und PRC ohne DRM sowie EPUB, PDF und DjVu. FB2 folgt als Nächstes.",
@@ -439,6 +439,9 @@ export const de: Messages = {
   "sync.email": "Deine E-Mail-Adresse",
   "sync.age": "Ich bin mindestens 16 Jahre alt",
   "sync.sendCode": "Code senden",
+  "sync.accept": "Wenn du den Code anforderst, akzeptierst du die Nutzungsbedingungen.",
+  "sync.terms": "Nutzungsbedingungen",
+  "sync.privacy": "Datenschutz",
   "sync.sending": "Wird gesendet…",
   "sync.codeSent": "Wir haben einen 6-stelligen Code an {email} geschickt. Er gilt 10 Minuten.",
   "sync.code": "Code aus der E-Mail",

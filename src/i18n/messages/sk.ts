@@ -51,7 +51,7 @@ export const sk: Messages = {
   "home.titleStart": "Prečítajte si ",
   "home.titleEnd": ", EPUB, PDF a DjVu ako skutočnú knihu.",
   "home.lead":
-    "Otvorte súbor z Kindle, PDF alebo DjVu a listujte v ňom plne animovaným prevracaním strán – alebo si ho prečítajte ako jednu súvislú webovú stránku. Obrázky, kapitoly, odkazy aj fulltextové vyhľadávanie sú samozrejmosťou. Nič sa nenahráva.",
+    "Otvorte súbor z Kindle, PDF alebo DjVu a listujte v ňom plne animovaným prevracaním strán – alebo si ho prečítajte ako jednu súvislú webovú stránku. Obrázky, kapitoly, odkazy aj fulltextové vyhľadávanie sú samozrejmosťou. Vaša kniha sa nikam nenahráva.",
   "home.openBook": "Otvoriť knihu",
   "home.sample": "Vyskúšať Alicu v krajine zázrakov (po anglicky)",
   "home.openInReader": "Otvoriť v čítačke",
@@ -83,13 +83,13 @@ export const sk: Messages = {
 
   "faq.open.q": "Ako otvorím súbor MOBI online?",
   "faq.open.a":
-    "Presuňte súbor .mobi, .epub, .azw3, .pdf alebo .djvu na túto stránku alebo stlačte „Otvoriť knihu“. Otvorí sa hneď v prehliadači – nič sa nenahráva.",
+    "Presuňte súbor .mobi, .epub, .azw3, .pdf alebo .djvu na túto stránku alebo stlačte „Otvoriť knihu“. Otvorí sa hneď v prehliadači – súbor sa nikam nenahráva.",
   "faq.phone.q": "Funguje to na telefóne?",
   "faq.phone.a":
     "Áno. Na telefóne uvidíte jednu stranu naraz a listujete potiahnutím prsta, prípadne si zapnete súvislé rolovanie. Pridajte si Pageturn na plochu a používajte ho ako aplikáciu.",
   "faq.upload.q": "Nahráva sa moja kniha niekam?",
   "faq.upload.a":
-    "Nie. Pageturn beží celý vo vašom prehliadači. Otvorené knihy sa ukladajú len do úložiska tohto prehliadača, aby ste mohli pokračovať tam, kde ste skončili.",
+    "Nie. Pageturn otvára súbor priamo vo vašom prehliadači. Otvorené knihy sa ukladajú len do úložiska tohto prehliadača, aby ste mohli pokračovať tam, kde ste skončili.",
   "faq.formats.q": "Aké formáty sú podporované?",
   "faq.formats.a":
     "Knihy pre Kindle MOBI, AZW3 (KF8), AZW a PRC bez DRM, ďalej EPUB, PDF a DjVu. FB2 pribudne čoskoro.",
@@ -458,6 +458,9 @@ export const sk: Messages = {
   "sync.email": "Váš e-mail",
   "sync.age": "Mám 16 alebo viac rokov",
   "sync.sendCode": "Poslať kód",
+  "sync.accept": "Vyžiadaním kódu prijímate podmienky používania.",
+  "sync.terms": "Podmienky používania",
+  "sync.privacy": "Ochrana súkromia",
   "sync.sending": "Odosiela sa…",
   "sync.codeSent": "Na adresu {email} sme poslali šesťmiestny kód. Platí 10 minút.",
   "sync.code": "Kód z e-mailu",

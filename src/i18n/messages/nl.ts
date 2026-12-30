@@ -51,7 +51,7 @@ export const nl: Messages = {
   "home.titleStart": "Lees ",
   "home.titleEnd": ", EPUB-, PDF- en DjVu-boeken als een echt boek.",
   "home.lead":
-    "Open een Kindle-, PDF- of DjVu-bestand en blader door de pagina’s met een volledig geanimeerde omslag – of lees het als één doorlopende webpagina. Afbeeldingen, hoofdstukken, links en zoeken in de volledige tekst inbegrepen. Er wordt niets geüpload.",
+    "Open een Kindle-, PDF- of DjVu-bestand en blader door de pagina’s met een volledig geanimeerde omslag – of lees het als één doorlopende webpagina. Afbeeldingen, hoofdstukken, links en zoeken in de volledige tekst inbegrepen. Je boek wordt niet geüpload.",
   "home.openBook": "Een boek openen",
   "home.sample": "Probeer Alice in Wonderland (Engelstalig)",
   "home.openInReader": "Openen in de lezer",
@@ -83,13 +83,13 @@ export const nl: Messages = {
 
   "faq.open.q": "Hoe open ik online een MOBI-bestand?",
   "faq.open.a":
-    "Sleep het .mobi-, .epub-, .azw3-, .pdf- of .djvu-bestand naar deze pagina of druk op “Een boek openen”. Het opent meteen in je browser – er wordt niets geüpload.",
+    "Sleep het .mobi-, .epub-, .azw3-, .pdf- of .djvu-bestand naar deze pagina of druk op “Een boek openen”. Het opent meteen in je browser – het bestand wordt niet geüpload.",
   "faq.phone.q": "Werkt het op mijn telefoon?",
   "faq.phone.a":
     "Ja. Op een telefoon zie je één pagina tegelijk en sla je om door te vegen, of je gebruikt de doorlopende scrolweergave. Zet het op je startscherm om het als app te gebruiken.",
   "faq.upload.q": "Wordt mijn boek ergens geüpload?",
   "faq.upload.a":
-    "Nee. Pageturn draait volledig in je browser. Boeken die je opent worden alleen opgeslagen in de opslag van deze browser, zodat je kunt verdergaan waar je gebleven was.",
+    "Nee. Pageturn opent het bestand direct in je browser. Boeken die je opent worden alleen opgeslagen in de opslag van deze browser, zodat je kunt verdergaan waar je gebleven was.",
   "faq.formats.q": "Welke formaten worden ondersteund?",
   "faq.formats.a":
     "Kindle-boeken in MOBI, AZW3 (KF8), AZW en PRC zonder DRM, plus EPUB, PDF en DjVu. FB2 volgt binnenkort.",
@@ -438,6 +438,9 @@ export const nl: Messages = {
   "sync.email": "Je e-mailadres",
   "sync.age": "Ik ben 16 jaar of ouder",
   "sync.sendCode": "Stuur me een code",
+  "sync.accept": "Door de code aan te vragen ga je akkoord met de gebruiksvoorwaarden.",
+  "sync.terms": "Gebruiksvoorwaarden",
+  "sync.privacy": "Privacy",
   "sync.sending": "Versturen…",
   "sync.codeSent": "We hebben een code van 6 cijfers gestuurd naar {email}. Die werkt 10 minuten.",
   "sync.code": "Code uit de e-mail",

@@ -51,7 +51,7 @@ export const es: Messages = {
   "home.titleStart": "Lee libros ",
   "home.titleEnd": ", EPUB, PDF y DjVu como si fueran de papel.",
   "home.lead":
-    "Abre un archivo de Kindle, PDF o DjVu y pasa sus páginas con una animación de volteo completa, o léelo como una sola página web continua. Imágenes, capítulos, enlaces y búsqueda en todo el texto incluidos. No se sube nada.",
+    "Abre un archivo de Kindle, PDF o DjVu y pasa sus páginas con una animación de volteo completa, o léelo como una sola página web continua. Imágenes, capítulos, enlaces y búsqueda en todo el texto incluidos. Tu libro no se sube.",
   "home.openBook": "Abrir un libro",
   "home.sample": "Probar Alicia en el país de las maravillas (en inglés)",
   "home.openInReader": "Abrir en el lector",
@@ -84,13 +84,13 @@ export const es: Messages = {
 
   "faq.open.q": "¿Cómo abro un archivo MOBI en línea?",
   "faq.open.a":
-    "Suelta el archivo .mobi, .epub, .azw3, .pdf o .djvu en esta página o pulsa «Abrir un libro». Se abre al instante en tu navegador; no se sube nada.",
+    "Suelta el archivo .mobi, .epub, .azw3, .pdf o .djvu en esta página o pulsa «Abrir un libro». Se abre al instante en tu navegador; el archivo no se sube.",
   "faq.phone.q": "¿Funciona en el móvil?",
   "faq.phone.a":
     "Sí. En el móvil ves una página cada vez y pasas de página deslizando, o usas la vista de desplazamiento continuo. Añádelo a la pantalla de inicio para usarlo como una app.",
   "faq.upload.q": "¿Mi libro se sube a algún sitio?",
   "faq.upload.a":
-    "No. Pageturn funciona por completo en tu navegador. Los libros que abres se guardan solo en el almacenamiento de este navegador para que puedas seguir donde lo dejaste.",
+    "No. Pageturn abre el archivo directamente en tu navegador. Los libros que abres se guardan solo en el almacenamiento de este navegador para que puedas seguir donde lo dejaste.",
   "faq.formats.q": "¿Qué formatos admite?",
   "faq.formats.a":
     "Libros de Kindle MOBI, AZW3 (KF8), AZW y PRC sin DRM, además de EPUB, PDF y DjVu. FB2 llegará pronto.",
@@ -436,6 +436,9 @@ export const es: Messages = {
   "sync.email": "Tu correo electrónico",
   "sync.age": "Tengo 16 años o más",
   "sync.sendCode": "Enviarme un código",
+  "sync.accept": "Al pedir el código aceptas las condiciones de uso.",
+  "sync.terms": "Condiciones de uso",
+  "sync.privacy": "Privacidad",
   "sync.sending": "Enviando…",
   "sync.codeSent": "Hemos enviado un código de 6 cifras a {email}. Sirve durante 10 minutos.",
   "sync.code": "Código del correo",

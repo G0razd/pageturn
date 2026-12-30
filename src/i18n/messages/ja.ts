@@ -82,13 +82,13 @@ export const ja: Messages = {
 
   "faq.open.q": "MOBI ファイルをオンラインで開くには？",
   "faq.open.a":
-    ".mobi、.epub、.azw3、.pdf、.djvu のファイルをこのページにドロップするか、「本を開く」を押してください。ブラウザですぐに開き、何もアップロードされません。",
+    ".mobi、.epub、.azw3、.pdf、.djvu のファイルをこのページにドロップするか、「本を開く」を押してください。ブラウザですぐに開き、ファイルはアップロードされません。",
   "faq.phone.q": "スマートフォンでも使えますか？",
   "faq.phone.a":
     "はい。スマートフォンでは 1 ページずつ表示され、スワイプでめくれます。連続スクロール表示も選べます。ホーム画面に追加すればアプリのように使えます。",
   "faq.upload.q": "本はどこかにアップロードされますか？",
   "faq.upload.a":
-    "いいえ。Pageturn はすべてブラウザ内で動作します。開いた本は、続きから読めるようにこのブラウザのストレージにだけ保存されます。",
+    "いいえ。Pageturn はファイルをブラウザ内で直接開きます。開いた本は、続きから読めるようにこのブラウザのストレージにだけ保存されます。",
   "faq.formats.q": "どの形式に対応していますか？",
   "faq.formats.a":
     "DRM のない MOBI、AZW3（KF8）、AZW、PRC の Kindle 本に加え、EPUB、PDF、DjVu に対応しています。FB2 は近日対応予定です。",
@@ -432,6 +432,9 @@ export const ja: Messages = {
   "sync.email": "メールアドレス",
   "sync.age": "16歳以上です",
   "sync.sendCode": "コードを送信",
+  "sync.accept": "コードを請求すると、利用規約に同意したことになります。",
+  "sync.terms": "利用規約",
+  "sync.privacy": "プライバシー",
   "sync.sending": "送信中…",
   "sync.codeSent": "{email} に6桁のコードを送りました。10分間有効です。",
   "sync.code": "メールに届いたコード",

@@ -17,4 +17,8 @@ export const readerLinks = (locale: string): SiteLink[] =>
   READERS.map(({ label, en, cs }) => ({ label, href: locale === "cs" ? `/cs/${cs}/` : `/${en}/` }));
 
 export const convertHref = (locale: string) => (locale === "cs" ? "/cs/prevodnik-e-knih/" : "/convert/");
+const CZECH_READERS = new Set(["cs", "sk"]);
+export const privacyHref = (locale: string) =>
+  CZECH_READERS.has(locale) ? "/cs/ochrana-soukromi/" : "/privacy/";
+export const termsHref = (locale: string) => (CZECH_READERS.has(locale) ? "/cs/podminky/" : "/terms/");
 export const aboutHref = (locale: string) => (locale === "cs" ? "/cs/o-pageturnu/" : "/about/");

@@ -51,7 +51,7 @@ export const tr: Messages = {
   "home.titleStart": "Okuyun: ",
   "home.titleEnd": ", EPUB, PDF ve DjVu kitaplarını gerçek bir kitap gibi.",
   "home.lead":
-    "Bir Kindle, PDF veya DjVu dosyası açın, sayfaları tam animasyonlu çevirerek okuyun ya da tek parça bir web sayfası gibi kaydırın. Resimler, bölümler, bağlantılar ve tam metin arama dahil. Hiçbir şey yüklenmez.",
+    "Bir Kindle, PDF veya DjVu dosyası açın, sayfaları tam animasyonlu çevirerek okuyun ya da tek parça bir web sayfası gibi kaydırın. Resimler, bölümler, bağlantılar ve tam metin arama dahil. Kitabınız sunucuya yüklenmez.",
   "home.openBook": "Kitap aç",
   "home.sample": "Alice Harikalar Diyarında’yı deneyin (İngilizce)",
   "home.openInReader": "Okuyucuda aç",
@@ -83,13 +83,13 @@ export const tr: Messages = {
 
   "faq.open.q": "Bir MOBI dosyasını çevrimiçi nasıl açarım?",
   "faq.open.a":
-    ".mobi, .epub, .azw3, .pdf veya .djvu dosyasını bu sayfaya bırakın ya da “Kitap aç” düğmesine basın. Tarayıcınızda hemen açılır; hiçbir şey yüklenmez.",
+    ".mobi, .epub, .azw3, .pdf veya .djvu dosyasını bu sayfaya bırakın ya da “Kitap aç” düğmesine basın. Tarayıcınızda hemen açılır; dosya sunucuya yüklenmez.",
   "faq.phone.q": "Telefonumda çalışır mı?",
   "faq.phone.a":
     "Evet. Telefonda her seferinde tek sayfa görür, kaydırarak sayfa çevirirsiniz ya da sürekli kaydırma görünümünü kullanırsınız. Uygulama gibi kullanmak için ana ekrana ekleyin.",
   "faq.upload.q": "Kitabım bir yere yükleniyor mu?",
   "faq.upload.a":
-    "Hayır. Pageturn tamamen tarayıcınızda çalışır. Açtığınız kitaplar yalnızca bu tarayıcının depolama alanında tutulur, böylece kaldığınız yerden devam edebilirsiniz.",
+    "Hayır. Pageturn dosyayı doğrudan tarayıcınızda açar. Açtığınız kitaplar yalnızca bu tarayıcının depolama alanında tutulur, böylece kaldığınız yerden devam edebilirsiniz.",
   "faq.formats.q": "Hangi biçimler destekleniyor?",
   "faq.formats.a":
     "DRM’siz MOBI, AZW3 (KF8), AZW ve PRC Kindle kitapları ile EPUB, PDF ve DjVu. FB2 yakında geliyor.",
@@ -431,6 +431,9 @@ export const tr: Messages = {
   "sync.email": "E-posta adresiniz",
   "sync.age": "16 yaşında veya daha büyüğüm",
   "sync.sendCode": "Bana kod gönder",
+  "sync.accept": "Kodu isteyerek kullanım koşullarını kabul edersiniz.",
+  "sync.terms": "Kullanım koşulları",
+  "sync.privacy": "Gizlilik",
   "sync.sending": "Gönderiliyor…",
   "sync.codeSent": "{email} adresine 6 haneli bir kod gönderdik. Kod 10 dakika geçerlidir.",
   "sync.code": "E-postadaki kod",

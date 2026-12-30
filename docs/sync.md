@@ -23,7 +23,8 @@ reading place. Never the file, the cover, the link it came from, highlights or s
 
 A book is recognised by its mark, an HMAC-SHA256 of its size and content (of the first, middle and last megabyte when it
 is over 3 MB) under a key of the account. The same file has the same mark on all devices of one reader and another mark
-for another reader, so the service cannot tell that two readers have the same book.
+for another reader. The titles, file names and sizes are stored readable, so this alone does not hide that two readers
+have the same book.
 
 ## The rules
 
@@ -38,7 +39,16 @@ for another reader, so the service cannot tell that two readers have the same bo
   the library says so.
 - Signing out and deleting the account leave the shelf as it is. An account deletion that fails keeps the account.
 
+## Privacy page and terms
+
+`privacy/`, `terms/`, `cs/ochrana-soukromi/` and `cs/podminky/` are built only when `VITE_SYNC_URL` is set. The build then
+also needs `VITE_OPERATOR_NAME` (who runs Pageturn, with the company number and address if it is a business) and
+`VITE_OPERATOR_EMAIL`, and stops without them (`features/operator.ts`). The footer and the sign-in form link to them; Czech
+and Slovak readers get the Czech pages. Whoever changes what is sent or stored changes both languages in the same pull
+request, and the version date on the page.
+
 ## Trying it
 
-Run the accounts service locally, then `VITE_SYNC_URL=<its address> corepack pnpm dev`. Use two browser profiles as two
+Run the accounts service locally, then
+`VITE_SYNC_URL=<its address> VITE_OPERATOR_NAME=Test VITE_OPERATOR_EMAIL=test@example.com corepack pnpm dev`. Use two browser profiles as two
 devices, and only addresses at `example.com`.

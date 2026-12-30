@@ -51,7 +51,7 @@ export const en = {
   "home.titleStart": "Read ",
   "home.titleEnd": ", EPUB, PDF and DjVu books like a real book.",
   "home.lead":
-    "Open a Kindle, PDF or DjVu file and turn its pages with a fully animated flip — or read it as one continuous web page. Pictures, chapters, links and full-text search included. Nothing is uploaded.",
+    "Open a Kindle, PDF or DjVu file and turn its pages with a fully animated flip — or read it as one continuous web page. Pictures, chapters, links and full-text search included. Your book is not uploaded.",
   "home.openBook": "Open a book",
   "home.sample": "Try Alice in Wonderland",
   "home.openInReader": "Open in reader",
@@ -84,13 +84,13 @@ export const en = {
 
   "faq.open.q": "How do I open a MOBI file online?",
   "faq.open.a":
-    "Drop the .mobi, .epub, .azw3, .pdf or .djvu file on this page or press “Open a book”. It opens instantly in your browser — nothing is uploaded.",
+    "Drop the .mobi, .epub, .azw3, .pdf or .djvu file on this page or press “Open a book”. It opens instantly in your browser — the file is not uploaded.",
   "faq.phone.q": "Does it work on my phone?",
   "faq.phone.a":
     "Yes. On a phone you get one page at a time with swipe page turns, or the continuous scroll view. Add it to your home screen to use it like an app.",
   "faq.upload.q": "Is my book uploaded anywhere?",
   "faq.upload.a":
-    "No. Pageturn runs entirely in your browser. Books you open are kept only in this browser’s storage so you can continue where you left off.",
+    "No. Pageturn opens the file right in your browser. Books you open are kept only in this browser’s storage so you can continue where you left off.",
   "faq.formats.q": "Which formats are supported?",
   "faq.formats.a":
     "MOBI, AZW3 (KF8), AZW and PRC Kindle books without DRM, EPUB, PDF and DjVu. FB2 is coming next.",
@@ -430,6 +430,9 @@ export const en = {
   "sync.email": "Your e-mail",
   "sync.age": "I am 16 or older",
   "sync.sendCode": "Send me a code",
+  "sync.accept": "By asking for the code you accept the terms of use.",
+  "sync.terms": "Terms of use",
+  "sync.privacy": "Privacy",
   "sync.sending": "Sending…",
   "sync.codeSent": "We sent a 6-digit code to {email}. It works for 10 minutes.",
   "sync.code": "Code from the e-mail",
