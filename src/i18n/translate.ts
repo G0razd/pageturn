@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, type Locale } from "./locales.ts";
-import { MESSAGES } from "./messages/index.ts";
+import { messagesOf } from "./messages/index.ts";
 import type { MessageKey, PluralForms } from "./messages/en.ts";
 
 export type MessageParams = Record<string, string | number>;
@@ -36,7 +36,7 @@ export function formatMessage(
 }
 
 export const translateFor = (locale: Locale, key: MessageKey, params?: MessageParams): string =>
-  formatMessage(locale, MESSAGES[locale][key], params);
+  formatMessage(locale, messagesOf(locale)[key], params);
 
 let activeLocale: Locale = DEFAULT_LOCALE;
 

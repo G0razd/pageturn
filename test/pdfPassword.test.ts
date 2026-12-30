@@ -4,6 +4,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { openBook } from "../src/book/open.ts";
 import type { AskPassword } from "../src/book/types.ts";
 import { convertFile } from "../src/convert/convertFile.ts";
+import { loadMessages } from "../src/i18n/messages/index.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
 import { prepareNodePdf } from "./pdfFile.ts";
 
@@ -55,6 +56,7 @@ describe("a PDF with a password", () => {
   });
 
   it("says what to do, in the reader's language, where nobody can be asked", async () => {
+    await loadMessages("cs");
     setActiveLocale("cs");
     await expect(openBook(protectedPdf(), "tales.pdf")).rejects.toThrow("Toto PDF je chráněné heslem.");
   });

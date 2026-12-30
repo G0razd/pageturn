@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import type { Book, Location } from "../book/types.ts";
 import { I18nProvider, useLocale, useT } from "../i18n/I18nProvider.tsx";
 import { directionOf, type Locale } from "../i18n/locales.ts";
+import { MESSAGES } from "../i18n/messages/all.ts";
+import { registerMessages } from "../i18n/messages/index.ts";
 import type { ReaderPlugin } from "../plugins/types.ts";
 import { ProgressCard } from "../reader/LayoutProgress.tsx";
 import { Reader } from "../reader/Reader.tsx";
@@ -32,6 +34,8 @@ export interface PageturnReaderProps extends BookSource {
   onSettingsChange?(settings: SavedSettings): void;
   onBack?(): void;
 }
+
+registerMessages(MESSAGES);
 
 const START: Location = { unit: 0, progress: 0 };
 const bookKeys = new WeakMap<Book, number>();

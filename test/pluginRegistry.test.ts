@@ -8,6 +8,10 @@ import {
   pluginTranslate,
 } from "../src/plugins/registry.ts";
 import type { PluginParts, PluginReader, ReaderPlugin } from "../src/plugins/types.ts";
+import { MESSAGES } from "../src/i18n/messages/all.ts";
+import { registerMessages } from "../src/i18n/messages/index.ts";
+
+registerMessages(MESSAGES);
 
 const reader = {} as PluginReader;
 const plugin = (id: string, parts: PluginParts = {}): ReaderPlugin => ({ id, setup: () => parts });

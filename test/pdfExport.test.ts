@@ -9,6 +9,10 @@ import { pageParagraphs } from "../src/export/pageParagraphs.ts";
 import { runExport } from "../src/export/runExport.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
 import { pdfFile, prepareNodePdf } from "./pdfFile.ts";
+import { MESSAGES } from "../src/i18n/messages/all.ts";
+import { registerMessages } from "../src/i18n/messages/index.ts";
+
+registerMessages(MESSAGES);
 
 vi.mock("../src/export/download.ts", () => ({ copyAllText: vi.fn(), downloadBlob: vi.fn() }));
 

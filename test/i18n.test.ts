@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { detectLocale, directionOf, LOCALES } from "../src/i18n/locales.ts";
 import { en, type MessageKey } from "../src/i18n/messages/en.ts";
-import { MESSAGES } from "../src/i18n/messages/index.ts";
+import { MESSAGES } from "../src/i18n/messages/all.ts";
+import { registerMessages } from "../src/i18n/messages/index.ts";
 import { setActiveLocale, t, translateFor } from "../src/i18n/translate.ts";
+
+registerMessages(MESSAGES);
 
 const KEYS = Object.keys(en) as MessageKey[];
 

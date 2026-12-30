@@ -1,5 +1,5 @@
 import type { Locale } from "../i18n/locales.ts";
-import { MESSAGES } from "../i18n/messages/index.ts";
+import { messagesOf } from "../i18n/messages/index.ts";
 import { formatMessage, type MessageParams } from "../i18n/translate.ts";
 import type { PluginMessages, PluginParts, PluginReader, PluginShortcut, ReaderPlugin } from "./types.ts";
 
@@ -57,7 +57,7 @@ export function pluginTranslate(
   key: string,
   params?: MessageParams,
 ): string {
-  const shared: Record<string, PluginMessages["en"][string]> = MESSAGES[locale];
+  const shared: Record<string, PluginMessages["en"][string]> = messagesOf(locale);
   const own = messages?.[locale]?.[key];
   if (own !== undefined) return formatMessage(locale, own, params);
   const english = messages?.en[key];

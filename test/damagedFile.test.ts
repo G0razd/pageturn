@@ -5,6 +5,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { openBook } from "../src/book/open.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
 import { pdfFile, prepareNodePdf } from "./pdfFile.ts";
+import { MESSAGES } from "../src/i18n/messages/all.ts";
+import { registerMessages } from "../src/i18n/messages/index.ts";
+
+registerMessages(MESSAGES);
 
 vi.mock("node-unrar-js", async (original) => ({
   ...(await original<typeof import("node-unrar-js")>()),
