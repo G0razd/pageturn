@@ -30,4 +30,7 @@ const render = () =>
     </StrictMode>,
   );
 
-void loadMessages(initialLocale()).then(render, render);
+const LANGUAGE_WAIT_MS = 2000;
+const waited = new Promise<void>((resolve) => setTimeout(resolve, LANGUAGE_WAIT_MS));
+
+void Promise.race([loadMessages(initialLocale()), waited]).then(render, render);

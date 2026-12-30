@@ -48,7 +48,7 @@
   under the scale. The stage's aspect ratio (1124/820, 592/820 under 820 px) and the static cover's box match the
   frame and the closed cover.
   `heroGoesLive` keeps the static cover on a slow device or Save-Data (`classifyDevice`, reduced motion does not
-  count) and when the download or parse fails. "Open in reader" (`home.openInReader`) opens the sample in the full
+  count) and when the parse fails; a failed download keeps the buttons and the next press tries again. "Open in reader" (`home.openInReader`) opens the sample in the full
   reader through `onSample`: with the downloaded blob (no second download) at `heroLocation` (the middle of the page
   the visitor turned to, the start on the cover, the last text page from the end page), else by downloading it. The
   hero is only rendered on the landing page, so returning readers (library view) never load it. Unmount destroys
@@ -249,6 +249,9 @@ left), hi, ja, ko, zh (Simplified) and id. There is no i18n dependency; the code
   (`pageturn-locale`), else the first supported browser language, else English. `I18nProvider` persists it, and
   `useDocumentLocale` in `App.tsx` sets `<html lang>` and `dir`. Components call `useT()`; non-React code (errors in
   `book/*` and `remote/*`) uses the module-level `t()` from `translate.ts`, which follows the provider.
+  The app waits up to two seconds for that language's file (`main.tsx`), then starts in English and changes when the
+  file arrives. A language that cannot be loaded leaves the page in the language it is in, and the choice is stored
+  only once it is loaded (`test/i18nProvider.test.tsx`).
 - **Switcher**: a globe select with native names in the home and library header, and a row in the reader settings
   Theme tab.
 - **RTL**: `dir="rtl"` keeps the page stage, bottom bar and hero art left to right so the book and pager

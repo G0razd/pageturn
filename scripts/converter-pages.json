@@ -285,7 +285,7 @@
         },
         {
           "q": "Does a text file work with Kindle?",
-          "a": "Not directly. For a Kindle, convert the book to EPUB and send it with Send to Kindle."
+          "a": "You can send the text with Send to Kindle, but an EPUB serves better: it has chapters and a table of contents."
         },
         {
           "q": "How big will the file be?",

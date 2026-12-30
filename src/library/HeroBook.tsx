@@ -72,7 +72,9 @@ export function HeroBook({ onOpen }: { onOpen(sample?: SampleOpen): void }) {
         if (!cancelled) setLive(loaded);
       },
       () => {
-        if (!cancelled) setGoesLive(false);
+        if (cancelled) return;
+        setWanted(false);
+        setTurnWhenReady(false);
       },
     );
     return () => {

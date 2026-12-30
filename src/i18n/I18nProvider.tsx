@@ -10,7 +10,7 @@ import {
 } from "react";
 import { DEFAULT_LOCALE, detectLocale, directionOf, type Locale } from "./locales.ts";
 import type { MessageKey } from "./messages/en.ts";
-import { loadMessages } from "./messages/index.ts";
+import { hasMessages, loadMessages } from "./messages/index.ts";
 import { setActiveLocale, translateFor, type MessageParams } from "./translate.ts";
 
 const STORAGE_KEY = "pageturn-locale";
@@ -57,23 +57,35 @@ export function initialLocale() {
   );
 }
 
+const readyLocale = () => {
+  const locale = initialLocale();
+  return hasMessages(locale) ? locale : DEFAULT_LOCALE;
+};
+
 export function I18nProvider({ locale: given, children }: { locale?: Locale; children: ReactNode }) {
-  const [chosen, setLocaleState] = useState(initialLocale);
-  const wanted = useRef(chosen);
+  const [chosen, setLocaleState] = useState(readyLocale);
+  const wanted = useRef<Locale>(chosen);
   const locale = given ?? chosen;
   const fixed = given !== undefined;
   setActiveLocale(locale);
 
-  const setLocale = useCallback((next: Locale) => {
-    rememberLocale(next);
+  const switchTo = useCallback(async (next: Locale, remember: boolean) => {
     wanted.current = next;
-    loadMessages(next).then(
-      () => {
-        if (wanted.current === next) setLocaleState(next);
-      },
-      () => undefined,
-    );
+    try {
+      await loadMessages(next);
+    } catch {
+      return;
+    }
+    if (wanted.current !== next) return;
+    if (remember) rememberLocale(next);
+    setLocaleState(next);
   }, []);
+
+  const setLocale = useCallback((next: Locale) => void switchTo(next, true), [switchTo]);
+
+  useEffect(() => {
+    if (!fixed) void switchTo(initialLocale(), false);
+  }, [fixed, switchTo]);
 
   const value = useMemo<I18n>(
     () => ({ locale, fixed, setLocale, t: (key, params) => translateFor(locale, key, params) }),

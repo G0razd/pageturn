@@ -163,6 +163,8 @@ describe("blog pages", () => {
         expect(post.datePublished).toBe(EN_CS_ONLY.includes(page.id) ? "2026-12-30" : "2026-12-07");
         const revised = [
           "convert-mobi-to-epub-free",
+          "read-kindle-books-without-a-kindle",
+          "epub-vs-mobi-vs-azw3",
           "print-an-ebook-as-pdf",
           "install-an-ebook-reader-app",
           ...EN_CS_ONLY,

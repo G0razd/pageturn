@@ -129,7 +129,8 @@
         "free-public-domain-ebooks"
       ],
       "guides": ["/mobi-reader/", "/azw3-reader/", "/how-to-open-mobi-files/"],
-      "cta": "/"
+      "cta": "/",
+      "updated": "2026-12-30"
     },
     {
       "id": "epub-vs-mobi-vs-azw3",
@@ -141,7 +142,8 @@
         "what-is-an-fb2-file"
       ],
       "guides": ["/epub-reader/", "/mobi-reader/", "/azw3-reader/", "/convert/"],
-      "cta": "/"
+      "cta": "/",
+      "updated": "2026-12-30"
     },
     {
       "id": "convert-mobi-to-epub-free",

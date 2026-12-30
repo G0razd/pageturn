@@ -46,6 +46,15 @@ it("downloads the sample once when the visitor asks for the next page", async ()
   expect(document.body.textContent).toContain("live book");
 });
 
+it("keeps the page buttons after a failed download and tries again on the next press", async () => {
+  download.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  await act(async () => nextButton().click());
+  expect(nextButton().getAttribute("aria-busy")).toBe("false");
+  await act(async () => nextButton().click());
+  expect(download).toHaveBeenCalledTimes(2);
+  expect(document.body.textContent).toContain("live book");
+});
+
 it("gets the book ready when a mouse reaches it, not when a finger scrolls over it", async () => {
   await act(async () => pointerEnters("touch"));
   expect(download).not.toHaveBeenCalled();
