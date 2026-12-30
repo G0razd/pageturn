@@ -79,7 +79,7 @@ export function Reader({
   bookId?: string;
   initial: Location;
   onBack?(): void;
-  onProgress(location: Location, fraction: number): NewerPlace | void;
+  onProgress(location: Location, fraction: number, moved: boolean): NewerPlace | void;
   newerPlace?(): NewerPlace;
   source?: { url: string };
   originalFile?: Blob;

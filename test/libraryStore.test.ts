@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "../src/book/types.ts";
 import {
   deleteBook,
@@ -6,11 +6,13 @@ import {
   listBooks,
   loadFile,
   markRemoved,
+  placedAtOf,
   purgeExpired,
   purgeRemoved,
   restoreBook,
   saveBook,
   saveProgress,
+  type LibraryEntry,
 } from "../src/library/store.ts";
 import {
   databases,
@@ -212,5 +214,34 @@ describe("the sweep at the start of the app", () => {
     await purgeExpired(Date.now() + 60_000);
     expect(await shelf()).toEqual(["alice-epub-5"]);
     expect(storedFiles()).toEqual(["alice-epub-5"]);
+  });
+});
+
+describe("the time of a reading place", () => {
+  const placedAt = async () => (await getEntry(ID))?.placedAt;
+
+  beforeEach(() => vi.useFakeTimers({ now: 5_000_000_000_000 }));
+  afterEach(() => vi.useRealTimers());
+
+  it("is the time of the reader's move, not of opening the book", async () => {
+    await saveProgress(ID, { unit: 8, progress: 0 }, 0.5, { unit: 7, progress: 0.5 });
+    vi.setSystemTime(5_000_000_009_000);
+    await saveBook(FILE, "alice.epub", BOOK);
+    await saveProgress(ID, { unit: 8, progress: 0.1 }, 0.5, { unit: 8, progress: 0 }, 19, false);
+    expect(await placedAt()).toBe(5_000_000_000_000);
+    expect((await getEntry(ID))?.openedAt).toBe(5_000_000_009_000);
+  });
+
+  it("of an older version is the last opening, unless the book was left at its start", () => {
+    const entry = { location: { unit: 0, progress: 0 }, openedAt: 7 } as LibraryEntry;
+    expect(placedAtOf({ ...entry, fraction: 0.1 })).toBe(7);
+    expect(placedAtOf({ ...entry, fraction: 0 })).toBe(0);
+  });
+
+  it("is none for a book that was only opened", async () => {
+    await deleteBook(ID);
+    await saveBook(FILE, "alice.epub", BOOK);
+    await saveProgress(ID, { unit: 0, progress: 0 }, 0, undefined, 19, false);
+    expect(await placedAt()).toBe(0);
   });
 });

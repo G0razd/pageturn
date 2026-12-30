@@ -26,6 +26,8 @@ import { placeOfferPlugin, type OfferedPlace } from "./reader/PlaceOffer.tsx";
 import { Reader } from "./reader/Reader.tsx";
 import { OpeningFrame, OpeningScreen } from "./ui/OpeningScreen.tsx";
 import { PasswordForm } from "./ui/PasswordForm.tsx";
+import { SYNC_HASH } from "./sync/route.ts";
+import { useSync } from "./sync/useSync.ts";
 import { Splash } from "./ui/Splash.tsx";
 import { addressWithoutLink, isSameLink, parseLaunchParams } from "./share/links.ts";
 
@@ -159,6 +161,7 @@ export function App() {
           if (stored) setProblem({ text: t("app.placeNotKept"), over: id });
         },
         unitCount(book),
+        (saved) => placeInBook(book, saved),
       ),
     [],
   );
@@ -170,7 +173,12 @@ export function App() {
 
   const { removed, remove, bringBack, hold } = useRemovedBooks(refresh);
 
+  const sync = useSync(!embedded, refresh);
+  const { arrive, catchUp, changed } = sync;
+
   useEffect(refresh, [refresh]);
+
+  useEffect(changed, [changed, books]);
 
   useEffect(() => {
     if (splashDone) return;
@@ -203,8 +211,10 @@ export function App() {
       const sourceUrl = options.sourceUrl ?? unsaved.get(id)?.sourceUrl;
       const cover = locked ? undefined : await thumbnail(book);
       if (signal.aborted) return book.destroy();
-      const { entry, kept } = await saveBook(file, name, book, cover, sourceUrl);
-      id = entry.id;
+      const { entry: saved, kept } = await saveBook(file, name, book, cover, sourceUrl);
+      id = saved.id;
+      const placed = kept && (await arrive()) ? await getEntry(id).catch(() => undefined) : undefined;
+      const entry = placed ?? saved;
       if (kept) {
         rememberReturning();
         unsaved.delete(id);
@@ -229,7 +239,7 @@ export function App() {
       forgetLaunchLink();
       enterBook(id, isReturning());
     },
-    [bringBack, refresh, keepPlaces],
+    [bringBack, refresh, keepPlaces, arrive],
   );
 
   const openFile = useCallback(
@@ -278,6 +288,7 @@ export function App() {
     if (reading?.id === route) return;
     setProblem(null);
     void run(`${t("app.openingBook")}…`, async ({ signal, askPassword }) => {
+      await catchUp();
       const entry = await getEntry(route).catch(() => undefined);
       const kept = await loadFile(route).catch(() => undefined);
       const stored = kept ?? unsaved.get(route)?.file;
@@ -296,7 +307,7 @@ export function App() {
       });
       if (!kept) setProblem({ text: t("app.notKept"), over: route });
     });
-  }, [route, reading, refresh, run, keepPlaces]);
+  }, [route, reading, refresh, run, keepPlaces, catchUp]);
 
   useEffect(
     () =>
@@ -344,11 +355,17 @@ export function App() {
         onBack={() => {
           leaveBook(LIBRARY);
         }}
-        onProgress={(location, fraction) => {
+        onProgress={(location, fraction, moved) => {
           place.current = location;
-          return reading.places?.save(location, fraction).then(followPlace);
+          return reading.places?.save(location, fraction, moved).then((newer) => {
+            changed();
+            return followPlace(newer);
+          });
         }}
-        newerPlace={async () => followPlace(await reading.places?.newer())}
+        newerPlace={async () => {
+          await catchUp();
+          return followPlace(await reading.places?.newer());
+        }}
         source={reading.sourceUrl ? { url: reading.sourceUrl } : undefined}
         originalFile={reading.file}
         problem={
@@ -363,6 +380,8 @@ export function App() {
 
   if (!libraryLoaded || !splashDone) return <Splash />;
 
+  if (sync.parts && hash === SYNC_HASH) return <sync.parts.SyncPage client={sync.parts.client} />;
+
   const shelf = books.filter((entry) => !removed.some(({ id }) => id === entry.id));
   const returning = shelf.length > 0 || isReturning();
   const view = startView(hash, returning);
@@ -372,6 +391,7 @@ export function App() {
       view={view}
       books={shelf}
       loaded={libraryLoaded}
+      sync={sync.parts}
       error={problem && problem.over === null ? problem.text : null}
       installable={install !== null}
       onOpenFile={(file) => void openFile(file, file.name)}
