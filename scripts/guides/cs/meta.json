@@ -220,7 +220,7 @@
       "faq": [
         {
           "q": "Které formáty jdou otevřít z odkazu?",
-          "a": "Všechny, které Pageturn čte, například EPUB, MOBI, AZW3, PDF, DjVu, FB2 a CBZ."
+          "a": "Například EPUB, MOBI, AZW3, PDF, DjVu, FB2 a CBZ. Webové stránky z odkazu otevřít nejdou."
         },
         {
           "q": "Co obsahuje odkaz ke sdílení?",
@@ -240,7 +240,7 @@
       "faq": [
         {
           "q": "Vidíte, co čtu?",
-          "a": "Ne. Knihy se otevírají ve vašem prohlížeči a k nám se nedostanou."
+          "a": "Ne. Knihy ze zařízení se otevírají ve vašem prohlížeči a k nám se nedostanou. Jen knihu z odkazu může Pageturn stáhnout přes vlastní server."
         },
         {
           "q": "Kde je uložená moje knihovna?",
@@ -259,8 +259,8 @@
       "description": "Nainstalujte si Pageturn jako aplikaci a otevírejte MOBI, EPUB i PDF dvojklikem ze složky. Včetně ikon souborů pro Windows.",
       "faq": [
         {
-          "q": "Převezme Pageturn moje soubory z Wordu, ZIP nebo weby?",
-          "a": "Ne. Výchozí se stane jen u typu, který mu sami přiřadíte, nebo který dosud žádný program neměl."
+          "q": "Začne Pageturn otevírat i moje dokumenty z Wordu, archivy ZIP a uložené weby?",
+          "a": "Ne. Výchozí se stane jen u typu, který mu sami přiřadíte nebo pro který jste dosud žádný program neměli."
         },
         {
           "q": "Proč mají soubory ve Windows prázdnou ikonu?",

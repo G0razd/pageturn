@@ -256,7 +256,7 @@
         },
         {
           "q": "Which formats can be linked?",
-          "a": "Any format Pageturn reads, such as MOBI, EPUB, AZW3, PDF, DjVu, FB2 and CBZ."
+          "a": "EPUB, MOBI, AZW3, PDF, DjVu, FB2 and CBZ, among others. Web pages cannot be opened from a link."
         },
         {
           "q": "Is there a size limit?",
@@ -276,7 +276,7 @@
         },
         {
           "q": "Do you see my books?",
-          "a": "No. Files are opened in your browser and are never sent to us."
+          "a": "No. Files from your device are opened in your browser and never reach us. Only a book opened from a link may be downloaded through our server."
         },
         {
           "q": "Where is my library stored?",

@@ -42,7 +42,7 @@
   },
   "hub": {
     "title": "Free E-book Converter: MOBI, EPUB, PDF, FB2 and More",
-    "description": "Convert e-books in your browser: MOBI, AZW3, EPUB, FB2, PDF, DjVu, comics to EPUB, PDF, TXT, Markdown, HTML. Free, private, no upload.",
+    "description": "Convert MOBI, AZW3, EPUB, FB2, PDF or DjVu to EPUB, PDF, TXT, Markdown or HTML, and comics to PDF. Free, in your browser, no upload.",
     "lead": "Drop a book, pick a format, save the result. The Pageturn converter runs inside your browser, so your files are never uploaded, and it is free with no sign-up.",
     "faq": [
       {
@@ -99,7 +99,7 @@
       "from": "mobi",
       "to": "epub",
       "description": "Turn a MOBI book into an EPUB for Kobo, Apple Books and most readers. Chapters, cover and images stay. Free, in your browser, nothing uploaded.",
-      "lead": "MOBI is Amazon's old format and few devices outside Kindle still love it. EPUB opens almost everywhere else, so this is the usual first step when a book has to move to a new reader.",
+      "lead": "MOBI is Amazon's old format, and many reading apps and devices do not open it. EPUB opens almost everywhere else, so this is the usual first step when a book has to move to a new reader.",
       "body": [
         "Pageturn opens the MOBI in your browser, rebuilds its chapters as proper EPUB sections and packs them with the cover and images into a standard EPUB file. The result works on Kobo, Apple Books, Google Play Books, PocketBook and in any desktop reader.",
         "Kindle owners are not left out: Amazon accepts EPUB through Send to Kindle, so the converted file can go back to a Kindle that way."
