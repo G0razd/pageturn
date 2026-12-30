@@ -1,5 +1,6 @@
 import { createStore, del, get, promisifyRequest, set, values } from "idb-keyval";
 import type { Book, Location } from "../book/types.ts";
+import { entryId, plainEntryId } from "./entryId.ts";
 import { isExpired } from "./removal.ts";
 
 export interface LibraryEntry {
@@ -14,6 +15,7 @@ export interface LibraryEntry {
   cover?: string;
   location?: Location;
   fraction?: number;
+  units?: number;
   sourceUrl?: string;
   removedAt?: number;
 }
@@ -26,18 +28,20 @@ export interface SavedBook {
 const entries = createStore("pageturn-library", "entries");
 const files = createStore("pageturn-files", "files");
 
-export const entryId = (name: string, size: number) =>
-  `${name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}-${size.toString(36)}`;
-
 export async function listBooks(): Promise<LibraryEntry[]> {
   const all = await values<LibraryEntry>(entries);
   return all.filter((entry) => entry.removedAt === undefined).sort((a, b) => b.openedAt - a.openedAt);
 }
 
 export const getEntry = (id: string) => get<LibraryEntry>(id, entries);
+
+async function savedId(name: string, size: number) {
+  const id = entryId(name, size);
+  const plain = plainEntryId(name, size);
+  if (id === plain || (await getEntry(id))) return id;
+  const earlier = await getEntry(plain);
+  return earlier && entryId(earlier.name, earlier.size) === id ? plain : id;
+}
 
 export async function loadFile(id: string): Promise<Blob | undefined> {
   if ((await getEntry(id))?.removedAt !== undefined) return undefined;
@@ -83,7 +87,7 @@ export async function saveBook(
   cover?: string,
   sourceUrl?: string,
 ): Promise<SavedBook> {
-  const id = entryId(name, file.size);
+  const id = await savedId(name, file.size).catch(() => entryId(name, file.size));
   const now = Date.now();
   const entryAfter = (existing?: LibraryEntry): LibraryEntry => ({
     id,
@@ -97,6 +101,7 @@ export async function saveBook(
     cover: cover ?? existing?.cover,
     location: existing?.location,
     fraction: existing?.fraction,
+    units: existing?.units,
     sourceUrl: sourceUrl ?? existing?.sourceUrl,
   });
   await restoreBook(id).catch(missing);
@@ -140,6 +145,7 @@ export async function saveProgress(
   location: Location,
   fraction: number,
   known?: Location,
+  units?: number,
 ): Promise<Location | undefined> {
   let newer: Location | undefined;
   await changeEntry(id, (entry) => {
@@ -148,7 +154,7 @@ export async function saveProgress(
       newer = stored;
       return entry;
     }
-    return { ...entry, location, fraction, openedAt: Date.now() };
+    return { ...entry, location, fraction, units, openedAt: Date.now() };
   });
   return newer;
 }

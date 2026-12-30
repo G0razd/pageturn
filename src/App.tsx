@@ -4,12 +4,14 @@ import { Converter } from "./convert/Converter.tsx";
 import { parseConvertRoute } from "./convert/route.ts";
 import { useDocumentLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
-import type { Book, Location } from "./book/types.ts";
+import { unitCount, type Book, type Location } from "./book/types.ts";
 import { enterBook, isBook, leaveBook } from "./library/bookHistory.ts";
 import { SAMPLE } from "./library/hero.ts";
 import { Library } from "./library/Library.tsx";
 import { isDeepLink, isReturning, rememberReturning, splashRemaining, startView } from "./library/start.ts";
-import { entryId, getEntry, listBooks, loadFile, saveBook, type LibraryEntry } from "./library/store.ts";
+import { entryId } from "./library/entryId.ts";
+import { getEntry, listBooks, loadFile, saveBook, type LibraryEntry } from "./library/store.ts";
+import { placeInBook } from "./library/placeInBook.ts";
 import { placeKeeper, type PlaceKeeper } from "./library/placeKeeper.ts";
 import { startPlace } from "./library/startPlace.ts";
 import { thumbnail } from "./library/thumbnail.ts";
@@ -149,10 +151,15 @@ export function App() {
   }, [abandon]);
 
   const keepPlaces = useCallback(
-    (id: string, saved: Location | undefined, stored: boolean) =>
-      placeKeeper(id, saved, () => {
-        if (stored) setProblem({ text: t("app.placeNotKept"), over: id });
-      }),
+    (id: string, book: Book, saved: Location | undefined, stored: boolean) =>
+      placeKeeper(
+        id,
+        saved,
+        () => {
+          if (stored) setProblem({ text: t("app.placeNotKept"), over: id });
+        },
+        unitCount(book),
+      ),
     [],
   );
 
@@ -177,7 +184,7 @@ export function App() {
       signal.throwIfAborted();
       task.show(t("app.opening", { name }));
       let id = entryId(name, file.size);
-      if (!options.embed) bringBack((entry) => entry.id === id);
+      if (!options.embed) bringBack((entry) => entryId(entry.name, entry.size) === id);
       let locked = false;
       const book = await openBook(file, name, (wrong) => {
         locked = true;
@@ -206,14 +213,14 @@ export function App() {
         refresh();
         return book.destroy();
       }
-      const { start, other } = startPlace(entry, options.at);
+      const { start, other } = startPlace({ ...entry, location: placeInBook(book, entry) }, options.at);
       place.current = null;
       setReading({
         id,
         book,
         file,
         initial: start,
-        places: keepPlaces(id, entry.location, kept),
+        places: keepPlaces(id, book, entry.location, kept),
         offer: other && { other, from: options.sourceUrl ? "link" : "preview" },
         sourceUrl,
       });
@@ -283,8 +290,8 @@ export function App() {
         id: route,
         book,
         file: stored,
-        initial: entry?.location ?? { unit: 0, progress: 0 },
-        places: keepPlaces(route, entry?.location, kept !== undefined),
+        initial: (entry && placeInBook(book, entry)) ?? { unit: 0, progress: 0 },
+        places: keepPlaces(route, book, entry?.location, kept !== undefined),
         sourceUrl: entry?.sourceUrl ?? unsaved.get(route)?.sourceUrl,
       });
       if (!kept) setProblem({ text: t("app.notKept"), over: route });

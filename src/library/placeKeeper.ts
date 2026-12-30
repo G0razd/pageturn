@@ -10,6 +10,7 @@ export function placeKeeper(
   id: string,
   saved: Location | undefined,
   onFirstRefusal: () => void,
+  units?: number,
 ): PlaceKeeper {
   let known = saved;
   let jumps = 0;
@@ -34,7 +35,7 @@ export function placeKeeper(
       return inTurn(async () => {
         if (jumps !== jumpsBefore) return undefined;
         try {
-          const newer = await saveProgress(id, location, fraction, known);
+          const newer = await saveProgress(id, location, fraction, known, units);
           if (newer) return jumpTo(newer);
           known = location;
         } catch {

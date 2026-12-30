@@ -78,10 +78,14 @@
   image) and the EPUB through the live proxy, and exits 1 on any dead link. Tests: `test/freeBooks.test.ts`,
   `test/shelfLanguages.test.ts`.
 - **Library** (`library/store.ts`): idb-keyval, with metadata (`pageturn-library`) and file blobs
-  (`pageturn-files`). The id comes from the file name and size. Progress is saved 600 ms after the position
+  (`pageturn-files`). The id (`entryId.ts`) comes from the file name and size; a
+  name with letters outside plain Latin also gets a hash of the whole name, and a book saved under its older id is
+  still found. Progress is saved 600 ms after the position
   settles. A save carries the place this tab last knew (`placeKeeper.ts`). When another tab has stored a different one,
   nothing is written and the reader goes to the newer place; the same check runs when a tab comes to the front. Places
   are compared, not times, so a second tab that only opened the book changes nothing. Tests: `test/placeKeeper.test.ts`.
+  The number of text parts (`units`) is stored with the place. When an update cuts the book into another number of
+  parts, `placeInBook.ts` finds the place again from the share read (`fraction`) and the length of the parts.
   When IndexedDB fails (full
   storage, private mode), the book still opens from memory and says that it is not kept (see shelf-safety.md).
 - **Thumbnails**: the cover, or PDF page 1, drawn to a 240 px JPEG data URL.
@@ -221,6 +225,7 @@ build at all.
 - `VITE_VISIT_COUNTER=on` adds Vercel Web Analytics to the app page (`index.html`, the landing page and the reader)
   through the `pageturn-visit-counter` plugin in `vite.config.ts` (`features/visitCounter.ts#withVisitCounter`). It sets
   no cookies and stores no personal data; it counts page views and unique visitors per day from a hashed request. The
+  address is reported without its query and hash, so the link of an opened book never reaches the counter. The
   static guide and blog pages are not counted; their readers are counted once they open the app. The project's Web
   Analytics must be enabled once (Vercel → `pageturn-ebook-reader` → Analytics → Enable), and the numbers are read
   there. Tests: `test/features.test.ts`.
