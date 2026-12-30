@@ -11,8 +11,6 @@ const SAMPLE_COVER = "/samples/alice-in-wonderland-cover.jpg";
 
 const MAX_TILT = 14;
 
-const IDLE_TIMEOUT_MS = 1500;
-
 export interface SampleOpen {
   file: Blob;
   at?: Location;
@@ -45,15 +43,6 @@ function untilt(event: PointerEvent<HTMLElement>) {
   event.currentTarget.style.removeProperty("--tilt-y");
 }
 
-function whenIdle(run: () => void): () => void {
-  if ("requestIdleCallback" in window) {
-    const handle = window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS });
-    return () => window.cancelIdleCallback(handle);
-  }
-  const timer = setTimeout(run, 200);
-  return () => clearTimeout(timer);
-}
-
 async function loadLive(): Promise<Live> {
   const [module, file] = await Promise.all([
     import("./HeroLiveBook.tsx"),
@@ -68,29 +57,43 @@ async function loadLive(): Promise<Live> {
 export function HeroBook({ onOpen }: { onOpen(sample?: SampleOpen): void }) {
   const t = useT();
   const [goesLive, setGoesLive] = useState(() => heroGoesLive(deviceSignals()));
+  const [wanted, setWanted] = useState(false);
+  const [turnWhenReady, setTurnWhenReady] = useState(false);
   const [live, setLive] = useState<Live | null>(null);
   const [ready, setReady] = useState(false);
   const book = useRef<HeroLiveBookHandle>(null);
   const location = useRef<Location>({ unit: 0, progress: 0 });
 
   useEffect(() => {
-    if (!goesLive) return;
+    if (!goesLive || !wanted) return;
     let cancelled = false;
-    const cancelIdle = whenIdle(() => {
-      loadLive().then(
-        (loaded) => {
-          if (!cancelled) setLive(loaded);
-        },
-        () => {
-          if (!cancelled) setGoesLive(false);
-        },
-      );
-    });
+    loadLive().then(
+      (loaded) => {
+        if (!cancelled) setLive(loaded);
+      },
+      () => {
+        if (!cancelled) setGoesLive(false);
+      },
+    );
     return () => {
       cancelled = true;
-      cancelIdle();
     };
-  }, [goesLive]);
+  }, [goesLive, wanted]);
+
+  useEffect(() => {
+    if (!ready || !turnWhenReady) return;
+    setTurnWhenReady(false);
+    book.current?.next();
+  }, [ready, turnWhenReady]);
+
+  const turnNext = () => {
+    if (ready) {
+      book.current?.next();
+      return;
+    }
+    setWanted(true);
+    setTurnWhenReady(true);
+  };
 
   const open = () => onOpen(live ? { file: live.file, at: turnedPlace(location.current) } : undefined);
   const LiveBook = live?.Book;
@@ -101,6 +104,9 @@ export function HeroBook({ onOpen }: { onOpen(sample?: SampleOpen): void }) {
         <div
           className="pt-hero-book"
           onClick={ready ? undefined : open}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setWanted(true);
+          }}
           onPointerMove={tilt}
           onPointerLeave={untilt}
           aria-hidden="true"
@@ -149,9 +155,9 @@ export function HeroBook({ onOpen }: { onOpen(sample?: SampleOpen): void }) {
         {goesLive && (
           <button
             className="pt-hero-turn"
-            onClick={() => book.current?.next()}
+            onClick={turnNext}
             aria-label={t("reader.next")}
-            disabled={!ready}
+            aria-busy={turnWhenReady}
           >
             <Icon name="next" />
           </button>
