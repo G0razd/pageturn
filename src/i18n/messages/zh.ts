@@ -79,7 +79,7 @@ export const zh: Messages = {
 
   "faq.open.q": "如何在线打开 MOBI 文件？",
   "faq.open.a":
-    "将 .mobi、.epub、.azw3、.pdf 或 .djvu 文件拖到本页面，或点击“打开图书”。文件会立即在浏览器中打开，不会上传文件。",
+    "将 .mobi、.epub、.azw3、.pdf 或 .djvu 文件拖到本页面，或点击“打开图书”。文件会立即在浏览器中打开，且不会被上传。",
   "faq.phone.q": "手机上能用吗？",
   "faq.phone.a":
     "可以。手机上一次显示一页，滑动即可翻页，也可以使用连续滚动视图。添加到主屏幕后，就能像应用一样使用。",

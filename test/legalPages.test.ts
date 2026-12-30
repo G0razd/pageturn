@@ -40,7 +40,7 @@ describe("privacy page and terms", () => {
   it("keeps the installed app from answering for them", () => {
     const source = /SEO_PAGE_PATH =\s*\/(.*)\/;/.exec(Object.values(config)[0]!)![1]!;
     const pattern = new RegExp(source);
-    for (const path of ["/privacy/", "/terms/", "/cs/ochrana-soukromi/"])
+    for (const path of ["/privacy/", "/terms/", "/cs/ochrana-soukromi/", "/cs/podminky/"])
       expect(pattern.test(path)).toBe(true);
   });
 });

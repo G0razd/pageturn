@@ -20,13 +20,15 @@ describe("signupList", () => {
     expect(list.address).toBe("https://accounts.test/v1/sign-ups");
     expect(list.thanks).not.toContain("temporary memory");
     expect(list.note).toContain("Jan Novák keeps your email address");
+    expect(list.note).toContain("only as a hash");
     expect(list.note).toContain("write to jan@example.com");
   });
 });
 
 describe("signupProblem", () => {
-  it("tells a full hour from a failure", () => {
+  it("tells a full hour and a refused address from a failure", () => {
     expect(signupProblem("too-many-requests")).toContain("in an hour");
+    expect(signupProblem("bad-request")).toContain("typing mistake");
     expect(signupProblem("unavailable")).toContain("was not saved");
   });
 });

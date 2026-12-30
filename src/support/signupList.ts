@@ -25,13 +25,17 @@ export function signupList(settings: SignupSettings): SignupList {
     thanks: "You are on the list. We will write once, when sync launches.",
     note:
       `${name} keeps your email address only to send you that one message, and then deletes the list. ` +
-      `It is stored in Frankfurt with Neon and Vercel, who run the service for us. ` +
+      `Against abuse it also keeps your IP address for at most 2 days, only as a hash. ` +
+      `Neon and Vercel, US companies that run the service for us, store it in Frankfurt. ` +
       `To be taken off sooner, to get a copy or to complain, write to ${email}; ` +
       `you can also complain to your data protection authority.`,
   };
 }
 
+const PROBLEMS: Record<string, string> = {
+  "too-many-requests": "Too many sign-ups came from your network. Try again in an hour.",
+  "bad-request": "Your address was not saved. Check it for a typing mistake and try again.",
+};
+
 export const signupProblem = (error: string) =>
-  error === "too-many-requests"
-    ? "Too many sign-ups came from your network. Try again in an hour."
-    : "Your address was not saved. Try again in a few minutes.";
+  PROBLEMS[error] ?? "Your address was not saved. Try again in a few minutes.";

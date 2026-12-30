@@ -432,7 +432,7 @@ export const ja: Messages = {
   "sync.email": "メールアドレス",
   "sync.age": "16歳以上です",
   "sync.sendCode": "コードを送信",
-  "sync.accept": "コードを請求すると、利用規約に同意したことになります。",
+  "sync.accept": "コードの送信をリクエストすると、利用規約に同意したことになります。",
   "sync.terms": "利用規約",
   "sync.privacy": "プライバシー",
   "sync.sending": "送信中…",
