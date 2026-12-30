@@ -406,6 +406,36 @@ export const nl: Messages = {
   "export.printPreview": "Afdrukvoorbeeld",
   "export.printPreviewNote":
     "De eerste pagina’s zoals ze worden afgedrukt. Paginanummers zijn bij benadering.",
+  "send.title": "Zet je boeken in de Pageturn-app",
+  "send.count": {
+    one: "{count} boek in deze browser, {size}. Je leesplek en je instellingen gaan mee.",
+    other: "{count} boeken in deze browser, {size}. Je leesplekken en je instellingen gaan mee.",
+  },
+  "send.empty": "Er staan geen boeken in deze browser. Open deze pagina in de browser waarin je leest.",
+  "send.button": "Boeken naar de app sturen",
+  "send.sending": "Versturen…",
+  "send.save": "Boeken opslaan in een bestand",
+  "send.stay": "Je boeken blijven ook hier.",
+  "send.sent": "De app heeft je boeken. Ga terug naar de app en lees verder.",
+  "send.failed":
+    "De boeken zijn niet in de app aangekomen. Probeer het opnieuw met de app open, of sla ze op in een bestand en open dat in de app.",
+  "bring.offer":
+    "Lees je in de webversie van Pageturn? Je boeken, leesplekken en instellingen kunnen hierheen komen.",
+  "bring.button": "Boeken van het web halen",
+  "bring.waiting": "Druk in je browser op ‘Boeken naar de app sturen’",
+  "bring.waitingHelp":
+    "De pagina is daar net geopend. Vraagt de browser om verbinding met apps op dit apparaat, sta dat dan toe.",
+  "bring.openAgain": "De pagina opnieuw openen",
+  "bring.receiving": "Je boeken worden ontvangen…",
+  "bring.adding": "Boeken toevoegen: {done} van {total}",
+  "bring.done": { one: "{count} boek is binnen", other: "{count} boeken zijn binnen" },
+  "bring.behind": "Achtergebleven in de webversie: {titles}",
+  "bring.show": "Mijn boeken tonen",
+  "bring.failed": "De boeken zijn niet aangekomen",
+  "bring.failedHelp": "Er is niets kwijt, ze staan nog in de webversie.",
+  "bring.again": "Opnieuw proberen",
+  "footer.privacy": "Privacy",
+  "shelf.emptyApp": "Boeken die je opent blijven in deze app, zodat je kunt verdergaan waar je gebleven was.",
   "convert.title": "E-boeken converteren",
   "convert.intro":
     "Converteer een e-boek naar een ander formaat, direct in je browser. Het bestand verlaat je apparaat nooit.",

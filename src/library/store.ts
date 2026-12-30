@@ -136,6 +136,28 @@ export async function saveBook(
   return { entry, kept: true };
 }
 
+export async function bringBook(brought: LibraryEntry, file: Blob): Promise<boolean> {
+  const { id } = brought;
+  let added = false;
+  try {
+    await restoreBook(id);
+    const existing = await getEntry(id);
+    const stored = await get<Blob>(id, files);
+    if (stored && !(await sameBytes(stored, file))) return false;
+    if (!stored) {
+      await set(id, file, files);
+      added = true;
+      if (!(await holdsFile(id, file))) throw new Error("The stored file differs");
+    }
+    await set(id, existing && existing.openedAt >= brought.openedAt ? existing : brought, entries);
+  } catch {
+    if (added && (await isOffShelf(id))) await del(id, files).catch(missing);
+    return false;
+  }
+  void navigator.storage?.persist?.().catch(() => false);
+  return true;
+}
+
 export const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry | null) =>
   entries("readwrite", (store) => {
     const request = store.get(id) as IDBRequest<LibraryEntry | undefined>;

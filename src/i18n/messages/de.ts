@@ -408,6 +408,37 @@ export const de: Messages = {
   "export.printContents": "Inhalt",
   "export.printPreview": "Druckvorschau",
   "export.printPreviewNote": "Die ersten Seiten so, wie sie gedruckt werden. Seitenzahlen sind ungefähr.",
+  "send.title": "Hol deine Bücher in die Pageturn-App",
+  "send.count": {
+    one: "{count} Buch in diesem Browser, {size}. Deine Lesestelle und deine Einstellungen kommen mit.",
+    other: "{count} Bücher in diesem Browser, {size}. Deine Lesestellen und deine Einstellungen kommen mit.",
+  },
+  "send.empty": "In diesem Browser sind keine Bücher. Öffne diese Seite in dem Browser, in dem du liest.",
+  "send.button": "Bücher an die App senden",
+  "send.sending": "Wird gesendet…",
+  "send.save": "Bücher in einer Datei speichern",
+  "send.stay": "Deine Bücher bleiben auch hier.",
+  "send.sent": "Die App hat deine Bücher. Wechsle zurück zur App und lies weiter.",
+  "send.failed":
+    "Die Bücher sind nicht in der App angekommen. Versuch es bei geöffneter App noch einmal, oder speichere sie in einer Datei und öffne diese in der App.",
+  "bring.offer":
+    "Liest du in der Web-Version von Pageturn? Du kannst deine Bücher, Lesestellen und Einstellungen hierher holen.",
+  "bring.button": "Bücher aus dem Web holen",
+  "bring.waiting": "Tippe im Browser auf „Bücher an die App senden“",
+  "bring.waitingHelp":
+    "Die Seite wurde dort gerade geöffnet. Wenn der Browser nach einer Verbindung zu Apps auf diesem Gerät fragt, erlaube sie.",
+  "bring.openAgain": "Seite erneut öffnen",
+  "bring.receiving": "Bücher werden empfangen…",
+  "bring.adding": "Bücher werden hinzugefügt: {done} von {total}",
+  "bring.done": { one: "{count} Buch ist da", other: "{count} Bücher sind da" },
+  "bring.behind": "In der Web-Version geblieben: {titles}",
+  "bring.show": "Meine Bücher anzeigen",
+  "bring.failed": "Die Bücher sind nicht angekommen",
+  "bring.failedHelp": "Nichts ist verloren, sie sind weiterhin in der Web-Version.",
+  "bring.again": "Erneut versuchen",
+  "footer.privacy": "Datenschutz",
+  "shelf.emptyApp":
+    "Bücher, die du öffnest, bleiben in dieser App, damit du dort weiterlesen kannst, wo du aufgehört hast.",
   "convert.title": "E-Books konvertieren",
   "convert.intro":
     "Konvertiere ein E-Book direkt im Browser in ein anderes Format. Die Datei verlässt nie dein Gerät.",

@@ -1,4 +1,7 @@
 dist
+dist-app
+src-tauri/target
+src-tauri/gen
 dev-dist
 .temp
 pnpm-lock.yaml

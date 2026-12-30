@@ -1,4 +1,11 @@
+import { appShell } from "../shell.ts";
+
 export function downloadBlob(blob: Blob, name: string) {
+  const saveFile = appShell()?.saveFile;
+  if (saveFile) {
+    void saveFile(blob, name);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

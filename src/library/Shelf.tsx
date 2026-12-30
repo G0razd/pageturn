@@ -1,6 +1,7 @@
 import { ACCEPTED_EXTENSIONS } from "../book/open.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { formatPercent, t } from "../i18n/translate.ts";
+import { appShell, BRING_HASH } from "../shell.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { progressPercent } from "./shelf.ts";
 import type { LibraryEntry } from "./store.ts";
@@ -39,17 +40,30 @@ export function Skeletons() {
 
 export function EmptyShelf({ onBrowse }: { onBrowse(): void }) {
   const t = useT();
+  const shell = appShell();
   return (
     <div className="pt-shelf-empty">
       <Icon name="book" />
       <h3>{t("shelf.emptyTitle")}</h3>
-      <p>{t("shelf.emptyText")}</p>
-      <ul>
-        <li>{t("shelf.emptyDrop")}</li>
-        <li>{t("shelf.emptyPress")}</li>
-        <li>{t("shelf.emptyPaste")}</li>
-      </ul>
-      <button className="pt-button" onClick={onBrowse}>
+      {shell ? (
+        <>
+          <p>{t("bring.offer")}</p>
+          <a className="pt-button" href={BRING_HASH}>
+            {t("bring.button")}
+          </a>
+          <p>{t("shelf.emptyApp")}</p>
+        </>
+      ) : (
+        <>
+          <p>{t("shelf.emptyText")}</p>
+          <ul>
+            <li>{t("shelf.emptyDrop")}</li>
+            <li>{t("shelf.emptyPress")}</li>
+            <li>{t("shelf.emptyPaste")}</li>
+          </ul>
+        </>
+      )}
+      <button className={`pt-button${shell ? " secondary" : ""}`} onClick={onBrowse}>
         <Icon name="upload" /> {t("home.openBook")}
       </button>
       <p className="pt-muted" title={ACCEPTED_EXTENSIONS.join(" ")}>

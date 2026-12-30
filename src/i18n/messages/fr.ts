@@ -409,6 +409,38 @@ export const fr: Messages = {
   "export.printPreview": "Aperçu avant impression",
   "export.printPreviewNote":
     "Les premières pages telles qu’elles seront imprimées. Les numéros de page sont approximatifs.",
+  "send.title": "Transférez vos livres dans l’application Pageturn",
+  "send.count": {
+    one: "{count} livre dans ce navigateur, {size}. Votre page et vos réglages suivent.",
+    other: "{count} livres dans ce navigateur, {size}. Vos pages et vos réglages suivent.",
+  },
+  "send.empty":
+    "Il n’y a aucun livre dans ce navigateur. Ouvrez cette page dans le navigateur où vous lisez.",
+  "send.button": "Envoyer les livres à l’application",
+  "send.sending": "Envoi…",
+  "send.save": "Enregistrer les livres dans un fichier",
+  "send.stay": "Vos livres restent aussi ici.",
+  "send.sent": "L’application a reçu vos livres. Revenez-y pour continuer à lire.",
+  "send.failed":
+    "Les livres ne sont pas arrivés dans l’application. Réessayez avec l’application ouverte, ou enregistrez-les dans un fichier et ouvrez ce fichier dans l’application.",
+  "bring.offer":
+    "Vous lisez dans la version web de Pageturn ? Vos livres, vos pages et vos réglages peuvent venir ici.",
+  "bring.button": "Récupérer les livres du web",
+  "bring.waiting": "Dans votre navigateur, appuyez sur « Envoyer les livres à l’application »",
+  "bring.waitingHelp":
+    "La page vient de s’y ouvrir. Si le navigateur demande à se connecter aux applications de cet appareil, acceptez.",
+  "bring.openAgain": "Rouvrir la page",
+  "bring.receiving": "Réception de vos livres…",
+  "bring.adding": "Ajout des livres : {done} sur {total}",
+  "bring.done": { one: "{count} livre est arrivé", other: "{count} livres sont arrivés" },
+  "bring.behind": "Restés dans la version web : {titles}",
+  "bring.show": "Voir mes livres",
+  "bring.failed": "Les livres ne sont pas arrivés",
+  "bring.failedHelp": "Rien n’est perdu, ils sont toujours dans la version web.",
+  "bring.again": "Réessayer",
+  "footer.privacy": "Confidentialité",
+  "shelf.emptyApp":
+    "Les livres que vous ouvrez restent dans cette application, pour reprendre là où vous vous êtes arrêté.",
   "convert.title": "Convertir des livres numériques",
   "convert.intro":
     "Convertissez un livre numérique dans un autre format directement dans votre navigateur. Le fichier ne quitte jamais votre appareil.",

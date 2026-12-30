@@ -473,6 +473,11 @@
   max-width: 30rem;
 }
 
+.pt-shelf-empty .pt-button {
+  min-height: 48px;
+  text-decoration: none;
+}
+
 .pt-shelf-empty ul {
   margin: 0;
   padding: 0;

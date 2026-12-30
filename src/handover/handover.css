@@ -1,0 +1,40 @@
+.pt-handover {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 32px 16px;
+  display: grid;
+  gap: 16px;
+  justify-items: stretch;
+  text-align: center;
+}
+
+.pt-handover > svg {
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+
+.pt-handover h1,
+.pt-handover h2 {
+  font-family: var(--display-font);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.pt-handover p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pt-handover .pt-button {
+  justify-content: center;
+  min-height: 48px;
+}
+
+.pt-handover progress {
+  width: 100%;
+  accent-color: var(--accent);
+}

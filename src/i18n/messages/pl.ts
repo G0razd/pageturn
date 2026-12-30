@@ -427,6 +427,45 @@ export const pl: Messages = {
   "export.printContents": "Spis treści",
   "export.printPreview": "Podgląd wydruku",
   "export.printPreviewNote": "Pierwsze strony tak, jak zostaną wydrukowane. Numery stron są przybliżone.",
+  "send.title": "Przenieś książki do aplikacji Pageturn",
+  "send.count": {
+    one: "W tej przeglądarce jest {count} książka, {size}. Przejdą też miejsce czytania i Twoje ustawienia.",
+    few: "W tej przeglądarce są {count} książki, {size}. Przejdą też miejsca czytania i Twoje ustawienia.",
+    many: "W tej przeglądarce jest {count} książek, {size}. Przejdą też miejsca czytania i Twoje ustawienia.",
+    other:
+      "W tej przeglądarce jest {count} książki, {size}. Przejdą też miejsca czytania i Twoje ustawienia.",
+  },
+  "send.empty": "W tej przeglądarce nie ma książek. Otwórz tę stronę w przeglądarce, w której czytasz.",
+  "send.button": "Wyślij książki do aplikacji",
+  "send.sending": "Wysyłanie…",
+  "send.save": "Zapisz książki w pliku",
+  "send.stay": "Twoje książki zostaną też tutaj.",
+  "send.sent": "Aplikacja ma Twoje książki. Wróć do niej i czytaj dalej.",
+  "send.failed":
+    "Książki nie dotarły do aplikacji. Spróbuj ponownie przy otwartej aplikacji albo zapisz je w pliku i otwórz ten plik w aplikacji.",
+  "bring.offer":
+    "Czytasz w internetowej wersji Pageturn? Możesz przenieść tutaj swoje książki, miejsca czytania i ustawienia.",
+  "bring.button": "Przenieś książki z internetu",
+  "bring.waiting": "W przeglądarce naciśnij „Wyślij książki do aplikacji”",
+  "bring.waitingHelp":
+    "Strona właśnie się tam otworzyła. Jeśli przeglądarka zapyta o połączenie z aplikacjami na tym urządzeniu, zezwól na nie.",
+  "bring.openAgain": "Otwórz stronę ponownie",
+  "bring.receiving": "Odbieranie książek…",
+  "bring.adding": "Dodawanie książek: {done} z {total}",
+  "bring.done": {
+    one: "Jest tu {count} książka",
+    few: "Są tu {count} książki",
+    many: "Jest tu {count} książek",
+    other: "Jest tu {count} książki",
+  },
+  "bring.behind": "Zostały w wersji internetowej: {titles}",
+  "bring.show": "Pokaż moje książki",
+  "bring.failed": "Książki nie dotarły",
+  "bring.failedHelp": "Nic nie przepadło, nadal są w wersji internetowej.",
+  "bring.again": "Spróbuj ponownie",
+  "footer.privacy": "Prywatność",
+  "shelf.emptyApp":
+    "Otwierane książki zostają w tej aplikacji i możesz czytać dalej od miejsca, w którym skończysz.",
   "convert.title": "Konwersja e-booków",
   "convert.intro":
     "Przekonwertuj e-book na inny format bezpośrednio w przeglądarce. Plik nigdy nie opuszcza Twojego urządzenia.",

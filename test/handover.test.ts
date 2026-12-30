@@ -1,0 +1,141 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { bringBooks } from "../src/handover/bringBooks.ts";
+import { collectLibrary } from "../src/handover/collect.ts";
+import { isPack, readPack, writePack } from "../src/handover/pack.ts";
+import { getEntry, listBooks, loadFile, type LibraryEntry } from "../src/library/store.ts";
+import type { TextRuleSet } from "../src/textRules/rules.ts";
+import { databases, during, emptyDatabases, fullDatabases } from "./memoryIdb.ts";
+
+vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
+
+const entry = (id: string, more: Partial<LibraryEntry> = {}): LibraryEntry => ({
+  id,
+  name: `${id}.epub`,
+  title: id.toUpperCase(),
+  author: "",
+  format: "epub",
+  size: 5,
+  addedAt: 1,
+  openedAt: 10,
+  ...more,
+});
+
+const book = (id: string, text: string, more?: Partial<LibraryEntry>) => ({
+  entry: entry(id, more),
+  file: new Blob([text]),
+});
+
+const RULES = { id: "r1", name: "Quotes" } as TextRuleSet;
+
+const pack = (books: ReturnType<typeof book>[], settings: Record<string, string> = {}) =>
+  writePack({ books, missing: [], settings, ruleSets: [] });
+
+const text = async (id: string) => (await loadFile(id))?.text();
+const shelf = async () => (await listBooks()).map(({ id }) => id).sort();
+const ignore = () => undefined;
+
+const settings = new Map<string, string>();
+
+beforeEach(() => {
+  emptyDatabases();
+  settings.clear();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => settings.get(key) ?? null,
+    setItem: (key: string, value: string) => void settings.set(key, value),
+  });
+});
+
+describe("the whole way from the web app to the app", () => {
+  it("carries books, places, settings and text rules", async () => {
+    const place = { unit: 3, progress: 0.25 };
+    databases.get("pageturn-library")!.set("a", entry("a", { location: place, fraction: 0.4 }));
+    databases.get("pageturn-files")!.set("a", new Blob(["alice"]));
+    databases.get("pageturn-text-rules")!.set("r1", RULES);
+    settings.set("pageturn-settings", '{"theme":"night"}').set("pageturn-returning", "1");
+    const sent = writePack(await collectLibrary());
+    emptyDatabases();
+    settings.clear();
+
+    expect(await bringBooks(sent, ignore)).toEqual({ brought: 1, behind: [], settingsChanged: true });
+    expect(await text("a")).toBe("alice");
+    expect(await getEntry("a")).toMatchObject({ location: { unit: 3, progress: 0.25 }, fraction: 0.4 });
+    expect(databases.get("pageturn-text-rules")!.get("r1")).toEqual({ id: "r1", name: "Quotes" });
+    expect([...settings]).toEqual([["pageturn-settings", '{"theme":"night"}']]);
+  });
+
+  it("names a book whose file the browser has lost", async () => {
+    databases.get("pageturn-library")!.set("a", entry("a"));
+    const sent = writePack(await collectLibrary());
+    emptyDatabases();
+    expect(await bringBooks(sent, ignore)).toMatchObject({ brought: 0, behind: ["A"] });
+  });
+});
+
+describe("a handover that breaks half way", () => {
+  it("keeps the whole books of a pack that was cut short and names the others", async () => {
+    const whole = pack([book("a", "alice"), book("b", "bobby"), book("c", "carol")]);
+    const result = await bringBooks(whole.slice(0, whole.size - 7), ignore);
+    expect(result).toMatchObject({ brought: 1, behind: ["B", "C"] });
+    expect(await shelf()).toEqual(["a"]);
+    expect(await text("a")).toBe("alice");
+    expect([...databases.get("pageturn-files")!.keys()]).toEqual(["a"]);
+  });
+
+  it("goes on and names the books that did not fit, and a second try brings them", async () => {
+    const sent = pack([book("a", "alice"), book("b", "bobby")]);
+    during.fileWrite = () => void fullDatabases.add("pageturn-files");
+    expect(await bringBooks(sent, ignore)).toMatchObject({ brought: 1, behind: ["B"] });
+    expect(await shelf()).toEqual(["a"]);
+    during.fileWrite = ignore;
+    fullDatabases.clear();
+    expect(await bringBooks(sent, ignore)).toMatchObject({ brought: 2, behind: [] });
+    expect(await text("b")).toBe("bobby");
+  });
+
+  it("leaves no file behind when the shelf entry does not fit", async () => {
+    fullDatabases.add("pageturn-library");
+    expect(await bringBooks(pack([book("a", "alice")]), ignore)).toMatchObject({ brought: 0, behind: ["A"] });
+    expect([...databases.get("pageturn-files")!.keys()]).toEqual([]);
+  });
+
+  it("refuses a file that is no pack or ends inside its list of books", async () => {
+    await expect(readPack(new Blob(["PK..."]))).rejects.toThrow("Not a Pageturn book pack");
+    await expect(readPack(pack([book("a", "alice")]).slice(0, 40))).rejects.toThrow("cut short");
+    expect(await isPack(new Blob(["PAGETURN-BOOKS-1"]))).toBe(true);
+    expect(await isPack(new Blob(["PAGETURN-BOOKS-2"]))).toBe(false);
+  });
+});
+
+describe("bringing books to an app that is already used", () => {
+  beforeEach(async () => {
+    const here = entry("a", { openedAt: 50, location: { unit: 9, progress: 0 } });
+    databases.get("pageturn-library")!.set("a", here);
+    databases.get("pageturn-files")!.set("a", new Blob(["alice"]));
+  });
+
+  it("keeps the newer place and its own settings", async () => {
+    const older = book("a", "alice", { openedAt: 20, location: { unit: 1, progress: 0 } });
+    const result = await bringBooks(pack([older], { "pageturn-settings": "{}" }), ignore);
+    expect(result).toEqual({ brought: 1, behind: [], settingsChanged: false });
+    expect((await getEntry("a"))?.location).toEqual({ unit: 9, progress: 0 });
+    expect(settings.size).toBe(0);
+  });
+
+  it("keeps the text rules the app already changed", async () => {
+    databases.get("pageturn-text-rules")!.set("r1", { id: "r1", name: "Mine" });
+    const sent = writePack({ books: [], missing: [], settings: {}, ruleSets: [RULES] });
+    await bringBooks(sent, ignore);
+    expect(databases.get("pageturn-text-rules")!.get("r1")).toEqual({ id: "r1", name: "Mine" });
+  });
+
+  it("takes the place from the web app when that one is newer", async () => {
+    const newer = book("a", "alice", { openedAt: 70, location: { unit: 12, progress: 0 } });
+    await bringBooks(pack([newer]), ignore);
+    expect((await getEntry("a"))?.location).toEqual({ unit: 12, progress: 0 });
+  });
+
+  it("never replaces another book of the same name and size", async () => {
+    expect(await bringBooks(pack([book("a", "ALICE")]), ignore)).toMatchObject({ brought: 0, behind: ["A"] });
+    expect(await text("a")).toBe("alice");
+  });
+});

@@ -9,6 +9,7 @@ import { useSettings } from "../reader/settings.ts";
 import "../remote/remote.css";
 import { Icon } from "../ui/Icon.tsx";
 import { SiteFooter } from "../ui/SiteFooter.tsx";
+import { appShell, BRING_HASH } from "../shell.ts";
 import "./library.css";
 import { ContinueShelf } from "./ContinueShelf.tsx";
 import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
@@ -23,6 +24,8 @@ import type { LibraryEntry } from "./store.ts";
 const FEATURES = ["realBook", "web", "images", "search", "chapters", "private"] as const;
 
 const FAQ = ["open", "phone", "upload", "formats", "free"] as const;
+
+const LANDING = !import.meta.env.APP_ONLY;
 
 const finePointer = () => {
   try {
@@ -74,6 +77,8 @@ export function Library({
   const [{ cleanTitles }] = useSettings();
   const shelf = useMemo(() => books.map((entry) => shownBook(entry, cleanTitles)), [books, cleanTitles]);
 
+  const shell = appShell();
+
   const onDrop = (event: DragEvent) => {
     event.preventDefault();
     setDragging(false);
@@ -99,7 +104,13 @@ export function Library({
           Pageturn
         </a>
         <nav>
-          {view === "library" ? (
+          {shell ? (
+            shelf.length > 0 && (
+              <a className="pt-link-button" href={BRING_HASH}>
+                <Icon name="install" /> <span className="pt-nav-label">{t("bring.button")}</span>
+              </a>
+            )
+          ) : view === "library" ? (
             <a className="pt-link-button" href={HOME_HASH}>
               <Icon name="info" /> <span className="pt-nav-label">{t("nav.about")}</span>
             </a>
@@ -108,9 +119,11 @@ export function Library({
               <Icon name="book" /> <span className="pt-nav-label">{t("nav.library")}</span>
             </a>
           )}
-          <a className="pt-link-button" href={CONVERT_HASH}>
-            <Icon name="convert" /> <span className="pt-nav-label">{t("nav.convert")}</span>
-          </a>
+          {!shell && (
+            <a className="pt-link-button" href={CONVERT_HASH}>
+              <Icon name="convert" /> <span className="pt-nav-label">{t("nav.convert")}</span>
+            </a>
+          )}
           {installable && (
             <button className="pt-link-button" onClick={onInstall}>
               <Icon name="install" /> <span className="pt-nav-label">{t("nav.install")}</span>
@@ -120,7 +133,7 @@ export function Library({
         </nav>
       </header>
 
-      {view === "home" && (
+      {LANDING && view === "home" && (
         <>
           <section className="pt-hero">
             <div className="pt-hero-copy">
@@ -207,7 +220,7 @@ export function Library({
         </>
       )}
 
-      {view === "home" && (
+      {LANDING && view === "home" && (
         <>
           <section className="pt-features" aria-labelledby="features-title">
             <h2 id="features-title">{t("home.featuresTitle")}</h2>
@@ -255,6 +268,7 @@ export function Library({
           finePointer()
             ? [
                 ...ACCEPTED_EXTENSIONS,
+                ...(shell?.bookFiles ?? []),
                 "application/x-mobipocket-ebook",
                 "application/epub+zip",
                 "application/pdf",

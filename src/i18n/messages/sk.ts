@@ -427,6 +427,46 @@ export const sk: Messages = {
   "export.printContents": "Obsah",
   "export.printPreview": "Ukážka tlače",
   "export.printPreviewNote": "Prvé strany tak, ako sa vytlačia. Čísla strán sú približné.",
+  "send.title": "Presuňte si knihy do aplikácie Pageturn",
+  "send.count": {
+    one: "V tomto prehliadači je {count} kniha, {size}. Prenesie sa aj miesto, kde čítate, a vaše nastavenia.",
+    few: "V tomto prehliadači sú {count} knihy, {size}. Prenesú sa aj miesta, kde čítate, a vaše nastavenia.",
+    many: "V tomto prehliadači je {count} knihy, {size}. Prenesú sa aj miesta, kde čítate, a vaše nastavenia.",
+    other:
+      "V tomto prehliadači je {count} kníh, {size}. Prenesú sa aj miesta, kde čítate, a vaše nastavenia.",
+  },
+  "send.empty":
+    "V tomto prehliadači žiadne knihy nie sú. Otvorte túto stránku v prehliadači, v ktorom čítate.",
+  "send.button": "Poslať knihy do aplikácie",
+  "send.sending": "Odosielanie…",
+  "send.save": "Uložiť knihy do súboru",
+  "send.stay": "Vaše knihy zostanú aj tu.",
+  "send.sent": "Aplikácia má vaše knihy. Vráťte sa do nej a čítajte ďalej.",
+  "send.failed":
+    "Knihy do aplikácie nedorazili. Skúste to znova, keď je aplikácia otvorená, alebo ich uložte do súboru a ten v aplikácii otvorte.",
+  "bring.offer":
+    "Čítate vo webovej verzii Pageturnu? Vaše knihy, rozčítané miesta aj nastavenia môžete preniesť sem.",
+  "bring.button": "Preniesť knihy z webu",
+  "bring.waiting": "V prehliadači stlačte „Poslať knihy do aplikácie“",
+  "bring.waitingHelp":
+    "Stránka sa tam práve otvorila. Ak sa prehliadač spýta na pripojenie k aplikáciám v tomto zariadení, povoľte ho.",
+  "bring.openAgain": "Otvoriť stránku znova",
+  "bring.receiving": "Prijímanie kníh…",
+  "bring.adding": "Pridávanie kníh: {done} z {total}",
+  "bring.done": {
+    one: "Je tu {count} kniha",
+    few: "Sú tu {count} knihy",
+    many: "Je tu {count} knihy",
+    other: "Je tu {count} kníh",
+  },
+  "bring.behind": "Vo webovej verzii zostali: {titles}",
+  "bring.show": "Zobraziť knihy",
+  "bring.failed": "Knihy nedorazili",
+  "bring.failedHelp": "Nič sa nestratilo, knihy sú stále vo webovej verzii.",
+  "bring.again": "Skúsiť znova",
+  "footer.privacy": "Súkromie",
+  "shelf.emptyApp":
+    "Knihy, ktoré otvoríte, zostanú v tejto aplikácii a môžete pokračovať tam, kde ste skončili.",
   "convert.title": "Prevod e-kníh",
   "convert.intro":
     "Previeďte e-knihu do iného formátu priamo v prehliadači. Súbor nikdy neopustí vaše zariadenie.",

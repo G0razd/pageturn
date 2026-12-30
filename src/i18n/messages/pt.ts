@@ -404,6 +404,37 @@ export const pt: Messages = {
   "export.printPreview": "Pré-visualização da impressão",
   "export.printPreviewNote":
     "As primeiras páginas como serão impressas. Os números de página são aproximados.",
+  "send.title": "Leve seus livros para o app Pageturn",
+  "send.count": {
+    one: "{count} livro neste navegador, {size}. A página em que você parou e suas configurações vão junto.",
+    other:
+      "{count} livros neste navegador, {size}. As páginas em que você parou e suas configurações vão junto.",
+  },
+  "send.empty": "Não há livros neste navegador. Abra esta página no navegador em que você lê.",
+  "send.button": "Enviar os livros para o app",
+  "send.sending": "Enviando…",
+  "send.save": "Salvar os livros em um arquivo",
+  "send.stay": "Seus livros também ficam aqui.",
+  "send.sent": "O app já tem seus livros. Volte para ele e continue lendo.",
+  "send.failed":
+    "Os livros não chegaram ao app. Tente de novo com o app aberto, ou salve-os em um arquivo e abra esse arquivo no app.",
+  "bring.offer":
+    "Você lê na versão web do Pageturn? Seus livros, as páginas em que parou e suas configurações podem vir para cá.",
+  "bring.button": "Trazer os livros da web",
+  "bring.waiting": "Toque em “Enviar os livros para o app” no navegador",
+  "bring.waitingHelp":
+    "A página acabou de abrir lá. Se o navegador pedir para se conectar aos apps deste dispositivo, permita.",
+  "bring.openAgain": "Abrir a página de novo",
+  "bring.receiving": "Recebendo seus livros…",
+  "bring.adding": "Adicionando livros: {done} de {total}",
+  "bring.done": { one: "{count} livro chegou", other: "{count} livros chegaram" },
+  "bring.behind": "Ficaram na versão web: {titles}",
+  "bring.show": "Ver meus livros",
+  "bring.failed": "Os livros não chegaram",
+  "bring.failedHelp": "Nada foi perdido, eles continuam na versão web.",
+  "bring.again": "Tentar de novo",
+  "footer.privacy": "Privacidade",
+  "shelf.emptyApp": "Os livros que você abre ficam neste app, para você continuar de onde parou.",
   "convert.title": "Converter e-books",
   "convert.intro":
     "Converta um e-book para outro formato direto no navegador. O arquivo nunca sai do seu dispositivo.",
