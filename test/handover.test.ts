@@ -128,13 +128,13 @@ describe("a handover that breaks half way", () => {
 
 describe("bringing books to an app that is already used", () => {
   beforeEach(async () => {
-    const here = entry("a", { openedAt: 50, location: { unit: 9, progress: 0 } });
+    const here = entry("a", { openedAt: 50, location: { unit: 9, progress: 0 }, fraction: 0.6 });
     databases.get("pageturn-library")!.set("a-epub-5", here);
     databases.get("pageturn-files")!.set("a-epub-5", new Blob(["alice"]));
   });
 
   it("keeps the newer place and its own settings", async () => {
-    const older = book("a", "alice", { openedAt: 20, location: { unit: 1, progress: 0 } });
+    const older = book("a", "alice", { openedAt: 20, location: { unit: 1, progress: 0 }, fraction: 0.1 });
     const result = await bringBooks(pack([older], { "pageturn-settings": "{}" }), ignore);
     expect(result).toEqual({ brought: 1, behind: [], settingsChanged: false });
     expect((await getEntry("a-epub-5"))?.location).toEqual({ unit: 9, progress: 0 });
@@ -149,7 +149,7 @@ describe("bringing books to an app that is already used", () => {
   });
 
   it("takes the place from the web app when that one is newer", async () => {
-    const newer = book("a", "alice", { openedAt: 70, location: { unit: 12, progress: 0 } });
+    const newer = book("a", "alice", { openedAt: 70, location: { unit: 12, progress: 0 }, fraction: 0.8 });
     await bringBooks(pack([newer]), ignore);
     expect((await getEntry("a-epub-5"))?.location).toEqual({ unit: 12, progress: 0 });
   });
@@ -172,7 +172,7 @@ describe("bringing books to an app that is already used", () => {
     await saveProgress(id, { unit: 2, progress: 0 }, 0.2);
     vi.spyOn(Date, "now").mockReturnValue(300);
     await saveBook(new Blob(["alice"]), "a", { title: "A", author: "", format: "epub" } as Book);
-    await saveProgress(id, { unit: 2, progress: 0 }, 0.2, { unit: 2, progress: 0 });
+    await saveProgress(id, { unit: 2, progress: 0 }, 0.2, { unit: 2, progress: 0 }, undefined, false);
     expect(await getEntry(id)).toMatchObject({ openedAt: 300, placedAt: 200 });
     vi.restoreAllMocks();
   });
