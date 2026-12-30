@@ -67,6 +67,7 @@ function mergeEntries(mine: LibraryEntry, brought: LibraryEntry): LibraryEntry {
     location: placed.location,
     fraction: placed.fraction,
     placedAt: placedAtOf(placed),
+    units: placed.units,
   };
 }
 
@@ -149,9 +150,10 @@ export async function saveBook(
 }
 
 export async function bringBook(brought: LibraryEntry, file: Blob): Promise<boolean> {
-  const { id } = brought;
+  let id = brought.id;
   let added = false;
   try {
+    id = await savedId(brought.name, file.size);
     await restoreBook(id);
     const existing = await getEntry(id);
     const stored = await get<Blob>(id, files);
@@ -161,7 +163,7 @@ export async function bringBook(brought: LibraryEntry, file: Blob): Promise<bool
       added = true;
       if (!(await holdsFile(id, file))) throw new Error("The stored file differs");
     }
-    await set(id, existing ? mergeEntries(existing, brought) : brought, entries);
+    await set(id, existing ? mergeEntries(existing, { ...brought, id }) : { ...brought, id }, entries);
   } catch {
     if (added && (await isOffShelf(id))) await del(id, files).catch(missing);
     return false;

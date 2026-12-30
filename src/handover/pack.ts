@@ -44,7 +44,7 @@ const isText = (value: unknown): value is string => typeof value === "string";
 function readEntry(value: Partial<LibraryEntry> | null | undefined): LibraryEntry | null {
   if (!value) return null;
   const { id, name, title, author, format, size, addedAt, openedAt, cover, location, sourceUrl } = value;
-  const { placedAt, fraction } = value;
+  const { placedAt, fraction, units } = value;
   if (!isText(id) || !id || !isText(name) || !isText(title) || !isText(author) || !isText(format))
     return null;
   if (![size, addedAt, openedAt].every(Number.isFinite)) return null;
@@ -62,6 +62,7 @@ function readEntry(value: Partial<LibraryEntry> | null | undefined): LibraryEntr
     sourceUrl: isText(sourceUrl) ? sourceUrl : undefined,
     location: hasPlace ? location : undefined,
     fraction: hasPlace && Number.isFinite(fraction) ? fraction : undefined,
+    units: hasPlace && Number.isFinite(units) ? units : undefined,
     placedAt: hasPlace && Number.isFinite(placedAt) ? placedAt : undefined,
   };
 }
