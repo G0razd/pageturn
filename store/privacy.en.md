@@ -4,7 +4,7 @@ Publisher: {publisher}. Contact: {contact}. Valid from: {date}.
 
 **Your books stay on your device.** The app opens them there and stores them, with the page you stopped at and your settings, only in its own storage. We have no server that receives them, and the app has no account, no advertising and no analytics.
 
-**When the app uses the internet.** Only when you ask it to:
+**When the app uses the internet.** In three cases:
 
 - **Looking up a word** sends that word to dictionaryapi.dev, Wiktionary or Wikipedia.
 - **The free books on the shelf** load their covers from Project Gutenberg, and opening one downloads it from there.
