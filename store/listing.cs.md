@@ -29,7 +29,7 @@ Při čtení můžete:
 • opravit rozbitý text, třeba špatné uvozovky, vlastním pravidlem,
 • uložit knihu jako EPUB, HTML, Markdown nebo text, případně ji vytisknout.
 
-Knihy zůstávají ve vašem telefonu. Aplikace nemá účet, reklamy ani sledování. Čte se bez připojení. Internet potřebuje jen k vyhledání slova, k obrázkům, které si kniha bere z webu, a ke stažení klasiky zdarma z Projektu Gutenberg.
+Knihy zůstávají ve vašem telefonu. Aplikace nemá účet, reklamy ani sledování. Čte se bez připojení. Internet potřebuje jen k vyhledání slova, k obrázkům, které si kniha bere z webu, a pro klasiku zdarma z Projektu Gutenberg i s obálkami.
 
 Čtete už ve webové verzi Pageturnu? Aplikace převezme vaše knihy, místa, kde jste skončili, i nastavení.
 

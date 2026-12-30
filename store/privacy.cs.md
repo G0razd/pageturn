@@ -7,7 +7,7 @@ Vydavatel: {publisher}. Kontakt: {contact}. Platí od: {date}.
 **Kdy aplikace používá internet.** Jen když o to požádáte:
 
 - **Vyhledání slova** pošle to slovo na dictionaryapi.dev, Wikislovník nebo Wikipedii.
-- **Otevření knihy zdarma** ji stáhne z Projektu Gutenberg.
+- **Knihy zdarma na polici** berou obálky z Projektu Gutenberg a otevřená kniha se odtud stáhne.
 - **Kniha s obrázky z internetu** je může načíst z adres, které jsou v ní zapsané.
 
 Tyto služby uvidí vaši IP adresu jako každý web a nakládají s ní podle vlastních pravidel.

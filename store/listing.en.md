@@ -29,7 +29,7 @@ While you read:
 • Fix broken text, such as wrong quotation marks, with your own rules.
 • Save the book as EPUB, HTML, Markdown or text, or print it.
 
-Your books stay on your phone. There is no account, no advertising and no tracking. Reading works without a connection; the internet is used only when you look up a word, a book loads pictures from the web, or you download a free classic from Project Gutenberg.
+Your books stay on your phone. There is no account, no advertising and no tracking. Reading works without a connection; the internet is used only when you look up a word, a book loads pictures from the web, and for the free classics from Project Gutenberg and their covers.
 
 Do you already read in the web version of Pageturn? The app brings your books over, along with the page you stopped at and your settings.
 

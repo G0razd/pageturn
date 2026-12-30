@@ -7,7 +7,7 @@ Publisher: {publisher}. Contact: {contact}. Valid from: {date}.
 **When the app uses the internet.** Only when you ask it to:
 
 - **Looking up a word** sends that word to dictionaryapi.dev, Wiktionary or Wikipedia.
-- **Opening a free book** downloads it from Project Gutenberg.
+- **The free books on the shelf** load their covers from Project Gutenberg, and opening one downloads it from there.
 - **Showing a book that contains pictures from the internet** may load them from the addresses in the book.
 
 These services see your IP address, as any website does, and handle it by their own rules.

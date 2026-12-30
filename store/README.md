@@ -9,11 +9,11 @@
 
 ## Data safety answers
 
-| Question                                                | Answer               | Why                                                                                                                                              |
-| ------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Does the app collect or share required user data types? | No                   | Nothing reaches the publisher. A looked-up word goes to another service only when the reader asks for it, which Google does not count as sharing |
-| Is data encrypted in transit?                           | Not asked after "No" | Lookups and free books use https                                                                                                                 |
-| Can users ask for deletion?                             | Not asked after "No" | No account; uninstalling deletes everything                                                                                                      |
+| Question                                                | Answer               | Why                                                                                                                                                                                                                                  |
+| ------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Does the app collect or share required user data types? | No                   | Nothing reaches the publisher. Free-book covers come from Project Gutenberg, which sees the address of the device. A looked-up word goes to another service only when the reader asks for it, which Google does not count as sharing |
+| Is data encrypted in transit?                           | Not asked after "No" | Lookups and free books use https                                                                                                                                                                                                     |
+| Can users ask for deletion?                             | Not asked after "No" | No account; uninstalling deletes everything                                                                                                                                                                                          |
 
 ## Other forms
 
