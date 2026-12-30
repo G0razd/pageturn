@@ -19,6 +19,10 @@ vi.mock("../src/book/open.ts", async (original) => ({
 }));
 vi.mock("../src/remote/fetchBook.ts", () => ({ fetchBook: vi.fn() }));
 vi.mock("../src/pwa.ts", () => ({ onLaunch: vi.fn(), startedByNavigation: () => true }));
+vi.mock("../src/library/start.ts", async (original) => ({
+  ...(await original<typeof import("../src/library/start.ts")>()),
+  splashRemaining: () => 0,
+}));
 vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
 vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: vi.fn(async () => undefined) }));
 vi.mock("../src/library/store.ts", async (original) => ({
