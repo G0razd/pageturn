@@ -55,3 +55,6 @@ export const formatDecimal = (value: number) =>
   new Intl.NumberFormat(intlTag(activeLocale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(
     value,
   );
+
+export const formatMoment = (time: number) =>
+  new Intl.DateTimeFormat(intlTag(activeLocale), { dateStyle: "medium", timeStyle: "short" }).format(time);

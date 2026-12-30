@@ -46,7 +46,7 @@ vi.mock("../src/reader/Reader.tsx", () => ({
     return (
       <div id="reader" data-unit={initial.unit}>
         <p>{(book as ReflowBook).chapters[0]!.text}</p>
-        <button id="read-on" onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5)} />
+        <button id="read-on" onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5, true)} />
         <button id="back" onClick={onBack} />
         {problem && (
           <div role="alert">

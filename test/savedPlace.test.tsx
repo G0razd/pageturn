@@ -109,3 +109,53 @@ it("does not write an old place when the old tab is closed", async () => {
   await pass(600);
   expect(await stored()).toEqual({ unit: 200, progress: 0.5 });
 });
+
+it("gives the place a new time only when the reader moves", async () => {
+  const before = (await getEntry(ID))?.placedAt;
+  vi.setSystemTime(5_000_000_000_000);
+  const tab = openTab();
+  tab.layOut({ unit: 10, progress: 0.5 });
+  await pass(600);
+  expect((await getEntry(ID))?.placedAt).toBe(before);
+  tab.read({ unit: 11, progress: 0 });
+  await pass(600);
+  expect((await getEntry(ID))?.placedAt).toBe(5_000_000_001_200);
+});
+
+it("does not take a jump to the place of another tab for a move of the reader", async () => {
+  vi.setSystemTime(5_000_000_000_000);
+  const [old, recent] = [openTab(), openTab()];
+  const placedAt = async () => (await getEntry(ID))?.placedAt;
+  old.read({ unit: 11, progress: 0 });
+  await pass(600);
+  await act(async () => void window.dispatchEvent(new Event("focus")));
+  await pass(3000);
+  recent.read({ unit: 12, progress: 0 });
+  await pass(3000);
+  recent.read({ unit: 200, progress: 0.5 });
+  await pass(600);
+  const read = await placedAt();
+  window.dispatchEvent(new Event("focus"));
+  await pass(5000);
+  old.read({ unit: 200, progress: 0.4 });
+  await pass(2400);
+  old.read({ unit: 200, progress: 0.45 });
+  await pass(600);
+  expect((await stored())?.progress).toBe(0.45);
+  expect(await placedAt()).toBe(read);
+  old.read({ unit: 201, progress: 0 });
+  await pass(600);
+  expect(await placedAt()).toBe(5_000_000_015_800);
+});
+
+it("counts the first move long after a jump that the view did not report", async () => {
+  vi.setSystemTime(5_000_000_000_000);
+  const [old, recent] = [openTab(), openTab()];
+  recent.read({ unit: 200, progress: 0.5 });
+  await pass(600);
+  window.dispatchEvent(new Event("focus"));
+  await pass(10_400);
+  old.read({ unit: 201, progress: 0 });
+  await pass(600);
+  expect((await getEntry(ID))?.placedAt).toBe(5_000_000_011_600);
+});

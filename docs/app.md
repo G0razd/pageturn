@@ -239,6 +239,8 @@ build at all.
   `VITE_SUPPORT_PAGE` at request time and keeps addresses in an in-memory set (the test store), so they live only in
   that preview instance and are lost on redeploy. Make a preview with the flag on (above) to see it; on the live site
   there is no `/support/` and the endpoint answers 404 and stores nothing. Tests: `test/support.test.ts`.
+- `VITE_SYNC_URL=<address>` turns on accounts and sync ([sync.md](sync.md)). It holds the address of the accounts service
+  instead of `on`, and is set nowhere yet.
 
 ## Languages
 

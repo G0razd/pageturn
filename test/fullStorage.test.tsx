@@ -28,7 +28,7 @@ vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined
 vi.mock("../src/reader/Reader.tsx", () => ({
   Reader: ({ initial, onProgress, problem }: ComponentProps<typeof Reader>) => (
     <div id="reader" data-unit={initial.unit}>
-      <button id="read-on" onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5)} />
+      <button id="read-on" onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5, true)} />
       {problem && (
         <p role="alert">
           {problem.text}

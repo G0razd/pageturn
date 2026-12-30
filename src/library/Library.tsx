@@ -15,6 +15,7 @@ import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
 import { RemovedNotice } from "./RemovedNotice.tsx";
 import { SafariNotice } from "./SafariNotice.tsx";
+import type { SyncParts } from "../sync/useSync.ts";
 import { LIBRARY_HASH } from "./shelf.ts";
 import { HOME_HASH } from "./start.ts";
 import type { LibraryEntry } from "./store.ts";
@@ -35,6 +36,7 @@ export function Library({
   view,
   books,
   loaded,
+  sync,
   error,
   installable,
   onOpenFile,
@@ -51,6 +53,7 @@ export function Library({
   view: "home" | "library";
   books: LibraryEntry[];
   loaded: boolean;
+  sync?: SyncParts | null;
   error: string | null;
   installable: boolean;
   onOpenFile(file: File): void;
@@ -182,6 +185,7 @@ export function Library({
             </p>
           )}
           {loaded && books.length > 0 && <SafariNotice />}
+          {sync && <sync.SyncNote client={sync.client} />}
           {loaded && books.length > 0 && (
             <ContinueShelf
               books={shelf}
@@ -198,6 +202,7 @@ export function Library({
             onOpenEntry={onOpenEntry}
             onRemove={onRemove}
           />
+          {sync && <sync.ElsewhereShelf client={sync.client} onBrowse={() => input.current?.click()} />}
           <FreeShelf onOpen={onOpenFree} />
         </>
       )}

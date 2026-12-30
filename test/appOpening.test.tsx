@@ -34,7 +34,11 @@ vi.mock("../src/library/store.ts", async (original) => ({
 }));
 vi.mock("../src/reader/Reader.tsx", () => ({
   Reader: ({ bookId, initial, onProgress }: ComponentProps<typeof Reader>) => (
-    <button id="reader" data-unit={initial.unit} onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5)}>
+    <button
+      id="reader"
+      data-unit={initial.unit}
+      onClick={() => onProgress({ unit: 50, progress: 0 }, 0.5, true)}
+    >
       {bookId}
     </button>
   ),

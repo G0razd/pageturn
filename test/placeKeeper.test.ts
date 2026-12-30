@@ -85,3 +85,11 @@ it("saves nothing and says nothing for a book that is gone", async () => {
   expect(await getEntry(ID)).toBeUndefined();
   expect(refused).not.toHaveBeenCalled();
 });
+
+it("finds a newer place again in a book that is cut into other parts here", async () => {
+  const other = tab();
+  const here = placeKeeper(ID, START, refused, 19, ({ fraction }) => ({ unit: 0, progress: fraction ?? 0 }));
+  await other.save(FAR, 0.9);
+  expect(await here.newer()).toEqual({ unit: 0, progress: 0.9 });
+  expect(await here.newer()).toBeUndefined();
+});

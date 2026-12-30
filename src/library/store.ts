@@ -1,6 +1,7 @@
 import { createStore, del, get, promisifyRequest, set, values } from "idb-keyval";
 import type { Book, Location } from "../book/types.ts";
 import { entryId, plainEntryId } from "./entryId.ts";
+import type { ReadPlace } from "./placeInBook.ts";
 import { isExpired } from "./removal.ts";
 
 export interface LibraryEntry {
@@ -16,6 +17,7 @@ export interface LibraryEntry {
   location?: Location;
   fraction?: number;
   units?: number;
+  placedAt?: number;
   sourceUrl?: string;
   removedAt?: number;
 }
@@ -28,8 +30,10 @@ export interface SavedBook {
 const entries = createStore("pageturn-library", "entries");
 const files = createStore("pageturn-files", "files");
 
+export const allEntries = () => values<LibraryEntry>(entries);
+
 export async function listBooks(): Promise<LibraryEntry[]> {
-  const all = await values<LibraryEntry>(entries);
+  const all = await allEntries();
   return all.filter((entry) => entry.removedAt === undefined).sort((a, b) => b.openedAt - a.openedAt);
 }
 
@@ -50,6 +54,9 @@ export async function loadFile(id: string): Promise<Blob | undefined> {
 
 export const isSamePlace = (a: Location | undefined, b: Location | undefined) =>
   a?.unit === b?.unit && a?.progress === b?.progress;
+
+export const placedAtOf = ({ location, fraction, placedAt, openedAt }: LibraryEntry) =>
+  location ? (placedAt ?? (fraction ? openedAt : 0)) : 0;
 
 const missing = () => undefined;
 
@@ -102,6 +109,7 @@ export async function saveBook(
     location: existing?.location,
     fraction: existing?.fraction,
     units: existing?.units,
+    placedAt: existing && placedAtOf(existing),
     sourceUrl: sourceUrl ?? existing?.sourceUrl,
   });
   await restoreBook(id).catch(missing);
@@ -128,7 +136,7 @@ export async function saveBook(
   return { entry, kept: true };
 }
 
-const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry | null) =>
+export const changeEntry = (id: string, change: (entry: LibraryEntry) => LibraryEntry | null) =>
   entries("readwrite", (store) => {
     const request = store.get(id) as IDBRequest<LibraryEntry | undefined>;
     request.onsuccess = () => {
@@ -146,15 +154,17 @@ export async function saveProgress(
   fraction: number,
   known?: Location,
   units?: number,
-): Promise<Location | undefined> {
-  let newer: Location | undefined;
+  moved = true,
+): Promise<ReadPlace | undefined> {
+  let newer: ReadPlace | undefined;
   await changeEntry(id, (entry) => {
     const stored = entry.location;
     if (stored && !isSamePlace(stored, known) && !isSamePlace(stored, location)) {
-      newer = stored;
+      newer = entry;
       return entry;
     }
-    return { ...entry, location, fraction, units, openedAt: Date.now() };
+    const now = Date.now();
+    return { ...entry, location, fraction, units, placedAt: moved ? now : placedAtOf(entry), openedAt: now };
   });
   return newer;
 }
@@ -176,6 +186,6 @@ export async function purgeRemoved(id: string, removedAt: number) {
 }
 
 export async function purgeExpired(now: number) {
-  for (const { id, removedAt } of await values<LibraryEntry>(entries))
+  for (const { id, removedAt } of await allEntries())
     if (removedAt !== undefined && isExpired(removedAt, now)) await purgeRemoved(id, removedAt);
 }
