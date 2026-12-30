@@ -325,6 +325,8 @@ export const tr: Messages = {
     "“{name}” desteklenen bir kitap dosyası değil (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT veya HTML).",
   "error.damaged":
     "Bu dosya hasarlı veya eksik, bu yüzden Pageturn onu açamıyor. Dosyayı yeniden indirin veya kopyalayın, sonra yeni dosyayı açın.",
+  "error.unreadable":
+    "Pageturn diğer uygulamanın gönderdiğini okuyamadı. Kitabı bu cihaza dosya olarak kaydedin, sonra burada açın.",
   "error.archiveLocked": "Bu arşiv parola korumalı. Arşivi parolayla çıkarın, sonra içindeki kitabı açın.",
   "error.archiveEmpty": "boş",
   "error.archiveNoBook":
@@ -400,6 +402,37 @@ export const tr: Messages = {
   "export.printContents": "İçindekiler",
   "export.printPreview": "Baskı önizlemesi",
   "export.printPreviewNote": "İlk sayfaların basılacağı hâli. Sayfa numaraları yaklaşıktır.",
+  "send.title": "Kitaplarınızı Pageturn uygulamasına taşıyın",
+  "send.count": {
+    one: "Bu tarayıcıda {count} kitap var, {size}. Kaldığınız yer ve ayarlarınız da birlikte gelir.",
+    other: "Bu tarayıcıda {count} kitap var, {size}. Kaldığınız yerler ve ayarlarınız da birlikte gelir.",
+  },
+  "send.empty": "Bu tarayıcıda kitap yok. Bu sayfayı kitap okuduğunuz tarayıcıda açın.",
+  "send.button": "Kitapları uygulamaya gönder",
+  "send.sending": "Gönderiliyor…",
+  "send.save": "Kitapları dosyaya kaydet",
+  "send.stay": "Kitaplarınız burada da kalır.",
+  "send.sent": "Kitaplarınız uygulamaya ulaştı. Bitirmek için uygulamaya dönün.",
+  "send.unreadable": "Bu tarayıcı kitaplarınızı okuyamadı. Sayfayı yenileyip tekrar deneyin.",
+  "send.failed":
+    "Kitaplar uygulamaya ulaşmadı. Uygulama açıkken yeniden deneyin ya da kitapları bir dosyaya kaydedip o dosyayı uygulamada açın.",
+  "bring.offer":
+    "Pageturn’ün web sürümünde mi okuyorsunuz? Kitaplarınızı, kaldığınız yerleri ve ayarlarınızı buraya getirebilirsiniz.",
+  "bring.button": "Kitapları web’den getir",
+  "bring.waiting": "Tarayıcınızda “Kitapları uygulamaya gönder” düğmesine basın",
+  "bring.waitingHelp":
+    "Sayfa az önce orada açıldı. Tarayıcı bu cihazdaki uygulamalara bağlanmak isterse izin verin.",
+  "bring.openAgain": "Sayfayı yeniden aç",
+  "bring.receiving": "Kitaplarınız alınıyor…",
+  "bring.adding": "Kitaplar ekleniyor: {done} / {total}",
+  "bring.done": { one: "{count} kitap burada", other: "{count} kitap burada" },
+  "bring.behind": "Web sürümünde kalanlar: {titles}",
+  "bring.show": "Kitaplarımı göster",
+  "bring.failed": "Kitaplar ulaşmadı",
+  "bring.failedHelp": "Hiçbir şey kaybolmadı, kitaplar hâlâ web sürümünde.",
+  "bring.again": "Yeniden dene",
+  "footer.privacy": "Gizlilik",
+  "shelf.emptyApp": "Açtığınız kitaplar bu uygulamada kalır, böylece kaldığınız yerden devam edebilirsiniz.",
   "convert.title": "E-kitap dönüştürücü",
   "convert.intro":
     "Bir e-kitabı doğrudan tarayıcınızda başka bir biçime dönüştürün. Dosya cihazınızdan asla çıkmaz.",

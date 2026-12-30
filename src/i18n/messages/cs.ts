@@ -350,6 +350,8 @@ export const cs: Messages = {
     "„{name}“ není podporovaný soubor knihy (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT nebo HTML).",
   "error.damaged":
     "Tento soubor je poškozený nebo neúplný, takže ho Pageturn nemůže otevřít. Stáhněte nebo zkopírujte ho znovu a otevřete novou kopii.",
+  "error.unreadable":
+    "Pageturn nedokázal přečíst, co jiná aplikace poslala. Uložte knihu do zařízení jako soubor a otevřete ji tady.",
   "error.archiveLocked":
     "Tento archiv je chráněný heslem. Rozbalte ho pomocí hesla a otevřete knihu, která je uvnitř.",
   "error.archiveEmpty": "prázdný",
@@ -426,6 +428,45 @@ export const cs: Messages = {
   "export.printContents": "Obsah",
   "export.printPreview": "Náhled tisku",
   "export.printPreviewNote": "První strany tak, jak se vytisknou. Čísla stran jsou přibližná.",
+  "send.title": "Přesuňte si knihy do aplikace Pageturn",
+  "send.count": {
+    one: "V tomto prohlížeči je {count} kniha, {size}. Přenese se i místo, kde čtete, a vaše nastavení.",
+    few: "V tomto prohlížeči jsou {count} knihy, {size}. Přenesou se i místa, kde čtete, a vaše nastavení.",
+    many: "V tomto prohlížeči je {count} knihy, {size}. Přenesou se i místa, kde čtete, a vaše nastavení.",
+    other: "V tomto prohlížeči je {count} knih, {size}. Přenesou se i místa, kde čtete, a vaše nastavení.",
+  },
+  "send.empty": "V tomto prohlížeči žádné knihy nejsou. Otevřete tuto stránku v prohlížeči, ve kterém čtete.",
+  "send.button": "Poslat knihy do aplikace",
+  "send.sending": "Odesílání…",
+  "send.save": "Uložit knihy do souboru",
+  "send.stay": "Vaše knihy zůstanou i tady.",
+  "send.sent": "Knihy dorazily do aplikace. Vraťte se do ní a dokončete přenos.",
+  "send.unreadable": "Prohlížeč nedokázal načíst vaše knihy. Načtěte stránku znovu a zkuste to ještě jednou.",
+  "send.failed":
+    "Knihy do aplikace nedorazily. Zkuste to znovu, když je aplikace otevřená, nebo je uložte do souboru a ten v aplikaci otevřete.",
+  "bring.offer":
+    "Čtete ve webové verzi Pageturnu? Vaše knihy, rozečtená místa i nastavení můžete přenést sem.",
+  "bring.button": "Přenést knihy z webu",
+  "bring.waiting": "V prohlížeči stiskněte „Poslat knihy do aplikace“",
+  "bring.waitingHelp":
+    "Stránka se tam právě otevřela. Pokud se prohlížeč zeptá na připojení k aplikacím v tomto zařízení, povolte ho.",
+  "bring.openAgain": "Otevřít stránku znovu",
+  "bring.receiving": "Přijímání knih…",
+  "bring.adding": "Přidávání knih: {done} z {total}",
+  "bring.done": {
+    one: "Je tu {count} kniha",
+    few: "Jsou tu {count} knihy",
+    many: "Je tu {count} knihy",
+    other: "Je tu {count} knih",
+  },
+  "bring.behind": "Ve webové verzi zůstaly: {titles}",
+  "bring.show": "Zobrazit knihy",
+  "bring.failed": "Knihy nedorazily",
+  "bring.failedHelp": "Nic se neztratilo, knihy jsou pořád ve webové verzi.",
+  "bring.again": "Zkusit znovu",
+  "footer.privacy": "Soukromí",
+  "shelf.emptyApp":
+    "Knihy, které otevřete, zůstanou v této aplikaci a můžete pokračovat tam, kde jste skončili.",
   "convert.title": "Převod e-knih",
   "convert.intro":
     "Převeďte e-knihu do jiného formátu přímo v prohlížeči. Soubor nikdy neopustí vaše zařízení.",

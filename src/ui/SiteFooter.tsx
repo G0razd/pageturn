@@ -1,4 +1,5 @@
 import { featureOn } from "../features/flags.ts";
+import { appShell } from "../shell.ts";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 import { aboutHref, convertHref, privacyHref, readerLinks, termsHref } from "./siteLinks.ts";
 
@@ -39,15 +40,18 @@ export function SiteFooter() {
     { label: t("nav.convert"), href: convertHref(locale) },
     { label: t("nav.about"), href: aboutHref(locale) },
   ];
+  const shell = appShell();
   return (
     <footer className="pt-site-footer">
-      <ul className="pt-site-links">
-        {links.map(({ label, href }) => (
-          <li key={href}>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-      </ul>
+      {!shell && (
+        <ul className="pt-site-links">
+          {links.map(({ label, href }) => (
+            <li key={href}>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
       <a className="pt-site-request" href={FEATURE_REQUEST} target="_blank" rel="noopener">
         {t("footer.request")}
       </a>
@@ -64,9 +68,21 @@ export function SiteFooter() {
         <a href={REPOSITORY} target="_blank" rel="noopener">
           {t("footer.source")}
         </a>
-        {" · "}
-        <a href={blogHref(locale)}>{t("footer.blog")}</a>
-        {SUPPORT_PAGE && (
+        {shell?.privacyPage && (
+          <>
+            {" · "}
+            <a href={shell.privacyPage} target="_blank" rel="noopener">
+              {t("footer.privacy")}
+            </a>
+          </>
+        )}
+        {!shell && (
+          <>
+            {" · "}
+            <a href={blogHref(locale)}>{t("footer.blog")}</a>
+          </>
+        )}
+        {SUPPORT_PAGE && !shell && (
           <>
             {" · "}
             <a href="/support/">{t("footer.support")}</a>

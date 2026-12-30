@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.pageturn" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+    </style>
+    <color name="paper">#1d1915</color>
+</resources>

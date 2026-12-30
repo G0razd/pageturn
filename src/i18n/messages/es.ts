@@ -328,6 +328,8 @@ export const es: Messages = {
     "«{name}» no es un archivo de libro compatible (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT o HTML).",
   "error.damaged":
     "Este archivo está dañado o incompleto, así que Pageturn no puede abrirlo. Descárgalo o cópialo de nuevo y abre el archivo nuevo.",
+  "error.unreadable":
+    "Pageturn no pudo leer lo que envió la otra app. Guarda el libro como archivo en este dispositivo y ábrelo aquí.",
   "error.archiveLocked":
     "Este archivo comprimido está protegido con contraseña. Descomprímelo con la contraseña y abre el libro que contiene.",
   "error.archiveEmpty": "vacío",
@@ -405,6 +407,38 @@ export const es: Messages = {
   "export.printPreview": "Vista previa de impresión",
   "export.printPreviewNote":
     "Las primeras páginas tal como se imprimirán. Los números de página son aproximados.",
+  "send.title": "Lleva tus libros a la app de Pageturn",
+  "send.count": {
+    one: "{count} libro en este navegador, {size}. También van la página donde lo dejaste y tus ajustes.",
+    other:
+      "{count} libros en este navegador, {size}. También van las páginas donde los dejaste y tus ajustes.",
+  },
+  "send.empty": "No hay libros en este navegador. Abre esta página en el navegador donde lees.",
+  "send.button": "Enviar los libros a la app",
+  "send.sending": "Enviando…",
+  "send.save": "Guardar los libros en un archivo",
+  "send.stay": "Tus libros también se quedan aquí.",
+  "send.sent": "Tus libros han llegado a la app. Vuelve a ella para terminar.",
+  "send.unreadable": "Este navegador no pudo leer tus libros. Recarga la página e inténtalo de nuevo.",
+  "send.failed":
+    "Los libros no llegaron a la app. Inténtalo de nuevo con la app abierta, o guárdalos en un archivo y ábrelo en la app.",
+  "bring.offer":
+    "¿Lees en la versión web de Pageturn? Puedes traer aquí tus libros, las páginas donde los dejaste y tus ajustes.",
+  "bring.button": "Traer los libros de la web",
+  "bring.waiting": "Pulsa «Enviar los libros a la app» en tu navegador",
+  "bring.waitingHelp":
+    "La página se acaba de abrir allí. Si el navegador pide conectarse a las apps de este dispositivo, permítelo.",
+  "bring.openAgain": "Abrir la página otra vez",
+  "bring.receiving": "Recibiendo tus libros…",
+  "bring.adding": "Añadiendo libros: {done} de {total}",
+  "bring.done": { one: "Ya está aquí {count} libro", other: "Ya están aquí {count} libros" },
+  "bring.behind": "Se quedaron en la versión web: {titles}",
+  "bring.show": "Ver mis libros",
+  "bring.failed": "Los libros no llegaron",
+  "bring.failedHelp": "No se ha perdido nada, siguen en la versión web.",
+  "bring.again": "Intentar de nuevo",
+  "footer.privacy": "Privacidad",
+  "shelf.emptyApp": "Los libros que abras se quedan en esta app, para que puedas seguir donde lo dejaste.",
   "convert.title": "Convertir libros electrónicos",
   "convert.intro":
     "Convierte un libro electrónico a otro formato directamente en tu navegador. El archivo nunca sale de tu dispositivo.",

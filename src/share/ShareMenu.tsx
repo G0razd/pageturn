@@ -3,6 +3,7 @@ import type { Location } from "../book/types.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { useDismiss } from "../ui/useDismiss.ts";
+import { appShell } from "../shell.ts";
 import { buildEmbedCode, buildShareUrl } from "./links.ts";
 import "./share.css";
 
@@ -25,7 +26,7 @@ export function ShareMenu({
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<Copied>(null);
   const root = useRef<HTMLDivElement>(null);
-  const origin = window.location.origin;
+  const origin = appShell()?.webApp ?? window.location.origin;
 
   useDismiss(
     root,

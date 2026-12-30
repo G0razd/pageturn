@@ -328,6 +328,8 @@ export const it: Messages = {
     "«{name}» non è un file di libro supportato (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT o HTML).",
   "error.damaged":
     "Questo file è danneggiato o incompleto, quindi Pageturn non può aprirlo. Scaricalo o copialo di nuovo, poi apri il nuovo file.",
+  "error.unreadable":
+    "Pageturn non è riuscito a leggere ciò che l’altra app ha inviato. Salva il libro come file su questo dispositivo, poi aprilo qui.",
   "error.archiveLocked":
     "Questo archivio è protetto da password. Estrailo con la password, poi apri il libro che contiene.",
   "error.archiveEmpty": "vuoto",
@@ -405,6 +407,38 @@ export const it: Messages = {
   "export.printPreview": "Anteprima di stampa",
   "export.printPreviewNote":
     "Le prime pagine come verranno stampate. I numeri di pagina sono approssimativi.",
+  "send.title": "Porta i tuoi libri nell’app Pageturn",
+  "send.count": {
+    one: "{count} libro in questo browser, {size}. Con lui vengono anche il punto in cui eri e le tue impostazioni.",
+    other:
+      "{count} libri in questo browser, {size}. Con loro vengono anche i punti in cui eri e le tue impostazioni.",
+  },
+  "send.empty": "In questo browser non ci sono libri. Apri questa pagina nel browser in cui leggi.",
+  "send.button": "Invia i libri all’app",
+  "send.sending": "Invio in corso…",
+  "send.save": "Salva i libri in un file",
+  "send.stay": "I tuoi libri restano anche qui.",
+  "send.sent": "I tuoi libri sono arrivati nell’app. Torna all’app per finire.",
+  "send.unreadable": "Questo browser non è riuscito a leggere i tuoi libri. Ricarica la pagina e riprova.",
+  "send.failed":
+    "I libri non sono arrivati all’app. Riprova con l’app aperta, oppure salvali in un file e apri quel file nell’app.",
+  "bring.offer":
+    "Leggi nella versione web di Pageturn? Puoi portare qui i tuoi libri, i punti in cui eri e le impostazioni.",
+  "bring.button": "Porta i libri dal web",
+  "bring.waiting": "Nel browser premi «Invia i libri all’app»",
+  "bring.waitingHelp":
+    "La pagina si è appena aperta lì. Se il browser chiede di collegarsi alle app su questo dispositivo, consenti.",
+  "bring.openAgain": "Apri di nuovo la pagina",
+  "bring.receiving": "Ricezione dei libri…",
+  "bring.adding": "Aggiunta dei libri: {done} di {total}",
+  "bring.done": { one: "{count} libro è arrivato", other: "{count} libri sono arrivati" },
+  "bring.behind": "Rimasti nella versione web: {titles}",
+  "bring.show": "Mostra i miei libri",
+  "bring.failed": "I libri non sono arrivati",
+  "bring.failedHelp": "Non hai perso nulla, sono ancora nella versione web.",
+  "bring.again": "Riprova",
+  "footer.privacy": "Privacy",
+  "shelf.emptyApp": "I libri che apri restano in questa app, così puoi riprendere da dove avevi lasciato.",
   "convert.title": "Converti e-book",
   "convert.intro":
     "Converti un e-book in un altro formato direttamente nel browser. Il file non lascia mai il tuo dispositivo.",

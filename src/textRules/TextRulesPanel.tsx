@@ -98,13 +98,16 @@ export function TextRulesPanel({
   };
 
   const exportSet = (set: TextRuleSet) =>
-    downloadBlob(new Blob([ruleSetToJson(set)], { type: "application/json" }), fileName(set));
+    downloadBlob(new Blob([ruleSetToJson(set)], { type: "application/json" }), fileName(set)).catch(
+      (error: unknown) =>
+        setMessage(t("export.failed", { message: error instanceof Error ? error.message : String(error) })),
+    );
 
   const savedSetActions = {
     editing: draft.id,
     onToggle: (set: TextRuleSet, enabled: boolean) => void onSave({ ...set, enabled }),
     onEdit: requestDraft,
-    onExport: exportSet,
+    onExport: (set: TextRuleSet) => void exportSet(set),
     onDelete: (set: TextRuleSet) => {
       void onRemove(set.id);
       if (set.id === draft.id) ruleDraft.clear();

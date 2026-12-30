@@ -284,7 +284,7 @@ export function documentHead(book: ExportBook, css: string): string {
     "<head>",
     '<meta charset="utf-8">',
     `<title>${escapeHtml(book.title)}</title>`,
-    `<link rel="stylesheet" href="${FONT_STYLESHEET}">`,
+    import.meta.env.APP_ONLY ? "" : `<link rel="stylesheet" href="${FONT_STYLESHEET}">`,
     `<style>${styleText(css)}</style>`,
     "</head>",
   ].join("\n");

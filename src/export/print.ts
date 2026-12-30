@@ -1,5 +1,6 @@
 import type { PagedBook } from "../book/types.ts";
 import { t } from "../i18n/translate.ts";
+import { appShell } from "../shell.ts";
 import type { ExportBook } from "./model.ts";
 import { buildPagesDocument, buildPrintDocument } from "./printDocument.ts";
 import type { PrintSetup } from "./printOptions.ts";
@@ -51,7 +52,9 @@ export function createPrintFrame(): HTMLIFrameElement {
   return frame;
 }
 
-async function printHtml(html: string, signal?: AbortSignal) {
+async function printHtml(html: string, title: string, signal?: AbortSignal) {
+  const printNatively = appShell()?.printHtml;
+  if (printNatively) return printNatively(html, title);
   finish();
   const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
   const frame = createPrintFrame();
@@ -79,7 +82,11 @@ async function printHtml(html: string, signal?: AbortSignal) {
 }
 
 export async function printBook(book: ExportBook, setup: PrintSetup, signal?: AbortSignal) {
-  await printHtml(buildPrintDocument(book, setup, { contents: t("export.printContents") }), signal);
+  await printHtml(
+    buildPrintDocument(book, setup, { contents: t("export.printContents") }),
+    book.title,
+    signal,
+  );
 }
 
 export async function printRenderedPages(
@@ -96,5 +103,5 @@ export async function printRenderedPages(
     onProgress?.(index + 1, book.pageCount);
   }
   signal?.throwIfAborted();
-  await printHtml(buildPagesDocument(book.title, images, setup.options), signal);
+  await printHtml(buildPagesDocument(book.title, images, setup.options), book.title, signal);
 }

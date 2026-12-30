@@ -29,7 +29,7 @@ export function ExportStatus({ state, onCancel }: { state: ExportState; onCancel
       </p>
     );
   const text =
-    state.status === "cancelled"
+    state.status === "cancelled" || state.result.kind === "unsaved"
       ? t("export.cancelled")
       : state.result.kind === "downloaded"
         ? t("export.saved", { name: state.result.fileName })

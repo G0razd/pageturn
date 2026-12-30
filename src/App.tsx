@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { openBook } from "./book/open.ts";
 import { Converter } from "./convert/Converter.tsx";
 import { parseConvertRoute } from "./convert/route.ts";
+import { parseSendRoute } from "./handover/route.ts";
+import { SendBooks } from "./handover/SendBooks.tsx";
 import { useDocumentLocale } from "./i18n/I18nProvider.tsx";
 import { t } from "./i18n/translate.ts";
 import { unitCount, type Book, type Location } from "./book/types.ts";
@@ -29,6 +31,7 @@ import { PasswordForm } from "./ui/PasswordForm.tsx";
 import { SYNC_HASH } from "./sync/route.ts";
 import { useSync } from "./sync/useSync.ts";
 import { Splash } from "./ui/Splash.tsx";
+import { appShell, BRING_HASH } from "./shell.ts";
 import { addressWithoutLink, isSameLink, parseLaunchParams } from "./share/links.ts";
 
 interface Reading {
@@ -57,13 +60,15 @@ interface InstallPrompt extends Event {
 }
 
 const LIBRARY = "#/library";
+const WEB_PAGES = !import.meta.env.APP_ONLY;
 const FAILED_LINK_KEPT_MS = 3000;
 
 const readRoute = () => /^#\/read\/(.+)$/.exec(window.location.hash)?.[1] ?? null;
 
 const readConvert = () => parseConvertRoute(window.location.hash);
 
-const downloadProxy = (url: string) => `/api/fetch?url=${encodeURIComponent(url)}`;
+const downloadProxy = (url: string) =>
+  appShell()?.download(url) ?? `/api/fetch?url=${encodeURIComponent(url)}`;
 
 const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
@@ -108,6 +113,7 @@ export function App() {
   const [install, setInstall] = useState<InstallPrompt | null>(null);
 
   const place = useRef<Location | null>(null);
+  const send = useMemo(() => parseSendRoute(hash), [hash]);
   const waitingForRoute = route !== null && reading?.id !== route;
 
   const { opening, question, run, abandon, leave } = useOpening({
@@ -321,6 +327,15 @@ export function App() {
     [openFile, openRemote],
   );
 
+  useEffect(
+    () =>
+      appShell()?.onBook((file) => {
+        if (file) void openFile(file, file.name);
+        else setProblem({ text: t("error.unreadable"), over: readRoute() });
+      }),
+    [openFile],
+  );
+
   if (embedded) {
     if (!reading)
       return <EmbedStatus busy={opening?.text ?? null} question={question} error={problem?.text ?? null} />;
@@ -376,7 +391,10 @@ export function App() {
     );
   }
 
-  if (convert) return <Converter route={convert} />;
+  const shell = appShell();
+  if (shell && hash === BRING_HASH) return <shell.Bring onBrought={refresh} />;
+  if (WEB_PAGES && convert) return <Converter route={convert} />;
+  if (WEB_PAGES && send) return <SendBooks target={send.target} />;
 
   if (!libraryLoaded || !splashDone) return <Splash />;
 
@@ -384,7 +402,7 @@ export function App() {
 
   const shelf = books.filter((entry) => !removed.some(({ id }) => id === entry.id));
   const returning = shelf.length > 0 || isReturning();
-  const view = startView(hash, returning);
+  const view = shell ? "library" : startView(hash, returning);
 
   return (
     <Library
@@ -394,7 +412,7 @@ export function App() {
       sync={sync.parts}
       error={problem && problem.over === null ? problem.text : null}
       installable={install !== null}
-      onOpenFile={(file) => void openFile(file, file.name)}
+      onOpenFile={(file) => (shell ? shell.openPicked(file) : void openFile(file, file.name))}
       onOpenUrl={(url) => void openRemote(url)}
       onOpenFree={(url) => {
         const saved = shelf.find((entry) => entry.sourceUrl === url);

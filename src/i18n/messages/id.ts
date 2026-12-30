@@ -326,6 +326,8 @@ export const id: Messages = {
     "“{name}” bukan berkas buku yang didukung (EPUB, MOBI, AZW3, PDF, DjVu, FB2, CBZ, CBR, ZIP, RAR, TXT, atau HTML).",
   "error.damaged":
     "Berkas ini rusak atau tidak lengkap, jadi Pageturn tidak dapat membukanya. Unduh atau salin lagi, lalu buka berkas yang baru.",
+  "error.unreadable":
+    "Pageturn tidak dapat membaca kiriman dari aplikasi lain. Simpan buku sebagai file di perangkat ini, lalu buka di sini.",
   "error.archiveLocked":
     "Arsip ini dilindungi kata sandi. Ekstrak dengan kata sandinya, lalu buka buku di dalamnya.",
   "error.archiveEmpty": "kosong",
@@ -402,6 +404,35 @@ export const id: Messages = {
   "export.printContents": "Daftar Isi",
   "export.printPreview": "Pratinjau cetak",
   "export.printPreviewNote": "Halaman pertama seperti yang akan dicetak. Nomor halaman bersifat perkiraan.",
+  "send.title": "Pindahkan buku Anda ke aplikasi Pageturn",
+  "send.count": { other: "{count} buku di browser ini, {size}. Posisi baca dan setelan Anda ikut pindah." },
+  "send.empty": "Tidak ada buku di browser ini. Buka halaman ini di browser tempat Anda membaca.",
+  "send.button": "Kirim buku ke aplikasi",
+  "send.sending": "Mengirim…",
+  "send.save": "Simpan buku ke file",
+  "send.stay": "Buku Anda juga tetap ada di sini.",
+  "send.sent": "Buku Anda sudah sampai di aplikasi. Kembali ke aplikasi untuk menyelesaikannya.",
+  "send.unreadable": "Browser ini tidak dapat membaca buku Anda. Muat ulang halaman dan coba lagi.",
+  "send.failed":
+    "Buku tidak sampai ke aplikasi. Coba lagi saat aplikasi terbuka, atau simpan buku ke file lalu buka file itu di aplikasi.",
+  "bring.offer":
+    "Anda membaca di Pageturn versi web? Buku, posisi baca, dan setelan Anda bisa dibawa ke sini.",
+  "bring.button": "Ambil buku dari web",
+  "bring.waiting": "Tekan “Kirim buku ke aplikasi” di browser Anda",
+  "bring.waitingHelp":
+    "Halamannya baru saja terbuka di sana. Jika browser meminta izin terhubung ke aplikasi di perangkat ini, izinkan.",
+  "bring.openAgain": "Buka lagi halamannya",
+  "bring.receiving": "Menerima buku Anda…",
+  "bring.adding": "Menambahkan buku: {done} dari {total}",
+  "bring.done": { other: "{count} buku sudah ada di sini" },
+  "bring.behind": "Tertinggal di versi web: {titles}",
+  "bring.show": "Tampilkan buku saya",
+  "bring.failed": "Buku tidak sampai",
+  "bring.failedHelp": "Tidak ada yang hilang, buku masih ada di versi web.",
+  "bring.again": "Coba lagi",
+  "footer.privacy": "Privasi",
+  "shelf.emptyApp":
+    "Buku yang Anda buka tetap ada di aplikasi ini agar Anda bisa melanjutkan dari tempat terakhir.",
   "convert.title": "Konversi e-book",
   "convert.intro":
     "Konversikan e-book ke format lain langsung di peramban Anda. Berkas tidak pernah meninggalkan perangkat Anda.",
