@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { peopleInRecord, rightsProblems } from "./free-book-rights.mjs";
 
 const BOOKS_DIR = fileURLToPath(new URL("../src/catalog/books/", import.meta.url));
+const EXCEPTIONS = JSON.parse(readFileSync(new URL("free-book-exceptions.json", import.meta.url), "utf8"));
 const PROXY = "https://pageturn-ebook-reader.vercel.app/api/fetch?url=";
 const TIMEOUT_MS = 30_000;
 const CONCURRENCY = 4;
@@ -50,13 +52,32 @@ async function probe(url, kind) {
   }
 }
 
+async function checkRights(book) {
+  const number = /^gutenberg-([0-9]+)$/.exec(book.id)?.[1];
+  if (!number) return ["rights: only Project Gutenberg records can be checked"];
+  const url = `https://www.gutenberg.org/cache/epub/${number}/pg${number}.rdf`;
+  try {
+    const response = await fetch(url, {
+      headers: { "User-Agent": "pageturn-free-books-check" },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!response.ok) return [`rights: HTTP ${response.status} ${url}`];
+    const people = peopleInRecord(await response.text());
+    return rightsProblems(people, EXCEPTIONS[book.id], new Date().getUTCFullYear()).map(
+      (problem) => `rights: ${problem} ${url}`,
+    );
+  } catch (error) {
+    return [`rights: ${error instanceof Error ? error.message : String(error)} ${url}`];
+  }
+}
+
 async function check(book) {
   const checks = [
     ["epub", book.url, "epub"],
     ["cover", book.cover, "cover"],
     ...(skipProxy ? [] : [["proxy", `${PROXY}${encodeURIComponent(book.url)}`, "epub"]]),
   ];
-  const problems = [];
+  const problems = await checkRights(book);
   for (const [label, url, kind] of checks) {
     const problem = await probe(url, kind);
     if (problem) problems.push(`${label}: ${problem} ${url}`);
@@ -72,17 +93,17 @@ await Promise.all(
       const book = books[next++];
       const result = await check(book);
       results.push(result);
-      console.log(`${result.problems.length ? "DEAD" : "ok  "} ${book.language} ${book.id} ${book.title}`);
+      console.log(`${result.problems.length ? "FAIL" : "ok  "} ${book.language} ${book.id} ${book.title}`);
       for (const problem of result.problems) console.log(`       ${problem}`);
     }
   }),
 );
 
-const dead = results.filter((result) => result.problems.length > 0);
+const failed = results.filter((result) => result.problems.length > 0);
 console.log(
-  `\n${books.length - dead.length} of ${books.length} books ok${skipProxy ? " (proxy not checked)" : ""}.`,
+  `\n${books.length - failed.length} of ${books.length} books ok${skipProxy ? " (proxy not checked)" : ""}.`,
 );
-if (dead.length > 0) {
-  console.log(`Dead: ${dead.map((result) => result.book.id).join(", ")}`);
+if (failed.length > 0) {
+  console.log(`Failed: ${failed.map((result) => result.book.id).join(", ")}`);
   process.exit(1);
 }

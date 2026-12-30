@@ -120,7 +120,9 @@ by `src/catalog/books/schema.json` (editors that read `$schema` validate it as y
   direct `https` link to an EPUB, `cover` to a JPEG or PNG. `year` and `subjects` are optional.
 - For Project Gutenberg book number `N`: `url` is `https://www.gutenberg.org/cache/epub/N/pgN-images-3.epub`, `cover`
   is `https://www.gutenberg.org/cache/epub/N/pgN.cover.medium.jpg`.
-- Only public-domain or openly licensed books. A shelf shows 4 to 8 books in file order; a language with fewer than 4
+- Only public-domain or openly licensed books, where everyone the Gutenberg record names (author, translator,
+  illustrator) died more than 70 full years ago. When the record has no death year, look it up and add `diedBy` and a
+  `reason` with the source to `scripts/free-book-exceptions.json`; a year nobody can find keeps the book off. A shelf shows 4 to 8 books in file order; a language with fewer than 4
   shows the English shelf.
 - A new language file is picked up by itself; its name must be a code from `LOCALES`.
 
@@ -132,8 +134,8 @@ corepack pnpm test test/freeBooks.test.ts
 ```
 
 `check:free-books` downloads the first bytes of every EPUB and cover and opens each EPUB through the live proxy
-(`https://pageturn-ebook-reader.vercel.app/api/fetch?url=`), as the app does; it prints `DEAD` with the reason and
-exits 1 when anything fails. `--no-proxy` skips the proxy.
+(`https://pageturn-ebook-reader.vercel.app/api/fetch?url=`), as the app does; it also reads the
+death years from each Gutenberg record. It prints `FAIL` with the reason and exits 1 when anything fails. `--no-proxy` skips the proxy.
 
 ## Turn a submitted text fix into a built-in
 

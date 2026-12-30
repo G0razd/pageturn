@@ -1,0 +1,33 @@
+{
+  "gutenberg-320": {
+    "Anonymous": { "diedBy": 1650, "reason": "Unknown author of a book first printed by 1554." }
+  },
+  "gutenberg-7337": {
+    "Laozi": { "diedBy": -200, "reason": "Ancient text; manuscripts from before 200 BC survive." }
+  },
+  "gutenberg-23863": {
+    "Shi, Nai'an": { "diedBy": 1500, "reason": "Author of the 14th century; exact year unknown." }
+  },
+  "gutenberg-23950": {
+    "Luo, Guanzhong": { "diedBy": 1500, "reason": "Author of the 14th century; exact year unknown." }
+  },
+  "gutenberg-23962": {
+    "Wu, Cheng'en": { "diedBy": 1600, "reason": "Died around 1582; exact year disputed." }
+  },
+  "gutenberg-34079": {
+    "Żmijewska, Eugenia": {
+      "diedBy": 1923,
+      "reason": "Translator, 1865-1923: https://www.wikidata.org/wiki/Q11697269"
+    }
+  },
+  "gutenberg-37525": {
+    "Hrubý, Jaromír": {
+      "diedBy": 1916,
+      "reason": "Translator, 1852-1916: https://www.wikidata.org/wiki/Q15830177"
+    },
+    "Špecingrova-Baušová, Klára": {
+      "diedBy": 1918,
+      "reason": "Translator, 1860-1918: https://www.wikidata.org/wiki/Q89358750"
+    }
+  }
+}
