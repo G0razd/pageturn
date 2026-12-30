@@ -14,6 +14,9 @@ true there, so the landing page, converter and `#/send` are dropped at build tim
 `appShell()` (null on the web) for what the app does its own way: bringing books, opened files, saving, printing,
 downloads by link, the privacy link.
 
+The script also packs `licences/` (Pageturn, fonts, npm packages; the DjVu decoder carries its own). Google Play texts, pictures and
+the checklist are in [store/](../store/README.md).
+
 ## Bringing books from the web app
 
 A Tauri web view has its own storage, so the app cannot see the books of an installed web app. Two ways carry them:
