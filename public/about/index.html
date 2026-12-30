@@ -9,11 +9,15 @@
       content="Pageturn is a free, open-source e-book reader that runs in your browser. Your files never leave your device. MIT licensed."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/about/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/o-pageturnu/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/about/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="About Pageturn — Free, Open-Source, Private E-book Reader" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "About Pageturn — Free, Open-Source, Private E-book Reader",
+          "description": "Pageturn is a free, open-source e-book reader that runs in your browser. Your files never leave your device. MIT licensed.",
+          "url": "https://pageturn-ebook-reader.vercel.app/about/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -74,20 +87,48 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About",
+              "item": "https://pageturn-ebook-reader.vercel.app/about/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">About</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/o-pageturnu/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>About Pageturn</h1>
       <p class="lead">
         Pageturn is a free, open-source e-book reader that runs entirely in your browser. It reads your files
@@ -101,7 +142,8 @@
       <p>
         Pageturn exists because opening a simple e-book should not require installing an app or creating an
         account. You open the website, pick a file, and read. It supports MOBI, AZW3, EPUB, PDF, FB2, DjVu,
-        CBZ and CBR comics, ZIP archives of OCR page text, RAR archives, plain text and HTML files.
+        CBZ and CBR comics, ZIP archives of OCR page text, RAR archives, plain text, HTML and Word files
+        (DOCX, DOC, ODT, RTF).
       </p>
       <p>
         Privacy is built into how it works. Files are parsed by code running in your browser, so there is no
@@ -139,9 +181,12 @@
       <p><a class="button" href="/">Open Pageturn</a></p>
       <h2>Related pages</h2>
       <ul>
+        <li><a href="/epub-reader/">EPUB reader</a></li>
         <li><a href="/mobi-reader/">MOBI reader</a></li>
-        <li><a href="/pdf-reader/">PDF reader</a></li>
-        <li><a href="/embed-ebook-reader/">Embed and share links</a></li>
+        <li><a href="/convert/">E-book converter</a></li>
+        <li>
+          <a href="/blog/free-public-domain-ebooks/">Where to Find Free Public-Domain E-books Legally</a>
+        </li>
       </ul>
     </main>
     <footer class="site-footer">

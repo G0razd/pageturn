@@ -44,6 +44,22 @@
     "/pdf-to-txt/": "Převod PDF do TXT"
   },
   "posts": {
+    "send-epub-to-kindle": {
+      "slug": "jak-dostat-knihu-do-kindlu",
+      "title": "Jak dostat e-knihu do Kindlu: EPUB, MOBI i Palmknihy",
+      "description": "Jak poslat EPUB do Kindlu z webu, e-mailem nebo z telefonu, co s knihou z Palmknih a se soubory MOBI a co znamená chyba E014.",
+      "summary": "EPUB zkopírovaný kabelem Kindle nevidí, přes Send to Kindle ho ale přijme. Tři způsoby, jak knihu poslat, a co udělat se soubory MOBI a FB2 nebo s komiksy.",
+      "ctaLabel": "Převést knihu na EPUB",
+      "ctaText": "Máte knihu v MOBI, AZW3 nebo FB2? Převeďte ji v prohlížeči na EPUB a pak ji pošlete."
+    },
+    "open-epub-files": {
+      "slug": "jak-otevrit-epub",
+      "title": "Jak otevřít EPUB ve Windows, na Androidu a iPhonu",
+      "description": "Jak otevřít soubor EPUB ve Windows 11, na Macu, Androidu a iPhonu: v prohlížeči i v bezplatné aplikaci. A co dělat, když se neotevře.",
+      "summary": "Windows na soubory EPUB program nemají, telefony a Mac ano. Jak knihu otevřít na každém z nich a jak ji číst v prohlížeči bez instalace.",
+      "ctaLabel": "Otevřít soubor EPUB",
+      "ctaText": "Máte soubor po ruce? Otevřete ho v Pageturnu a čtěte rovnou v tomto prohlížeči."
+    },
     "fix-broken-characters-in-ebooks": {
       "slug": "oprava-rozbite-diakritiky-v-e-knihach",
       "title": "Jak opravit rozbitou češtinu a polštinu v e-knihách",

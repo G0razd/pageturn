@@ -1,5 +1,6 @@
 import { featureOn } from "../features/flags.ts";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
+import { aboutHref, convertHref, readerLinks } from "./siteLinks.ts";
 
 const REPOSITORY = "https://github.com/G0razd/pageturn";
 const BLOG_LOCALES = new Set([
@@ -32,8 +33,20 @@ const SUPPORT_PAGE = featureOn(import.meta.env.VITE_SUPPORT_PAGE);
 export function SiteFooter() {
   const t = useT();
   const { locale } = useLocale();
+  const links = [
+    ...readerLinks(locale),
+    { label: t("nav.convert"), href: convertHref(locale) },
+    { label: t("nav.about"), href: aboutHref(locale) },
+  ];
   return (
     <footer className="pt-site-footer">
+      <ul className="pt-site-links">
+        {links.map(({ label, href }) => (
+          <li key={href}>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
       <a className="pt-site-request" href={FEATURE_REQUEST} target="_blank" rel="noopener">
         {t("footer.request")}
       </a>

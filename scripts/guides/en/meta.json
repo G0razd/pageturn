@@ -1,0 +1,317 @@
+{
+  "ui": {
+    "openReader": "Open the reader",
+    "breadcrumb": "Breadcrumb",
+    "languages": "Read in",
+    "faq": "Frequently asked questions",
+    "related": "Related pages"
+  },
+  "footer": {
+    "nav": "Pageturn guides",
+    "links": {
+      "/mobi-reader/": "MOBI reader",
+      "/epub-reader/": "EPUB reader",
+      "/azw3-reader/": "AZW3 reader",
+      "/pdf-reader/": "PDF reader",
+      "/djvu-reader/": "DjVu reader",
+      "/fb2-reader/": "FB2 reader",
+      "/cbz-cbr-comic-reader/": "CBZ/CBR comic reader",
+      "/how-to-open-mobi-files/": "How to open MOBI files",
+      "/embed-ebook-reader/": "Embed and share links",
+      "/install-ebook-app/": "Install and open with",
+      "/convert/": "E-book converter",
+      "/blog/": "Blog",
+      "/about/": "About"
+    },
+    "madeBy": "Made with ♥ by",
+    "source": "Source on GitHub",
+    "request": "Request a feature",
+    "closing": "Pageturn is free and open source (MIT). Files never leave your device."
+  },
+  "guides": {
+    "mobi-reader": {
+      "slug": "mobi-reader",
+      "title": "Free MOBI Reader Online — Open MOBI Files | Pageturn",
+      "description": "Open and read MOBI e-books online for free. Page-flip or scroll view, chapters, search and offline use. Files stay on your device.",
+      "faq": [
+        {
+          "q": "Can I open a MOBI file without a Kindle?",
+          "a": "Yes. Pageturn reads .mobi, .azw, .prc and .azw3 files in any modern browser on a computer, phone or tablet."
+        },
+        {
+          "q": "Is my MOBI file uploaded anywhere?",
+          "a": "No. The file is parsed locally in your browser. Nothing is sent to a server."
+        },
+        {
+          "q": "Does it work offline?",
+          "a": "Yes. Once the app has loaded, you can install it as an app and read your saved books without a connection."
+        },
+        {
+          "q": "Can it open a MOBI file from a link?",
+          "a": "Yes. Add ?url= followed by the address of the file to the Pageturn address, and the book opens directly, provided the file is publicly reachable."
+        },
+        {
+          "q": "Does it open DRM-protected books?",
+          "a": "No. Pageturn does not remove DRM, so a book locked to a specific store or device cannot be read."
+        }
+      ],
+      "related": ["/azw3-reader/", "/how-to-open-mobi-files/", "/mobi-to-epub/", "/mobi-to-pdf/"]
+    },
+    "epub-reader": {
+      "slug": "epub-reader",
+      "title": "Free EPUB Reader Online — Read EPUB in Browser | Pageturn",
+      "description": "Read EPUB books online for free in your browser. Animated page turns, scroll view, search and offline mode. Nothing is uploaded.",
+      "faq": [
+        {
+          "q": "Which EPUB versions are supported?",
+          "a": "Pageturn reads EPUB 2 and EPUB 3 files that are not protected by DRM."
+        },
+        {
+          "q": "Can I read an EPUB on my phone?",
+          "a": "Yes. The reader works in mobile browsers, and you can add it to your home screen to use it like an app."
+        },
+        {
+          "q": "Are my books stored on a server?",
+          "a": "No. Books are opened in your browser and saved only in your own browser storage if you keep them in the library."
+        },
+        {
+          "q": "Can I search inside the book?",
+          "a": "Yes. Full-text search finds words across all chapters and jumps to the match."
+        },
+        {
+          "q": "Does it open protected EPUB files from a store?",
+          "a": "No. Books locked with DRM cannot be opened, because Pageturn does not remove DRM."
+        }
+      ],
+      "related": ["/epub-to-pdf/", "/mobi-reader/", "/pdf-reader/", "/install-ebook-app/"]
+    },
+    "azw3-reader": {
+      "slug": "azw3-reader",
+      "title": "Free AZW3 Reader Online — Open Kindle Files | Pageturn",
+      "description": "Open AZW3 and KF8 Kindle e-books online for free. No Kindle needed. Page-flip view, search, offline use, files never uploaded.",
+      "faq": [
+        {
+          "q": "What is an AZW3 file?",
+          "a": "It is Amazon's KF8 e-book format, the successor to MOBI, used for Kindle books and for books converted to Kindle format."
+        },
+        {
+          "q": "Can I read AZW3 without a Kindle?",
+          "a": "Yes, if the file has no DRM. Open it in Pageturn from your browser."
+        },
+        {
+          "q": "Why does my AZW3 file not open?",
+          "a": "Books bought from the Kindle store are usually protected by DRM, and Pageturn cannot open those. Files you made yourself or got from DRM-free sources open normally."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The file is read on your device only."
+        }
+      ],
+      "related": ["/mobi-reader/", "/epub-reader/", "/azw3-to-epub/", "/azw3-to-pdf/"]
+    },
+    "pdf-reader": {
+      "slug": "pdf-reader",
+      "title": "Free PDF Reader Online — Flipbook Viewer | Pageturn",
+      "description": "Read PDF files online as a page-flip book. Free, private, no upload, with search and offline use. Open a PDF from your device.",
+      "faq": [
+        {
+          "q": "Is my PDF uploaded to a server?",
+          "a": "No. The PDF is rendered locally in your browser and never leaves your device."
+        },
+        {
+          "q": "Why can't I search my PDF?",
+          "a": "Search needs a text layer. Scanned PDFs made only of images have none, so there is no text to search."
+        },
+        {
+          "q": "Does it work with large PDFs?",
+          "a": "Pages are rendered on demand, so large files open without loading everything at once, though very large files depend on your device memory."
+        },
+        {
+          "q": "Can I open a PDF from a link?",
+          "a": "Yes. Add ?url= and the address of the PDF to the Pageturn address, if the file is publicly reachable."
+        },
+        {
+          "q": "Can I read password-protected PDFs?",
+          "a": "Yes, if you know the password. Pageturn asks for it when you open the file and uses it only on your device."
+        }
+      ],
+      "related": ["/djvu-reader/", "/epub-reader/", "/pdf-to-epub/", "/pdf-to-txt/"]
+    },
+    "djvu-reader": {
+      "slug": "djvu-reader",
+      "title": "Free DjVu Reader Online — Open DjVu in Browser | Pageturn",
+      "description": "Open DjVu documents online for free in your browser. Page-flip view, no plugin, no upload, works offline. Read .djvu and .djv files.",
+      "faq": [
+        {
+          "q": "Do I need a DjVu plugin?",
+          "a": "No. Pageturn decodes DjVu in the browser, so no plugin or extra software is needed."
+        },
+        {
+          "q": "Can I search a DjVu file?",
+          "a": "Only if the file includes a text layer. Many scans contain pictures of pages only, with no text to search."
+        },
+        {
+          "q": "Which extensions are accepted?",
+          "a": "Both .djvu and .djv files open in Pageturn."
+        },
+        {
+          "q": "Is the file sent to a server?",
+          "a": "No. The document is decoded on your device and stays there."
+        }
+      ],
+      "related": ["/pdf-reader/", "/djvu-to-pdf/", "/djvu-to-txt/", "/about/"]
+    },
+    "fb2-reader": {
+      "slug": "fb2-reader",
+      "title": "Free FB2 Reader Online — Open FictionBook Files | Pageturn",
+      "description": "Open FB2 and FBZ FictionBook e-books online for free. No install, no upload, page-flip or scroll view, search and offline use.",
+      "faq": [
+        {
+          "q": "What is an FB2 file?",
+          "a": "FB2 is the FictionBook format, an XML e-book format with text, metadata and optional embedded images."
+        },
+        {
+          "q": "Can I open a zipped FB2?",
+          "a": "Yes. Files named .fbz or .fb2.zip open like regular FB2 files."
+        },
+        {
+          "q": "Does it support non-Latin text?",
+          "a": "Yes. Text is shown in the encoding of the file in your browser, so Cyrillic and other scripts display normally when your system has the fonts."
+        },
+        {
+          "q": "Is my book uploaded?",
+          "a": "No. Files are read locally in your browser."
+        }
+      ],
+      "related": ["/epub-reader/", "/mobi-reader/", "/fb2-to-epub/", "/fb2-to-pdf/"]
+    },
+    "cbz-cbr-comic-reader": {
+      "slug": "cbz-cbr-comic-reader",
+      "title": "Free CBZ & CBR Comic Reader Online | Pageturn",
+      "description": "Read CBZ and CBR comic book files online for free. Page-flip view, no install, no upload, works offline. Open comics from your device.",
+      "faq": [
+        {
+          "q": "What is the difference between CBZ and CBR?",
+          "a": "CBZ uses ZIP compression and CBR uses RAR. Both are collections of page images."
+        },
+        {
+          "q": "Can I open a plain RAR or ZIP of images?",
+          "a": "Yes. Pageturn also accepts plain RAR and ZIP archives, including ZIP files of page text produced by OCR."
+        },
+        {
+          "q": "Are my comics uploaded?",
+          "a": "No. Archives are unpacked inside your browser."
+        },
+        {
+          "q": "Does it work on a tablet?",
+          "a": "Yes. It runs in modern mobile browsers and can be added to the home screen."
+        }
+      ],
+      "related": ["/pdf-reader/", "/cbz-to-pdf/", "/cbr-to-pdf/", "/djvu-reader/"]
+    },
+    "how-to-open-mobi-files": {
+      "slug": "how-to-open-mobi-files",
+      "title": "How to Open MOBI Files on PC, Mac and Phone | Pageturn",
+      "description": "Step-by-step guide to opening MOBI files on Windows, Mac, Android and iPhone without a Kindle, using a free browser reader.",
+      "faq": [
+        {
+          "q": "Why won't my computer open a MOBI file?",
+          "a": "There is no built-in MOBI viewer in Windows, macOS, Android or iOS. You need an app or a browser reader."
+        },
+        {
+          "q": "Is it safe to open a MOBI file online?",
+          "a": "With Pageturn the file never leaves your device, because it is read locally in your browser."
+        },
+        {
+          "q": "Can I read MOBI on an iPhone?",
+          "a": "Yes. Open Pageturn in Safari, choose the file, and read. You can also add it to the home screen."
+        },
+        {
+          "q": "What about AZW3 files?",
+          "a": "AZW3 files open the same way, and Pageturn reads them without extra steps."
+        },
+        {
+          "q": "Should I convert MOBI to EPUB?",
+          "a": "Only if your device needs EPUB. To simply read the book, opening the MOBI file directly is faster."
+        }
+      ],
+      "related": ["/mobi-reader/", "/azw3-reader/", "/mobi-to-epub/", "/mobi-to-pdf/"]
+    },
+    "embed-ebook-reader": {
+      "slug": "embed-ebook-reader",
+      "title": "Embed an E-book Reader on Your Website | Pageturn",
+      "description": "Embed a free e-book reader with an iframe, or share links that open a book at the same page. Open from ?url= links.",
+      "faq": [
+        {
+          "q": "How do I open a book from a link?",
+          "a": "Add ?url= and the web address of the file to the Pageturn address."
+        },
+        {
+          "q": "What does a share link contain?",
+          "a": "The address of the book and an optional position, so it reopens at the same place."
+        },
+        {
+          "q": "What does embed mode change?",
+          "a": "It hides the library and install prompt, saves nothing in the browser, and shows an Open in Pageturn link."
+        },
+        {
+          "q": "Which formats can be linked?",
+          "a": "Any format Pageturn reads, such as MOBI, EPUB, AZW3, PDF, DjVu, FB2 and CBZ."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "Yes. Files larger than 100 MB are refused when opened from a link."
+        }
+      ],
+      "related": ["/epub-reader/", "/pdf-reader/", "/about/"]
+    },
+    "about": {
+      "slug": "about",
+      "title": "About Pageturn — Free, Open-Source, Private E-book Reader",
+      "description": "Pageturn is a free, open-source e-book reader that runs in your browser. Your files never leave your device. MIT licensed.",
+      "faq": [
+        {
+          "q": "Is Pageturn really free?",
+          "a": "Yes. It is free and open source under the MIT license."
+        },
+        {
+          "q": "Do you see my books?",
+          "a": "No. Files are opened in your browser and are never sent to us."
+        },
+        {
+          "q": "Where is my library stored?",
+          "a": "In your own browser storage on the device you use. Clearing site data removes it."
+        },
+        {
+          "q": "Where can I report a problem?",
+          "a": "On the GitHub project page, where the source code lives."
+        }
+      ],
+      "related": ["/epub-reader/", "/mobi-reader/", "/convert/"]
+    },
+    "install-ebook-app": {
+      "slug": "install-ebook-app",
+      "title": "Install Pageturn: Open E-books From Your Files",
+      "description": "Install Pageturn as an app, open MOBI, EPUB, PDF and other e-books straight from your file manager, and give the files a proper icon on Windows.",
+      "faq": [
+        {
+          "q": "Which files can Pageturn open from the file manager?",
+          "a": "MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT and RTF files. Each one is offered under Open with once Pageturn is installed."
+        },
+        {
+          "q": "Will Pageturn take over my Word, ZIP, text or web files?",
+          "a": "No. Your system only makes Pageturn the default for a type when you choose it, or when nothing else opens that type yet. Word documents, ZIP, RAR, TXT and HTML keep their current app."
+        },
+        {
+          "q": "Why do my files show a blank icon on Windows?",
+          "a": "Chrome, Edge and Brave register installed web apps without a file icon. The Pageturn icon script adds one per format and can undo it."
+        },
+        {
+          "q": "Does Open with work on phones?",
+          "a": "Not yet. Android and iPhone do not let installed web apps open files from the file manager, so open the book from inside Pageturn."
+        }
+      ],
+      "related": ["/how-to-open-mobi-files/", "/epub-reader/", "/about/"]
+    }
+  }
+}

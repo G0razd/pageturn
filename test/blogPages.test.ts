@@ -23,6 +23,7 @@ interface Meta {
 }
 
 const SITE = "https://pageturn-ebook-reader.vercel.app";
+const EN_CS_ONLY = ["send-epub-to-kindle", "open-epub-files"];
 
 const raw = import.meta.glob<string>(
   [
@@ -113,9 +114,10 @@ describe("blog pages", () => {
 
   it("has every app language with every post and only known posts", () => {
     const ids = shared.posts.map((post) => post.id);
-    expect(ids.length).toBeGreaterThanOrEqual(10);
+    expect(ids).toHaveLength(13);
     for (const { code } of LOCALES) {
-      for (const id of ids) expect(hasSource(code, id)).toBe(true);
+      const missing = ids.filter((id) => !hasSource(code, id));
+      expect(missing).toEqual(["en", "cs"].includes(code) ? [] : EN_CS_ONLY);
     }
     for (const language of active) {
       for (const id of Object.keys(metaOf(language.code)!.posts)) expect(ids).toContain(id);
@@ -158,7 +160,9 @@ describe("blog pages", () => {
       expect(types).toContain("BreadcrumbList");
       if (page.id) {
         const post = blocks.find((block) => block["@type"] === "BlogPosting")!;
-        expect(post.datePublished).toBe("2026-12-07");
+        expect(post.datePublished).toBe(EN_CS_ONLY.includes(page.id) ? "2026-12-30" : "2026-12-07");
+        const revised = ["print-an-ebook-as-pdf", "install-an-ebook-reader-app", ...EN_CS_ONLY];
+        expect(post.dateModified).toBe(revised.includes(page.id) ? "2026-12-30" : "2026-12-07");
         expect(post.inLanguage).toBe(page.code);
         expect(post.url).toBe(`${SITE}${page.path}`);
         expect((post.author as { name: string }).name).toBe("Pageturn");
@@ -251,11 +255,15 @@ describe("blog pages", () => {
 
   it("links the blog from the footer of every static page", () => {
     const aboutFooter = footerOf(flat(read("public/about/index.html")));
+    const czechFooter = footerOf(flat(read("public/cs/o-pageturnu/index.html")));
     expect(aboutFooter).toContain('<a href="/blog/">Blog</a>');
+    expect(czechFooter).toContain('<a href="/cs/blog/">Blog</a>');
     for (const path of existingPaths) {
-      expect(footerOf(read(`public${path}index.html`))).toContain('<a href="/blog/">Blog</a>');
+      const blog = path.startsWith("/cs/") ? "/cs/blog/" : "/blog/";
+      expect(footerOf(read(`public${path}index.html`))).toContain(`<a href="${blog}">Blog</a>`);
     }
-    for (const page of pages) expect(footerOf(page.html)).toBe(aboutFooter);
+    for (const page of pages)
+      expect(footerOf(page.html)).toBe(page.code === "cs" ? czechFooter : aboutFooter);
   });
 
   it("resolves every internal link on a blog page", () => {

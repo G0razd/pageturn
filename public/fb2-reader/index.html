@@ -9,11 +9,15 @@
       content="Open FB2 and FBZ FictionBook e-books online for free. No install, no upload, page-flip or scroll view, search and offline use."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
+    <link rel="alternate" hreflang="cs" href="https://pageturn-ebook-reader.vercel.app/cs/ctecka-fb2/" />
+    <link rel="alternate" hreflang="x-default" href="https://pageturn-ebook-reader.vercel.app/fb2-reader/" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Free FB2 Reader Online — Open FictionBook Files | Pageturn" />
     <meta
       property="og:description"
@@ -31,6 +35,15 @@
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
       [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Free FB2 Reader Online — Open FictionBook Files | Pageturn",
+          "description": "Open FB2 and FBZ FictionBook e-books online for free. No install, no upload, page-flip or scroll view, search and offline use.",
+          "url": "https://pageturn-ebook-reader.vercel.app/fb2-reader/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
@@ -71,30 +84,58 @@
           "@type": "SoftwareApplication",
           "name": "Pageturn",
           "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
           "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
           "applicationCategory": "BookApplication",
           "operatingSystem": "Any (web browser)",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "FB2 reader",
+              "item": "https://pageturn-ebook-reader.vercel.app/fb2-reader/"
+            }
+          ]
         }
       ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">FB2 reader</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/ctecka-fb2/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Free online FB2 reader</h1>
       <p class="lead">
         Read FB2 and FBZ e-books in your browser. Pageturn opens FictionBook files locally and shows them as a
         book with chapters and search.
       </p>
-      <p><a class="button" href="/">Open a FB2 file</a></p>
+      <p><a class="button" href="/">Open an FB2 file</a></p>
       <p class="note">
         Your file is opened inside your browser and is never uploaded to a server, so the book stays private.
       </p>
-      <h2>What is a FB2 file?</h2>
+      <h2>What is an FB2 file?</h2>
       <p>
         FB2, short for FictionBook, is an XML-based e-book format that is especially popular in
         Russian-speaking countries. A single .fb2 file holds the text, a description of the book, and often
@@ -105,9 +146,9 @@
         opens both plain FB2 and zipped FBZ files, builds chapters from the book's sections, and shows them in
         its page-flip or scroll view.
       </p>
-      <h2>How to open a FB2 file</h2>
+      <h2>How to open an FB2 file</h2>
       <ol>
-        <li>Press the Open a FB2 file button on this page to go to the reader.</li>
+        <li>Press the Open an FB2 file button on this page to go to the reader.</li>
         <li>Choose your FB2 file from your device, or drag it onto the page.</li>
         <li>Read it as a book with page turns, or switch to the scroll view.</li>
         <li>Use the table of contents and search to move around; your position is saved in the library.</li>
@@ -135,12 +176,14 @@
       </p>
       <h3>Is my book uploaded?</h3>
       <p>No. Files are read locally in your browser.</p>
-      <p><a class="button" href="/">Open a FB2 file</a></p>
+      <p><a class="button" href="/">Open an FB2 file</a></p>
       <h2>Related pages</h2>
       <ul>
         <li><a href="/epub-reader/">EPUB reader</a></li>
         <li><a href="/mobi-reader/">MOBI reader</a></li>
-        <li><a href="/about/">About</a></li>
+        <li><a href="/fb2-to-epub/">FB2 to EPUB</a></li>
+        <li><a href="/fb2-to-pdf/">FB2 to PDF</a></li>
+        <li><a href="/blog/what-is-an-fb2-file/">What Is an FB2 File and How Do You Open It?</a></li>
       </ul>
     </main>
     <footer class="site-footer">

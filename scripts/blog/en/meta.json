@@ -44,6 +44,22 @@
     "/pdf-to-txt/": "Convert PDF to TXT"
   },
   "posts": {
+    "send-epub-to-kindle": {
+      "slug": "send-epub-to-kindle",
+      "title": "How to Send an EPUB to Your Kindle",
+      "description": "Send an EPUB to a Kindle from the web, by email or from your phone. Which files Amazon accepts, what to do with MOBI and FB2, and how to fix error E014.",
+      "summary": "A Kindle ignores an EPUB copied over by cable, but takes one sent through Send to Kindle. Three ways to send it, and what to do with MOBI, FB2 and comics.",
+      "ctaLabel": "Convert a book to EPUB",
+      "ctaText": "Is your book in MOBI, AZW3 or FB2? Turn it into an EPUB in your browser, then send it."
+    },
+    "open-epub-files": {
+      "slug": "open-epub-files",
+      "title": "How to Open an EPUB File on Any Device",
+      "description": "How to open an EPUB file on Windows 11, Mac, Android and iPhone, in the browser or in a free app, and what to do when the file will not open.",
+      "summary": "Windows has no app for EPUB files; phones and Macs do. How to open the book on each of them, and in any browser without installing anything.",
+      "ctaLabel": "Open an EPUB file",
+      "ctaText": "Have the file at hand? Open it in Pageturn and read it right in this browser."
+    },
     "fix-broken-characters-in-ebooks": {
       "slug": "fix-broken-characters-in-ebooks",
       "title": "Fix Broken Czech and Polish Letters in E-books",

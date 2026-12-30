@@ -1,0 +1,43 @@
+{
+  "homeUpdated": "2026-12-30",
+  "updated": "2026-12-30",
+  "guides": [
+    "mobi-reader",
+    "epub-reader",
+    "azw3-reader",
+    "pdf-reader",
+    "djvu-reader",
+    "fb2-reader",
+    "cbz-cbr-comic-reader",
+    "how-to-open-mobi-files",
+    "embed-ebook-reader",
+    "about",
+    "install-ebook-app"
+  ],
+  "readers": {
+    "mobi": "mobi-reader",
+    "azw": "mobi-reader",
+    "prc": "mobi-reader",
+    "azw3": "azw3-reader",
+    "epub": "epub-reader",
+    "fb2": "fb2-reader",
+    "fbz": "fb2-reader",
+    "pdf": "pdf-reader",
+    "djvu": "djvu-reader",
+    "cbz": "cbz-cbr-comic-reader",
+    "cbr": "cbz-cbr-comic-reader"
+  },
+  "posts": {
+    "mobi-reader": ["read-kindle-books-without-a-kindle"],
+    "azw3-reader": ["epub-vs-mobi-vs-azw3"],
+    "epub-reader": ["open-epub-files", "send-epub-to-kindle"],
+    "pdf-reader": ["print-an-ebook-as-pdf"],
+    "djvu-reader": ["read-djvu-files-on-a-phone"],
+    "fb2-reader": ["what-is-an-fb2-file"],
+    "cbz-cbr-comic-reader": ["read-comics-cbz-cbr-in-the-browser"],
+    "how-to-open-mobi-files": ["send-epub-to-kindle", "read-kindle-books-without-a-kindle"],
+    "embed-ebook-reader": [],
+    "about": ["free-public-domain-ebooks"],
+    "install-ebook-app": ["install-an-ebook-reader-app", "read-ebooks-offline"]
+  }
+}

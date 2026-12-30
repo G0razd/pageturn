@@ -9,11 +9,23 @@
       content="Install Pageturn as an app, open MOBI, EPUB, PDF and other e-books straight from your file manager, and give the files a proper icon on Windows."
     />
     <link rel="canonical" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <link rel="alternate" hreflang="en" href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/" />
+    <link
+      rel="alternate"
+      hreflang="cs"
+      href="https://pageturn-ebook-reader.vercel.app/cs/instalace-ctecky-e-knih/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://pageturn-ebook-reader.vercel.app/install-ebook-app/"
+    />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1d1915" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pageturn" />
+    <meta property="og:locale" content="en" />
     <meta property="og:title" content="Install Pageturn: Open E-books From Your Files" />
     <meta
       property="og:description"
@@ -30,52 +42,101 @@
     <meta name="twitter:image" content="https://pageturn-ebook-reader.vercel.app/og-image.png" />
     <link rel="stylesheet" href="/seo.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Which files can Pageturn open from the file manager?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT and HTML files. Each one is offered under Open with once Pageturn is installed."
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": "Install Pageturn: Open E-books From Your Files",
+          "description": "Install Pageturn as an app, open MOBI, EPUB, PDF and other e-books straight from your file manager, and give the files a proper icon on Windows.",
+          "url": "https://pageturn-ebook-reader.vercel.app/install-ebook-app/",
+          "inLanguage": "en",
+          "dateModified": "2026-12-30"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which files can Pageturn open from the file manager?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT and RTF files. Each one is offered under Open with once Pageturn is installed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will Pageturn take over my Word, ZIP, text or web files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your system only makes Pageturn the default for a type when you choose it, or when nothing else opens that type yet. Word documents, ZIP, RAR, TXT and HTML keep their current app."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do my files show a blank icon on Windows?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Chrome, Edge and Brave register installed web apps without a file icon. The Pageturn icon script adds one per format and can undo it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Open with work on phones?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not yet. Android and iPhone do not let installed web apps open files from the file manager, so open the book from inside Pageturn."
+              }
             }
-          },
-          {
-            "@type": "Question",
-            "name": "Will Pageturn take over my Word, ZIP, text or web files?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Your system only makes Pageturn the default for a type when you choose it, or when nothing else opens that type yet. Word documents, ZIP, RAR, TXT and HTML keep their current app."
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Pageturn",
+          "url": "https://pageturn-ebook-reader.vercel.app/",
+          "inLanguage": "en",
+          "author": { "@type": "Person", "name": "G0razd", "url": "https://github.com/G0razd" },
+          "applicationCategory": "BookApplication",
+          "operatingSystem": "Any (web browser)",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Pageturn",
+              "item": "https://pageturn-ebook-reader.vercel.app/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Install and open with",
+              "item": "https://pageturn-ebook-reader.vercel.app/install-ebook-app/"
             }
-          },
-          {
-            "@type": "Question",
-            "name": "Why do my files show a blank icon on Windows?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Chrome, Edge and Brave register installed web apps without a file icon. The Pageturn icon script adds one per format and can undo it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Open with work on phones?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not yet. Android and iPhone do not let installed web apps open files from the file manager, so open the book from inside Pageturn."
-            }
-          }
-        ]
-      }
+          ]
+        }
+      ]
     </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/about/">Pageturn</a>
-      <a class="button small" href="/">Open the reader</a>
+      <a class="brand" href="/about/">Pageturn</a><a class="button small" href="/">Open the reader</a>
     </header>
     <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Pageturn</a> › <span aria-current="page">Install and open with</span>
+      </nav>
+      <nav class="language-switcher" aria-label="Read in">
+        <span>Read in:</span>
+        <ul>
+          <li><span aria-current="true">English</span></li>
+          <li><a href="/cs/instalace-ctecky-e-knih/" hreflang="cs" lang="cs">Čeština</a></li>
+        </ul>
+      </nav>
       <h1>Install Pageturn and open e-books from your files</h1>
       <p class="lead">
         Installed, Pageturn works like a desktop e-book reader: it opens from the Start menu or Dock, works
@@ -95,7 +156,7 @@
       <h2>Open a book from your file manager</h2>
       <p>
         Right-click a book, choose Open with, then Pageturn. These formats are offered: MOBI, AZW, AZW3, PRC,
-        EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT and HTML.
+        EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT and RTF.
       </p>
       <p>
         Your system decides the default app. To make Pageturn the default for one type, pick Choose another
@@ -125,8 +186,8 @@
       <h2>Frequently asked questions</h2>
       <h3>Which files can Pageturn open from the file manager?</h3>
       <p>
-        MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT and HTML files. Each one is
-        offered under Open with once Pageturn is installed.
+        MOBI, AZW, AZW3, PRC, EPUB, FB2, FBZ, PDF, DjVu, CBZ, CBR, ZIP, RAR, TXT, HTML, DOCX, DOC, ODT and RTF
+        files. Each one is offered under Open with once Pageturn is installed.
       </p>
       <h3>Will Pageturn take over my Word, ZIP, text or web files?</h3>
       <p>
@@ -148,7 +209,13 @@
       <ul>
         <li><a href="/how-to-open-mobi-files/">How to open MOBI files</a></li>
         <li><a href="/epub-reader/">EPUB reader</a></li>
-        <li><a href="/about/">About Pageturn</a></li>
+        <li><a href="/about/">About</a></li>
+        <li>
+          <a href="/blog/install-an-ebook-reader-app/"
+            >Install an E-book Reader as an App and Use Open With</a
+          >
+        </li>
+        <li><a href="/blog/read-ebooks-offline/">How to Read E-books Offline in Your Browser</a></li>
       </ul>
     </main>
     <footer class="site-footer">

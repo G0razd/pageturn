@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "knip": "knip",
+    "seo:guides": "node scripts/guide-pages.mjs",
     "seo:converter": "node scripts/converter-pages.mjs",
     "seo:blog": "node scripts/blog-pages.mjs",
     "check:free-books": "node scripts/check-free-books.mjs",
