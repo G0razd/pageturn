@@ -51,6 +51,7 @@ import { useElementSize } from "./useElementSize.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
 import { useBoxSize } from "./useBoxSize.ts";
+import { useDrawerFocus } from "./useDrawerFocus.ts";
 import { useFullscreen } from "./useFullscreen.ts";
 import { useSavedPlace, type NewerPlace } from "./useSavedPlace.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
@@ -114,6 +115,7 @@ export function Reader({
     updateSettings(reflow ? (stored) => settingsPatch(stored, change, bookScale, screen) : change);
   const typeCss = reflow ? bookTypeCss(book, settings) : "";
   const [panel, setPanel] = useState<string | null>(null);
+  useDrawerFocus(panel === "settings" ? null : panel);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
   const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
@@ -187,13 +189,13 @@ export function Reader({
 
   useEffect(() => {
     if (!focus) return;
-    const onMove = (event: MouseEvent) => {
+    const onMove = (event: PointerEvent) => {
       const area = root.current?.getBoundingClientRect();
       if (area && isOver(area, event.clientX, event.clientY))
-        setPeek((shown) => revealOnPointer(event.clientY - area.top, area.height, shown));
+        setPeek((shown) => revealOnPointer(event.pointerType, event.clientY - area.top, area.height, shown));
     };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
   }, [focus]);
 
   useEffect(() => {

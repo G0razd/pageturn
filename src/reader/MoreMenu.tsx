@@ -2,22 +2,28 @@ import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "
 import { useT } from "../i18n/I18nProvider.tsx";
 import { Icon } from "../ui/Icon.tsx";
 import { useDismiss } from "../ui/useDismiss.ts";
+import { keyboardFocus } from "./useDrawerFocus.ts";
 
 export function MoreMenu({ children }: { children: ReactNode }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(root, open, close);
 
   const onItem = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest(".pt-share")) return;
-    if (event.target instanceof Element && event.target.closest("button")) close();
+    if (event.target instanceof Element && event.target.closest("button")) {
+      if (event.currentTarget.contains(keyboardFocus())) trigger.current?.focus({ preventScroll: true });
+      close();
+    }
   };
 
   return (
     <div className="pt-more" ref={root}>
       <button
+        ref={trigger}
         className={`pt-icon-button${open ? " active" : ""}`}
         onClick={() => setOpen(!open)}
         aria-label={t("reader.more")}

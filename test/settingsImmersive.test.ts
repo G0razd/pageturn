@@ -24,19 +24,25 @@ it("tells a pointer over the reader from one elsewhere on the page", () => {
 
 describe("revealOnPointer", () => {
   it("shows the bars at the top and bottom edge", () => {
-    expect(revealOnPointer(10, 800, false)).toBe(true);
-    expect(revealOnPointer(790, 800, false)).toBe(true);
+    expect(revealOnPointer("mouse", 10, 800, false)).toBe(true);
+    expect(revealOnPointer("mouse", 790, 800, false)).toBe(true);
   });
 
   it("keeps hidden bars hidden in the middle", () => {
-    expect(revealOnPointer(400, 800, false)).toBe(false);
+    expect(revealOnPointer("mouse", 400, 800, false)).toBe(false);
   });
 
   it("hides shown bars when the pointer moves well away", () => {
-    expect(revealOnPointer(400, 800, true)).toBe(false);
+    expect(revealOnPointer("mouse", 400, 800, true)).toBe(false);
   });
 
   it("keeps shown bars while the pointer is near them", () => {
-    expect(revealOnPointer(100, 800, true)).toBe(true);
+    expect(revealOnPointer("mouse", 100, 800, true)).toBe(true);
+  });
+
+  it("leaves the bars as they are for a finger or a pen, whose tap toggles them", () => {
+    expect(revealOnPointer("touch", 400, 800, true)).toBe(true);
+    expect(revealOnPointer("pen", 400, 800, true)).toBe(true);
+    expect(revealOnPointer("touch", 10, 800, false)).toBe(false);
   });
 });

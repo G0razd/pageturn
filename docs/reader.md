@@ -40,6 +40,16 @@ where that scroll ends. Text fields, setting sliders and anything that already h
 it, Space on a button or link presses that, and an open
 drawer scrolls with Page Down and Space. On the page slider the same keys move by one page.
 
+**Fields on touch screens**: one rule in `reader.css` under `(pointer: coarse)` keeps the text of every `input`, `select`
+and `textarea` at 16 px or more, in the app and in the package, because an iPhone zooms the page into a smaller field.
+Do not set field sizes for touch in a panel's own styles.
+
+**Drawers** (`Drawer.tsx`, `useDrawerFocus.ts`, `test/drawerFocus.test.tsx`): an open drawer is a dialog named by its
+title and takes the focus on its close button, unless its panel focuses its own field in an effect (Search). Closing it
+gives the focus back to the button that opened it, or to the More button when it was opened from that menu, but only
+when that button had the keyboard focus (`:focus-visible`): after a mouse click Space must turn the page, not press the
+button again. One drawer that replaces another keeps the first one's button. A closed drawer is `inert`.
+
 ## 3D book (`FlipBook.tsx`, `bookEngine.ts`, `spreads.ts`, `curl.ts`, `curlTurn.ts`, `book3d.css`)
 
 Our own engine, not a library (StPageFlip ran a `requestAnimationFrame` loop forever that rewrote the style of every
@@ -340,7 +350,7 @@ Tests: `test/{bookColors,ownColors,sanitize,settings}.test.ts`; the CSS itself n
 The Focus button (and the `F` key) hides the top and bottom bars (`.focus`, `.bars-hidden`) and the stage takes
 the whole viewport, so both book views re-measure. The bars return on a tap in the middle third of the stage
 (`isMiddleThird`; a mouse click in the middle of two pages turns the page), on mouse move to the top or bottom
-48 px (`revealOnPointer`, released beyond 140 px) and on `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
+48 px (`revealOnPointer`, released beyond 140 px; it ignores touch and pen, so a second tap in the middle hides the bars again) and on `Esc` (which first closes an open panel). They stay while the settings popover is open. The Fullscreen button
 uses the Fullscreen API and is hidden where `document.fullscreenEnabled` is false (iOS Safari). In another app's page
 (`contained`) the reader fills its box instead of the window: [package.md](package.md).
 

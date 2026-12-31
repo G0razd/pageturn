@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Icon } from "../ui/Icon.tsx";
 
 export function Drawer({
@@ -18,6 +18,15 @@ export function Drawer({
   onClose(): void;
   children: ReactNode;
 }) {
+  const titleId = useId();
+  const drawer = useRef<HTMLElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (open && !drawer.current?.contains(document.activeElement))
+      closeButton.current?.focus({ preventScroll: true });
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -32,12 +41,14 @@ export function Drawer({
       <div className={`pt-scrim${open ? " open" : ""}`} onClick={onClose} aria-hidden="true" />
       <aside
         className={`pt-drawer pt-drawer-${side}${open ? " open" : ""}`}
-        aria-hidden={!open}
-        aria-label={title}
+        ref={drawer}
+        role="dialog"
+        aria-labelledby={titleId}
+        inert={!open}
       >
         <div className="pt-drawer-head">
-          <h2>{title}</h2>
-          <button className="pt-icon-button" onClick={onClose} aria-label={closeLabel}>
+          <h2 id={titleId}>{title}</h2>
+          <button className="pt-icon-button" ref={closeButton} onClick={onClose} aria-label={closeLabel}>
             <Icon name="close" />
           </button>
         </div>
