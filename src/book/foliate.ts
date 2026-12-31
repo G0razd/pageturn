@@ -6,6 +6,7 @@ import type {
   FoliateTocItem,
 } from "foliate-js/mobi.js";
 import { t } from "../i18n/translate.ts";
+import { unwrapCharacterData } from "./characterData.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
 import { inRootDirection } from "./rootDirection.ts";
@@ -16,11 +17,16 @@ import type { Chapter, ReflowBook, Target, TocItem } from "./types.ts";
 const BOOK_SCOPE = ".book-content";
 const PAGE_SCOPE = ":is(.pt-book-area, .pt-scroll)";
 
+type FinishSection = (doc: Document) => void | Promise<void>;
+
 const parser = () => new DOMParser();
 
 function parseSection(markup: string): Document {
   const xhtml = parser().parseFromString(markup, "application/xhtml+xml");
-  if (!xhtml.querySelector("parsererror") && xhtml.body) return xhtml;
+  if (!xhtml.querySelector("parsererror") && xhtml.body) {
+    unwrapCharacterData(xhtml.body);
+    return xhtml;
+  }
   return parser().parseFromString(markup, "text/html");
 }
 
@@ -52,16 +58,20 @@ async function sectionOf(book: FoliateBook, href: string): Promise<number> {
   }
 }
 
-async function loadSection(section: FoliateSection): Promise<Document | null> {
+async function loadSection(section: FoliateSection, finish?: FinishSection): Promise<Document | null> {
   if (!section.load) return null;
   const url = await section.load();
-  return url ? parseSection(await (await fetch(url)).text()) : missingChapter();
+  if (!url) return missingChapter();
+  const doc = parseSection(await (await fetch(url)).text());
+  await finish?.(doc);
+  return doc;
 }
 
-async function loadSectionDocuments(book: FoliateBook) {
+async function loadSectionDocuments(book: FoliateBook, finish?: FinishSection) {
   const { sections } = book;
   const docs: (Document | null)[] = [];
-  for (const section of sections) docs.push(section.linear === "no" ? null : await loadSection(section));
+  for (const section of sections)
+    docs.push(section.linear === "no" ? null : await loadSection(section, finish));
 
   if (sections.some(({ linear, load }) => linear === "no" && load)) {
     const hrefs = docs.flatMap((doc, index) => (doc ? linkedHrefs(book, sections[index]!, doc) : []));
@@ -70,7 +80,7 @@ async function loadSectionDocuments(book: FoliateBook) {
       const index = await sectionOf(book, href);
       const section = sections[index];
       if (!section || docs[index]) continue;
-      const doc = await loadSection(section);
+      const doc = await loadSection(section, finish);
       docs[index] = doc;
       if (doc) hrefs.push(...linkedHrefs(book, section, doc));
     }
@@ -163,8 +173,12 @@ function authorsOf(metadata: FoliateMetadata): string {
 const languageOf = (metadata: FoliateMetadata) =>
   Array.isArray(metadata.language) ? metadata.language[0] : metadata.language;
 
-export async function reflowBook(book: FoliateBook, format: ReflowBook["format"]): Promise<ReflowBook> {
-  const { docs, order } = await loadSectionDocuments(book);
+export async function reflowBook(
+  book: FoliateBook,
+  format: ReflowBook["format"],
+  finish?: FinishSection,
+): Promise<ReflowBook> {
+  const { docs, order } = await loadSectionDocuments(book, finish);
   const units = new Map<number, number>();
   for (const index of order) if (docs[index]?.body) units.set(index, units.size);
   const unitDocs = [...units.keys()].map((index) => docs[index]!);

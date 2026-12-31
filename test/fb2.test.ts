@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { strToU8, zipSync } from "fflate";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { buildHtmlDocument } from "../src/export/html.ts";
 import { parseFb2 } from "../src/book/fb2Xml.ts";
 import { openBook } from "../src/book/open.ts";
 import type { ReflowBook } from "../src/book/types.ts";
@@ -182,6 +183,52 @@ describe("FB2 poems", () => {
     expect(page(book).querySelector("blockquote > p")!.innerHTML).toBe(
       'Written <strong class="strong">at sea</strong>.',
     );
+  });
+});
+
+describe("FB2 pictures", () => {
+  it.each([
+    ["none", "", "", null],
+    ["a description", 'alt="A lamp"', "A lamp", null],
+    ["a title", 'title="Plate 1"', "", "Plate 1"],
+    ["the word null itself", 'alt="null" title="null"', "null", "null"],
+  ])("show the description they have: %s", async (_, attributes, alt, title) => {
+    const book = await open(fb2(`<section><p>One</p><image ${attributes} l:href="#lamp.gif"/></section>`));
+    const exported = document.createElement("div");
+    exported.innerHTML = await buildHtmlDocument({
+      title: book.title,
+      author: "",
+      css: "",
+      toc: [],
+      chapters: book.chapters,
+    });
+    for (const holder of [page(book), exported]) {
+      const picture = holder.querySelector("img")!;
+      expect(picture.getAttribute("src")).toBe(`data:image/gif;base64,${PIXEL}`);
+      expect(picture.getAttribute("alt")).toBe(alt);
+      expect(picture.getAttribute("title")).toBe(title);
+    }
+  });
+});
+
+describe("CDATA in a valid FB2", () => {
+  it.each([
+    ["in a paragraph", "<p><![CDATA[5 < 6]]> and more</p>", "5 < 6 and more"],
+    [
+      "with markup in it",
+      "<p><![CDATA[<script>alert(1)</script><b>x</b>]]> and more</p>",
+      "<script>alert(1)</script><b>x</b> and more",
+    ],
+    [
+      "in a verse with marks",
+      "<poem><stanza><v><![CDATA[a < b]]> <emphasis>c</emphasis></v></stanza></poem>",
+      "a < b c",
+    ],
+  ])("is shown as text: %s", async (_, written, shown) => {
+    const book = await open(fb2(`<section>${written}</section>`));
+    expect(textOf(book)).toBe(shown);
+    expect(book.chapters[0]!.text.trim()).toBe(shown);
+    expect(page(book).querySelector("script, b")).toBeNull();
   });
 });
 

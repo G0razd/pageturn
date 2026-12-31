@@ -28,7 +28,7 @@ function markVerses(stanza: Element, firstId: number): number {
   return verses.length;
 }
 
-export function prepareFb2(doc: Document): { changed: boolean; verses: boolean } {
+export function prepareFb2(doc: Document): boolean {
   const titles = Array.from(doc.querySelectorAll("poem > title"));
   const annotations = Array.from(doc.querySelectorAll("section > annotation"));
   titles.forEach(showPoemTitle);
@@ -36,7 +36,7 @@ export function prepareFb2(doc: Document): { changed: boolean; verses: boolean }
   let verses = 0;
   for (const stanza of Array.from(doc.querySelectorAll("poem > stanza")))
     verses += markVerses(stanza, verses);
-  return { changed: titles.length + annotations.length + verses > 0, verses: verses > 0 };
+  return titles.length + annotations.length + verses > 0;
 }
 
 export function joinVerses(doc: Document) {

@@ -1,5 +1,6 @@
 import DOMPurify from "dompurify";
 import { sniffImageType } from "../export/images.ts";
+import { unwrapCharacterData } from "./characterData.ts";
 import { decodeText } from "./text.ts";
 import type { ReflowBook } from "./types.ts";
 
@@ -21,13 +22,6 @@ function plainSvgRoot(markup: string): Element | null {
     .replaceAll(`<${prefix}:`, "<")
     .replaceAll(`</${prefix}:`, "</");
   return parse(root.prefix ? plain.replaceAll(`xmlns:${prefix}=`, "xmlns=") : plain);
-}
-
-function unwrapCharacterData(root: Element) {
-  const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_CDATA_SECTION);
-  const sections: CDATASection[] = [];
-  while (walker.nextNode()) sections.push(walker.currentNode as CDATASection);
-  for (const section of sections) section.replaceWith(section.data);
 }
 
 export function inertSvg(markup: string): string | null {
