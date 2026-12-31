@@ -15,6 +15,7 @@ const stored = vi.hoisted(() => ({
   full: false,
   locked: false,
   loading: Promise.resolve(),
+  deleting: Promise.resolve(),
 }));
 
 vi.mock("../src/textRules/store.ts", () => ({
@@ -28,6 +29,7 @@ vi.mock("../src/textRules/store.ts", () => ({
     stored.sets.set(set.id, set);
   },
   deleteRuleSet: async (id: string) => {
+    await stored.deleting;
     if (stored.locked) throw new Error("InvalidStateError");
     stored.sets.delete(id);
   },
@@ -171,6 +173,7 @@ beforeEach(() => {
   stored.full = false;
   stored.locked = false;
   stored.loading = Promise.resolve();
+  stored.deleting = Promise.resolve();
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -388,6 +391,22 @@ describe("deleting a saved set", () => {
     expect(section("Saved rules")?.textContent).toContain("First");
     expect(text()).toBe("bur ſ");
   });
+});
+
+it("keeps a newer version of a set when the refusal of its deletion comes late", async () => {
+  stored.sets.set("o", ruleSet({ id: "o", name: "First" }));
+  stored.locked = true;
+  let refuse!: () => void;
+  stored.deleting = new Promise((resolve) => (refuse = resolve));
+  await openBook();
+  await press("Edit", section("Saved rules"));
+  type("Find", "b");
+  await press("Delete", section("Saved rules"));
+  await press("Apply");
+  expect(text()).toBe("oar ſ");
+  await act(async () => refuse());
+  await settle();
+  expect(text()).toBe("oar ſ");
 });
 
 describe("rules applied before the saved sets have loaded", () => {
