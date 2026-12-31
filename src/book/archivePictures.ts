@@ -1,4 +1,5 @@
 import { imageTypeOf } from "./comic.ts";
+import { showOwnSource } from "./pictureSources.ts";
 import type { ArchiveEntries } from "./types.ts";
 
 export interface PageFolder {
@@ -61,9 +62,7 @@ export function embedPictures(body: HTMLElement, folder: PageFolder): string[] {
     if (!urls.has(path))
       urls.set(path, URL.createObjectURL(new Blob([folder.entries.get(path)!], { type: imageTypeOf(path) })));
     element.setAttribute(attribute, urls.get(path)!);
-    element.removeAttribute("srcset");
-    for (const source of Array.from(element.closest("picture")?.querySelectorAll("source") ?? []))
-      source.remove();
+    showOwnSource(element);
   }
   return Array.from(urls.values());
 }

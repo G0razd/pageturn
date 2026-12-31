@@ -35,11 +35,16 @@ already rewritten to blob URLs. We then:
    loaded section or the contents list links to it (`loadSectionDocuments`), and comes after all the others, so saved
    places keep their unit; an unlinked one is skipped. Every kept
    section becomes one **unit** (a chapter). A section whose file is missing or empty keeps its unit and shows
-   `book.missingChapter`; nothing is fetched for it.
+   `book.missingChapter`; nothing is fetched for it. CDATA in an XHTML section becomes plain text
+   (`characterData.ts`), because the sanitizer drops it otherwise. A format can then change the parsed section
+   (`finish`): EPUB shows an `object` that is a picture as an `img` (any other `object` keeps only its inner content)
+   and drops `srcset` and `picture` sources where the `img` has a `src`, since foliate resolves only the `src`
+   (`epubPictures.ts`).
 2. Resolve every internal link (`filepos:` in MOBI6, `kindle:pos:` in KF8, a path relative to the section in EPUB,
    made absolute with `section.resolveHref`) and every TOC entry to a target element.
    Targets without an id get `pt<n>`. An EPUB's SVG links (`xlink:href`) become plain `href` links before foliate
-   reads the file (`svgLinks.ts#plainSvgLinks`), so they resolve the same way.
+   reads the file (`svgLinks.ts#plainSvgLinks`), so they resolve the same way. The other way round, an SVG picture's
+   plain `href` becomes `xlink:href` (`svgLinks.ts#xlinkSvgPictures`), the only form foliate resolves for it.
    In book view only what a drawn link holds takes the tap, since an SVG link has no box of its own (`reader.css`).
 3. Prefix every id with `c<unit>-`, so ids stay unique when all chapters share one DOM (scroll view). Internal
    links become `href="#<id>" data-unit data-anchor`. External links open in a new tab.
@@ -196,6 +201,8 @@ refused as damaged, never opened in part.
 foliate has no rule for a poem's `<title>` or a section's `<annotation>`, and copies verse as plain text. `fb2Poems.ts`
 renames them on the parsed XML to elements foliate knows (`subtitle`, `cite`). A stanza with marks or links in it goes
 through as subtitle lines, which `joinVerses` puts back into one paragraph with line breaks when the section loads.
+foliate loses a picture's `alt` and `title` (it sets them on an element of a plain XML document), so `fb2Pictures.ts`
+takes each picture out before it and puts its address and description back when the section loads.
 Tests: `test/fb2.test.ts`.
 
 ## Comics: CBZ (`comic.ts`)
