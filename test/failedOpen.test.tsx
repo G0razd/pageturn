@@ -129,7 +129,7 @@ it("applies the text rules once after a failed open, and removing them gives the
   expect(text()).toBe("Jonathan lit the lantern.");
   await launchDamaged();
   expect(text()).toBe("Jonathan lit the lantern.");
-  await act(() => rules.remove("s1"));
+  await act(() => rules.remove(longerName));
   expect(text()).toBe("Jon lit the lantern.");
 });
 

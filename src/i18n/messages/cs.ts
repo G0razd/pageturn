@@ -242,6 +242,11 @@ export const cs: Messages = {
   "rules.unusedNote":
     "Tato pravidla jsou pro jiný jazyk. Chcete-li je použít tady, zvolte Upravit a jazyk změňte nebo smažte.",
   "rules.savedUnused": "Pravidla jsou uložená. Jsou pro jiný jazyk, takže se v této knize nespustí.",
+  "rules.deleted": "Smazáno: {name}",
+  "rules.notKept":
+    "Prohlížeč vaše pravidla nedokázal uložit. Tak, jak jsou teď, vydrží jen do zavření knihy. Uvolněte v zařízení místo a zkuste to znovu.",
+  "rules.notDeleted":
+    "Prohlížeč tato pravidla nedokázal smazat, takže jsou pořád uložená. Načtěte stránku znovu a pak je smažte ještě jednou.",
   "rules.replaceQuestion": "Vaše změny ještě nejsou použité. Nahradit je?",
   "rules.replaceConfirm": "Nahradit",
   "rules.replaceKeep": "Nechat moje změny",

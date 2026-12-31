@@ -208,6 +208,10 @@ export const zh: Messages = {
   "rules.unused": "未用于这本书",
   "rules.unusedNote": "这些规则适用于其他语言。要在这里使用，请选择“编辑”，然后更改语言或将其留空。",
   "rules.savedUnused": "规则已保存。它们适用于其他语言，因此不会在这本书中运行。",
+  "rules.deleted": "已删除：{name}",
+  "rules.notKept":
+    "浏览器无法保存你的规则。它们只会在你关闭这本书之前保持现在的状态。请在此设备上腾出空间，然后重试。",
+  "rules.notDeleted": "浏览器无法删除这些规则，因此它们仍然保存着。请重新加载页面，然后再次删除。",
   "rules.replaceQuestion": "你的改动尚未应用。要替换吗？",
   "rules.replaceConfirm": "替换",
   "rules.replaceKeep": "保留我的改动",

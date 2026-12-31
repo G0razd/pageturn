@@ -211,6 +211,11 @@ export const ko: Messages = {
   "rules.unused": "이 책에서 사용하지 않는 규칙",
   "rules.unusedNote": "다른 언어용 규칙입니다. 여기서 사용하려면 편집을 누른 뒤 언어를 바꾸거나 비워 두세요.",
   "rules.savedUnused": "규칙을 저장했습니다. 다른 언어용이라 이 책에는 적용되지 않습니다.",
+  "rules.deleted": "삭제됨: {name}",
+  "rules.notKept":
+    "브라우저가 규칙을 저장하지 못했습니다. 지금 상태는 책을 닫을 때까지만 유지됩니다. 이 기기의 저장 공간을 확보한 다음 다시 시도하세요.",
+  "rules.notDeleted":
+    "브라우저가 이 규칙을 삭제하지 못해 아직 저장되어 있습니다. 페이지를 새로 고친 다음 다시 삭제하세요.",
   "rules.replaceQuestion": "변경 내용이 아직 적용되지 않았습니다. 바꿀까요?",
   "rules.replaceConfirm": "바꾸기",
   "rules.replaceKeep": "내 변경 내용 유지",

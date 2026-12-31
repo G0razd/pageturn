@@ -58,7 +58,7 @@ it("gives a text change the text without the reader's rules and applies them onc
   await act(() => new Promise((resolve) => setTimeout(resolve)));
   expect(texts()).toEqual(["caar", "baat"]);
 
-  await act(() => rules.remove("s1"));
+  await act(() => rules.remove(doubled));
   expect(texts()).toEqual(["car", "bat"]);
   act(() => root.unmount());
 });

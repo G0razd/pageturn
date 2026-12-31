@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { UNDO_MS } from "./removal.ts";
+import { useCallback, useEffect } from "react";
+import { UNDO_MS, useUndoList } from "../ui/useUndoList.ts";
 import {
   deleteBook,
   markRemoved,
@@ -16,42 +16,10 @@ export interface RemovedBooks {
   hold(id: string, held: boolean): void;
 }
 
-interface Removal {
-  entry: LibraryEntry;
-  timer?: number;
-  finish(): Promise<void>;
-}
-
 const ignore = () => undefined;
 
 export function useRemovedBooks(onChange: () => void): RemovedBooks {
-  const [removed, setRemoved] = useState<LibraryEntry[]>([]);
-  const removals = useRef(new Map<string, Removal>());
-
-  const show = useCallback(() => setRemoved([...removals.current.values()].map(({ entry }) => entry)), []);
-
-  const forget = useCallback(
-    (id: string) => {
-      window.clearTimeout(removals.current.get(id)?.timer);
-      removals.current.delete(id);
-      show();
-    },
-    [show],
-  );
-
-  const hold = useCallback(
-    (id: string, held: boolean) => {
-      const removal = removals.current.get(id);
-      if (!removal) return;
-      window.clearTimeout(removal.timer);
-      if (held) return;
-      removal.timer = window.setTimeout(() => {
-        forget(id);
-        void removal.finish().catch(ignore).then(onChange);
-      }, UNDO_MS);
-    },
-    [forget, onChange],
-  );
+  const { items: removed, waiting, add, forget, hold } = useUndoList<LibraryEntry>();
 
   useEffect(() => {
     const sweep = () => void purgeExpired(Date.now()).catch(ignore);
@@ -68,27 +36,21 @@ export function useRemovedBooks(onChange: () => void): RemovedBooks {
         () => true,
         () => false,
       );
-      forget(id);
-      removals.current.set(id, {
-        entry,
-        finish: async () => ((await marked) ? purgeRemoved(id, removedAt) : deleteBook(id)),
-      });
-      hold(id, false);
-      show();
+      const finish = async () => ((await marked) ? purgeRemoved(id, removedAt) : deleteBook(id));
+      add(entry, () => void finish().catch(ignore).then(onChange));
       void marked.then(onChange);
     },
-    [forget, hold, show, onChange],
+    [add, onChange],
   );
 
   const bringBack = useCallback(
     (matches: (entry: LibraryEntry) => boolean) => {
-      for (const { entry } of [...removals.current.values()]) {
-        if (!matches(entry)) continue;
-        forget(entry.id);
-        void restoreBook(entry.id).catch(ignore).then(onChange);
+      for (const { id } of waiting().filter(matches)) {
+        forget(id);
+        void restoreBook(id).catch(ignore).then(onChange);
       }
     },
-    [forget, onChange],
+    [waiting, forget, onChange],
   );
 
   return { removed, remove, bringBack, hold };

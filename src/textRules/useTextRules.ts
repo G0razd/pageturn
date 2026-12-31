@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Book } from "../book/types.ts";
+import { useUndoList } from "../ui/useUndoList.ts";
 import {
   activeRules,
   applyRulesToBook,
@@ -8,7 +9,7 @@ import {
   setsForBook,
   type BookText,
 } from "./applyToBook.ts";
-import { upsertRuleSet } from "./draft.ts";
+import { putBack, upsertRuleSet } from "./draft.ts";
 import type { TextRuleSet } from "./rules.ts";
 import { deleteRuleSet, listRuleSets, saveRuleSet } from "./store.ts";
 
@@ -17,8 +18,11 @@ export interface TextRulesState {
   sets: TextRuleSet[];
   unusedSets: TextRuleSet[];
   version: number;
-  save(set: TextRuleSet): Promise<void>;
-  remove(id: string): Promise<void>;
+  deleted: TextRuleSet[];
+  save(set: TextRuleSet): Promise<boolean>;
+  remove(set: TextRuleSet): Promise<boolean>;
+  restore(set: TextRuleSet): Promise<boolean>;
+  holdDeleted(id: string, held: boolean): void;
   changeBase(change: () => void): void;
 }
 
@@ -28,7 +32,14 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
   const [sets, setSets] = useState<TextRuleSet[]>([]);
   const [version, setVersion] = useState(0);
   const latestSets = useRef(sets);
-  latestSets.current = sets;
+  const order = useRef<string[]>([]);
+  const stored = useRef(new Set<string>());
+  const {
+    items: deleted,
+    add: offerUndo,
+    forget: forgetUndo,
+    hold: holdDeleted,
+  } = useUndoList<TextRuleSet>();
   const language = reflow?.language;
   const running = useCallback(
     (all: TextRuleSet[]) => all.filter((set) => runsInLanguage(set, language)),
@@ -44,21 +55,37 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     [reflow, running],
   );
 
+  const show = useCallback((next: TextRuleSet[]) => {
+    latestSets.current = next;
+    order.current = [...new Set([...order.current, ...next.map(({ id }) => id)])];
+    setSets(next);
+  }, []);
+
+  const update = useCallback(
+    (next: TextRuleSet[]) => {
+      show(next);
+      apply(next);
+    },
+    [show, apply],
+  );
+
   useEffect(() => {
     if (!reflow) return;
     let live = true;
     listRuleSets()
       .then((all) => {
         if (!live) return;
-        const mine = setsForBook(all, bookId);
-        setSets(mine);
+        for (const { id } of all) stored.current.add(id);
+        const mine = setsForBook(latestSets.current.reduce(upsertRuleSet, all), bookId);
+        order.current = [...all.map(({ id }) => id), ...order.current];
+        show(mine);
         if (activeRules(running(mine)).length) apply(mine);
       })
       .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [reflow, bookId, apply, running]);
+  }, [reflow, bookId, show, apply, running]);
 
   useEffect(
     () => () => {
@@ -67,28 +94,51 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     [reflow],
   );
 
-  const update = useCallback(
-    (next: TextRuleSet[]) => {
-      setSets(next);
-      apply(next);
-    },
-    [apply],
-  );
+  const store = useCallback(async (set: TextRuleSet) => {
+    try {
+      await saveRuleSet(set);
+      stored.current.add(set.id);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
 
   const save = useCallback(
-    async (set: TextRuleSet) => {
-      await saveRuleSet(set);
+    (set: TextRuleSet) => {
+      forgetUndo(set.id);
       update(upsertRuleSet(latestSets.current, set));
+      return store(set);
     },
-    [update],
+    [forgetUndo, update, store],
+  );
+
+  const restore = useCallback(
+    (set: TextRuleSet) => {
+      forgetUndo(set.id);
+      update(putBack(latestSets.current, set, order.current));
+      return store(set);
+    },
+    [forgetUndo, update, store],
   );
 
   const remove = useCallback(
-    async (id: string) => {
-      await deleteRuleSet(id);
-      update(latestSets.current.filter((set) => set.id !== id));
+    async (set: TextRuleSet) => {
+      update(latestSets.current.filter(({ id }) => id !== set.id));
+      offerUndo(set);
+      try {
+        await deleteRuleSet(set.id);
+        stored.current.delete(set.id);
+        return true;
+      } catch {
+        const savedAgain = latestSets.current.some(({ id }) => id === set.id);
+        if (savedAgain || !stored.current.has(set.id)) return true;
+        forgetUndo(set.id);
+        update(putBack(latestSets.current, set, order.current));
+        return false;
+      }
     },
-    [update],
+    [update, offerUndo, forgetUndo],
   );
 
   const changeBase = useCallback(
@@ -107,5 +157,16 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
     return [used, sets.filter((set) => !used.includes(set))];
   }, [sets, running]);
 
-  return { base: base.current, sets: usedSets, unusedSets, version, save, remove, changeBase };
+  return {
+    base: base.current,
+    sets: usedSets,
+    unusedSets,
+    version,
+    deleted,
+    save,
+    remove,
+    restore,
+    holdDeleted,
+    changeBase,
+  };
 }

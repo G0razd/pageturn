@@ -218,6 +218,11 @@ export const tr: Messages = {
   "rules.unusedNote":
     "Bu kurallar başka bir dil için. Burada kullanmak için Düzenle’yi seç, sonra dili değiştir veya boş bırak.",
   "rules.savedUnused": "Kurallar kaydedildi. Başka bir dil için oldukları için bu kitapta çalışmazlar.",
+  "rules.deleted": "Silindi: {name}",
+  "rules.notKept":
+    "Tarayıcın kurallarını kaydedemedi. Kurallar yalnızca kitabı kapatana kadar şimdiki gibi kalır. Bu cihazda yer aç, ardından yeniden dene.",
+  "rules.notDeleted":
+    "Tarayıcın bu kuralları silemedi, bu yüzden hâlâ kayıtlılar. Sayfayı yenile, ardından onları yeniden sil.",
   "rules.replaceQuestion": "Değişikliklerin henüz uygulanmadı. Yerlerine yenileri gelsin mi?",
   "rules.replaceConfirm": "Değiştir",
   "rules.replaceKeep": "Değişikliklerimi koru",

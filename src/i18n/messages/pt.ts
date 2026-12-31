@@ -218,6 +218,11 @@ export const pt: Messages = {
   "rules.unusedNote":
     "Estas regras são para outro idioma. Para as usar aqui, escolha Editar e mude o idioma ou deixe-o vazio.",
   "rules.savedUnused": "Regras guardadas. São para outro idioma, por isso não são aplicadas neste livro.",
+  "rules.deleted": "Eliminado: {name}",
+  "rules.notKept":
+    "O seu navegador não conseguiu guardar as suas regras. Elas ficam como estão agora só até fechar o livro. Liberte espaço neste dispositivo e tente novamente.",
+  "rules.notDeleted":
+    "O seu navegador não conseguiu eliminar estas regras, por isso continuam guardadas. Recarregue a página e elimine-as novamente.",
   "rules.replaceQuestion": "As suas alterações ainda não foram aplicadas. Substituí-las?",
   "rules.replaceConfirm": "Substituir",
   "rules.replaceKeep": "Manter as minhas alterações",

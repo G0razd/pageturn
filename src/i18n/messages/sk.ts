@@ -243,6 +243,11 @@ export const sk: Messages = {
   "rules.unusedNote":
     "Tieto pravidlá sú pre iný jazyk. Ak ich chcete použiť tu, zvoľte Upraviť a jazyk zmeňte alebo vymažte.",
   "rules.savedUnused": "Pravidlá sú uložené. Sú pre iný jazyk, takže sa v tejto knihe nespustia.",
+  "rules.deleted": "Odstránené: {name}",
+  "rules.notKept":
+    "Prehliadač vaše pravidlá nedokázal uložiť. Tak, ako sú teraz, vydržia len do zatvorenia knihy. Uvoľnite v zariadení miesto a skúste to znova.",
+  "rules.notDeleted":
+    "Prehliadač tieto pravidlá nedokázal odstrániť, takže sú stále uložené. Načítajte stránku znova a potom ich odstráňte ešte raz.",
   "rules.replaceQuestion": "Vaše zmeny ešte nie sú použité. Nahradiť ich?",
   "rules.replaceConfirm": "Nahradiť",
   "rules.replaceKeep": "Nechať moje zmeny",

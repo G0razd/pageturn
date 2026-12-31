@@ -242,6 +242,11 @@ export const pl: Messages = {
   "rules.unusedNote":
     "Te reguły są dla innego języka. Aby użyć ich tutaj, wybierz Edytuj i zmień język albo zostaw to pole puste.",
   "rules.savedUnused": "Reguły zapisane. Są dla innego języka, więc nie działają w tej książce.",
+  "rules.deleted": "Usunięto: {name}",
+  "rules.notKept":
+    "Przeglądarka nie mogła zapisać Twoich reguł. Pozostaną takie jak teraz tylko do zamknięcia książki. Zwolnij miejsce na tym urządzeniu, a potem spróbuj ponownie.",
+  "rules.notDeleted":
+    "Przeglądarka nie mogła usunąć tych reguł, więc nadal są zapisane. Odśwież stronę, a potem usuń je jeszcze raz.",
   "rules.replaceQuestion": "Twoje zmiany nie są jeszcze zastosowane. Zastąpić je?",
   "rules.replaceConfirm": "Zastąp",
   "rules.replaceKeep": "Zachowaj moje zmiany",

@@ -6,9 +6,9 @@ The bin on a shelf cover hides the book at once and deletes it `UNDO_MS` (8 seco
 
 - `library/store.ts#markRemoved` stamps the entry with `removedAt`. `listBooks` leaves such entries out and `loadFile`
   returns nothing for them, so a `#/read/<id>` address answers "missing" as after a real delete.
-- `library/useRemovedBooks.ts` (used in `App.tsx`, so it outlives the library view) holds the removed books and one
-  timer each. `library/RemovedNotice.tsx` shows "Removed …" with Undo at the bottom of the library; the time stands
-  still while the notice is pointed at or focused, and starts again after.
+- `library/useRemovedBooks.ts` (used in `App.tsx`, so it outlives the library view) removes the books;
+  `ui/useUndoList.ts` holds them with one timer each. `ui/UndoNotice.tsx` shows "Removed …" with Undo at the bottom of
+  the library; the time stands still while the notice is pointed at or focused, and starts again after.
 - `purgeRemoved` deletes the file first and the entry second, and only while the entry still carries the mark of that
   removal: a deletion cut short is finished later, and a book that was brought back, or removed again in another tab,
   is left alone. When the browser has no room to write the mark, the book is deleted without one when the time is up.

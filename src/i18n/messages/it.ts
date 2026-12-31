@@ -219,6 +219,11 @@ export const it: Messages = {
     "Queste regole sono per un’altra lingua. Per usarle qui, scegli Modifica e cambia la lingua o lascia il campo vuoto.",
   "rules.savedUnused":
     "Regole salvate. Sono per un’altra lingua, quindi non vengono applicate a questo libro.",
+  "rules.deleted": "Eliminato: {name}",
+  "rules.notKept":
+    "Il browser non è riuscito a salvare le tue regole. Resteranno come sono adesso solo finché non chiudi il libro. Libera spazio su questo dispositivo, poi riprova.",
+  "rules.notDeleted":
+    "Il browser non è riuscito a eliminare queste regole, quindi sono ancora salvate. Ricarica la pagina, poi eliminale di nuovo.",
   "rules.replaceQuestion": "Le tue modifiche non sono ancora applicate. Sostituirle?",
   "rules.replaceConfirm": "Sostituisci",
   "rules.replaceKeep": "Mantieni le mie modifiche",

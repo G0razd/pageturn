@@ -10,13 +10,36 @@ import { TextRulesPanel } from "../src/textRules/TextRulesPanel.tsx";
 import { useRuleDraft } from "../src/textRules/useRuleDraft.ts";
 import { useTextRules } from "../src/textRules/useTextRules.ts";
 
-const stored = vi.hoisted(() => ({ sets: new Map<string, unknown>() }));
+const stored = vi.hoisted(() => ({
+  sets: new Map<string, unknown>(),
+  full: false,
+  locked: false,
+  loading: Promise.resolve(),
+  deleting: Promise.resolve(),
+}));
 
 vi.mock("../src/textRules/store.ts", () => ({
-  listRuleSets: () => Promise.resolve([...stored.sets.values()]),
-  saveRuleSet: (set: TextRuleSet) => Promise.resolve(void stored.sets.set(set.id, set)),
-  deleteRuleSet: (id: string) => Promise.resolve(void stored.sets.delete(id)),
+  listRuleSets: async () => {
+    const sets = [...stored.sets.values()];
+    await stored.loading;
+    return sets;
+  },
+  saveRuleSet: async (set: TextRuleSet) => {
+    if (stored.full) throw new Error("QuotaExceededError");
+    stored.sets.set(set.id, set);
+  },
+  deleteRuleSet: async (id: string) => {
+    await stored.deleting;
+    if (stored.locked) throw new Error("InvalidStateError");
+    stored.sets.delete(id);
+  },
 }));
+
+const RULE = { find: "a", replace: "o", regex: false, caseSensitive: true };
+const NOT_KEPT =
+  "Your browser could not save your rules. They stay as they are now only until you close the book. Free up space on this device, then try again.";
+const NOT_DELETED =
+  "Your browser could not delete these rules, so they are still saved. Reload the page, then delete them again.";
 
 const ruleSet = (part: Partial<TextRuleSet>): TextRuleSet => ({
   id: "s",
@@ -24,7 +47,7 @@ const ruleSet = (part: Partial<TextRuleSet>): TextRuleSet => ({
   language: "",
   scope: "all",
   enabled: true,
-  rules: [{ find: "a", replace: "o", regex: false, caseSensitive: true }],
+  rules: [RULE],
   ...part,
 });
 
@@ -65,6 +88,9 @@ function OpenBook({ book, bookId }: { book: ReflowBook; bookId: string }) {
           encoding=""
           onSave={rules.save}
           onRemove={rules.remove}
+          deleted={rules.deleted}
+          onRestore={rules.restore}
+          onHoldDeleted={rules.holdDeleted}
         />
       </Drawer>
     </>
@@ -111,6 +137,22 @@ const type = (label: string, value: string) =>
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
+const chooseScope = (value: "book" | "all") =>
+  act(() => {
+    const select = host.querySelector("select")!;
+    select.value = value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+const toggle = async (name: string) => {
+  const row = [...host.querySelectorAll(".pt-rule-sets li")].find((item) =>
+    item.textContent?.includes(name),
+  )!;
+  await act(async () => row.querySelector<HTMLInputElement>('input[type="checkbox"]')!.click());
+  await settle();
+};
+const text = () => book.chapters[0]!.text;
+const message = () => host.querySelector('.pt-rules > [role="status"]')?.textContent;
+const notice = () => host.querySelector(".pt-undo-item");
 const question = () => host.querySelector('[role="alertdialog"]');
 const importRules = async () => {
   const input = host.querySelector<HTMLInputElement>('input[type="file"]')!;
@@ -128,6 +170,10 @@ const importRules = async () => {
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   stored.sets.clear();
+  stored.full = false;
+  stored.locked = false;
+  stored.loading = Promise.resolve();
+  stored.deleting = Promise.resolve();
   host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);
@@ -257,5 +303,210 @@ describe("an all-books set in a Czech book", () => {
     await press("Delete", section("Not used in this book"));
     expect(section("Not used in this book")).toBeUndefined();
     expect(stored.sets.size).toBe(0);
+  });
+});
+
+describe("changing what a set is used for", () => {
+  const madeInFirstBook = { id: "s", name: "Letters", bookId: "b1" };
+
+  it("gives a set of all books to the open book, not to the one it was made in", async () => {
+    stored.sets.set("s", ruleSet({ ...madeInFirstBook, scope: "all" }));
+    await openBook("b2");
+    await press("Edit", section("Saved rules"));
+    chooseScope("book");
+    await press("Apply");
+    await openBook("b3");
+    expect(text()).toBe("bar ſ");
+    await openBook("b2");
+    expect(text()).toBe("bor ſ");
+    expect(section("Saved rules")?.textContent).toContain("Letters");
+    await openBook("b1");
+    expect(text()).toBe("bar ſ");
+    expect(section("Saved rules")).toBeUndefined();
+  });
+
+  it("runs a book's set in every book once it is for all books", async () => {
+    stored.sets.set("s", ruleSet({ ...madeInFirstBook, scope: "book" }));
+    await openBook("b1");
+    chooseScope("all");
+    await press("Apply");
+    await openBook("b2");
+    expect(text()).toBe("bor ſ");
+    expect(section("Saved rules")?.textContent).toContain("Letters");
+  });
+});
+
+describe("deleting a saved set", () => {
+  beforeEach(() => {
+    stored.sets.set("o", ruleSet({ id: "o", name: "First" }));
+    stored.sets.set("u", ruleSet({ id: "u", name: "Second", rules: [{ ...RULE, find: "o", replace: "u" }] }));
+  });
+
+  it("can be undone, and the set comes back in its place", async () => {
+    await openBook();
+    expect(text()).toBe("bur ſ");
+    await press("Delete", section("Saved rules"));
+    expect(text()).toBe("bar ſ");
+    expect([...stored.sets.keys()]).toEqual(["u"]);
+    expect(notice()?.textContent).toContain("Deleted “First”");
+    await press("Undo", notice()!);
+    expect(notice()).toBeNull();
+    expect(text()).toBe("bur ſ");
+    expect([...stored.sets.keys()].sort()).toEqual(["o", "u"]);
+  });
+
+  it("can still be undone after the drawer was closed and opened again", async () => {
+    await openBook();
+    await press("Delete", section("Saved rules"));
+    await press("Close drawer");
+    await press("Open drawer");
+    await press("Undo", notice()!);
+    expect(stored.sets.has("o")).toBe(true);
+  });
+
+  it("stops offering after eight seconds, also when the drawer closed on a focused Undo", async () => {
+    await openBook();
+    vi.useFakeTimers();
+    try {
+      await act(async () => button("Delete", section("Saved rules")).click());
+      act(() => button("Undo", notice()!).focus());
+      await act(() => vi.advanceTimersByTimeAsync(20000));
+      expect(notice()).not.toBeNull();
+      act(() => button("Close drawer").click());
+      await act(() => vi.advanceTimersByTimeAsync(7900));
+      act(() => button("Open drawer").click());
+      expect(notice()).not.toBeNull();
+      await act(() => vi.advanceTimersByTimeAsync(8100));
+      expect(notice()).toBeNull();
+      expect(stored.sets.has("o")).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("says that a set saved a moment ago is still saved when it cannot be deleted", async () => {
+    stored.sets.clear();
+    await openBook();
+    type("Find", "bar");
+    await press("Apply");
+    stored.locked = true;
+    await press("Delete", section("Saved rules"));
+    expect(message()).toBe(NOT_DELETED);
+  });
+
+  it("leaves changes that are not applied in the editor", async () => {
+    await openBook();
+    await press("Edit", section("Saved rules"));
+    type("Find", "xyz");
+    await press("Delete", section("Saved rules"));
+    expect(field("Find").value).toBe("xyz");
+  });
+
+  it("does not offer to bring back a set that was applied again", async () => {
+    await openBook();
+    await press("Edit", section("Saved rules"));
+    type("Find", "b");
+    await press("Delete", section("Saved rules"));
+    await press("Apply");
+    expect(notice()).toBeNull();
+    expect(stored.sets.get("o")).toMatchObject({ rules: [{ find: "b" }] });
+  });
+
+  it("says that the set is still saved when the browser cannot delete it", async () => {
+    stored.locked = true;
+    await openBook();
+    await press("Delete", section("Saved rules"));
+    expect(message()).toBe(NOT_DELETED);
+    expect(notice()).toBeNull();
+    expect(section("Saved rules")?.textContent).toContain("First");
+    expect(text()).toBe("bur ſ");
+  });
+});
+
+it("keeps a newer version of a set when the refusal of its deletion comes late", async () => {
+  stored.sets.set("o", ruleSet({ id: "o", name: "First" }));
+  stored.locked = true;
+  let refuse!: () => void;
+  stored.deleting = new Promise((resolve) => (refuse = resolve));
+  await openBook();
+  await press("Edit", section("Saved rules"));
+  type("Find", "b");
+  await press("Delete", section("Saved rules"));
+  await press("Apply");
+  expect(text()).toBe("oar ſ");
+  await act(async () => refuse());
+  await settle();
+  expect(text()).toBe("oar ſ");
+});
+
+describe("rules applied before the saved sets have loaded", () => {
+  it("stay on the book beside the saved ones", async () => {
+    stored.sets.set("o", ruleSet({ id: "o", name: "First", rules: [{ ...RULE, find: "b", replace: "c" }] }));
+    let finishLoading!: () => void;
+    stored.loading = new Promise((resolve) => (finishLoading = resolve));
+    await openBook();
+    type("Name", "Quick");
+    type("Find", "r");
+    type("Replace with", "t");
+    await press("Apply");
+    expect(text()).toBe("bat ſ");
+    await act(async () => finishLoading());
+    await settle();
+    expect(text()).toBe("cat ſ");
+    const names = () =>
+      [...host.querySelectorAll(".pt-rule-set-name span:first-of-type")].map((item) => item.textContent);
+    expect(names()).toEqual(["First", "Quick"]);
+    await press("Delete", section("Saved rules"));
+    expect(names()).toEqual(["Quick"]);
+    await press("Undo", notice()!);
+    expect(names()).toEqual(["First", "Quick"]);
+  });
+});
+
+describe("when the browser cannot store a set", () => {
+  it("applies the rules to the open book and says how long they hold", async () => {
+    stored.full = true;
+    await openBook();
+    type("Find", "bar");
+    type("Replace with", "car");
+    await press("Apply");
+    expect(text()).toBe("car ſ");
+    expect(message()).toBe(NOT_KEPT);
+    expect(stored.sets.size).toBe(0);
+  });
+
+  it("switches a saved set and says how long that holds", async () => {
+    stored.sets.set("o", ruleSet({ id: "o", name: "First" }));
+    await openBook();
+    stored.full = true;
+    await toggle("First");
+    expect(text()).toBe("bar ſ");
+    expect(message()).toBe(NOT_KEPT);
+    stored.full = false;
+    await toggle("First");
+    expect(text()).toBe("bor ſ");
+    expect(message()).toBeUndefined();
+  });
+
+  it("deletes a set that was never stored without a word about storage", async () => {
+    stored.full = true;
+    stored.locked = true;
+    await openBook();
+    type("Find", "bar");
+    await press("Apply");
+    await press("Delete", section("Saved rules"));
+    expect(section("Saved rules")).toBeUndefined();
+    expect(message()).toBeUndefined();
+    expect(notice()?.textContent).toContain("Deleted “Untitled rules”");
+  });
+
+  it("says so when an undo cannot be stored", async () => {
+    stored.sets.set("o", ruleSet({ id: "o", name: "First" }));
+    await openBook();
+    await press("Delete", section("Saved rules"));
+    stored.full = true;
+    await press("Undo", notice()!);
+    expect(text()).toBe("bor ſ");
+    expect(message()).toBe(NOT_KEPT);
   });
 });

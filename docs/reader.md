@@ -208,8 +208,15 @@ find → replace rules for letters the automatic encoding repair (`book/encoding
 - **Preview**: before/after snippets of the first matches in the current chapter and a per-rule count for the whole
   book, computed on the unruled base text.
 - **Saving** (`store.ts`): IndexedDB store `pageturn-text-rules`; a set is saved when the reader presses Apply (on)
-  or Undo (off), and enabled sets run again when the book opens. Export and import use the JSON in
-  `ruleSetJson.ts` (`format: "pageturn-text-rules"`, `version: 1`).
+  or Undo (off), and enabled sets run again when the book opens. `useTextRules` changes the open book first and stores
+  after; when the browser refuses, `save` answers false and the drawer says that the rules hold only until the book is
+  closed (`rules.notKept`). Choosing "This book" ties a set to the open book, "All books" to none (`withScope`).
+  Export and import use the JSON in `ruleSetJson.ts` (`format: "pageturn-text-rules"`, `version: 1`).
+- **Deleting** a saved set takes it out of the store at once. For `UNDO_MS` (8 seconds) the drawer offers Undo, also
+  after it was closed and opened again, and Undo stores the set again at its old place in the order. Changes to it that
+  are not applied stay in the editor. When the browser refuses the deletion, the set comes back and the drawer says that
+  it is still saved (`rules.notDeleted`). The message and its timer (`ui/UndoNotice.tsx`, `ui/useUndoList.ts`) are the
+  ones the shelf uses for a removed book.
 - **Submit to Pageturn** (`submit.ts`, `SubmitRules.tsx`): opens the `text-fix-rule.yml` issue form on
   `G0razd/pageturn` (label `text-fix`) prefilled with the rule set JSON, the book language, the format and the
   encoding guess. Book text is sent only when the reader ticks "Add a short snippet" and sees the editable snippet.

@@ -219,6 +219,11 @@ export const nl: Messages = {
     "Deze regels zijn voor een andere taal. Kies Bewerken om ze hier te gebruiken en wijzig de taal of laat die leeg.",
   "rules.savedUnused":
     "Regels bewaard. Ze zijn voor een andere taal en worden dus niet op dit boek toegepast.",
+  "rules.deleted": "Verwijderd: {name}",
+  "rules.notKept":
+    "Je browser kon je regels niet opslaan. Ze blijven alleen zoals ze nu zijn tot je het boek sluit. Maak ruimte vrij op dit apparaat en probeer het dan opnieuw.",
+  "rules.notDeleted":
+    "Je browser kon deze regels niet verwijderen, dus ze zijn nog opgeslagen. Laad de pagina opnieuw en verwijder ze dan nog een keer.",
   "rules.replaceQuestion": "Je wijzigingen zijn nog niet toegepast. Vervangen?",
   "rules.replaceConfirm": "Vervangen",
   "rules.replaceKeep": "Mijn wijzigingen houden",
