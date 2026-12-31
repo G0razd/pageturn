@@ -219,6 +219,11 @@ export const id: Messages = {
   "rules.unusedNote":
     "Aturan ini untuk bahasa lain. Untuk memakainya di sini, pilih Edit, lalu ubah bahasanya atau kosongkan.",
   "rules.savedUnused": "Aturan disimpan. Aturan ini untuk bahasa lain, jadi tidak dijalankan di buku ini.",
+  "rules.deleted": "Dihapus: {name}",
+  "rules.notKept":
+    "Browser tidak dapat menyimpan aturanmu. Aturan hanya akan tetap seperti sekarang sampai kamu menutup buku. Kosongkan ruang di perangkat ini, lalu coba lagi.",
+  "rules.notDeleted":
+    "Browser tidak dapat menghapus aturan ini, jadi aturan masih tersimpan. Muat ulang halaman, lalu hapus lagi.",
   "rules.replaceQuestion": "Perubahanmu belum diterapkan. Ganti?",
   "rules.replaceConfirm": "Ganti",
   "rules.replaceKeep": "Pertahankan perubahanku",

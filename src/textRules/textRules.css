@@ -136,9 +136,14 @@
   gap: 8px;
 }
 
-.pt-rules-question {
+.pt-rules-foot {
   position: sticky;
   bottom: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pt-rules-question {
   display: grid;
   gap: 10px;
   padding: 14px;

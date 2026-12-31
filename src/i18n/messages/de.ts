@@ -220,6 +220,11 @@ export const de: Messages = {
     "Diese Regeln gelten für eine andere Sprache. Um sie hier zu verwenden, wähle Bearbeiten und ändere die Sprache oder lass das Feld leer.",
   "rules.savedUnused":
     "Regeln gespeichert. Sie gelten für eine andere Sprache und laufen deshalb in diesem Buch nicht.",
+  "rules.deleted": "Gelöscht: {name}",
+  "rules.notKept":
+    "Dein Browser konnte deine Regeln nicht speichern. So wie jetzt bleiben sie nur, bis du das Buch schließt. Gib Speicherplatz auf diesem Gerät frei und versuche es dann erneut.",
+  "rules.notDeleted":
+    "Dein Browser konnte diese Regeln nicht löschen, sie sind also noch gespeichert. Lade die Seite neu und lösche sie dann noch einmal.",
   "rules.replaceQuestion": "Deine Änderungen sind noch nicht angewendet. Ersetzen?",
   "rules.replaceConfirm": "Ersetzen",
   "rules.replaceKeep": "Meine Änderungen behalten",

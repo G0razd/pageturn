@@ -4,8 +4,10 @@ import {
   initialDraft,
   newRuleSet,
   primaryLanguage,
+  putBack,
   ruleSetFromData,
   upsertRuleSet,
+  withScope,
 } from "../src/textRules/draft.ts";
 import type { TextRuleSet } from "../src/textRules/rules.ts";
 
@@ -49,6 +51,27 @@ describe("rule set drafts", () => {
     expect(cleanRuleSet({ ...newRuleSet("c", "b"), rules: [rule(""), rule("a")] }).rules).toEqual([
       rule("a"),
     ]);
+  });
+
+  it("ties a set for this book to the open book and a set for all books to none", () => {
+    const madeInFirst: TextRuleSet = { ...newRuleSet("s", "book-1"), scope: "all" };
+    expect(withScope(madeInFirst, "book", "book-2")).toMatchObject({ scope: "book", bookId: "book-2" });
+    expect(withScope(newRuleSet("s", "book-1"), "all", "book-1")).toMatchObject({
+      scope: "all",
+      bookId: undefined,
+    });
+    expect(withScope(madeInFirst, "book", undefined)).toMatchObject({ scope: "all", bookId: undefined });
+  });
+
+  it("puts sets back in their old order, whichever comes back first", () => {
+    const [a, b, c] = ["a", "b", "c"].map((id) => newRuleSet(id, "book-1")) as [
+      TextRuleSet,
+      TextRuleSet,
+      TextRuleSet,
+    ];
+    const order = ["b", "c", "a"];
+    expect(putBack(putBack([a], c, order), b, order).map(({ id }) => id)).toEqual(["b", "c", "a"]);
+    expect(putBack(putBack([a], b, order), c, order).map(({ id }) => id)).toEqual(["b", "c", "a"]);
   });
 
   it("replaces a set by id or appends it", () => {

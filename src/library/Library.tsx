@@ -13,7 +13,7 @@ import "./library.css";
 import { ContinueShelf } from "./ContinueShelf.tsx";
 import { HeroBook, type SampleOpen } from "./HeroBook.tsx";
 import { LibraryShelf } from "./LibraryShelf.tsx";
-import { RemovedNotice } from "./RemovedNotice.tsx";
+import { UndoNotice } from "../ui/UndoNotice.tsx";
 import { SafariNotice } from "./SafariNotice.tsx";
 import type { SyncParts } from "../sync/useSync.ts";
 import { LIBRARY_HASH } from "./shelf.ts";
@@ -245,7 +245,13 @@ export function Library({
 
       <SiteFooter />
 
-      <RemovedNotice removed={removed} onRestore={onRestore} onHold={onHoldRemoved} />
+      <UndoNotice
+        className="pt-removed"
+        items={removed}
+        text={({ title }) => t("shelf.removed", { title })}
+        onUndo={onRestore}
+        onHold={onHoldRemoved}
+      />
 
       <input
         ref={input}

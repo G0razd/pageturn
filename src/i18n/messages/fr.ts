@@ -221,6 +221,11 @@ export const fr: Messages = {
     "Ces règles concernent une autre langue. Pour les utiliser ici, choisissez Modifier, puis changez la langue ou laissez-la vide.",
   "rules.savedUnused":
     "Règles enregistrées. Elles concernent une autre langue et ne s’appliquent donc pas à ce livre.",
+  "rules.deleted": "Supprimé : {name}",
+  "rules.notKept":
+    "Votre navigateur n’a pas pu enregistrer vos règles. Elles ne resteront telles quelles que jusqu’à la fermeture du livre. Libérez de l’espace sur cet appareil, puis réessayez.",
+  "rules.notDeleted":
+    "Votre navigateur n’a pas pu supprimer ces règles : elles sont donc toujours enregistrées. Rechargez la page, puis supprimez-les à nouveau.",
   "rules.replaceQuestion": "Vos modifications ne sont pas encore appliquées. Les remplacer ?",
   "rules.replaceConfirm": "Remplacer",
   "rules.replaceKeep": "Garder mes modifications",

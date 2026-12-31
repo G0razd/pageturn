@@ -17,6 +17,14 @@ export function newRuleSet(id: string, bookId: string | undefined, language?: st
   };
 }
 
+export function withScope(
+  set: TextRuleSet,
+  scope: TextRuleSet["scope"],
+  bookId: string | undefined,
+): TextRuleSet {
+  return scope === "book" && bookId ? { ...set, scope, bookId } : { ...set, scope: "all", bookId: undefined };
+}
+
 export function ruleSetFromData(
   data: RuleSetData,
   id: string,
@@ -52,6 +60,14 @@ export function upsertRuleSet(sets: readonly TextRuleSet[], set: TextRuleSet): T
   return sets.some((existing) => existing.id === set.id)
     ? sets.map((existing) => (existing.id === set.id ? set : existing))
     : [...sets, set];
+}
+
+export function putBack(
+  sets: readonly TextRuleSet[],
+  set: TextRuleSet,
+  order: readonly string[],
+): TextRuleSet[] {
+  return upsertRuleSet(sets, set).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
 export function initialDraft(

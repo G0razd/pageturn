@@ -2,9 +2,10 @@ import { useMemo, useRef, useState } from "react";
 import { downloadBlob } from "../export/download.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { useDebounced } from "../reader/useDebounced.ts";
+import { UndoNotice } from "../ui/UndoNotice.tsx";
 import { countInBook, runsInLanguage, type BookText } from "./applyToBook.ts";
 import { BUILTIN_FIXES, suggestedFixes } from "./builtins.ts";
-import { cleanRuleSet, ruleSetFromData } from "./draft.ts";
+import { cleanRuleSet, ruleSetFromData, withScope } from "./draft.ts";
 import { ReplaceDraftQuestion } from "./ReplaceDraftQuestion.tsx";
 import { RuleRow } from "./RuleRow.tsx";
 import { emptyRule, previewMatches, type TextRuleSet } from "./rules.ts";
@@ -32,8 +33,11 @@ export function TextRulesPanel({
   language,
   format,
   encoding,
+  deleted,
   onSave,
   onRemove,
+  onRestore,
+  onHoldDeleted,
 }: {
   base: BookText;
   unit: number;
@@ -44,8 +48,11 @@ export function TextRulesPanel({
   language?: string;
   format: string;
   encoding: string;
-  onSave(set: TextRuleSet): Promise<void>;
-  onRemove(id: string): Promise<void>;
+  deleted: TextRuleSet[];
+  onSave(set: TextRuleSet): Promise<boolean>;
+  onRemove(set: TextRuleSet): Promise<boolean>;
+  onRestore(set: TextRuleSet): Promise<boolean>;
+  onHoldDeleted(id: string, held: boolean): void;
 }) {
   const t = useT();
   const { set: draft, edit } = ruleDraft;
@@ -68,12 +75,15 @@ export function TextRulesPanel({
         : current.rules.filter((_, at) => at !== index),
     }));
 
-  const persist = async (set: TextRuleSet, done: string) => {
+  const report = async (stored: Promise<boolean>, done: string, failed: string) =>
+    setMessage((await stored) ? done : failed);
+
+  const persist = (set: TextRuleSet, done: string) => {
     const clean = cleanRuleSet(set);
-    await onSave(clean);
+    const unused = clean.enabled && !runsInLanguage(clean, language);
+    void report(onSave(clean), unused ? t("rules.savedUnused") : done, t("rules.notKept"));
     ruleDraft.open({ ...clean, rules: clean.rules.length ? clean.rules : [emptyRule()] });
     setReplacement(null);
-    setMessage(clean.enabled && !runsInLanguage(clean, language) ? t("rules.savedUnused") : done);
   };
 
   const replaceDraft = (set: TextRuleSet) => {
@@ -102,12 +112,13 @@ export function TextRulesPanel({
 
   const savedSetActions = {
     editing: draft.id,
-    onToggle: (set: TextRuleSet, enabled: boolean) => void onSave({ ...set, enabled }),
+    onToggle: (set: TextRuleSet, enabled: boolean) =>
+      void report(onSave({ ...set, enabled }), "", t("rules.notKept")),
     onEdit: requestDraft,
     onExport: exportSet,
     onDelete: (set: TextRuleSet) => {
-      void onRemove(set.id);
-      if (set.id === draft.id) ruleDraft.clear();
+      void report(onRemove(set), "", t("rules.notDeleted"));
+      if (set.id === draft.id && !ruleDraft.changed) ruleDraft.clear();
       if (set.id === replacement?.id) setReplacement(null);
     },
   };
@@ -147,10 +158,7 @@ export function TextRulesPanel({
             <select
               value={draft.scope}
               onChange={(event) =>
-                edit((current) => ({
-                  ...current,
-                  scope: event.target.value === "book" && bookId ? "book" : "all",
-                }))
+                edit((current) => withScope(current, event.target.value === "book" ? "book" : "all", bookId))
               }
             >
               {bookId && <option value="book">{t("rules.scopeBook")}</option>}
@@ -206,14 +214,14 @@ export function TextRulesPanel({
         <button
           className="pt-button"
           disabled={!draft.rules.some((rule) => rule.find)}
-          onClick={() => void persist({ ...draft, enabled: true }, t("rules.applied"))}
+          onClick={() => persist({ ...draft, enabled: true }, t("rules.applied"))}
         >
           {t("rules.apply")}
         </button>
         {applied && (
           <button
             className="pt-button secondary"
-            onClick={() => void persist({ ...draft, enabled: false }, t("rules.undone"))}
+            onClick={() => persist({ ...draft, enabled: false }, t("rules.undone"))}
           >
             {t("rules.undo")}
           </button>
@@ -258,12 +266,21 @@ export function TextRulesPanel({
         sampleSnippet={previews[0]?.before ?? ""}
       />
 
-      {replacement && (
-        <ReplaceDraftQuestion
-          onReplace={() => replaceDraft(replacement)}
-          onKeep={() => setReplacement(null)}
+      <div className="pt-rules-foot">
+        {replacement && (
+          <ReplaceDraftQuestion
+            onReplace={() => replaceDraft(replacement)}
+            onKeep={() => setReplacement(null)}
+          />
+        )}
+        <UndoNotice
+          className="pt-rules-deleted"
+          items={deleted}
+          text={({ name }) => t("rules.deleted", { name: name || t("rules.untitled") })}
+          onUndo={(set) => void report(onRestore(set), "", t("rules.notKept"))}
+          onHold={onHoldDeleted}
         />
-      )}
+      </div>
     </div>
   );
 }

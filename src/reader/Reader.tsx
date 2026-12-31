@@ -599,6 +599,9 @@ export function Reader({
             }
             onSave={textRules.save}
             onRemove={textRules.remove}
+            deleted={textRules.deleted}
+            onRestore={textRules.restore}
+            onHoldDeleted={textRules.holdDeleted}
           />
         </Drawer>
       )}

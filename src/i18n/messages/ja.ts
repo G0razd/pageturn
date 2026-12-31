@@ -216,6 +216,11 @@ export const ja: Messages = {
   "rules.unusedNote":
     "別の言語用のルールです。この本で使うには、「編集」を選んで言語を変更するか空欄にしてください。",
   "rules.savedUnused": "ルールを保存しました。別の言語用のため、この本には適用されません。",
+  "rules.deleted": "削除しました：{name}",
+  "rules.notKept":
+    "ブラウザがルールを保存できませんでした。今の状態は、この本を閉じるまでしか保たれません。この端末の空き容量を増やしてから、もう一度お試しください。",
+  "rules.notDeleted":
+    "ブラウザがこのルールを削除できなかったため、まだ保存されています。ページを再読み込みしてから、もう一度削除してください。",
   "rules.replaceQuestion": "変更はまだ適用されていません。置き換えますか?",
   "rules.replaceConfirm": "置き換える",
   "rules.replaceKeep": "変更を残す",

@@ -217,6 +217,11 @@ export const en = {
   "rules.unusedNote":
     "These rules are for another language. To use them here, choose Edit, then change the language or leave it empty.",
   "rules.savedUnused": "Rules saved. They are for another language, so they do not run in this book.",
+  "rules.deleted": "Deleted “{name}”",
+  "rules.notKept":
+    "Your browser could not save your rules. They stay as they are now only until you close the book. Free up space on this device, then try again.",
+  "rules.notDeleted":
+    "Your browser could not delete these rules, so they are still saved. Reload the page, then delete them again.",
   "rules.replaceQuestion": "Your changes are not applied yet. Replace them?",
   "rules.replaceConfirm": "Replace",
   "rules.replaceKeep": "Keep my changes",
