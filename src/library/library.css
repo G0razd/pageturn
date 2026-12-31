@@ -912,6 +912,7 @@
 }
 
 .pt-removed {
+  max-height: 40vh;
   position: fixed;
   inset-inline: 16px;
   bottom: max(16px, env(safe-area-inset-bottom));

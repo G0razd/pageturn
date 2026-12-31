@@ -77,6 +77,7 @@ export function useTextRules(book: Book, bookId: string | undefined): TextRulesS
         if (!live) return;
         for (const { id } of all) stored.current.add(id);
         const mine = setsForBook(latestSets.current.reduce(upsertRuleSet, all), bookId);
+        order.current = [...all.map(({ id }) => id), ...order.current];
         show(mine);
         if (activeRules(running(mine)).length) apply(mine);
       })

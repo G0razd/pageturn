@@ -3,7 +3,6 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 8px;
-  max-height: 40vh;
   overflow-y: auto;
   pointer-events: none;
 }

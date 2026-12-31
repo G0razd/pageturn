@@ -364,6 +364,36 @@ describe("deleting a saved set", () => {
     expect(stored.sets.has("o")).toBe(true);
   });
 
+  it("stops offering after eight seconds, also when the drawer closed on a focused Undo", async () => {
+    await openBook();
+    vi.useFakeTimers();
+    try {
+      await act(async () => button("Delete", section("Saved rules")).click());
+      act(() => button("Undo", notice()!).focus());
+      await act(() => vi.advanceTimersByTimeAsync(20000));
+      expect(notice()).not.toBeNull();
+      act(() => button("Close drawer").click());
+      await act(() => vi.advanceTimersByTimeAsync(7900));
+      act(() => button("Open drawer").click());
+      expect(notice()).not.toBeNull();
+      await act(() => vi.advanceTimersByTimeAsync(8100));
+      expect(notice()).toBeNull();
+      expect(stored.sets.has("o")).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("says that a set saved a moment ago is still saved when it cannot be deleted", async () => {
+    stored.sets.clear();
+    await openBook();
+    type("Find", "bar");
+    await press("Apply");
+    stored.locked = true;
+    await press("Delete", section("Saved rules"));
+    expect(message()).toBe(NOT_DELETED);
+  });
+
   it("leaves changes that are not applied in the editor", async () => {
     await openBook();
     await press("Edit", section("Saved rules"));
@@ -423,8 +453,13 @@ describe("rules applied before the saved sets have loaded", () => {
     await act(async () => finishLoading());
     await settle();
     expect(text()).toBe("cat ſ");
-    expect(section("Saved rules")?.textContent).toContain("Quick");
-    expect(section("Saved rules")?.textContent).toContain("First");
+    const names = () =>
+      [...host.querySelectorAll(".pt-rule-set-name span:first-of-type")].map((item) => item.textContent);
+    expect(names()).toEqual(["First", "Quick"]);
+    await press("Delete", section("Saved rules"));
+    expect(names()).toEqual(["Quick"]);
+    await press("Undo", notice()!);
+    expect(names()).toEqual(["First", "Quick"]);
   });
 });
 
