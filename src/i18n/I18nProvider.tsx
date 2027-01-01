@@ -15,7 +15,7 @@ import { setActiveLocale, translateFor, type MessageParams } from "./translate.t
 
 const STORAGE_KEY = "pageturn-locale";
 
-type Translate = (key: MessageKey, params?: MessageParams) => string;
+export type Translate = (key: MessageKey, params?: MessageParams) => string;
 
 interface I18n {
   locale: Locale;

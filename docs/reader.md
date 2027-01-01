@@ -149,7 +149,8 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   still wins, and table cells are left alone.
 - **Measuring**: each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content
   width, fixed height), and the column count gives its page count after fonts and images have settled. `PageMap`
-  turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. A page renders a
+  turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. The counter (`pageLabel`) leaves both out of the total, and the end
+  page keeps the last page's number. A page renders a
   clone of the chapter's columns shifted by `page × (width + gap)`. Anchors and search hits find their page by
   measuring the element or `Range` in the measure box (`columnAt`). Running heads: see below.
 - **Running heads** (`book/runningHeads.ts`): `pageHead` puts the book title on the left page and the chapter on the

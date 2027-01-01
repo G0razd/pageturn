@@ -28,6 +28,7 @@ import { copyAsPlainText } from "./copyText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
 import { keyStep, pageStep } from "./pageKeys.ts";
+import { pageLabel } from "./pageLabel.ts";
 import { isMiddleThird, isOver, revealOnPointer } from "./immersive.ts";
 import { useKeyScope } from "./keyScope.ts";
 import { PagedBookView } from "./PagedBookView.tsx";
@@ -245,9 +246,7 @@ export function Reader({
     book.kind === "paged" && position.page !== undefined
       ? t("reader.pageOf", { page: position.page + 1, total: book.pageCount })
       : settings.view === "book" && position.pages
-        ? position.page === 0
-          ? t("reader.coverOf", { total: position.pages - 2 })
-          : t("reader.pageOf", { page: position.page ?? 0, total: position.pages - 2 })
+        ? pageLabel(t, position.page ?? 0, position.pages)
         : percent;
 
   const hidden = hiddenActions(hide, {
