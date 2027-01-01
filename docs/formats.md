@@ -92,7 +92,7 @@ A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets in
 maps them back to a DOM `Range` over the same HTML.
 
 Chapter titles: the first TOC entry pointing into a unit, else the first heading (`headings.ts`: `h1`–`h4` or a short
-element whose class mentions chapter/title/heading), else the previous chapter's title. A unit with none of these is `Section <n>` in the TOC. Running heads treat that
+element whose class mentions chapter/title/heading; a `<br>` or a block inside it reads as a space), else the previous chapter's title. A unit with none of these is `Section <n>` in the TOC. Running heads treat that
 label as untitled and show the previous title (the book title at the start), so a book with no chapter markup at
 all, such as a whole novel in one MOBI section, shows its title instead of "Section 3".
 
