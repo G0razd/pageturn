@@ -72,10 +72,26 @@ describe("parseLaunchParams", () => {
     });
   });
 
-  it("returns null without a usable http(s) url", () => {
+  it("returns null when the address names no book link", () => {
     expect(parseLaunchParams("", "")).toBeNull();
-    expect(parseLaunchParams("?url=javascript%3Aalert(1)", "")).toBeNull();
+    expect(parseLaunchParams("?embed=1", "")).toBeNull();
+    expect(parseLaunchParams("", "#/open?at=3.500")).toBeNull();
     expect(parseLaunchParams("?url=not-a-url", "#/read/abc")).toBeNull();
+  });
+
+  it.each([
+    "www.example.com/book.epub",
+    "",
+    "javascript%3Aalert(1)",
+    "data%3Atext%2Fhtml%2Cx",
+    "file%3A%2F%2F%2Fa",
+  ])("keeps a link whose address %j cannot be used, without the address", (address) => {
+    expect(parseLaunchParams(`?url=${address}`, "")).toEqual({ url: null, at: null, embed: false });
+    expect(parseLaunchParams("", `#/open?url=${address}&embed=1`)).toEqual({
+      url: null,
+      at: null,
+      embed: true,
+    });
   });
 
   it("prefers the hash route over the query", () => {

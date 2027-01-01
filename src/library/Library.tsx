@@ -32,6 +32,8 @@ const finePointer = () => {
   }
 };
 
+const bringIntoView = (message: HTMLElement | null) => message?.scrollIntoView?.({ block: "nearest" });
+
 export function Library({
   view,
   books,
@@ -160,7 +162,7 @@ export function Library({
                 <p>{ACCEPTED_EXTENSIONS.join(" · ")}</p>
               </details>
               {error && (
-                <p className="pt-error" role="alert">
+                <p className="pt-error" role="alert" ref={bringIntoView}>
                   {error}
                 </p>
               )}

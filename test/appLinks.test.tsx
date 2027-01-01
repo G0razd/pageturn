@@ -15,6 +15,11 @@ const downloads = vi.hoisted(
   () => [] as { url: string; finish(name: string): void; fail(error: Error): void }[],
 );
 
+const stored = vi.hoisted(
+  () =>
+    [] as { id: string; name: string; title: string; author: string; format: string; sourceUrl: string }[],
+);
+
 vi.mock("../src/book/open.ts", async (original) => ({
   ...(await original<typeof import("../src/book/open.ts")>()),
   openBook: async () => ({ kind: "paged", title: "", destroy: () => undefined }) as unknown as Book,
@@ -29,10 +34,12 @@ vi.mock("../src/library/HeroBook.tsx", () => ({ HeroBook: () => null }));
 vi.mock("../src/library/thumbnail.ts", () => ({ thumbnail: async () => undefined }));
 vi.mock("../src/library/store.ts", async (original) => ({
   ...(await original<typeof import("../src/library/store.ts")>()),
-  listBooks: async () => [],
+  listBooks: async () => [...stored],
   purgeExpired: async () => undefined,
+  markRemoved: async () => undefined,
+  restoreBook: async () => undefined,
   getEntry: async () => undefined,
-  loadFile: async (id: string) => (id === "own" ? new Blob(["x"]) : undefined),
+  loadFile: async (id: string) => (id === "own" || id === "kept" ? new Blob(["x"]) : undefined),
   saveBook: async (_file: Blob, name: string) => ({ entry: { id: name }, kept: true }),
 }));
 vi.mock("../src/reader/Reader.tsx", () => ({
@@ -105,6 +112,7 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root?.unmount());
   root = null;
+  stored.length = 0;
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
@@ -187,6 +195,96 @@ it("keeps the address of an embedded book, also when it failed", async () => {
   await fail(0);
   vi.advanceTimersByTime(3000);
   expect(address()).toBe("/?url=https%3A%2F%2Fexample.com%2Fshared.epub&embed=1");
+});
+
+const INVALID = "Enter a link that starts with http:// or https://.";
+const keep = (sourceUrl: string) =>
+  stored.push({ id: "kept", name: "kept", title: "Kept", author: "", format: "epub", sourceUrl });
+const alert = () => document.querySelector('[role="alert"]')?.textContent?.trim() ?? null;
+
+it.each(["www.example.com/book.epub", "javascript%3Aalert(1)"])(
+  "says on the start page that the link to %s is wrong and then drops it",
+  async (wrong) => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await load(`/?url=${wrong}`);
+    expect(alert()).toBe(INVALID);
+    expect(document.querySelector(".pt-library")).not.toBeNull();
+    expect(urls()).toEqual([]);
+    vi.advanceTimersByTime(3000);
+    expect(address()).toBe("/");
+  },
+);
+
+it("scrolls to the message, which a phone shows below the fold", async () => {
+  const scrolled: unknown[] = [];
+  Element.prototype.scrollIntoView = function (options) {
+    scrolled.push([this.textContent, options]);
+  };
+  await load("/?url=www.example.com/book.epub#/home");
+  Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+  expect(scrolled).toEqual([[INVALID, { block: "nearest" }]]);
+});
+
+it("keeps an embedded frame with a wrong link a small frame that says so", async () => {
+  await load("/?url=www.example.com/book.epub&embed=1");
+  expect(document.querySelector("#ui")?.textContent?.trim()).toBe(INVALID);
+  expect(document.querySelector(".pt-embed-status")).not.toBeNull();
+  expect(document.querySelector(".pt-library")).toBeNull();
+  expect(urls()).toEqual([]);
+});
+
+it("says that a wrong link handed to the running app is wrong", async () => {
+  await load("/#/library");
+  await send({ targetURL: "http://localhost:3000/?url=www.example.com/book.epub" });
+  expect(alert()).toBe(INVALID);
+});
+
+it("starts without a message when the address holds no link", async () => {
+  await load("/");
+  expect(alert()).toBeNull();
+  expect(document.querySelector(".pt-library")).not.toBeNull();
+});
+
+it("opens the stored book at the shared place when the download fails", async () => {
+  keep("https://EXAMPLE.com/shared.epub");
+  await load(`${SHARED}&at=3.500`);
+  expect(urls()).toEqual([LINK]);
+  expect(shown()).toBeNull();
+  await fail(0);
+  expect(shown()).toBe("kept 3/0.5");
+  expect(address()).toBe("/#/read/kept");
+  expect(alert()).toBeNull();
+});
+
+it("takes back the removal of a book whose link is opened again, also when it was typed differently", async () => {
+  keep("https://EXAMPLE.com/shared.epub");
+  await load("/#/library");
+  const undo = () => document.querySelector(".pt-undo-item") !== null;
+  await act(async () => document.querySelector<HTMLButtonElement>(".pt-book-remove")!.click());
+  expect(undo()).toBe(true);
+  await send({ targetURL: TARGET });
+  await act(async () => window.history.back());
+  await act(async () =>
+    [...document.querySelectorAll("button")].find(({ textContent }) => textContent === "Cancel")?.click(),
+  );
+  await settle();
+  expect(document.querySelector(".pt-library")).not.toBeNull();
+  expect(undo()).toBe(false);
+});
+
+it("opens the downloaded book although an older one is stored", async () => {
+  keep(LINK);
+  await load(SHARED);
+  await finish(0, "newer");
+  expect(shown()).toBe("newer 0/0");
+});
+
+it("keeps the library out of an embedded frame whose download fails", async () => {
+  keep(LINK);
+  await load(`${SHARED}&embed=1`);
+  await fail(0);
+  expect(shown()).toBeNull();
+  expect(alert()).toBe("The link is dead.");
 });
 
 it("opens a link clicked again after a reload, which hands over nothing", async () => {

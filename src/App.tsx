@@ -14,12 +14,15 @@ import { getEntry, listBooks, loadFile, saveBook, type LibraryEntry } from "./li
 import { placeInBook } from "./library/placeInBook.ts";
 import { placeKeeper, type PlaceKeeper } from "./library/placeKeeper.ts";
 import { startPlace } from "./library/startPlace.ts";
+import { storedCopy } from "./library/storedCopy.ts";
 import { thumbnail } from "./library/thumbnail.ts";
 import { useRemovedBooks } from "./library/useRemovedBooks.ts";
 import { BUILT_IN_PLUGINS } from "./plugins/builtIn.ts";
 import { onLaunch, startedByNavigation } from "./pwa.ts";
+import { isSameAddress } from "./remote/allowedUrl.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
+import { freshOrStored } from "./remote/freshOrStored.ts";
 import { describeProgress } from "./remote/progress.ts";
 import { useOpening, type OpeningTask } from "./remote/useOpening.ts";
 import { placeOfferPlugin, type OfferedPlace } from "./reader/PlaceOffer.tsx";
@@ -251,17 +254,22 @@ export function App() {
   );
 
   const openRemote = useCallback(
-    (url: string, at?: Location | null, embed?: boolean) => {
+    (url: string | null, at?: Location | null, embed?: boolean) => {
       setProblem(null);
-      if (!embed) bringBack((entry) => entry.sourceUrl === url);
+      if (url && !embed) bringBack(({ sourceUrl }) => !!sourceUrl && isSameAddress(sourceUrl, url));
       return run(t("app.downloading"), async (task) => {
-        const { blob, name } = await fetchBook(
-          url,
-          (loaded, total) =>
-            task.show(describeProgress(loaded, total), total ? Math.min(1, loaded / total) : null),
-          downloadProxy,
-          task.signal,
-        );
+        if (url === null) throw new Error(t("error.invalidLink"));
+        const download = () =>
+          fetchBook(
+            url,
+            (loaded, total) =>
+              task.show(describeProgress(loaded, total), total ? Math.min(1, loaded / total) : null),
+            downloadProxy,
+            task.signal,
+          );
+        const { blob, name } = embed
+          ? await download()
+          : await freshOrStored(download, () => storedCopy(url), task.signal);
         await showBook(task, blob, name, { sourceUrl: url, at, embed });
       });
     },

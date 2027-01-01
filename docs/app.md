@@ -125,7 +125,12 @@
   bytes loaded in the busy status, and passes the blob to `openFile`. The link leaves the address when a book opens,
   before `#/read/<id>` is added, so browser Back and a later reload do not open it again. After a failed download it
   leaves 3 seconds later: Safari fails a running download when the page reloads, and that reload must still find the
-  link. An embed keeps its address, and a `#/read/<id>` address wins over `?url=`. The library keeps `sourceUrl` in `LibraryEntry`. Errors name the cause: not found,
+  link. An embed keeps its address, and a `#/read/<id>` address wins over `?url=`. A link whose `url` is present but is not
+  http(s), such as one without `https://` or `javascript:`, comes out of `parseLaunchParams` with `url: null`: nothing is
+  fetched and `error.invalidLink` is shown, on the start view (the landing page scrolls to it) or in the small frame of an embed. The library keeps
+  `sourceUrl` in `LibraryEntry`. A link always downloads first, so a newer file at the address is seen; when that fails,
+  `remote/freshOrStored.ts` opens the book the library holds from the same address (`library/storedCopy.ts`, compared with
+  `isSameAddress`), except in an embed, which never reads the library. Errors name the cause: not found,
   refused, over 100 MB, a web page instead of a book, interrupted.
 - **Proxy** (`api/fetch.ts`, Vercel Edge, GET only): it serves only the app itself (`remote/proxyAccess.ts`). A
   request whose `Sec-Fetch-Site` header is present and is not `same-origin` gets 403 and nothing is downloaded, so

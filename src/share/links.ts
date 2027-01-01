@@ -2,7 +2,7 @@ import type { Location } from "../book/types.ts";
 import { parseHttpUrl } from "../remote/allowedUrl.ts";
 
 export interface LaunchParams {
-  url: string;
+  url: string | null;
   at: Location | null;
   embed: boolean;
 }
@@ -23,9 +23,13 @@ const hashParams = (hash: string) => {
 export function parseLaunchParams(search: string, hash: string): LaunchParams | null {
   if (hash.startsWith("#/read/")) return null;
   const params = hashParams(hash) ?? new URLSearchParams(search);
-  const url = parseHttpUrl(params.get("url") ?? "");
-  if (!url) return null;
-  return { url: url.href, at: parseAt(params.get("at")), embed: params.get("embed") === "1" };
+  const address = params.get("url");
+  if (address === null) return null;
+  return {
+    url: parseHttpUrl(address)?.href ?? null,
+    at: parseAt(params.get("at")),
+    embed: params.get("embed") === "1",
+  };
 }
 
 export function parseLaunchTarget(target: string | null | undefined, origin: string): LaunchParams | null {

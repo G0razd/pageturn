@@ -38,6 +38,11 @@ export const parseHttpUrl = (raw: string): URL | null => {
   }
 };
 
+export function isSameAddress(one: string, other: string) {
+  const address = parseHttpUrl(one)?.href;
+  return address !== undefined && address === parseHttpUrl(other)?.href;
+}
+
 const privateIPv4 = (host: string) => {
   const parts = host.split(".").map(Number);
   const [a = 0, b = 0] = parts;
