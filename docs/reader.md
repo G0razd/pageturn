@@ -381,12 +381,15 @@ stays clear of the native menu (`placeFloating`). It hides on collapse, scroll, 
 
 Tests: `test/{lookupLanguage,lookupText,lookupParsers}.test.ts` (fixtures shaped like the real API responses).
 
-## Copy (`copyText.ts`)
+## Copy (`copyText.ts`, `selectionText.ts`)
 
 Copying a selection anywhere in the reader puts only plain text on the clipboard (`copyAsPlainText` on the root
-`onCopy`): no theme colours, fonts or HTML. `plainCopyText` drops soft hyphens and zero-width characters, turns
+`onCopy`): no theme colours, fonts or HTML. `plainCopyText` drops soft hyphens, zero-width spaces, word
+joiners and byte order marks, but keeps U+200C and U+200D, which Persian, Hindi and joined emoji are spelled with. It turns
 non-breaking and other odd spaces into one space, trims each line and keeps at most one blank line between
-paragraphs. Inputs and text areas keep the browser's own copy. It also covers PDF text-layer selections. Tests: `test/copyText.test.ts`.
+paragraphs. Inputs and text areas keep the browser's own copy. It also covers PDF text-layer selections.
+`selectionText` takes the browser's text of a selection, unless the selection holds a formula: then the text comes from
+its DOM, with each formula as a line (`mathLine`, below). The selection bar uses it too. Tests: `test/{copyText,selectionText}.test.ts`.
 
 ## Export and convert (`src/export/`)
 
@@ -418,6 +421,9 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   (only http, mailto, tel), nested lists, blockquotes, code; a heading is always one line, and text that
   Markdown would read as markup (`<`, or `#`, `>`, `-`, `+`, `1.` at the start of a line) gets a backslash; images are
   dropped unless `imageName` names them.
+- **Formulas** (`mathLine.ts`): TXT, Markdown and copied text write MathML as one line: `(a)/(b)`, `a^b`, `a_b`, `sqrt(a)`,
+  `root(3)(a)`, a matrix as `a b; c d`. A part of more than one sign gets brackets, an element it does not know keeps its
+  text, and a formula with `display="block"` gets its own line. HTML and EPUB keep the MathML. Tests: `test/mathLine.test.ts`.
 - **HTML** (`html.ts`): one file, default css then the book css, title, toc, chapters; `blob:` images are fetched
   and inlined as data URLs, failed ones removed. Each chapter section has the class `book-content`, so the scoped book
   css applies. **EPUB** (`epub.ts`): EPUB 3 zipped with `fflate`, `mimetype` first

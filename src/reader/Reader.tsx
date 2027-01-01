@@ -24,7 +24,7 @@ import { Icon } from "../ui/Icon.tsx";
 import { ChromeIcon } from "./ChromeIcons.tsx";
 import { ActionButton, MoreMenu } from "./MoreMenu.tsx";
 import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
-import { copyAsPlainText } from "./copyText.ts";
+import { copyAsPlainText } from "./selectionText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
 import { keyStep, pageStep } from "./pageKeys.ts";

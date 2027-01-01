@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { plainCopyText } from "../reader/copyText.ts";
+import { selectionText } from "../reader/selectionText.ts";
 import { offsetsIn } from "../reader/textRange.ts";
 import { contributions, type ActivePlugin } from "./registry.ts";
 import {
@@ -43,7 +44,7 @@ function readSelection(reader: HTMLElement | null): Snapshot | null {
   const node = range.commonAncestorContainer;
   const element = node instanceof Element ? node : node.parentElement;
   if (!element?.closest(HOST_SELECTOR) || !reader?.contains(element)) return null;
-  const text = normalizeSelection(selection.toString());
+  const text = normalizeSelection(selectionText(selection));
   if (!text || text.length > SELECTION_MAX_CHARS) return null;
   const rect = range.getBoundingClientRect();
   if (rect.width === 0 && rect.height === 0) return null;

@@ -15,6 +15,12 @@ describe("fold", () => {
 });
 
 describe("findInText", () => {
+  it("finds a Persian word typed without its joiner", () => {
+    const word = "\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645";
+    const typed = "\u0645\u06CC\u062E\u0648\u0627\u0647\u0645";
+    expect(findInText(0, `. ${word} .`, typed, 10).map((hit) => hit.match)).toEqual([word]);
+  });
+
   const source = "Alice was beginning to get very tired.\nThe Rabbit said: ALICE!";
 
   it("finds every match ignoring case and returns source offsets", () => {

@@ -30,6 +30,12 @@ const TABLE =
 
 const RTF_TABLE = String.raw`{\rtf1\ansi\pard Before\par\trowd\cellx1000\cellx2000\pard\intbl Name\cell Age\cell\row\trowd\cellx1000\cellx2000\pard\intbl John\cell 42\cell\row\pard After\par}`;
 
+const FORMULAS =
+  "<p>Speed <math><mi>v</mi><mo>=</mo><mfrac><mi>s</mi><mi>t</mi></mfrac></math> and <math><msub><mi>a</mi><mn>1</mn></msub></math>.</p>" +
+  '<p>So<math display="block"><msup><mi>b</mi><mn>2</mn></msup></math>holds.</p>';
+const PERSIAN = "\u0645\u06CC\u200C\u062E\u0648\u0627\u0647\u0645";
+const FAMILY = "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}";
+
 const LINES_IN_ITALICS = "<p><i>First line<br/>second line</i></p>";
 const OLD_WRAPPERS =
   '<font size="3"><p>One</p><p>Two</p></font><center>Three</center><center>Four</center>Five';
@@ -72,12 +78,29 @@ describe("bookToText", () => {
     );
   });
 
+  it("writes a formula as a line of text, a displayed one on its own line", () => {
+    expect(textOf(FORMULAS)).toBe("Speed v=(s)/(t) and a_1.\n\nSo\nb^2\nholds.");
+  });
+
+  it("does not repeat a title that holds a formula", () => {
+    const heading = "<h2>Area <math><msup><mi>r</mi><mn>2</mn></msup></math></h2><p>Text</p>";
+    expect(textOf(heading, "Area r2")).toBe("Area r^2\n\nText");
+  });
+
+  it("keeps the joiners of Persian words and emoji", () => {
+    expect(textOf(`<p>${PERSIAN} ${FAMILY}</p>`)).toBe(`${PERSIAN} ${FAMILY}`);
+  });
+
   it("does not repeat a title the chapter already starts with", () => {
     expect(bookToText(book).match(/Two/g)).toHaveLength(1);
   });
 });
 
 describe("htmlToMarkdown", () => {
+  it("writes a formula as a line of text, a displayed one on its own line", () => {
+    expect(htmlToMarkdown(FORMULAS)).toBe("Speed v=(s)/(t) and a\\_1.\n\nSo  \nb^2  \nholds.");
+  });
+
   it("keeps line breaks and paragraphs inside inline elements", () => {
     expect(htmlToMarkdown(LINES_IN_ITALICS)).toBe("*First line  \nsecond line*");
     expect(htmlToMarkdown(OLD_WRAPPERS)).toBe("One\n\nTwo\n\nThree\n\nFour\n\nFive");

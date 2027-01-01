@@ -1,6 +1,7 @@
 import type { PagedBook } from "../book/types.ts";
 import { plainCopyText } from "../reader/copyText.ts";
 import { BLOCK_TAGS, SKIPPED_TAGS, isDataTable, parseBody, rawText, tableRows } from "./dom.ts";
+import { formulaText } from "./mathLine.ts";
 import { titlesInText, type ExportBook } from "./model.ts";
 
 export interface ProgressOptions {
@@ -14,7 +15,7 @@ const singleLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 const withoutSpaces = (text: string) => text.replace(/\s+/g, "");
 
-function textBlocks(root: Node): string[] {
+export function textBlocks(root: Node, formula: (math: Element) => string = formulaText): string[] {
   const blocks: string[] = [];
   let buffer = "";
   const push = (text: string) => {
@@ -29,6 +30,7 @@ function textBlocks(root: Node): string[] {
       if (node.nodeType === Node.TEXT_NODE) buffer += (node.textContent ?? "").replace(/\s+/g, " ");
       if (!(node instanceof Element) || SKIPPED_TAGS.has(node.localName)) continue;
       if (node.localName === "br") buffer += "\n";
+      else if (node.localName === "math") buffer += formula(node);
       else if (BLOCK_TAGS.has(node.localName)) {
         flush();
         block(node);
@@ -52,15 +54,25 @@ function textBlocks(root: Node): string[] {
   return blocks;
 }
 
+const unformattedMath = (math: Element) => math.textContent ?? "";
+
+function startsWithTitle(body: HTMLElement, blocks: string[], title: string): boolean {
+  const isTitle = (block = "") => withoutSpaces(block) === withoutSpaces(title);
+  return (
+    isTitle(blocks[0]) || (!!body.querySelector("math") && isTitle(textBlocks(body, unformattedMath)[0]))
+  );
+}
+
 const cellText = (cell: Element) => singleLine(textBlocks(cell).join(" "));
 
 export function bookToText(book: ExportBook): string {
   const parts = [plainCopyText(book.title), plainCopyText(book.author)];
   const titles = titlesInText(book);
   for (const [index, chapter] of book.chapters.entries()) {
-    const blocks = textBlocks(parseBody(chapter.html));
+    const body = parseBody(chapter.html);
+    const blocks = textBlocks(body);
     const title = titles[index]!;
-    if (withoutSpaces(blocks[0] ?? "") !== withoutSpaces(title)) parts.push(title);
+    if (!startsWithTitle(body, blocks, title)) parts.push(title);
     parts.push(...blocks);
   }
   return parts.filter(Boolean).join("\n\n");

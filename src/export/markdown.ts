@@ -1,5 +1,6 @@
 import { BLOCK_TAGS, SKIPPED_TAGS, hasBlocks, isDataTable, parseBody, rawText, tableRows } from "./dom.ts";
 import { plainCopyText } from "../reader/copyText.ts";
+import { formulaText } from "./mathLine.ts";
 import { titlesInText, type ExportBook } from "./model.ts";
 
 export interface MarkdownOptions {
@@ -54,6 +55,7 @@ function inline(node: Node, context: Context): string {
   const tag = node.localName;
   if (SKIPPED_TAGS.has(tag)) return "";
   if (tag === "br") return "\n";
+  if (tag === "math") return escapeInline(formulaText(node));
   if (tag === "img") {
     const name = context.options.imageName?.(node.getAttribute("src") ?? "", context.images++);
     if (!name) return "";
