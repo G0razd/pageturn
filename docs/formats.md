@@ -86,6 +86,11 @@ files opens. The protection is only recognised, never removed. Tests: `test/prot
 An EPUB's reading order can name an item that is not in the manifest. foliate leaves it out of `sections` but counts it
 in `resources.spine`, so `openEpub` drops it there too; links and contents entries then open the chapter they name.
 
+An EPUB formula written with a prefix (`<m:math>`, `<mml:math>`) loses the prefix before foliate reads the file
+(`mathPrefixes.ts#plainMathTags`), since DOMPurify keeps only plain MathML tags. The declaration of the prefix goes too:
+with it, writing the page back to text would put the prefix on again, even on formulas written without one. A prefix that
+is used but never declared is handled the same way. Tests: `test/mathPrefixes.test.ts`.
+
 A contents entry without text (an empty link, a link that holds only a picture) is listed as "Untitled".
 
 A chapter's `text` is the `textContent` of the sanitised HTML. Search offsets index into it, and `textRange`
