@@ -361,6 +361,8 @@ export const nl: Messages = {
     "Het wachtwoord wordt alleen op dit apparaat gebruikt en niet opgeslagen. De volgende keer dat je de pdf opent, typ je het opnieuw.",
   "pdf.encrypted": "Deze pdf vraagt om een wachtwoord. Sla een kopie zonder wachtwoord op en open die.",
   "error.djvuDecoder": "De DjVu-decoder kon niet worden geladen.",
+  "error.needsConnection":
+    "Pageturn heeft een internetverbinding nodig wanneer het dit type bestand voor het eerst opent. Maak verbinding en open het bestand opnieuw.",
   "error.invalidLink": "Voer een link in die begint met http:// of https://.",
   "error.unreachable": "De link is niet bereikbaar. Controleer het adres en je verbinding.",
   "error.notFound": "De link is niet gevonden (HTTP 404).",

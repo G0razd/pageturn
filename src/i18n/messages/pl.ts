@@ -382,6 +382,8 @@ export const pl: Messages = {
     "Hasło jest używane tylko na tym urządzeniu i nie jest zapisywane. Przy następnym otwarciu pliku PDF wpiszesz je ponownie.",
   "pdf.encrypted": "Ten plik PDF wymaga hasła. Zapisz kopię bez hasła i otwórz ją.",
   "error.djvuDecoder": "Nie udało się załadować dekodera DjVu.",
+  "error.needsConnection":
+    "Gdy Pageturn otwiera ten typ pliku po raz pierwszy, potrzebuje połączenia z internetem. Połącz się i otwórz plik ponownie.",
   "error.invalidLink": "Wpisz link zaczynający się od http:// lub https://.",
   "error.unreachable": "Link jest nieosiągalny. Sprawdź adres i połączenie.",
   "error.notFound": "Nie znaleziono linku (HTTP 404).",

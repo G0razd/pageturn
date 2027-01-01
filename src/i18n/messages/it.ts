@@ -360,6 +360,8 @@ export const it: Messages = {
     "La password viene usata solo su questo dispositivo e non viene salvata. Alla prossima apertura del PDF la scriverai di nuovo.",
   "pdf.encrypted": "Questo PDF richiede una password. Salva una copia senza password e apri quella.",
   "error.djvuDecoder": "Impossibile caricare il decodificatore DjVu.",
+  "error.needsConnection":
+    "Pageturn ha bisogno di una connessione a Internet la prima volta che apre questo tipo di file. Connettiti, poi apri di nuovo il file.",
   "error.invalidLink": "Inserisci un link che inizi con http:// o https://.",
   "error.unreachable": "Impossibile raggiungere il link. Controlla l’indirizzo e la connessione.",
   "error.notFound": "Link non trovato (HTTP 404).",

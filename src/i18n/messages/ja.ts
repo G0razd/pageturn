@@ -357,6 +357,8 @@ export const ja: Messages = {
   "pdf.encrypted":
     "この PDF にはパスワードが必要です。パスワードなしのコピーを保存して、そちらを開いてください。",
   "error.djvuDecoder": "DjVu デコーダーを読み込めませんでした。",
+  "error.needsConnection":
+    "この種類のファイルを初めて開くときは、インターネット接続が必要です。接続してから、ファイルをもう一度開いてください。",
   "error.invalidLink": "http:// または https:// で始まるリンクを入力してください。",
   "error.unreachable": "リンク先に接続できませんでした。アドレスとネットワーク接続を確認してください。",
   "error.notFound": "リンクが見つかりませんでした（HTTP 404）。",

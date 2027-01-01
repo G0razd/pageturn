@@ -363,6 +363,8 @@ export const de: Messages = {
     "Das Passwort wird nur auf diesem Gerät verwendet und nicht gespeichert. Beim nächsten Öffnen gibst du es wieder ein.",
   "pdf.encrypted": "Dieses PDF braucht ein Passwort. Speichere eine Kopie ohne Passwort und öffne diese.",
   "error.djvuDecoder": "Der DjVu-Decoder konnte nicht geladen werden.",
+  "error.needsConnection":
+    "Wenn Pageturn diesen Dateityp zum ersten Mal öffnet, braucht es eine Internetverbindung. Stelle eine Verbindung her und öffne die Datei dann noch einmal.",
   "error.invalidLink": "Gib einen Link ein, der mit http:// oder https:// beginnt.",
   "error.unreachable": "Der Link ist nicht erreichbar. Prüfe die Adresse und deine Verbindung.",
   "error.notFound": "Der Link wurde nicht gefunden (HTTP 404).",

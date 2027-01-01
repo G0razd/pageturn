@@ -356,6 +356,8 @@ export const en = {
     "The password is used only on this device and is not saved. Next time you open the PDF, you will type it again.",
   "pdf.encrypted": "This PDF needs a password. Save a copy without the password and open that one.",
   "error.djvuDecoder": "The DjVu decoder could not be loaded.",
+  "error.needsConnection":
+    "Pageturn needs an internet connection the first time it opens this type of file. Connect, then open the file again.",
   "error.invalidLink": "Enter a link that starts with http:// or https://.",
   "error.unreachable": "The link could not be reached. Check the address and your connection.",
   "error.notFound": "The link was not found (HTTP 404).",

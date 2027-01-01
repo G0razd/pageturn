@@ -359,6 +359,8 @@ export const pt: Messages = {
     "A senha é usada só neste dispositivo e não é salva. Na próxima vez que abrir o PDF, você vai digitá-la de novo.",
   "pdf.encrypted": "Este PDF precisa de uma senha. Salve uma cópia sem senha e abra essa cópia.",
   "error.djvuDecoder": "Não foi possível carregar o decodificador de DjVu.",
+  "error.needsConnection":
+    "O Pageturn precisa de conexão com a internet na primeira vez que abre este tipo de arquivo. Conecte-se e abra o arquivo novamente.",
   "error.invalidLink": "Digite um link que comece com http:// ou https://.",
   "error.unreachable": "Não foi possível acessar o link. Verifique o endereço e sua conexão.",
   "error.notFound": "O link não foi encontrado (HTTP 404).",

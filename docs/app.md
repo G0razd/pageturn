@@ -99,7 +99,12 @@
   store shows the how-to-add steps and the accepted formats. The rules are pure in `library/shelf.ts`; tests:
   `test/shelf.test.ts`. `ui/SiteFooter.tsx` (feature request, credit, source) closes both views.
 - **PWA** (`vite.config.ts`): vite-plugin-pwa `generateSW` precaches the app, including the pdf.js worker, and
-  caches Google Fonts, the sample book and the PDF character maps a book needed at runtime.
+  caches Google Fonts, the RAR and DjVu decoders, the sample book and the PDF character maps a book needed at runtime.
+  The fonts stylesheet and its `preconnect` in `index.html` need `crossorigin`: without it the service worker gets an
+  answer it cannot read and does not store it. On a first visit the page loads before there is a service worker, so it takes
+  over the open page (`clientsClaim`) and `fontCache.ts` asks for the stylesheet, Inter and Literata (upright and
+  italic, for the letters on the page) once more. Letters of another script are stored when a book first needs them.
+  Tests: `test/fontCache.test.ts`.
   `file_handlers` plus `launchQueue` (`pwa.ts`) let an installed app open every picker format from the OS (Open with). The running app also gets a clicked share link
   there: `launch_handler` only focuses the window, so `onLaunch` reads the link from `targetURL` (this site only,
   never as an embed). The browser also

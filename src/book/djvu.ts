@@ -1,5 +1,5 @@
 import { t } from "../i18n/translate.ts";
-import { BookError } from "./bookError.ts";
+import { BookError, decoderUnavailable } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
 import type { PagedBook, TocItem } from "./types.ts";
@@ -22,7 +22,7 @@ function loadDjvuScript(): Promise<void> {
     script.onerror = () => {
       scriptLoaded = null;
       script.remove();
-      reject(new BookError(t("error.djvuDecoder")));
+      reject(decoderUnavailable(new Error(`${url} could not be loaded`)));
     };
     document.head.append(script);
   });

@@ -2,6 +2,7 @@
 import { strToU8, zipSync } from "fflate";
 import { createExtractorFromData, UnrarError } from "node-unrar-js";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { configureAssets } from "../src/book/assets.ts";
 import { openBook } from "../src/book/open.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
 import { pdfFile, prepareNodePdf } from "./pdfFile.ts";
@@ -124,11 +125,67 @@ describe("an archive with a password", () => {
   });
 });
 
-it("does not blame the file when a part of the app cannot be loaded", async () => {
-  vi.stubGlobal("fetch", async () => {
+describe("a format whose decoder cannot be loaded", () => {
+  const NEEDS_CONNECTION =
+    "Pageturn needs an internet connection the first time it opens this type of file. Connect, then open the file again.";
+  const DJVU = strToU8("AT&TFORM\x00\x00\x00\x00DJVU rest", true);
+  const offline = async () => {
     throw new TypeError("Failed to fetch");
+  };
+  const answerScript = (event: "load" | "error") =>
+    vi.spyOn(document.head, "append").mockImplementation((script) => {
+      queueMicrotask(() => (script as HTMLScriptElement).dispatchEvent(new Event(event)));
+    });
+
+  it("asks for a connection for a CBR, then opens it once the connection is back", async () => {
+    vi.stubGlobal("fetch", offline);
+    const failure = await failureOf(RAR, "tales.cbr");
+    expect(failure.message).toBe(NEEDS_CONNECTION);
+    expect(failure.cause).toBeInstanceOf(TypeError);
+
+    vi.stubGlobal("fetch", async () => new Response("wasm"));
+    vi.mocked(createExtractorFromData).mockResolvedValue({
+      extract: () => ({ files: [{ fileHeader: { name: "tales.txt", flags: {} }, extraction: STORY }] }),
+    } as never);
+    expect((await openBook(file(RAR), "tales.cbr")).format).toBe("txt");
   });
-  const failure = await failureOf(RAR, "tales.cbr");
-  expect(failure.message).toBe("Failed to fetch");
-  expect(failure.cause).toBeInstanceOf(TypeError);
+
+  it("asks for a connection when the address of the decoder answers with an error page", async () => {
+    vi.stubGlobal("fetch", async () => new Response("<html>", { status: 503 }));
+    expect((await failureOf(RAR, "tales.rar")).message).toBe(NEEDS_CONNECTION);
+  });
+
+  it("asks for a connection for a DjVu, then opens it once the connection is back", async () => {
+    configureAssets({ djvuScript: "/djvu.js" });
+    const append = answerScript("error");
+    expect((await failureOf(DJVU, "tales.djvu")).message).toBe(NEEDS_CONNECTION);
+    append.mockRestore();
+
+    const task = (value: unknown) => ({ run: async () => value });
+    vi.stubGlobal("DjVu", {
+      Worker: class {
+        createDocument = async () => undefined;
+        terminate = () => undefined;
+        doc = { getPagesQuantity: () => task(3), getContents: () => task(null) };
+      },
+    });
+    const working = answerScript("load");
+    expect(await openBook(file(DJVU), "tales.djvu")).toMatchObject({ format: "djvu", pageCount: 3 });
+    working.mockRestore();
+  });
+
+  it("still names a damaged DjVu as damaged", async () => {
+    configureAssets({ djvuScript: "/djvu.js" });
+    const working = answerScript("load");
+    vi.stubGlobal("DjVu", {
+      Worker: class {
+        createDocument = async () => {
+          throw new Error("bad chunk");
+        };
+        terminate = () => undefined;
+      },
+    });
+    expect((await failureOf(DJVU, "tales.djvu")).message).toBe(DAMAGED);
+    working.mockRestore();
+  });
 });

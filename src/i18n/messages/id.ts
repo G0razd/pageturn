@@ -358,6 +358,8 @@ export const id: Messages = {
     "Kata sandi hanya digunakan di perangkat ini dan tidak disimpan. Saat membuka PDF ini lagi, Anda perlu mengetiknya kembali.",
   "pdf.encrypted": "PDF ini memerlukan kata sandi. Simpan salinan tanpa kata sandi, lalu buka salinan itu.",
   "error.djvuDecoder": "Dekoder DjVu tidak dapat dimuat.",
+  "error.needsConnection":
+    "Pageturn memerlukan koneksi internet saat pertama kali membuka jenis berkas ini. Sambungkan ke internet, lalu buka kembali berkasnya.",
   "error.invalidLink": "Masukkan tautan yang diawali http:// atau https://.",
   "error.unreachable": "Tautan tidak dapat dijangkau. Periksa alamat dan koneksi Anda.",
   "error.notFound": "Tautan tidak ditemukan (HTTP 404).",

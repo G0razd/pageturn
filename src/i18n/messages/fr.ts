@@ -364,6 +364,8 @@ export const fr: Messages = {
     "Le mot de passe sert uniquement sur cet appareil et n’est pas enregistré. Vous le saisirez à nouveau à la prochaine ouverture du PDF.",
   "pdf.encrypted": "Ce PDF demande un mot de passe. Enregistrez une copie sans mot de passe et ouvrez-la.",
   "error.djvuDecoder": "Le décodeur DjVu n’a pas pu être chargé.",
+  "error.needsConnection":
+    "Pageturn a besoin d’une connexion Internet la première fois qu’il ouvre ce type de fichier. Connectez-vous, puis ouvrez à nouveau le fichier.",
   "error.invalidLink": "Saisissez un lien commençant par http:// ou https://.",
   "error.unreachable": "Le lien est inaccessible. Vérifiez l’adresse et votre connexion.",
   "error.notFound": "Le lien est introuvable (HTTP 404).",

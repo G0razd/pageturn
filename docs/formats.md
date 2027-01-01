@@ -265,7 +265,9 @@ way, so the book type is decided after listing the entries (a ZIP named `.cbz` s
 6. Otherwise an error lists what was found (`3 × .xyz`).
 
 The RAR wasm (~200 kB) is excluded from the workbox precache and cached at runtime (`cacheName: "wasm"`). A ZIP or
-RAR with a password says so (`error.archiveLocked`, see below).
+RAR with a password says so (`error.archiveLocked`, see below). The RAR and DjVu decoders are therefore needed online once:
+when one cannot be loaded, `decoderUnavailable` asks for a connection (`error.needsConnection`), and the next try loads it
+again without a reload.
 
 ## Files that do not open (`bookError.ts`)
 
@@ -274,7 +276,7 @@ for every case the app can explain (unsupported, empty, copy-protected, password
 a damaged or cut-off file: `openingError` logs it and throws `error.damaged` with the original as `cause`. So a new
 message of our own must be a `BookError`, or the reader sees "damaged" instead.
 
-A part of the app that cannot be loaded (a lazy chunk, the RAR wasm, the pdf.js worker) is not the file's fault: wrap
+A part of the app that cannot be loaded (a lazy chunk, the pdf.js worker) is not the file's fault: wrap
 its promise in `loadPart`, which keeps the original message. Tests: `test/damagedFile.test.ts`, `test/pdfWorker.test.ts`.
 
 ## PDF (`src/book/pdf.ts`)

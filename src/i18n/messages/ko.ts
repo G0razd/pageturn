@@ -350,6 +350,8 @@ export const ko: Messages = {
     "암호는 이 기기에서만 사용되며 저장되지 않습니다. 다음에 PDF를 열 때 다시 입력해야 합니다.",
   "pdf.encrypted": "이 PDF를 열려면 암호가 필요합니다. 암호가 없는 사본을 저장한 다음 그 파일을 여세요.",
   "error.djvuDecoder": "DjVu 디코더를 불러오지 못했습니다.",
+  "error.needsConnection":
+    "이 유형의 파일을 처음 열 때는 인터넷 연결이 필요합니다. 인터넷에 연결한 다음 파일을 다시 여세요.",
   "error.invalidLink": "http:// 또는 https://로 시작하는 링크를 입력하세요.",
   "error.unreachable": "링크에 연결할 수 없습니다. 주소와 인터넷 연결을 확인하세요.",
   "error.notFound": "링크를 찾을 수 없습니다(HTTP 404).",

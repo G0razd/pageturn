@@ -356,6 +356,8 @@ export const tr: Messages = {
     "Parola yalnızca bu cihazda kullanılır ve kaydedilmez. PDF'yi bir sonraki açışınızda yeniden yazarsınız.",
   "pdf.encrypted": "Bu PDF parola istiyor. Parolasız bir kopyasını kaydedip onu açın.",
   "error.djvuDecoder": "DjVu çözücüsü yüklenemedi.",
+  "error.needsConnection":
+    "Pageturn bu dosya türünü ilk kez açarken internet bağlantısına ihtiyaç duyar. İnternete bağlanın, sonra dosyayı yeniden açın.",
   "error.invalidLink": "http:// veya https:// ile başlayan bir bağlantı girin.",
   "error.unreachable": "Bağlantıya ulaşılamadı. Adresi ve bağlantınızı kontrol edin.",
   "error.notFound": "Bağlantı bulunamadı (HTTP 404).",

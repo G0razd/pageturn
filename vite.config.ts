@@ -6,6 +6,7 @@ import { featureOn } from "./src/features/flags.ts";
 import { missingOperator } from "./src/features/operator.ts";
 import { withVisitCounter } from "./src/features/visitCounter.ts";
 import { FILE_TYPES, fileHandlers } from "./src/fileTypes.ts";
+import { FONT_ADDRESS } from "./src/fontAddress.ts";
 
 const SEO_PAGE_PATH =
   /^\/(?:mobi-reader|epub-reader|azw3-reader|pdf-reader|djvu-reader|fb2-reader|cbz-cbr-comic-reader|how-to-open-mobi-files|embed-ebook-reader|install-ebook-app|about|support|privacy|terms|convert|blog|[a-z]{2}\/[a-z0-9-]+|[a-z0-9]+-to-[a-z0-9]+)(?:\/|$)/;
@@ -74,6 +75,7 @@ export default defineConfig(({ mode }) => ({
         launch_handler: { client_mode: "focus-existing" },
       },
       workbox: {
+        clientsClaim: true,
         globPatterns: ["**/*.{js,mjs,css,html,svg,png,ico,woff2}"],
         globIgnores: [
           "**/unrar*.wasm",
@@ -92,7 +94,7 @@ export default defineConfig(({ mode }) => ({
         navigateFallbackDenylist: [/^\/api\//, /^\/vendor\//, SEO_PAGE_PATH],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,
+            urlPattern: FONT_ADDRESS,
             handler: "CacheFirst",
             options: {
               cacheName: "fonts",

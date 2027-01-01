@@ -383,6 +383,8 @@ export const sk: Messages = {
     "Heslo sa použije len v tomto zariadení a neuloží sa. Pri ďalšom otvorení PDF ho zadáte znova.",
   "pdf.encrypted": "Toto PDF je chránené heslom. Uložte si kópiu bez hesla a otvorte ju.",
   "error.djvuDecoder": "Dekodér DjVu sa nepodarilo načítať.",
+  "error.needsConnection":
+    "Keď Pageturn otvára tento typ súboru prvýkrát, potrebuje pripojenie k internetu. Pripojte sa a otvorte súbor znova.",
   "error.invalidLink": "Zadajte odkaz, ktorý začína na http:// alebo https://.",
   "error.unreachable": "Odkaz nie je dostupný. Skontrolujte adresu a pripojenie.",
   "error.notFound": "Odkaz sa nenašiel (HTTP 404).",

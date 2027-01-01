@@ -339,6 +339,7 @@ export const zh: Messages = {
   "password.note": "密码仅在此设备上使用，不会保存。下次打开此 PDF 时需要重新输入。",
   "pdf.encrypted": "此 PDF 需要密码。请保存一份不带密码的副本，然后打开该副本。",
   "error.djvuDecoder": "无法加载 DjVu 解码器。",
+  "error.needsConnection": "Pageturn 首次打开此类文件时需要连接互联网。请连接网络，然后重新打开文件。",
   "error.invalidLink": "请输入以 http:// 或 https:// 开头的链接。",
   "error.unreachable": "无法访问该链接。请检查地址和网络连接。",
   "error.notFound": "找不到该链接（HTTP 404）。",

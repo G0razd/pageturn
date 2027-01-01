@@ -6,6 +6,8 @@ export class BookError extends Error {
 
 export const lockedArchive = (cause: unknown) => new BookError(t("error.archiveLocked"), { cause });
 
+export const decoderUnavailable = (cause: unknown) => new BookError(t("error.needsConnection"), { cause });
+
 export function openingError(failure: unknown): BookError {
   if (failure instanceof BookError) return failure;
   console.error(failure);
