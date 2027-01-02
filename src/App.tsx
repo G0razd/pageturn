@@ -19,6 +19,7 @@ import { thumbnail } from "./library/thumbnail.ts";
 import { useRemovedBooks } from "./library/useRemovedBooks.ts";
 import { BUILT_IN_PLUGINS } from "./plugins/builtIn.ts";
 import { onLaunch, startedByNavigation } from "./pwa.ts";
+import { holdInUse } from "./pwaUpdate.ts";
 import { isSameAddress } from "./remote/allowedUrl.ts";
 import { EmbedStatus } from "./remote/EmbedStatus.tsx";
 import { fetchBook } from "./remote/fetchBook.ts";
@@ -128,6 +129,9 @@ export function App() {
       window.setTimeout(forgetLaunchLink, FAILED_LINK_KEPT_MS);
     },
   });
+
+  const inUse = [route, reading, convert, opening, question].some((open) => open !== null);
+  useEffect(() => (inUse ? holdInUse() : undefined), [inUse]);
 
   const refresh = useCallback(() => {
     listBooks()

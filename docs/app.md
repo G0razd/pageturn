@@ -111,7 +111,9 @@
   hands over the address the app was started with, but nothing on a reload (measured in Chromium), so only that first
   copy is skipped. Tests: `test/{appLinks,share}.test.*`. A new version never reloads an open book
   (`registerType: "prompt"`, `src/pwaUpdate.ts`, `test/pwaUpdate.test.ts`): it waits until the reader comes back to the
-  library. Hiding the app does not trigger it, because on a phone the file picker hides it too.
+  library. Hiding the app does not trigger it, because on a phone the file picker hides it too. The new version reloads
+  every open tab, so a tab with a book, an opening or the converter holds a Web Lock (`holdInUse` in `App.tsx`) and the
+  update waits until no tab has one. The browser frees the lock of a closed or crashed tab, and no tab has to answer.
 - **File types and icons** (`src/fileTypes.ts`): one table drives the manifest, one `file_handlers` entry per
   type so each gets its own icon (`public/file-icons/<id>.{svg,png,ico}`, not precached). The OS picks the
   default app; Pageturn only becomes the default for a type that had none, so Word documents, ZIP, RAR, TXT and HTML keep theirs (Pageturn is only offered under Open with: nothing in the manifest claims a default, and the icon script only fills Pageturn's own ProgIDs, never an extension's default value or UserChoice).
