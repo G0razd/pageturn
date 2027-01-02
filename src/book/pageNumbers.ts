@@ -1,5 +1,3 @@
-import { PAGE_NUMBER } from "../book/text.ts";
-
 interface NumberLine {
   value: number;
   isRoman: boolean;
@@ -26,6 +24,7 @@ const NEARBY_PAGES = [-2, -1, 1, 2];
 const FIRST_YEAR = 1000;
 const LAST_YEAR = 2100;
 const LONG_RUN = 5;
+const PAGE_NUMBER = /^[-–—.\s]*\d{1,4}[-–—.\s]*$/;
 const ROMAN_PAGE_NUMBER = /^[-–—.\s]*((?=[ivxlc])c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))[-–—.\s]*$/i;
 const ROMAN_VALUES: Record<string, number> = { i: 1, v: 5, x: 10, l: 50, c: 100 };
 
@@ -43,9 +42,15 @@ function numberLine(line: string): NumberLine | null {
 
 export const isNumberLine = (line: string) => numberLine(line) !== null;
 
-export function isPageNumber(line: string, expected: NumberLine | null): boolean {
+function isPageNumber(line: string, expected: NumberLine | null): boolean {
   const found = numberLine(line);
   return !!found && found.value === expected?.value && found.isRoman === expected.isRoman;
+}
+
+export function withoutPageNumber(lines: string[], printed: NumberLine | null): string[] {
+  const edges = [lines.findLastIndex(Boolean), lines.findIndex(Boolean)];
+  const printedAt = edges.find((index) => index >= 0 && isPageNumber(lines[index]!, printed));
+  return printedAt === undefined ? lines : lines.filter((_, index) => index !== printedAt);
 }
 
 function edgeNumbers(lines: string[], page: number): EdgeNumber[] {

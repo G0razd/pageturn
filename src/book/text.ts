@@ -1,4 +1,5 @@
 import { declaredCharset, decodeDamagedUtf8, decodeDeclared, markedCharset } from "./charset.ts";
+import { printedPageNumbers, withoutPageNumber } from "./pageNumbers.ts";
 import { separateParagraphs, SHORT_LINE } from "./paragraphs.ts";
 
 export interface TextSection {
@@ -136,22 +137,21 @@ export function sectionHtml(section: TextSection): string {
   return heading + section.blocks.map(blockHtml).join("");
 }
 
-export const PAGE_NUMBER = /^[-–—.\s]*\d{1,4}[-–—.\s]*$/;
 const CHAPTER_NUMBER = /^\d{1,3}\.?$/;
 export const DIALOGUE_START = /^(?:[“„"–—»]|>>|,,|-\s)/;
 export const SENTENCE_END = /[.!?…:”“"«<]$/;
 const SHORT_LINE_RATIO = 0.6;
+const LONGEST_PAGE = 10_000;
 
-function dropPageNumbers(page: string): string[] {
-  const lines = page
-    .replace(/\r\n?/g, "\n")
-    .split("\n")
-    .map((line) => line.trim());
-  const first = lines.findIndex(Boolean);
-  if (first < 0) return [];
-  const last = lines.length - 1 - [...lines].reverse().findIndex(Boolean);
-  return lines.filter((line, index) => !((index === first || index === last) && PAGE_NUMBER.test(line)));
-}
+const linesOf = (text: string) =>
+  text.trim()
+    ? text
+        .replace(/\r\n?/g, "\n")
+        .split("\n")
+        .map((line) => line.trim())
+    : [];
+
+export const trimmedLines = (text: string) => linesOf(text.trim());
 
 export const median = (values: number[]) => {
   const sorted = [...values].sort((a, b) => a - b);
@@ -246,9 +246,30 @@ const OCR_RULES: JoinRules = {
     (isShortLine(previous.text, typical) && SENTENCE_END.test(previous.text)) || DIALOGUE_START.test(text),
 };
 
+const markHeading = (line: string) => (headingOf(line) ? `# ${line}` : line);
+
+function dropPrinted(pages: string[][]): string[][] | null {
+  const printed = printedPageNumbers(pages.map((lines) => trimmedLines(lines.join("\n")).map(markHeading)));
+  return printed.some(Boolean) ? pages.map((lines, page) => withoutPageNumber(lines, printed[page]!)) : null;
+}
+
+const halvesOf = (lines: string[]) => {
+  const middle = Math.ceil(lines.length / 2);
+  return [lines.slice(0, middle), lines.slice(middle)];
+};
+
+function withoutPageNumbers(texts: string[]): string[][] {
+  const pages = texts.map(linesOf);
+  if (median(texts.map(({ length }) => length)) > LONGEST_PAGE) return pages;
+  const single = dropPrinted(pages);
+  if (single) return single;
+  const spreads = dropPrinted(pages.flatMap(halvesOf));
+  return spreads ? pages.map((_, page) => spreads.slice(page * 2, page * 2 + 2).flat()) : pages;
+}
+
 export function reflowOcrPages(pages: string[]): string {
-  const lines = pages.flatMap((page, index) =>
-    dropPageNumbers(page).map((text): PageLine => ({ text, page: index })),
+  const lines = withoutPageNumbers(pages).flatMap((page, index) =>
+    page.map((text): PageLine => ({ text, page: index })),
   );
   return joinLines(lines, OCR_RULES)
     .map(({ text }) => text)

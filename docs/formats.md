@@ -267,7 +267,11 @@ way, so the book type is decided after listing the entries (a ZIP named `.cbz` s
    `text.ts#reflowOcrPages` joins the OCR lines: a line break inside a paragraph is a space, a line ending in `-` before a
    lowercase letter joins without the hyphen, a paragraph starts after a blank line, after a short (< 60% of the median
    line) sentence-ending line, or before a line opening with a dialogue dash or quote (`“ „ " – — » >> ,,`). A page
-   number on the first or last line of a page is dropped. A bare number alone between blank lines becomes a `# N`
+   number on the first or last line of a page is dropped by the rule exports use (`pageNumbers.ts`, described in
+   `reader.md`), so a year or a chapter number there stays. A file that holds two pages, with a
+   number above and the next one below, is read as two halves. Here a Roman numeral that reads as a heading (`IV`) always
+   stays, and so does every number when half the files are longer than 10,000 characters: those are chapters, not
+   pages. A bare number alone between blank lines becomes a `# N`
    heading, and `Kapitola N` / roman numerals stay on their own line, so `splitText` makes chapters of them. HTML pages
    are reduced to their text first. Hidden files are ignored.
 5. The first file is an image → comic.

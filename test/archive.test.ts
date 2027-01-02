@@ -131,6 +131,15 @@ describe("a zipped web page", () => {
     expect(allText(book)).toContain("The second page burned.");
   });
 
+  it("keeps the years and drops the page numbers of a scanned text", async () => {
+    const book = await open({
+      "1.txt": strToU8("It was in the spring of\n1914\n\n11"),
+      "2.txt": strToU8("that the lantern burned.\n\n12"),
+    });
+    expect(allText(book)).toContain("1914");
+    expect(allText(book)).not.toMatch(/11|12/);
+  });
+
   it("opens a long text file beside more pictures", async () => {
     const book = await open({ "a.jpg": PICTURE, "b.jpg": PICTURE, "story.txt": strToU8(STORY) });
     expect(book.format).toBe("txt");

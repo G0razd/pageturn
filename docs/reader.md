@@ -416,7 +416,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
   room for the next word (shorter than the median even with it); and at a quote or dash after a
   finished sentence.
-- **Page numbers of a paged book** (`pageNumbers.ts`): a number (Arabic or Roman) alone on the first or last line of a
+- **Page numbers of a paged book** (`book/pageNumbers.ts`, also used for a ZIP of text pages): a number (Arabic or Roman) alone on the first or last line of a
   page is dropped only when it belongs to the run of page numbers around it, at most one per page. A run is the numbers
   that count up with the pages, each with another up to two pages away. It counts as page numbers when it is longer than
   the stretch of pages without numbers around it and no longer run covers the same pages; of two equal runs, Arabic wins

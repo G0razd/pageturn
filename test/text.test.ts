@@ -103,7 +103,7 @@ describe("reflowOcrPages", () => {
       "pisec, který ovlivnil celé generace",
       "42",
     );
-    const second = page("a dodnes zůstává čtenářsky živý.");
+    const second = page("a dodnes zůstává čtenářsky živý.", "43");
     expect(reflowOcrPages([first, second])).toBe(
       "Mezi výraznými osobnostmi světové prózy patří americký novinář a romanopisec, který ovlivnil celé generace a dodnes zůstává čtenářsky živý.",
     );
@@ -133,16 +133,17 @@ describe("reflowOcrPages", () => {
   });
 
   it("breaks on blank lines and drops page numbers at page edges only", () => {
-    const text = page(
+    const first = page(
       "7",
       "První odstavec je tu napsán na dvou řádcích",
       "a pokračuje dál.",
       "",
-      "Druhý odstavec je tu taky.",
-      "8",
+      "Druhý odstavec má rok",
+      "1914",
+      "uprostřed stránky.",
     );
-    expect(reflowOcrPages([text])).toBe(
-      "První odstavec je tu napsán na dvou řádcích a pokračuje dál.\n\nDruhý odstavec je tu taky.",
+    expect(reflowOcrPages([first, page("8", "– A třetí je tady.")])).toBe(
+      "První odstavec je tu napsán na dvou řádcích a pokračuje dál.\n\nDruhý odstavec má rok 1914 uprostřed stránky.\n\n– A třetí je tady.",
     );
   });
 
@@ -154,8 +155,9 @@ describe("reflowOcrPages", () => {
       "",
       "Text po kapitole je dost dlouhý řádek.",
     );
-    const out = reflowOcrPages(["1", text]);
+    const out = reflowOcrPages([page("Úvod.", "", "1"), page(text, "2")]);
     expect(out.split("\n\n")).toEqual([
+      "Úvod.",
       "Text před kapitolou je dost dlouhý řádek.",
       "# 12",
       "Text po kapitole je dost dlouhý řádek.",
@@ -172,5 +174,64 @@ describe("reflowOcrPages", () => {
       "Kapitola 3",
       "Začátek nové kapitoly je tady dlouhý",
     ]);
+  });
+
+  it("keeps years that stand alone on the last line of a page", () => {
+    expect(reflowOcrPages(["It was in the spring of\n1914", "that the war began."])).toBe(
+      "It was in the spring of 1914 that the war began.",
+    );
+    const numbered = [
+      page("11", "It was in the spring of", "1914"),
+      page("12", "and then in the spring of", "1915"),
+      page("13", "that the war went on."),
+    ];
+    expect(reflowOcrPages(numbered)).toBe(
+      "It was in the spring of 1914 and then in the spring of 1915 that the war went on.",
+    );
+  });
+
+  it("keeps a chapter number above the text of a page with its own number", () => {
+    const pages = [
+      page("The rain went on and on", "11"),
+      page("3", "", "The rain stopped at last", "12"),
+      page("and the sun came out.", "13"),
+    ];
+    expect(reflowOcrPages(pages)).toBe(
+      "The rain went on and on 3\n\nThe rain stopped at last and the sun came out.",
+    );
+  });
+
+  it("drops page numbers in files with empty lines at the edges, Windows or old Mac line ends", () => {
+    const pages = ["The rain went on.\r\n\r\n11\r\n\r\n", "\r\n\r\nThe rain stopped.\r\n12\r\n"];
+    expect(reflowOcrPages(pages)).toBe("The rain went on.\n\nThe rain stopped.");
+    expect(reflowOcrPages(["The rain went on\r11", "and on.\r12"])).toBe("The rain went on and on.");
+  });
+
+  it("joins a sentence over an empty page", () => {
+    expect(reflowOcrPages(["The rain went on", " \n\n", "and on."])).toBe("The rain went on and on.");
+  });
+
+  it("drops a preface's small Roman page numbers and keeps Roman chapter headings", () => {
+    expect(reflowOcrPages(["The rain went on\nv", "and on.\nvi"])).toBe("The rain went on and on.");
+    expect(reflowOcrPages(["I\nThe rain went on.", "II\nThe rain stopped."])).toBe(
+      "I\n\nThe rain went on.\n\nII\n\nThe rain stopped.",
+    );
+  });
+
+  it("drops both page numbers of files that hold two pages each", () => {
+    const pages = [
+      page("12", "The rain went on", "13"),
+      page("14", "and on until the spring of", "1914", "and then", "15"),
+      page("16", "it stopped.", "17"),
+    ];
+    expect(reflowOcrPages(pages)).toBe(
+      "The rain went on and on until the spring of 1914 and then it stopped.",
+    );
+  });
+
+  it("keeps the numbers of chapters that have a file each", () => {
+    const chapter = (number: string) => `${number}\n\n${"The rain went on. ".repeat(600)}\n`;
+    const text = reflowOcrPages([chapter("1"), chapter("2"), chapter("3")]);
+    expect(text.split("\n\n").filter((block) => block.startsWith("#"))).toEqual(["# 1", "# 2", "# 3"]);
   });
 });

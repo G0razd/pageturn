@@ -1,3 +1,4 @@
+import { EDGE_DEPTH, isNumberLine, printedPageNumbers, withoutPageNumber } from "../book/pageNumbers.ts";
 import {
   DIALOGUE_START,
   headingOf,
@@ -5,11 +6,11 @@ import {
   joinLines,
   SENTENCE_END,
   startsLowercase,
+  trimmedLines,
   type JoinRules,
   type PageLine,
   type PageParagraph,
 } from "../book/text.ts";
-import { EDGE_DEPTH, isNumberLine, isPageNumber, printedPageNumbers } from "./pageNumbers.ts";
 
 const PDF_RULES: JoinRules = {
   wordBreak: /\p{L}-$/u,
@@ -40,11 +41,6 @@ interface Page {
 
 const NEARBY_PAGES = [-2, -1, 1, 2];
 
-const trimmedLines = (text: string) => {
-  const trimmed = text.trim();
-  return trimmed ? trimmed.split("\n").map((line) => line.trim()) : [];
-};
-
 const edgeKey = (line: string) => line.replace(/^\d+\s+|\s+\d+$/g, "");
 
 function repeatsNearby(edges: (string | undefined)[]): boolean[] {
@@ -54,15 +50,9 @@ function repeatsNearby(edges: (string | undefined)[]): boolean[] {
   );
 }
 
-function withoutPageNumber(page: Page): Page {
-  const { lines, printedNumber } = page;
-  const isPrinted = (line: string | undefined) => !!line && isPageNumber(line, printedNumber);
-  const kept = isPrinted(lines[lines.length - 1])
-    ? lines.slice(0, -1)
-    : isPrinted(lines[0])
-      ? lines.slice(1)
-      : null;
-  return kept ? { ...page, lines: trimmedLines(kept.join("\n")), printedNumber: null } : page;
+function peelPageNumber(page: Page): Page {
+  const kept = withoutPageNumber(page.lines, page.printedNumber);
+  return kept === page.lines ? page : { ...page, lines: trimmedLines(kept.join("\n")), printedNumber: null };
 }
 
 function peelEdges(pages: Page[]): Page[] {
@@ -72,7 +62,7 @@ function peelEdges(pages: Page[]): Page[] {
     const top = topRepeats[index] ? page.lines.slice(0, 1) : [];
     const rest = page.lines.slice(top.length);
     const bottom = bottomRepeats[index] ? rest.slice(-1) : [];
-    return withoutPageNumber({
+    return peelPageNumber({
       ...page,
       lines: trimmedLines(rest.slice(0, rest.length - bottom.length).join("\n")),
       headers: [...page.headers, ...top],
