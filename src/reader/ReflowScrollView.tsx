@@ -6,6 +6,7 @@ import { placeAtLine } from "./readingPlace.ts";
 import { GLIDE_MS, scrollScreen, type Glide } from "./screenScroll.ts";
 import { textRange } from "./textRange.ts";
 import { useScrollMoves } from "./useScrollMoves.ts";
+import { useWidePictures } from "./useWidePictures.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 
 const TOP_OFFSET = 72;
@@ -32,6 +33,7 @@ export function ReflowScrollView({
   const onPositionRef = useRef(onPosition);
   onPositionRef.current = onPosition;
   const moves = useScrollMoves(scroller, article);
+  const arrangePictures = useWidePictures(article, book);
   const at = useRef<{ location: Location; asked: boolean }>({ location: initial, asked: true });
   const releasePlace = useRef(() => {});
   const glide = useRef<Glide | null>(null);
@@ -155,6 +157,8 @@ export function ReflowScrollView({
     };
   }, [book]);
 
+  useLayoutEffect(arrangePictures, [book, typography]);
+
   useLayoutEffect(restorePlace, [typography]);
 
   useEffect(() => {
@@ -162,7 +166,10 @@ export function ReflowScrollView({
     let width: number | null = null;
     const observer = new ResizeObserver(([entry]) => {
       const next = entry!.contentRect.width;
-      if (width !== null && width !== next) restorePlace();
+      if (width !== null && width !== next) {
+        arrangePictures();
+        restorePlace();
+      }
       width = next;
     });
     observer.observe(article.current);

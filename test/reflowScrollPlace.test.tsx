@@ -6,6 +6,7 @@ import type { ReflowBook } from "../src/book/types.ts";
 import { ReflowScrollView } from "../src/reader/ReflowScrollView.tsx";
 import type { ViewHandle, ViewPosition } from "../src/reader/view.ts";
 
+const PICTURE = '<div style="width: 300px; font-size: 17px"><img style="float: left; width: 200px"></div>';
 const heights = [2400, 2400, 8000, 2400];
 const onPosition = vi.fn<(position: ViewPosition, byReader: boolean) => void>();
 const view = createRef<ViewHandle>();
@@ -67,7 +68,7 @@ beforeEach(() => {
   const book = {
     kind: "reflow",
     language: "en",
-    chapters: heights.map(() => ({ html: "<p>Text</p>" })),
+    chapters: heights.map(() => ({ html: PICTURE })),
   } as unknown as ReflowBook;
   act(() =>
     root.render(
@@ -114,6 +115,15 @@ it("keeps the place of the reader when the window gets another width", () => {
   scrollTo(scroller().scrollTop);
   expect(scroller().scrollTop).toBe(5728);
   expect(last()).toMatchObject([{ location: { unit: 2, progress: 0.05 } }, false]);
+});
+
+it("gives a wide picture its own line on opening, and its place back in a wider window", () => {
+  const picture = scroller().querySelector("img")!;
+  expect(picture.style.marginLeft).toBe("calc(50% - 100px)");
+  picture.parentElement!.style.width = "800px";
+  resize(390);
+  resize(700);
+  expect(picture.getAttribute("style")).toBe("float: left; width: 200px");
 });
 
 it("measures again when the chapter the reader jumped into was drawn", () => {

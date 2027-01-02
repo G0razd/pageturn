@@ -157,6 +157,12 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
 - **Wide boxes from the book**: no element is wider than the room its parent leaves (`max-width: stretch` on
   `.book-content`, with `100%` and the prefixed names for older browsers), in both views. The book's own `max-width`
   still wins, and table cells are left alone.
+- **Wide floated pictures** (`widePictures.ts`, `useWidePictures.ts`): a floated picture that leaves under 8 em of its line for text
+  (`crowdsText`) takes the whole line, centred at its own width, so the text goes on below it. A picture narrower than half of the
+  room beside it stays (a drawn first letter), and so does one that fills its line. It stays a float, so a sentence it
+  interrupts still fills its last line first. The book view does this in the measure box before it counts the pages and draws every page
+  from that HTML (`Paginator.htmlOf`), so counts and places match; the scroll view does it again after a change of
+  typography or width and when a picture loads.
 - **Measuring**: each chapter is laid out in a hidden `.pt-measure` box as CSS columns (`column-width` = content
   width, fixed height), and the column count gives its page count after fonts and images have settled. `PageMap`
   turns `(unit, page)` into a global page index, with the cover at index 0 and an end page last. The counter (`pageLabel`) leaves both out of the total, and the end
@@ -189,7 +195,8 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   since it shares its page with the part before. PDF and DjVu keep every page, because their page numbers are the
   printed ones.
 
-Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads}.test.ts`.
+Tests: `test/{layout,blankPages,bookFonts,coverPage,caseColor,runningHeads,widePictures,paginatorPictures}.test.ts`,
+`test/useWidePictures.test.tsx`.
 
 ## Search
 

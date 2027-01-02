@@ -5,6 +5,7 @@ import type { ReflowBook } from "../book/types.ts";
 import { charactersOf, embeddedFaces, loadBookFonts, type FontLoad } from "./bookFonts.ts";
 import { inkedColumns, keptColumns, pageOfColumn } from "./blankPages.ts";
 import { textRange } from "./textRange.ts";
+import { setWidePicturesApart } from "./widePictures.ts";
 import {
   PageMap,
   columnAt,
@@ -77,6 +78,7 @@ export class Paginator {
   private loaded = -1;
   private offsets: number[] = [];
   private kept: number[][] = [];
+  private readonly arranged: string[] = [];
   counts: number[] = [];
   headings: PageHeading[][] = [];
   map: PageMap = new PageMap([], 1);
@@ -103,7 +105,7 @@ export class Paginator {
 
   private async load(unit: number) {
     if (this.loaded === unit) return;
-    this.columns.innerHTML = this.book.chapters[unit]!.html;
+    this.columns.innerHTML = this.htmlOf(unit);
     this.columns.classList.remove("pt-continued");
     const offset = this.offsetOf(unit);
     if (offset) addOffset(this.columns, offset);
@@ -118,6 +120,14 @@ export class Paginator {
     const ownFonts = style.getPropertyValue("--pt-font").trim() === "inherit";
     const embedded = ownFonts ? embeddedFaces(css, document.fonts) : [];
     return loadBookFonts(style.fontFamily, characters, undefined, undefined, embedded);
+  }
+
+  htmlOf(unit: number): string {
+    return this.arranged[unit] ?? this.book.chapters[unit]!.html;
+  }
+
+  private arrangePictures(unit: number) {
+    if (setWidePicturesApart(this.columns).length) this.arranged[unit] = this.columns.innerHTML;
   }
 
   offsetOf(unit: number): number {
@@ -156,6 +166,7 @@ export class Paginator {
         continue;
       }
       await this.load(unit);
+      this.arrangePictures(unit);
       const follows: UnitEnd | null = this.book.chapters[unit]!.continued ? end : null;
       continued.push(follows !== null);
       if (follows) {
@@ -316,7 +327,7 @@ function unitColumns(book: ReflowBook, paginator: Paginator, { unit, page }: Pag
   if (book.language) columns.lang = book.language;
   applyColumns(columns, geometry);
   columns.style.transform = `translateX(${-paginator.columnOfPage(unit, page) * (geometry.contentWidth + geometry.gap)}px)`;
-  columns.innerHTML = book.chapters[unit]!.html;
+  columns.innerHTML = paginator.htmlOf(unit);
   const offset = paginator.offsetOf(unit);
   if (offset) addOffset(columns, offset);
   return columns;
