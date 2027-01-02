@@ -29,6 +29,7 @@ The reader fills its parent, so the parent needs a height. `examples/react` is a
 | `fileName`            | The name when the file has none. Some formats are recognised by their extension.                                                                                                    |
 | `proxy`               | `(url) => string`, tried when the browser may not download `url` directly (CORS). There is none by default.                                                                         |
 | `bookId`              | Your id for the book. Fix text rules saved for "this book" need it.                                                                                                                 |
+| `title`               | The title to show instead of the one in the file, as you wrote it: in the top bar, on the pages and in exports. `onOpen` still gets the book with its own title.                    |
 | `initialLocation`     | Where to open, `{ unit, progress }`, read once per book.                                                                                                                            |
 | `onProgress`          | `(location, fraction)`, a moment after the reader moves and when it closes.                                                                                                         |
 | `plugins`             | The full list, [plugins.md](plugins.md). The default is `BUILT_IN_PLUGINS`: search, Define/Explain, text fix notice.                                                                |
@@ -96,4 +97,4 @@ DjVu needs a script the package does not contain, because DjVu.js is GPL-2.0+ an
 in `package/package.json`. Only the maintainer publishes, with `npm publish` in `package/`.
 `scripts/third-party-notices.mjs` collects the licences of everything bundled into `dist/THIRD-PARTY-NOTICES.txt`.
 
-Tests: `test/package.test.tsx`; container sizes, keys and fullscreen need a browser.
+Tests: `test/package.test.tsx`, `test/packageHost.test.tsx`; container sizes, keys and fullscreen need a browser.

@@ -3,6 +3,7 @@ import { shownTitle } from "../book/displayTitle.ts";
 import { UNWRAPPED_TABLE_CSS } from "../book/layoutTables.ts";
 import { runningHeads } from "../book/runningHeads.ts";
 import type { Book, Location, Target } from "../book/types.ts";
+import { withTitle } from "../book/withTitle.ts";
 import { useLocale, useT } from "../i18n/I18nProvider.tsx";
 import { formatPercent } from "../i18n/translate.ts";
 import { ExportPanel } from "../export/ExportPanel.tsx";
@@ -65,8 +66,9 @@ const hiddenActions = (
 ): TopbarAction[] => [...hide, ...(Object.keys(states) as TopbarAction[]).filter((action) => states[action])];
 
 export function Reader({
-  book,
+  book: givenBook,
   bookId,
+  title: givenTitle,
   initial,
   onBack,
   onProgress,
@@ -81,6 +83,7 @@ export function Reader({
 }: {
   book: Book;
   bookId?: string;
+  title?: string;
   initial: Location;
   onBack?(): void;
   onProgress(location: Location, fraction: number, moved: boolean): NewerPlace | void;
@@ -95,6 +98,7 @@ export function Reader({
 }) {
   const t = useT();
   const { locale } = useLocale();
+  const book = useMemo(() => withTitle(givenBook, givenTitle), [givenBook, givenTitle]);
   const [saved, updateSettings] = useSettings();
   const reflow = book.kind === "reflow";
   const bookScale = reflow ? book.textScale : undefined;
@@ -248,7 +252,7 @@ export function Reader({
   const barsHidden = focus && !peek && panel !== "settings";
   const style = { ...typographyStyle(settings), ...themeStyle(settings) } as CSSProperties;
   const percent = formatPercent(slider.shown);
-  const title = shownTitle(book.title, settings.cleanTitles);
+  const title = givenTitle ?? shownTitle(book.title, settings.cleanTitles);
   const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
     book.kind === "paged" && position.page !== undefined
