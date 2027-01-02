@@ -8,6 +8,7 @@ import { onLaunch } from "../src/pwa.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import type { TextRuleSet } from "../src/textRules/rules.ts";
 import { useTextRules, type TextRulesState } from "../src/textRules/useTextRules.ts";
+import { until } from "./until.ts";
 
 const DAMAGED = "This file is damaged or incomplete";
 
@@ -67,22 +68,27 @@ type ReaderProps = ComponentProps<typeof Reader>;
 
 let root: Root;
 
-const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 const click = (selector: string) =>
   act(async () => document.querySelector<HTMLButtonElement>(selector)!.click());
 const alert = () => document.querySelector('[role="alert"]')?.textContent ?? null;
 const text = () => document.querySelector("#reader p")?.textContent ?? null;
 const reader = () => document.querySelector<HTMLElement>("#reader");
 
-async function launch(content: string, name: string) {
+async function launch(content: string, name: string, check: () => void) {
   await act(async () => vi.mocked(onLaunch).mock.lastCall![0](new File([content], name)));
-  await vi.waitFor(async () => {
-    await settle();
-    expect(document.body.textContent).not.toContain("Opening");
-  });
+  await until(check);
 }
 
-const launchDamaged = () => launch("PK\x03\x04\x14\x00\x00\x00 cut off", "broken.epub");
+const launchBook = (content: string, name: string, shown: string) =>
+  launch(content, name, () => expect(text()).toBe(shown));
+
+const launchDamaged = () =>
+  launch("PK\x03\x04\x14\x00\x00\x00 cut off", "broken.epub", () => expect(alert()).toContain(DAMAGED));
+
+async function goBack() {
+  await click("#back");
+  await until(() => expect(reader()).toBeNull());
+}
 
 beforeEach(async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -103,7 +109,7 @@ beforeEach(async () => {
   document.body.innerHTML = '<div id="ui"></div>';
   root = createRoot(document.querySelector("#ui")!);
   await act(async () => root.render(<App />));
-  await settle();
+  await until(() => expect(document.querySelector('input[type="url"]')).not.toBeNull());
 });
 
 afterEach(() => {
@@ -113,11 +119,10 @@ afterEach(() => {
 });
 
 it("keeps the reader's place and says over the book that the other file is damaged", async () => {
-  await launch("Jon lit the lantern.", "first.txt");
+  await launchBook("Jon lit the lantern.", "first.txt", "Jonathan lit the lantern.");
   await click("#read-on");
   await launchDamaged();
   expect(reader()!.dataset.unit).toBe("50");
-  expect(alert()).toContain(DAMAGED);
 
   await click("#close");
   expect(alert()).toBeNull();
@@ -125,35 +130,28 @@ it("keeps the reader's place and says over the book that the other file is damag
 });
 
 it("applies the text rules once after a failed open, and removing them gives the original text", async () => {
-  await launch("Jon lit the lantern.", "first.txt");
-  expect(text()).toBe("Jonathan lit the lantern.");
+  await launchBook("Jon lit the lantern.", "first.txt", "Jonathan lit the lantern.");
   await launchDamaged();
   expect(text()).toBe("Jonathan lit the lantern.");
   await act(() => rules.remove(longerName));
-  expect(text()).toBe("Jon lit the lantern.");
+  await until(() => expect(text()).toBe("Jon lit the lantern."));
 });
 
 it("leaves the message with the book when the reader goes back to the library", async () => {
-  await launch("Jon lit the lantern.", "first.txt");
+  await launchBook("Jon lit the lantern.", "first.txt", "Jonathan lit the lantern.");
   await launchDamaged();
-  await click("#back");
-  await settle();
-  expect(reader()).toBeNull();
+  await goBack();
   expect(alert()).toBeNull();
 });
 
 it("clears the message of the start page when the next file opens", async () => {
   await launchDamaged();
-  await launch("Ann lit the lantern.", "second.txt");
-  expect(text()).toBe("Ann lit the lantern.");
-  await click("#back");
-  await settle();
-  expect(reader()).toBeNull();
+  await launchBook("Ann lit the lantern.", "second.txt", "Ann lit the lantern.");
+  await goBack();
   expect(alert()).toBeNull();
 });
 
 it("shows the message on the start page when no book is open", async () => {
   await launchDamaged();
   expect(reader()).toBeNull();
-  expect(alert()).toContain(DAMAGED);
 });

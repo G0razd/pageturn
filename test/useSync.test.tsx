@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import type { SyncParts } from "../src/sync/useSync.ts";
+import { flushEvents, until } from "./until.ts";
 
 vi.mock("idb-keyval", async () => (await import("./memoryIdb.ts")).memoryIdb);
 
@@ -26,8 +27,6 @@ async function renderSync(url: string | undefined, enabled: boolean) {
   await act(async () => root.render(<Probe />));
 }
 
-const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
-
 afterEach(async () => {
   await act(async () => root.unmount());
   vi.unstubAllEnvs();
@@ -38,12 +37,12 @@ it.each([
   ["inside another page", "https://sync.example", false],
 ])("does nothing %s", async (_, url, enabled) => {
   await renderSync(url, enabled);
-  for (let tries = 0; tries < 5; tries++) await settle();
+  await vi.dynamicImportSettled();
+  await flushEvents();
   expect(parts).toBeNull();
 });
 
 it("offers signing in when the service has an address", async () => {
   await renderSync("https://sync.example", true);
-  for (let tries = 0; tries < 100 && parts?.client.snapshot().stage !== "out"; tries++) await settle();
-  expect(parts?.client.snapshot().stage).toBe("out");
+  await until(() => expect(parts?.client.snapshot().stage).toBe("out"));
 });

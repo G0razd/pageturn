@@ -7,6 +7,7 @@ import { Converter } from "../src/convert/Converter.tsx";
 import { ExportPanel } from "../src/export/ExportPanel.tsx";
 import { isPicturesOnly } from "../src/export/printOptions.ts";
 import { prepareBlobs } from "./blobs.ts";
+import { until } from "./until.ts";
 
 const ALL_OPTIONS = ["Paper size", "Margins", "Running header", "Page numbers", "Table of contents"];
 const PICTURE = new Uint8Array([0xff, 0xd8, 0xff]);
@@ -43,10 +44,7 @@ async function pick(name: string, content: Uint8Array | string) {
   const input = host.querySelector<HTMLInputElement>('input[type="file"]')!;
   Object.defineProperty(input, "files", { value: [new File([content as BlobPart], name)] });
   await act(async () => input.dispatchEvent(new Event("change", { bubbles: true })));
-  await vi.waitFor(async () => {
-    await act(() => new Promise<void>((resolve) => setTimeout(resolve, 20)));
-    expect(host.querySelector(".pt-print-preview")).not.toBeNull();
-  });
+  await until(() => expect(host.querySelector(".pt-print-preview")).not.toBeNull());
 }
 
 it("offers only the paper size for a comic", async () => {
