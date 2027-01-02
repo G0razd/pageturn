@@ -1,10 +1,18 @@
 import { t } from "../i18n/translate.ts";
 import { BookError, decoderUnavailable } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
+import {
+  drawnSize,
+  isSharpEnough,
+  keptSize,
+  pagesToDrop,
+  releaseCanvas,
+  shrinkToCanvas,
+  type PixelSize,
+} from "./pageRaster.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
 import type { PagedBook, TocItem } from "./types.ts";
 
-const DECODED_PAGES_KEPT = 6;
 const PAGE_REFERENCE = /^#(\d+)$/;
 
 let scriptLoaded: Promise<void> | null = null;
@@ -60,28 +68,37 @@ export async function openDjvu(file: Blob, fileName: string): Promise<PagedBook>
         .run(),
     );
     const aspects = new Map<number, Promise<number>>();
-    const decoded = new Map<number, ImageData>();
+    const keptPages = new Map<number, { scan: PixelSize; canvas: HTMLCanvasElement }>();
     let queue: Promise<unknown> = Promise.resolve();
 
-    const decode = (index: number, signal?: AbortSignal): Promise<ImageData | null> => {
-      const next = queue.then(async () => {
-        if (signal?.aborted) return null;
-        const cached = decoded.get(index);
-        if (cached) {
-          decoded.delete(index);
-          decoded.set(index, cached);
-          return cached;
-        }
-        const image = await worker.doc
-          .getPage(index + 1)
-          .getImageData()
-          .run();
-        decoded.set(index, image);
-        if (decoded.size > DECODED_PAGES_KEPT) decoded.delete(decoded.keys().next().value!);
-        return image;
-      });
+    const inTurn = (work: () => Promise<void>): Promise<void> => {
+      const next = queue.then(work);
       queue = next.catch(() => undefined);
       return next;
+    };
+
+    const keptPage = async (index: number, width: number) => {
+      const earlier = keptPages.get(index);
+      if (earlier && isSharpEnough(earlier.canvas, earlier.scan, drawnSize(earlier.scan, width))) {
+        keptPages.delete(index);
+        keptPages.set(index, earlier);
+        return earlier;
+      }
+      const image = await worker.doc
+        .getPage(index + 1)
+        .getImageData()
+        .run();
+      if (earlier) releaseCanvas(earlier.canvas);
+      const scan = { width: image.width, height: image.height };
+      const page = { scan, canvas: shrinkToCanvas(image, keptSize(scan, drawnSize(scan, width))) };
+      keptPages.delete(index);
+      keptPages.set(index, page);
+      const sizes = Array.from(keptPages, ([key, { canvas }]): [number, PixelSize] => [key, canvas]);
+      for (const dropped of pagesToDrop(sizes)) {
+        releaseCanvas(keptPages.get(dropped)!.canvas);
+        keptPages.delete(dropped);
+      }
+      return page;
     };
 
     return {
@@ -103,21 +120,24 @@ export async function openDjvu(file: Blob, fileName: string): Promise<PagedBook>
         }
         return aspect;
       },
-      async renderPage(index, canvas, cssWidth, pixelRatio, signal) {
-        const image = await decode(index, signal);
-        if (!image || signal?.aborted) return;
-        const source = document.createElement("canvas");
-        source.width = image.width;
-        source.height = image.height;
-        source.getContext("2d")!.putImageData(image, 0, 0);
-        canvas.width = Math.round(cssWidth * pixelRatio);
-        canvas.height = Math.round((canvas.width * image.height) / image.width);
-        const context = canvas.getContext("2d")!;
-        context.imageSmoothingQuality = "high";
-        context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      renderPage(index, canvas, cssWidth, pixelRatio, signal) {
+        return inTurn(async () => {
+          if (signal?.aborted) return;
+          const width = cssWidth * pixelRatio;
+          const page = await keptPage(index, width);
+          if (signal?.aborted) return;
+          const size = drawnSize(page.scan, width);
+          canvas.width = size.width;
+          canvas.height = size.height;
+          const context = canvas.getContext("2d")!;
+          context.imageSmoothingQuality = "high";
+          context.drawImage(page.canvas, 0, 0, size.width, size.height);
+        });
       },
       destroy() {
         worker.terminate();
+        for (const { canvas } of keptPages.values()) releaseCanvas(canvas);
+        keptPages.clear();
       },
     };
   } catch (error) {

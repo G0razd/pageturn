@@ -338,8 +338,11 @@ Tests: `test/textEncoding.test.ts`, `test/textLayerScale.test.ts`.
 DjVu.js 0.5.4 by RussCoder, GPL-2.0+, is vendored unmodified at `public/vendor/djvu/djvu.js` (licence texts beside it).
 It is never imported into the bundle: it stays a separate file, injected once as a `<script>` on the first DjVu
 open (promise-cached) and used through the global `DjVu` (`src/types/djvu.d.ts`). It is excluded from the precache.
-A `DjVu.Worker` holds the document. Pages are decoded one at a time through a queue (aborted renders are skipped) and
-the last 6 decoded `ImageData` objects are cached. The page is drawn scaled to `cssWidth × pixelRatio`. The page
+A `DjVu.Worker` holds the document. Pages are decoded and drawn one at a time through a queue (aborted renders
+are skipped), scaled to `cssWidth × pixelRatio`. The size rules are in `pageRaster.ts`: no canvas is larger than 16
+million pixels (older iPhones leave a larger one empty), so a decoded scan is copied in strips onto a canvas of the size
+asked for, and only that copy is kept. A scan up to 4 million pixels is kept whole. Zooming in past the kept copy decodes
+the page again. The pages drawn last are kept up to 24 million pixels together. Tests: `test/djvu.test.ts`. The page
 aspect comes from the page info (`getWidth` / `getHeight`) without decoding the image. Search text is `getText()` and
 the TOC is the NAVM bookmarks, with `#<page>` URLs mapped to page indexes (named targets get no link). Pages
 rotated by a quarter turn (`getRotation`) report the aspect they are shown with. Files that are not a DjVu are rejected by the sniff.
