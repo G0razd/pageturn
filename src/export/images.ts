@@ -1,3 +1,4 @@
+import { blobAddresses, replaceBlobAddresses } from "./bookCss.ts";
 import { parseBody } from "./dom.ts";
 
 export interface FetchedImage {
@@ -65,6 +66,9 @@ export async function fetchImages(urls: string[], signal?: AbortSignal): Promise
 export const XLINK_HREF = "xlink:href";
 export const SVG_PICTURES = "image, feImage";
 
+const BLOB = /^\s*blob:/i;
+const MEDIA = /<(?:audio|video)\b/i;
+
 const svgAddress = (picture: Element) =>
   picture.getAttribute("href") ?? picture.getAttribute(XLINK_HREF) ?? "";
 
@@ -73,6 +77,10 @@ export function blobImageUrls(html: string): string[] {
   return [
     ...Array.from(body.querySelectorAll("img"), (image) => image.getAttribute("src") ?? ""),
     ...Array.from(body.querySelectorAll(SVG_PICTURES), svgAddress),
+    ...Array.from(body.querySelectorAll("video[poster]"), (video) => video.getAttribute("poster")!),
+    ...Array.from(body.querySelectorAll("[style]"), (element) =>
+      blobAddresses(element.getAttribute("style")!),
+    ).flat(),
   ].filter((src) => src.startsWith("blob:"));
 }
 
@@ -94,8 +102,36 @@ export function rewriteImageSources(html: string, resolve: (src: string) => stri
     picture.removeAttribute("href");
     picture.setAttributeNS(XLINK_NS, XLINK_HREF, resolved);
   }
+  for (const element of Array.from(body.querySelectorAll("[style]"))) {
+    const style = element.getAttribute("style")!;
+    if (blobAddresses(style).length) element.setAttribute("style", replaceBlobAddresses(style, resolve));
+  }
+  for (const video of Array.from(body.querySelectorAll("video[poster]"))) {
+    const poster = video.getAttribute("poster")!;
+    const resolved = BLOB.test(poster) ? resolve(poster) : poster;
+    if (resolved === null) video.removeAttribute("poster");
+    else video.setAttribute("poster", resolved);
+  }
   return body.innerHTML;
 }
+
+function withoutSessionMedia(html: string): string {
+  if (!MEDIA.test(html)) return html;
+  const body = parseBody(html);
+  for (const media of Array.from(body.querySelectorAll("audio, video"))) {
+    const addressed = [media, ...Array.from(media.querySelectorAll("source, track"))];
+    const dead = addressed.filter((element) => BLOB.test(element.getAttribute("src") ?? ""));
+    for (const element of dead) {
+      if (element === media) media.removeAttribute("src");
+      else element.remove();
+    }
+    if (dead.length && !media.hasAttribute("src") && !media.querySelector("source[src]")) media.remove();
+  }
+  return body.innerHTML;
+}
+
+export const dropSessionMedia = <T extends { html: string }>(chapters: T[]): T[] =>
+  chapters.map((chapter) => ({ ...chapter, html: withoutSessionMedia(chapter.html) }));
 
 export const hasSvg = (html: string) => parseBody(html).querySelector("svg") !== null;
 

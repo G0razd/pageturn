@@ -10,11 +10,26 @@ export async function prepareNodePdf() {
   prepareBlobs();
 }
 
-const pageStream = (lines: string[]) =>
-  `BT /F1 12 Tf 16 TL 40 740 Td ${lines.map((line) => `(${line.replace(/[()\\]/g, "\\$&")}) Tj T*`).join(" ")} ET`;
+export interface PdfFileLine {
+  text: string;
+  indent?: number;
+  gap?: number;
+}
+
+function pageStream(lines: (string | PdfFileLine)[]): string {
+  let y = 740;
+  const shown = lines.map((line) => {
+    const { text, indent = 0, gap = 0 } = typeof line === "string" ? { text: line } : line;
+    y -= gap;
+    const placed = `1 0 0 1 ${40 + indent} ${y} Tm (${text.replace(/[()\\]/g, "\\$&")}) Tj`;
+    y -= 16;
+    return placed;
+  });
+  return `BT /F1 12 Tf ${shown.join(" ")} ET`;
+}
 
 export function pdfFile(
-  pages: string[][],
+  pages: (string | PdfFileLine)[][],
   outline: [label: string, page: number][] = [],
   sizes: [width: number, height: number][] = [],
 ): Blob {

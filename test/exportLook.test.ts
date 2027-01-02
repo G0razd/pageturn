@@ -122,6 +122,91 @@ describe("css addresses that die with the session", () => {
   });
 });
 
+describe("background pictures, sound and video of a chapter", () => {
+  const BACKGROUND = `<div style="color: red; background-image: url(&quot;blob:plate&quot;)">Sea</div>`;
+  const withChapter = (html: string, toc: ExportBook["toc"] = []) =>
+    bookOf({ toc, chapters: [{ title: "One", html }] });
+  const chapterOf = async (book: ExportBook) =>
+    (await epubFiles(book)).text("chapter-1.xhtml").replaceAll(' xmlns="http://www.w3.org/1999/xhtml"', "");
+
+  it("puts a picture of a style attribute into the EPUB", async () => {
+    const { files, text } = await epubFiles(withChapter(BACKGROUND));
+    const page = new DOMParser().parseFromString(text("chapter-1.xhtml"), "application/xhtml+xml");
+    expect(page.querySelector("div")!.getAttribute("style")).toBe(
+      'color: red; background-image: url("images/image-1.png")',
+    );
+    expect(Array.from(files["OEBPS/images/image-1.png"]!)).toEqual([0x89, 0x50, 0x4e, 0x47, 2]);
+    expect(text("content.opf")).toContain('href="images/image-1.png" media-type="image/png"');
+  });
+
+  it("puts a picture of a style attribute into the HTML", async () => {
+    await showHtml(withChapter(BACKGROUND));
+    expect(document.querySelector("section div")!.getAttribute("style")).toBe(
+      `color: red; background-image: url("${PLATE_DATA}")`,
+    );
+  });
+
+  it.each(["url(blob:plate)", "url( 'blob:plate' )", "URL(blob:plate )"])("reads %s", async (address) => {
+    const html = `<p style="background: ${address} no-repeat">Sea</p>`;
+    expect(await chapterOf(withChapter(html))).toContain(
+      'style="background: url(&quot;images/image-1.png&quot;) no-repeat"',
+    );
+  });
+
+  it("leaves out a background whose file cannot be read and keeps other addresses", async () => {
+    const html =
+      '<p style="background: url(blob:gone) red">Sea</p><p style="background: url(https://a.test/b.png)">Sky</p>';
+    for (const exported of [await buildHtmlDocument(withChapter(html)), await chapterOf(withChapter(html))]) {
+      expect(exported).toContain('<p style="background: none red">Sea</p>');
+      expect(exported).toContain('style="background: url(https://a.test/b.png)"');
+    }
+  });
+
+  const MEDIA = [
+    '<p>Before <audio src="blob:song" controls="">no sound</audio> after</p>',
+    '<figure><video poster="blob:plate"><source src="blob:film"><track src="blob:words"></video>',
+    "<figcaption>The harbour</figcaption></figure>",
+  ].join("");
+
+  it.each([
+    ["EPUB", chapterOf],
+    ["HTML", (book: ExportBook) => buildHtmlDocument(book)],
+  ])("leaves sound and video out of the %s and keeps the text around them", async (_, build) => {
+    const exported = await build(withChapter(MEDIA));
+    expect(exported).not.toMatch(/blob:|<(?:audio|video|source|track)/);
+    expect(exported).toContain("<p>Before  after</p>");
+    expect(exported).toContain("<figure><figcaption>The harbour</figcaption></figure>");
+  });
+
+  it("keeps a video with an address on the internet and its poster", async () => {
+    const html =
+      '<video poster="blob:plate"><source src="blob:film"><source src="https://a.test/film.mp4"></video>';
+    const book = withChapter(html);
+    expect(await buildHtmlDocument(book)).toContain(
+      `<video poster="${PLATE_DATA}"><source src="https://a.test/film.mp4"></video>`,
+    );
+    expect(await chapterOf(book)).toMatch(
+      /<video[^>]* poster="images\/image-1\.png"><source src="https:\/\/a\.test\/film\.mp4"/,
+    );
+    expect(await buildHtmlDocument(withChapter(html.replace("blob:plate", "blob:gone")))).toContain(
+      "<video><source",
+    );
+  });
+
+  it("keeps a player that never had an address", async () => {
+    const book = withChapter('<audio id="player"></audio>');
+    expect(await buildHtmlDocument(book)).toContain('<audio id="player"></audio>');
+  });
+
+  it("points a link to a dropped video at its chapter", async () => {
+    const book = withChapter('<video id="film" src="blob:film"></video><p>Sea</p>', [
+      { label: "Film", chapter: 0, anchor: "film", children: [] },
+    ]);
+    expect(await buildHtmlDocument(book)).toContain('<a href="#ch-0">Film</a>');
+    expect((await epubFiles(book)).text("nav.xhtml")).toContain('<a href="chapter-1.xhtml">Film</a>');
+  });
+});
+
 it("gives the body of the EPUB the direction the book gave its page", async () => {
   const css = ":where(.book-content > :not([dir])) { direction: rtl }\n.book-content-note { margin: 0px; }";
   const { text } = await epubFiles({ ...VERSE, css });

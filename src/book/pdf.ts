@@ -12,6 +12,7 @@ import { textLayerScale } from "../reader/textLayerScale.ts";
 import { BookError } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
+import { pdfLines, textWithParagraphs } from "./pdfLines.ts";
 import { detectTextFix, fixTextRuns, type TextFix } from "./textEncoding.ts";
 import { loadTextFixChoice, saveTextFixChoice } from "./textFixChoice.ts";
 import type { AskPassword, PagedBook, TextFixControl, TocItem } from "./types.ts";
@@ -47,6 +48,12 @@ const SAMPLE_PAGES = 8;
 
 function pageString(content: TextContent): string {
   return content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("");
+}
+
+function pageTexts(content: TextContent): { text: string; paragraphs: string } {
+  const runs = content.items.filter((item) => "str" in item);
+  const isVertical = (fontName: string) => content.styles[fontName]?.vertical ?? false;
+  return { text: pageString(content), paragraphs: textWithParagraphs(pdfLines(runs, isVertical)) };
 }
 
 function fixedContent(content: TextContent, fix: TextFix): TextContent {
@@ -126,7 +133,7 @@ export async function openPdf(file: Blob, fileName: string, askPassword?: AskPas
     pdf
       .getPage(index + 1)
       .then(pageContent)
-      .then(pageString),
+      .then(pageTexts),
   );
   return {
     kind: "paged",
@@ -143,7 +150,8 @@ export async function openPdf(file: Blob, fileName: string, askPassword?: AskPas
         texts.clear();
       },
     },
-    pageText: texts.get,
+    pageText: (index) => texts.get(index).then(({ text }) => text),
+    paragraphText: (index) => texts.get(index).then(({ paragraphs }) => paragraphs),
     async pageAspect(index) {
       const viewport = (await pdf.getPage(index + 1)).getViewport({ scale: 1 });
       return viewport.width / viewport.height;

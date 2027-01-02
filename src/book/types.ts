@@ -55,6 +55,7 @@ export interface PagedBook extends BookMeta {
   pageCount: number;
   toc: TocItem[];
   pageText(index: number): Promise<string>;
+  paragraphText?(index: number): Promise<string>;
   pageAspect(index: number): Promise<number> | number;
   renderPage(
     index: number,

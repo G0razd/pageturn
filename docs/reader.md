@@ -410,7 +410,8 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
 - **Paragraphs of a paged book** (`pageParagraphs.ts`): PDF pages give one line break per line and none between
   paragraphs, so `book/text.ts#joinLines` joins the lines (shared with `reflowOcrPages`, which has its own rules). A word
   split at a line end is joined when the next line starts in lowercase (`extractPageTexts` turns a soft or typographic
-  hyphen at a line end into `-` first). A paragraph starts after a blank line; unless the next line starts in
+  hyphen at a line end into `-` first). Exports read `PagedBook.paragraphText` where a book has it: for a PDF it is the
+  page text with a blank line before each line that the page itself sets apart (`formats.md`). A paragraph starts after a blank line; unless the next line starts in
   lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
   room for the next word (shorter than the median even with it); and at a quote or dash after a
   finished sentence. A number (arabic or Roman) on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
@@ -436,7 +437,9 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   pictures; invalid XML characters stripped); images land in `OEBPS/images/`, the cover gets `cover-image`; `nav.xhtml` falls back to chapter titles;
   chapters with an `<svg>` are marked `properties="svg"`. The scope in the book css becomes `body` (`bookCss.ts#bodyCss`),
   not a class on `<body>`: opening a book drops the classes of its body, so an exported EPUB would lose its look when
-  opened again. `withoutDeadAddresses` takes `blob:` addresses out of the css in both formats. SVG pictures (`image`,
+  opened again. `withoutDeadAddresses` takes `blob:` addresses out of the css in both formats; a `blob:` picture in a
+  `style` attribute is collected and rewritten like an `img`, or becomes `none` when it cannot be read. Sound and video are
+  not exported: `dropSessionMedia` removes a player whose only addresses are `blob:` and keeps one with an address on the internet. SVG pictures (`image`,
   `feImage`) are collected and rewritten like `img`, always to `xlink:href`, because older e-readers do not know `href`.
 - **Links** (`links.ts`): `placeFinder` maps every id to the chapter that holds it, once per export. `rewriteLinks` and
   both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone

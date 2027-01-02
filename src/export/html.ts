@@ -7,6 +7,7 @@ import { tocWithFallback, type ExportBook, type ExportTocItem } from "./model.ts
 import {
   blobImageUrls,
   bytesToDataUrl,
+  dropSessionMedia,
   fetchImages,
   rewriteImageSources,
   withoutSvgPages,
@@ -38,7 +39,8 @@ function tocMarkup(items: ExportTocItem[], find: FindPlace): string {
   return `<ol>${entries.join("")}</ol>`;
 }
 
-export async function buildHtmlDocument(book: ExportBook, signal?: AbortSignal): Promise<string> {
+export async function buildHtmlDocument(source: ExportBook, signal?: AbortSignal): Promise<string> {
+  const book = { ...source, chapters: dropSessionMedia(source.chapters) };
   const urls = book.chapters.flatMap((chapter) => blobImageUrls(chapter.html));
   if (book.coverUrl) urls.push(book.coverUrl);
   const images = await fetchImages(urls, signal);
