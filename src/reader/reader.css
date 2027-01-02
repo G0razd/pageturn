@@ -793,6 +793,10 @@
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
 }
 
+.pt-reader.shadow-off .pt-pdf-scroll-page {
+  box-shadow: none;
+}
+
 .pt-bottombar {
   position: relative;
   z-index: 10;

@@ -39,6 +39,7 @@ The reader fills its parent, so the parent needs a height. `examples/react` is a
 | `hide`                | Buttons to leave out: `toc`, `focus`, `fullscreen`, `view`, `export`, `fixText`, `settings`.                                                                                        |
 | `onBack`              | Shows a back button.                                                                                                                                                                |
 | `onOpen`, `onError`   | The book opened from `file` or `url`, or why it could not be opened. The reader shows the error too.                                                                                |
+| `shadow`              | `false` leaves out the shadow under the book and around the pages in scroll view, for a flat page. The default is `true`.                                                           |
 | `className`, `style`  | For the outer element.                                                                                                                                                              |
 
 Text size and spacing in `settings` count only with `layout: "custom"`. A size of `"auto"` follows the reader's own size; `original` and `fit` bring their own

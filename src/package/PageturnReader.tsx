@@ -21,6 +21,7 @@ export type ReaderAction = Exclude<TopbarAction, "share">;
 export interface PageturnReaderProps extends BookSource {
   bookId?: string;
   title?: string;
+  shadow?: boolean;
   initialLocation?: Location;
   plugins?: readonly ReaderPlugin[];
   locale?: Locale;
@@ -61,6 +62,7 @@ export function PageturnReader({ locale, settings, onSettingsChange, ...props }:
 function HostedReader({
   bookId,
   title,
+  shadow,
   initialLocation = START,
   plugins,
   hide = [],
@@ -85,6 +87,7 @@ function HostedReader({
           book={opening.book}
           bookId={bookId}
           title={title}
+          shadow={shadow}
           originalFile={opening.file}
           initial={initialLocation}
           plugins={plugins}

@@ -80,6 +80,7 @@ export function Reader({
   hide = [],
   plugins = BUILT_IN_PLUGINS,
   problem,
+  shadow = true,
 }: {
   book: Book;
   bookId?: string;
@@ -95,6 +96,7 @@ export function Reader({
   hide?: readonly TopbarAction[];
   plugins?: readonly ReaderPlugin[];
   problem?: { text: string; onClose(): void };
+  shadow?: boolean;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -405,7 +407,7 @@ export function Reader({
 
   return (
     <div
-      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${contained ? " contained" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}${reflow ? ` layout-${settings.layout}` : ""}`}
+      className={`pt-reader theme-${settings.theme} view-${settings.view} font-${settings.font}${embed ? " embed" : ""}${contained ? " contained" : ""}${focus ? " focus" : ""}${barsHidden ? " bars-hidden" : ""}${light ? " perf-light" : ""}${settings.bookCase ? "" : " case-off"}${shadow ? "" : " shadow-off"}${reflow ? ` layout-${settings.layout}` : ""}`}
       ref={root}
       onCopy={copyAsPlainText}
       style={style}

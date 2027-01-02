@@ -107,3 +107,12 @@ it("gives a book the host's title and passes every other change on to the book i
   expect(book).toMatchObject({ title: "katalog.qxd", author: "Ann" });
   expect(withTitle(book, undefined)).toBe(book);
 });
+
+it("draws the book flat only when the host asks for it", async () => {
+  const { book } = pagedBook([]);
+  const isFlat = () => ui().querySelector(".pt-reader")!.classList.contains("shadow-off");
+  await show(book);
+  expect(isFlat()).toBe(false);
+  await show(book, { shadow: false });
+  expect(isFlat()).toBe(true);
+});

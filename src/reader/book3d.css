@@ -177,6 +177,10 @@
   display: none;
 }
 
+.pt-reader.shadow-off .book3d-floor {
+  display: none;
+}
+
 .pt-reader.perf-light .book3d-enter {
   animation: none;
 }
