@@ -1,4 +1,5 @@
 import { EDGE_DEPTH, isNumberLine, printedPageNumbers, withoutPageNumber } from "../book/pageNumbers.ts";
+import { repeatedLines } from "../book/repeatedLines.ts";
 import {
   DIALOGUE_START,
   headingOf,
@@ -39,15 +40,12 @@ interface Page {
   printedNumber: ReturnType<typeof printedPageNumbers>[number];
 }
 
-const NEARBY_PAGES = [-2, -1, 1, 2];
-
 const edgeKey = (line: string) => line.replace(/^\d+\s+|\s+\d+$/g, "");
 
 function repeatsNearby(edges: (string | undefined)[]): boolean[] {
   const keys = edges.map((line) => (line && !isNumberLine(line) ? edgeKey(line) : null));
-  return keys.map(
-    (key, page) => key !== null && NEARBY_PAGES.some((distance) => keys[page + distance] === key),
-  );
+  const repeated = new Set(repeatedLines(keys).flat());
+  return keys.map((_, page) => repeated.has(page));
 }
 
 function peelPageNumber(page: Page): Page {

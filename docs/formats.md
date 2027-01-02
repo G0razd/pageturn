@@ -273,7 +273,12 @@ way, so the book type is decided after listing the entries (a ZIP named `.cbz` s
    line) sentence-ending line, or before a line opening with a dialogue dash or quote (`“ „ " – — » >> ,,`).
    Empty lines at the end of one file and the start of the next do not end a paragraph when the sentence runs on: the
    next file starts with a lowercase letter, or the last line is full and ends no sentence. A line in
-   capitals, or a short line that stands alone there (a title, a footer, a chapter number), stays apart. A page
+   capitals, or a short line that stands alone there (a title, a footer, a chapter number), stays apart. A running
+   head, the title printed at the top of each page, is taken out (`pageHeads.ts`). It is the first line, or the one
+   beside a page number, with the same title on a page up to two pages away (`repeatedLines.ts`, shared with exports);
+   marks and misread digits (`I5`) are ignored. The title must stand above a line that starts in lowercase somewhere in
+   the book. A head with a number goes only when the number counts on with the pages. Heads without one need three pages,
+   and the first stays, since it may be the chapter's title. `Chapter 3` always stays. In doubt a head stays. A page
    number on the first or last line of a page is dropped by the rule exports use (`pageNumbers.ts`, described in
    `reader.md`), so a year or a chapter number there stays. A file that holds two pages, with a
    number above and the next one below, is read as two halves. Here a Roman numeral that reads as a heading (`IV`) always

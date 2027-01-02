@@ -1,4 +1,5 @@
 import { declaredCharset, decodeDamagedUtf8, decodeDeclared, markedCharset } from "./charset.ts";
+import { withoutPageHeads } from "./pageHeads.ts";
 import { printedPageNumbers, withoutPageNumber } from "./pageNumbers.ts";
 import { separateParagraphs, SHORT_LINE } from "./paragraphs.ts";
 
@@ -261,9 +262,10 @@ const halvesOf = (lines: string[]) => {
   return [lines.slice(0, middle), lines.slice(middle)];
 };
 
-function withoutPageNumbers(texts: string[]): string[][] {
-  const pages = texts.map(linesOf);
-  if (median(texts.map(({ length }) => length)) > LONGEST_PAGE) return pages;
+function withoutPrintedEdges(texts: string[]): string[][] {
+  const whole = texts.map(linesOf);
+  if (median(texts.map(({ length }) => length)) > LONGEST_PAGE) return whole;
+  const pages = withoutPageHeads(whole, (line) => headingOf(line) !== null);
   const single = dropPrinted(pages);
   if (single) return single;
   const spreads = dropPrinted(pages.flatMap(halvesOf));
@@ -301,7 +303,7 @@ function withoutPageEdges(lines: PageLine[]): PageLine[] {
 }
 
 export function reflowOcrPages(pages: string[]): string {
-  const lines = withoutPageNumbers(pages).flatMap((page, index) =>
+  const lines = withoutPrintedEdges(pages).flatMap((page, index) =>
     page.map((text): PageLine => ({ text, page: index })),
   );
   return joinLines(withoutPageEdges(lines), OCR_RULES)

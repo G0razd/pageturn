@@ -428,7 +428,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   over Roman and the outer line over the inner one, and if that does not decide, both stay. Numbers from 1000 to 2100 may
   be years: fewer than five of them go only when a gap in the PDF sets them apart, and never next to a longer run of
   smaller numbers. In doubt a number stays, since a stray page number is better than a lost word.
-- **Running headers and footers** (`pageParagraphs.ts`):
+- **Running headers and footers** (`pageParagraphs.ts`, `book/repeatedLines.ts`):
   a first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
   the paragraph it would interrupt.
 - **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it
