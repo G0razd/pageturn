@@ -393,6 +393,7 @@ export const nl: Messages = {
   "export.working": "Bezig…",
   "export.cancel": "Annuleren",
   "export.copied": "Alle tekst is naar het klembord gekopieerd.",
+  "export.copyReady": "Je browser heeft het kopiëren geblokkeerd. De tekst staat klaar: druk op ‘Kopiëren’.",
   "export.saved": "Opgeslagen: {name}",
   "export.printed": "Afdrukvenster geopend.",
   "export.cancelled": "Geannuleerd.",

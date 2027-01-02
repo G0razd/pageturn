@@ -415,6 +415,7 @@ export const pl: Messages = {
   "export.working": "Przetwarzanie…",
   "export.cancel": "Anuluj",
   "export.copied": "Cały tekst skopiowano do schowka.",
+  "export.copyReady": "Przeglądarka zablokowała kopiowanie. Tekst jest gotowy: naciśnij „Kopiuj”.",
   "export.saved": "Zapisano: {name}",
   "export.printed": "Otwarto okno drukowania.",
   "export.cancelled": "Anulowano.",

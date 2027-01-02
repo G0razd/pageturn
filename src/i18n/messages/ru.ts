@@ -416,6 +416,7 @@ export const ru: Messages = {
   "export.working": "Выполняется…",
   "export.cancel": "Отмена",
   "export.copied": "Весь текст скопирован в буфер обмена.",
+  "export.copyReady": "Браузер запретил копирование. Текст готов: нажмите «Копировать».",
   "export.saved": "Сохранено: {name}",
   "export.printed": "Окно печати открыто.",
   "export.cancelled": "Отменено.",

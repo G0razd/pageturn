@@ -415,6 +415,7 @@ export const uk: Messages = {
   "export.working": "Виконується…",
   "export.cancel": "Скасувати",
   "export.copied": "Весь текст скопійовано в буфер обміну.",
+  "export.copyReady": "Браузер заборонив копіювання. Текст готовий: натисніть «Копіювати».",
   "export.saved": "Збережено: {name}",
   "export.printed": "Вікно друку відкрито.",
   "export.cancelled": "Скасовано.",

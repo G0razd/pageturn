@@ -388,6 +388,7 @@ export const tr: Messages = {
   "export.working": "Çalışıyor…",
   "export.cancel": "İptal",
   "export.copied": "Tüm metin panoya kopyalandı.",
+  "export.copyReady": "Tarayıcınız kopyalamayı engelledi. Metin hazır: “Kopyala” düğmesine basın.",
   "export.saved": "Kaydedildi: {name}",
   "export.printed": "Yazdırma penceresi açıldı.",
   "export.cancelled": "İptal edildi.",

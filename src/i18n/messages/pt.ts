@@ -391,6 +391,7 @@ export const pt: Messages = {
   "export.working": "Processando…",
   "export.cancel": "Cancelar",
   "export.copied": "Todo o texto foi copiado para a área de transferência.",
+  "export.copyReady": "Seu navegador bloqueou a cópia. O texto está pronto: pressione “Copiar”.",
   "export.saved": "Salvo: {name}",
   "export.printed": "Janela de impressão aberta.",
   "export.cancelled": "Cancelado.",

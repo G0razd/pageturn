@@ -414,6 +414,7 @@ export const ar: Messages = {
   "export.working": "جارٍ العمل…",
   "export.cancel": "إلغاء",
   "export.copied": "تم نسخ كل النص إلى الحافظة.",
+  "export.copyReady": "منع متصفحك النسخ. النص جاهز: اضغط على «نسخ».",
   "export.saved": "تم الحفظ: {name}",
   "export.printed": "تم فتح مربع الطباعة.",
   "export.cancelled": "تم الإلغاء.",

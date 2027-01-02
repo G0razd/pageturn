@@ -25,12 +25,14 @@ export function ExportPanel({
   state,
   onRun,
   onCancel,
+  onCopy,
 }: {
   formats: ExportFormat[];
   pagesOnly: boolean;
   state: ExportState;
   onRun(format: ExportFormat): void;
   onCancel(): void;
+  onCopy(text: string): void;
 }) {
   const t = useT();
   const running = state.status === "running";
@@ -56,7 +58,7 @@ export function ExportPanel({
       {printable && (
         <PrintOptionsForm options={print.setup.options} onChange={print.update} pagesOnly={pagesOnly} />
       )}
-      <ExportStatus state={state} onCancel={onCancel} />
+      <ExportStatus state={state} onCancel={onCancel} onCopy={onCopy} />
       <a className="pt-link-button pt-export-convert" href={CONVERT_HASH}>
         <Icon name="convert" /> {t("export.convertAnother")}
       </a>

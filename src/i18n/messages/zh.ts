@@ -369,6 +369,7 @@ export const zh: Messages = {
   "export.working": "处理中…",
   "export.cancel": "取消",
   "export.copied": "已将全部文字复制到剪贴板。",
+  "export.copyReady": "浏览器阻止了复制。文字已准备好，请点击“复制”。",
   "export.saved": "已保存：{name}",
   "export.printed": "已打开打印对话框。",
   "export.cancelled": "已取消。",

@@ -387,6 +387,7 @@ export const en = {
   "export.working": "Working…",
   "export.cancel": "Cancel",
   "export.copied": "All text copied to the clipboard.",
+  "export.copyReady": "Your browser blocked the copy. The text is ready: press “Copy”.",
   "export.saved": "Saved {name}",
   "export.printed": "Print dialog opened.",
   "export.cancelled": "Cancelled.",

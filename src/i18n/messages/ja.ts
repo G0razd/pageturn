@@ -389,6 +389,8 @@ export const ja: Messages = {
   "export.working": "処理中…",
   "export.cancel": "キャンセル",
   "export.copied": "すべてのテキストをクリップボードにコピーしました。",
+  "export.copyReady":
+    "ブラウザがコピーをブロックしました。テキストは準備できています。「コピー」を押してください。",
   "export.saved": "保存しました：{name}",
   "export.printed": "印刷ダイアログを開きました。",
   "export.cancelled": "キャンセルしました。",

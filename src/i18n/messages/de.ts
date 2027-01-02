@@ -396,6 +396,7 @@ export const de: Messages = {
   "export.working": "Wird bearbeitet…",
   "export.cancel": "Abbrechen",
   "export.copied": "Der gesamte Text wurde in die Zwischenablage kopiert.",
+  "export.copyReady": "Dein Browser hat das Kopieren blockiert. Der Text ist bereit: Drücke „Kopieren“.",
   "export.saved": "Gespeichert: {name}",
   "export.printed": "Druckdialog geöffnet.",
   "export.cancelled": "Abgebrochen.",

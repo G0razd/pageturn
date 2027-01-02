@@ -382,6 +382,7 @@ export const ko: Messages = {
   "export.working": "처리 중…",
   "export.cancel": "취소",
   "export.copied": "전체 텍스트를 클립보드에 복사했습니다.",
+  "export.copyReady": "브라우저가 복사를 차단했습니다. 텍스트가 준비되었으니 ‘복사’를 누르세요.",
   "export.saved": "저장됨: {name}",
   "export.printed": "인쇄 대화상자를 열었습니다.",
   "export.cancelled": "취소되었습니다.",

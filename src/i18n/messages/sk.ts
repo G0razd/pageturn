@@ -415,6 +415,7 @@ export const sk: Messages = {
   "export.working": "Pracujem…",
   "export.cancel": "Zrušiť",
   "export.copied": "Všetok text je skopírovaný do schránky.",
+  "export.copyReady": "Prehliadač kopírovanie nepovolil. Text je pripravený: stlačte „Kopírovať“.",
   "export.saved": "Uložené: {name}",
   "export.printed": "Tlačové okno je otvorené.",
   "export.cancelled": "Zrušené.",

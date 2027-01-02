@@ -504,9 +504,13 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   pictures. Its page numbers assume
   one page per earlier section, so they are approximate; the page break is cut at the content height, not at a line.
 - `download.ts`: `downloadBlob`, `copyAllText` (clipboard API, textarea fallback).
+- **A refused copy.** Firefox and Safari allow a copy only for a short time after a click, and reading a long PDF can take
+  longer. `copyText` then throws `CopyRefused` with the text, the controller goes to `copyReady`, and `ExportStatus` shows
+  a Copy button that writes the kept text on the new click. In the package `exportBook` rejects with `Copy failed`.
+  Test: `test/copyRefused.test.tsx`.
 
 **Where the UI lives.** `exportController.ts` is a framework-free state machine (`idle`, `running` with optional
-`{done, total}` progress, `done` with the `ExportResult`, `cancelled`, `failed`); `start(key, job)` runs one job at a
+`{done, total}` progress, `done` with the `ExportResult`, `cancelled`, `copyReady` with the text of a refused copy, `failed`); `start(key, job)` runs one job at a
 time, `cancel()` aborts its `AbortSignal` and ignores any late result or progress, `reset()` clears a finished state.
 `useExport()` wraps it with `useSyncExternalStore` and cancels on unmount. `ExportStatus` renders the state (meter,
 pages done of total, Cancel, success or error line) and `ExportPanel` lists the formats.
