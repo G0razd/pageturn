@@ -33,6 +33,8 @@ export const pl: Messages = {
   "lookup.defineLabel": "Zdefiniuj zaznaczone słowo",
   "lookup.explainLabel": "Wyjaśnij zaznaczony tekst",
   "lookup.copyLabel": "Kopiuj zaznaczony tekst",
+  "lookup.copyBlocked":
+    "Przeglądarka zablokowała kopiowanie. Tekst jest nadal zaznaczony: skopiuj go z klawiatury lub z menu przeglądarki.",
   "lookup.close": "Zamknij",
   "lookup.languageLabel": "Język",
   "lookup.loading": "Szukam…",

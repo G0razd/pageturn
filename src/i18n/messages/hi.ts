@@ -33,6 +33,8 @@ export const hi: Messages = {
   "lookup.defineLabel": "चुने हुए शब्द की परिभाषा देखें",
   "lookup.explainLabel": "चुने हुए टेक्स्ट को समझाएँ",
   "lookup.copyLabel": "चुना हुआ टेक्स्ट कॉपी करें",
+  "lookup.copyBlocked":
+    "आपके ब्राउज़र ने कॉपी करने से रोक दिया। टेक्स्ट अब भी चुना हुआ है: उसे कीबोर्ड से या ब्राउज़र के अपने मेनू से कॉपी करें।",
   "lookup.close": "बंद करें",
   "lookup.languageLabel": "भाषा",
   "lookup.loading": "खोज रहे हैं…",

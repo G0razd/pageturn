@@ -33,6 +33,8 @@ export const uk: Messages = {
   "lookup.defineLabel": "Визначити виділене слово",
   "lookup.explainLabel": "Пояснити виділений текст",
   "lookup.copyLabel": "Копіювати виділений текст",
+  "lookup.copyBlocked":
+    "Браузер заборонив копіювання. Текст досі виділено: скопіюйте його з клавіатури або через меню браузера.",
   "lookup.close": "Закрити",
   "lookup.languageLabel": "Мова",
   "lookup.loading": "Пошук…",

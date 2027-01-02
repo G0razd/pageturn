@@ -83,7 +83,7 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   grab zone); a click there completes that peel, a drag continues it. Turns that involve a hard page (the cover) use
   the `book3d` rotation. The curl's `requestAnimationFrame` loop runs only while the corner animates and is cancelled
   when the turn settles or the book is destroyed; drags write styles from `pointermove`.
-- **Click and drag**: pointer and click listeners sit on the `.book3d` host, not `.book3d-pages`: inside a peeled
+- **Click and drag**: click listeners sit on the `.book3d` host, not `.book3d-pages`, and pointer listeners on the whole `.pt-stage`, so a finger may start beside the page (the mouse may not): inside a peeled
   corner Chromium hit-tests the 3D-transformed pages to the plain `.book3d-enter` box, so a press there never reached
   the pages. A click on the right half turns forward, the left half back (on a single page the middle third
   is left for the focus-mode bars, and so it is for a touch on two pages in Focus; a click that turns is
@@ -93,6 +93,11 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   else plays back. While the page is enlarged with two fingers (`zoom.ts`, `visualViewport.scale` above 1.05), a touch
   neither drags nor turns, and the host's `enlarged` class adds `pan-x` to `touch-action`, so one finger moves the
   enlarged page; the root then gets `overscroll-behavior-x: none`, or a drag past the left edge goes Back and closes the book. The mouse and links work as before.
+- **Swipe during a redraw** (`useHeldSwipe.ts`): a redraw removes the pages, and the engine with them. This hook watches the stage
+  too and takes only a swipe the engine could not finish: it turns when the new pages are drawn, once, and the last swipe wins.
+  A sideways finger is captured by the stage, or the browser drops the rest of its events with the removed page. With
+  page turn `none` nothing can be dragged, so the engine turns when the finger lifts (`swipeDirection`). In the dev server
+  StrictMode draws the book twice and loses a held swipe; try it in a build. Tests: `test/{heldSwipe,bookEngine}.test.*`.
 - **3D**: the book sits on a leather board with page-stack edges whose depth follows the pages read and left
   (`stackDepth`), a floor shadow, and tilts toward the mouse (`--tilt-x` / `--tilt-y`, updated once per frame only
   while the mouse moves; no idle loop). It enters with a short 3D swing. Light mode, reduced motion and phones
@@ -389,7 +394,7 @@ joiners and byte order marks, but keeps U+200C and U+200D, which Persian, Hindi 
 non-breaking and other odd spaces into one space, trims each line and keeps at most one blank line between
 paragraphs. Inputs and text areas keep the browser's own copy. It also covers PDF text-layer selections.
 `selectionText` takes the browser's text of a selection, unless the selection holds a formula: then the text comes from
-its DOM, with each formula as a line (`mathLine`, below). The selection bar uses it too. Tests: `test/{copyText,selectionText}.test.ts`.
+its DOM, with each formula as a line (`mathLine`, below). The selection bar uses it too, through `copyAllText`, because an embed without `clipboard-write` is refused the clipboard API; if the textarea way fails as well, a notice says so and the text stays selected. Tests: `test/{copyText,selectionText}.test.ts`.
 
 ## Export and convert (`src/export/`)
 

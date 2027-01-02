@@ -88,6 +88,11 @@
   touch-action: pan-y pinch-zoom;
 }
 
+.view-book .pt-stage {
+  touch-action: pan-y pinch-zoom;
+}
+
+.view-book .pt-stage:has(.book3d.enlarged),
 .book3d.enlarged .book3d-pages {
   touch-action: pan-x pan-y pinch-zoom;
 }

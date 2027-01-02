@@ -33,6 +33,7 @@ export const zh: Messages = {
   "lookup.defineLabel": "查询所选词语的释义",
   "lookup.explainLabel": "解释所选文字",
   "lookup.copyLabel": "复制所选文字",
+  "lookup.copyBlocked": "浏览器阻止了复制。文字仍处于选中状态，请用键盘或浏览器自带的菜单复制。",
   "lookup.close": "关闭",
   "lookup.languageLabel": "语言",
   "lookup.loading": "查询中…",

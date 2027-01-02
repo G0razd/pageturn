@@ -33,6 +33,8 @@ export const tr: Messages = {
   "lookup.defineLabel": "Seçili kelimeyi tanımla",
   "lookup.explainLabel": "Seçili metni açıkla",
   "lookup.copyLabel": "Seçili metni kopyala",
+  "lookup.copyBlocked":
+    "Tarayıcınız kopyalamayı engelledi. Metin hâlâ seçili: klavyeyle veya tarayıcının kendi menüsünden kopyalayın.",
   "lookup.close": "Kapat",
   "lookup.languageLabel": "Dil",
   "lookup.loading": "Aranıyor…",

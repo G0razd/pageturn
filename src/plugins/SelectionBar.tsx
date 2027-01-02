@@ -7,8 +7,10 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react";
+import { copyAllText } from "../export/download.ts";
 import { useT } from "../i18n/I18nProvider.tsx";
 import { plainCopyText } from "../reader/copyText.ts";
+import { ReaderNotice } from "../reader/ReaderNotice.tsx";
 import { selectionText } from "../reader/selectionText.ts";
 import { offsetsIn } from "../reader/textRange.ts";
 import { contributions, type ActivePlugin } from "./registry.ts";
@@ -58,6 +60,12 @@ function readSelection(reader: HTMLElement | null): Snapshot | null {
   };
 }
 
+function selectAgain(range: Range) {
+  const selection = window.getSelection();
+  selection?.removeAllRanges();
+  selection?.addRange(range);
+}
+
 const isCoarsePointer = () => window.matchMedia("(pointer: coarse)").matches;
 
 const inSelectionUi = (event: Event) =>
@@ -73,6 +81,7 @@ export function SelectionBar({
   const t = useT();
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [request, setRequest] = useState<(Snapshot & { action: Action }) | null>(null);
+  const [copyBlocked, setCopyBlocked] = useState(false);
   const [position, setPosition] = useState<CSSProperties | null>(null);
   const bar = useRef<HTMLDivElement>(null);
 
@@ -140,8 +149,14 @@ export function SelectionBar({
 
   const copy = () => {
     if (!snapshot) return;
-    void navigator.clipboard?.writeText(plainCopyText(snapshot.selection.text));
+    const selection = window.getSelection();
+    const range = selection?.rangeCount ? selection.getRangeAt(0).cloneRange() : null;
     setSnapshot(null);
+    setCopyBlocked(false);
+    copyAllText(plainCopyText(snapshot.selection.text)).catch(() => {
+      if (range) selectAgain(range);
+      setCopyBlocked(true);
+    });
   };
 
   const canRun = (action: Action) => !snapshot || (action.isAvailable?.(snapshot.selection) ?? true);
@@ -219,6 +234,11 @@ export function SelectionBar({
             {t("lookup.copy")}
           </button>
         </div>
+      )}
+      {copyBlocked && (
+        <ReaderNotice urgent onClose={() => setCopyBlocked(false)}>
+          <span>{t("lookup.copyBlocked")}</span>
+        </ReaderNotice>
       )}
       {request && Card && (
         <div className="pt-selection-card" style={cardStyle} data-selection-ui>

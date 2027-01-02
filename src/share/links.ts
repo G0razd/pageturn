@@ -56,4 +56,4 @@ const escapeAttribute = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export const buildEmbedCode = (origin: string, sourceUrl: string, title: string) =>
-  `<iframe src="${escapeAttribute(buildEmbedUrl(origin, sourceUrl))}" style="width:100%;height:600px;border:0" allow="fullscreen" loading="lazy" title="${escapeAttribute(title)}"></iframe>`;
+  `<iframe src="${escapeAttribute(buildEmbedUrl(origin, sourceUrl))}" style="width:100%;height:600px;border:0" allow="fullscreen; clipboard-write" loading="lazy" title="${escapeAttribute(title)}"></iframe>`;

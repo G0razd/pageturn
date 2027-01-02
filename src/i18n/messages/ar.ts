@@ -33,6 +33,7 @@ export const ar: Messages = {
   "lookup.defineLabel": "تعريف الكلمة المحددة",
   "lookup.explainLabel": "شرح النص المحدد",
   "lookup.copyLabel": "نسخ النص المحدد",
+  "lookup.copyBlocked": "منع متصفحك النسخ. ما زال النص محددًا: انسخه من لوحة المفاتيح أو من قائمة المتصفح.",
   "lookup.close": "إغلاق",
   "lookup.languageLabel": "اللغة",
   "lookup.loading": "جارٍ البحث…",

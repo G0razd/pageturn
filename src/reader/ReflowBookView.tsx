@@ -8,6 +8,7 @@ import { Paginator, reflowSource } from "./paginator.ts";
 import { paintDecorations, type Decorations } from "./decorations.ts";
 import { heldPage } from "./spreads.ts";
 import { useDebounced } from "./useDebounced.ts";
+import { useHeldSwipe } from "./useHeldSwipe.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
 import { internalLink, type ViewHandle, type ViewPosition } from "./view.ts";
 import { bookCaseColor } from "./caseColor.ts";
@@ -156,6 +157,11 @@ export function ReflowBookView({
     const request = pending.current;
     pending.current = null;
     void navigate(request);
+  });
+
+  useHeldSwipe(area, state.phase === "ready" ? state.source : null, (direction) => {
+    if (direction === 1) flip.current?.next();
+    else flip.current?.prev();
   });
 
   useEffect(paint, [paint, decorations, state]);

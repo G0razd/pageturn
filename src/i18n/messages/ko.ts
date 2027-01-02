@@ -33,6 +33,8 @@ export const ko: Messages = {
   "lookup.defineLabel": "선택한 단어 정의 보기",
   "lookup.explainLabel": "선택한 텍스트 설명",
   "lookup.copyLabel": "선택한 텍스트 복사",
+  "lookup.copyBlocked":
+    "브라우저가 복사를 차단했습니다. 텍스트는 아직 선택되어 있으니 키보드나 브라우저 메뉴로 복사하세요.",
   "lookup.close": "닫기",
   "lookup.languageLabel": "언어",
   "lookup.loading": "검색 중…",

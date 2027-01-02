@@ -33,6 +33,8 @@ export const en = {
   "lookup.defineLabel": "Define the selected word",
   "lookup.explainLabel": "Explain the selected text",
   "lookup.copyLabel": "Copy the selected text",
+  "lookup.copyBlocked":
+    "Your browser blocked the copy. The text is still selected: copy it from the keyboard or from the browser’s own menu.",
   "lookup.close": "Close",
   "lookup.languageLabel": "Language",
   "lookup.loading": "Looking up…",

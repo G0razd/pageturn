@@ -33,6 +33,8 @@ export const nl: Messages = {
   "lookup.defineLabel": "Het geselecteerde woord definiëren",
   "lookup.explainLabel": "De geselecteerde tekst uitleggen",
   "lookup.copyLabel": "De geselecteerde tekst kopiëren",
+  "lookup.copyBlocked":
+    "Je browser heeft het kopiëren geblokkeerd. De tekst is nog geselecteerd: kopieer hem met het toetsenbord of via het menu van de browser.",
   "lookup.close": "Sluiten",
   "lookup.languageLabel": "Taal",
   "lookup.loading": "Zoeken…",

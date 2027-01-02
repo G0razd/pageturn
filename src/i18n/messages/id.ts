@@ -33,6 +33,8 @@ export const id: Messages = {
   "lookup.defineLabel": "Cari definisi kata terpilih",
   "lookup.explainLabel": "Jelaskan teks terpilih",
   "lookup.copyLabel": "Salin teks terpilih",
+  "lookup.copyBlocked":
+    "Browser Anda memblokir penyalinan. Teksnya masih terpilih: salin dengan keyboard atau lewat menu browser.",
   "lookup.close": "Tutup",
   "lookup.languageLabel": "Bahasa",
   "lookup.loading": "Mencari…",

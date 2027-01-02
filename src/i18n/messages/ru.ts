@@ -33,6 +33,8 @@ export const ru: Messages = {
   "lookup.defineLabel": "Определить выделенное слово",
   "lookup.explainLabel": "Объяснить выделенный текст",
   "lookup.copyLabel": "Копировать выделенный текст",
+  "lookup.copyBlocked":
+    "Браузер запретил копирование. Текст всё ещё выделен: скопируйте его с клавиатуры или через меню браузера.",
   "lookup.close": "Закрыть",
   "lookup.languageLabel": "Язык",
   "lookup.loading": "Поиск…",

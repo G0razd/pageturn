@@ -33,6 +33,8 @@ export const de: Messages = {
   "lookup.defineLabel": "Markiertes Wort definieren",
   "lookup.explainLabel": "Markierten Text erklären",
   "lookup.copyLabel": "Markierten Text kopieren",
+  "lookup.copyBlocked":
+    "Dein Browser hat das Kopieren blockiert. Der Text ist noch markiert: Kopiere ihn mit der Tastatur oder über das Menü des Browsers.",
   "lookup.close": "Schließen",
   "lookup.languageLabel": "Sprache",
   "lookup.loading": "Wird gesucht…",

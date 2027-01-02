@@ -42,9 +42,9 @@ function zoom(scale: number) {
   viewport.dispatchEvent(new Event("resize"));
 }
 
-function swipe(from: number, to: number, pointerType: string) {
+function swipe(from: number, to: number, pointerType: string, on: HTMLElement = host) {
   const send = (type: string, clientX: number) =>
-    host.dispatchEvent(Object.assign(new MouseEvent(type, { clientX }), { pointerId: 1, pointerType }));
+    on.dispatchEvent(Object.assign(new MouseEvent(type, { clientX }), { pointerId: 1, pointerType }));
   send("pointerdown", from);
   send("pointermove", to);
   const dragged = host.classList.contains("dragging");
@@ -102,7 +102,7 @@ describe("BookEngine", () => {
     const animation = { pause: vi.fn(), play: vi.fn(), reverse: vi.fn(), cancel: vi.fn() };
     Element.prototype.animate = () =>
       ({ ...animation, finished: new Promise(() => undefined) }) as unknown as Animation;
-    host.querySelector<HTMLElement>(".book3d-pages")!.setPointerCapture = () => undefined;
+    host.setPointerCapture = () => undefined;
     zoom(1.25);
     expect(swipe(500, 100, "touch")).toBe(false);
     zoom(1);
@@ -121,5 +121,76 @@ describe("BookEngine", () => {
     expect(host.classList.contains("enlarged")).toBe(true);
     zoom(1);
     expect(host.classList.contains("enlarged")).toBe(false);
+  });
+
+  it("turns with a swipe beside the page, and leaves a mouse drag and a tap there alone", () => {
+    engine.destroy();
+    const stage = document.createElement("main");
+    stage.className = "pt-stage";
+    host.replaceWith(stage);
+    stage.append(host);
+    engine = new BookEngine(host, {
+      source: { count: 12, width: 300, height: 400, spread: false, startPage: 4, fill: () => undefined },
+      turnStyle: () => "none",
+      window: () => ({ behind: 0, ahead: 0, keep: 4 }),
+      light: () => true,
+      focus: () => false,
+      parallax: false,
+      onFlip,
+      onPageClick: () => undefined,
+    });
+    host.querySelector(".book3d-pages")!.getBoundingClientRect = () => new DOMRect(0, 0, 300, 400);
+    onFlip.mockClear();
+    swipe(280, 20, "mouse", stage);
+    swipe(200, 200, "touch", stage);
+    expect(onFlip).not.toHaveBeenCalled();
+    swipe(280, 20, "touch", stage);
+    swipe(20, 280, "touch", stage);
+    expect(onFlip.mock.calls).toEqual([[5], [4]]);
+    const removed = vi.spyOn(stage, "removeEventListener");
+    engine.destroy();
+    expect(removed.mock.calls.map(([type]) => type)).toEqual([
+      "pointerdown",
+      "pointermove",
+      "pointerup",
+      "pointercancel",
+    ]);
+    stage.remove();
+  });
+
+  it("drags the page with a finger that starts beside it, never with the mouse", () => {
+    turnStyle = "slide";
+    engine.destroy();
+    const stage = document.createElement("main");
+    stage.className = "pt-stage";
+    host.replaceWith(stage);
+    stage.append(host);
+    Element.prototype.animate = () =>
+      ({ pause: vi.fn(), cancel: vi.fn(), finished: new Promise(() => undefined) }) as unknown as Animation;
+    engine = new BookEngine(host, {
+      source: { count: 12, width: 300, height: 400, spread: false, startPage: 4, fill: () => undefined },
+      turnStyle: () => turnStyle,
+      window: () => ({ behind: 0, ahead: 0, keep: 4 }),
+      light: () => true,
+      focus: () => false,
+      parallax: false,
+      onFlip,
+      onPageClick: () => undefined,
+    });
+    const pages = host.querySelector<HTMLElement>(".book3d-pages")!;
+    pages.getBoundingClientRect = () => new DOMRect(0, 0, 300, 400);
+    const capture = vi.fn();
+    stage.setPointerCapture = capture;
+    const send = (type: string, clientX: number, pointerType: string) =>
+      stage.dispatchEvent(Object.assign(new MouseEvent(type, { clientX }), { pointerId: 1, pointerType }));
+    send("pointerdown", 295, "mouse");
+    send("pointermove", 100, "mouse");
+    expect(host.classList.contains("dragging")).toBe(false);
+    send("pointerup", 100, "mouse");
+    send("pointerdown", 250, "touch");
+    send("pointermove", 100, "touch");
+    expect(host.classList.contains("dragging")).toBe(true);
+    expect(capture).toHaveBeenCalledWith(1);
+    stage.remove();
   });
 });

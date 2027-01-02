@@ -84,6 +84,22 @@ export function shouldCompleteDrag(progress: number, velocity: number, direction
   return progress > 0.35 || (progress > 0.05 && -velocity * direction > 0.4);
 }
 
+export const isSideways = (dx: number, dy: number): boolean =>
+  Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2;
+
+export interface FingerMove {
+  dx: number;
+  dy: number;
+  ms: number;
+  width: number;
+}
+
+export function swipeDirection({ dx, dy, ms, width }: FingerMove): 1 | -1 | null {
+  if (!isSideways(dx, dy)) return null;
+  const direction = dx < 0 ? 1 : -1;
+  return shouldCompleteDrag(Math.abs(dx) / width, dx / Math.max(1, ms), direction) ? direction : null;
+}
+
 export function prefetchOrder(anchor: number, behind: number, ahead: number, count: number): number[] {
   const order: number[] = [];
   for (let step = 1; step <= Math.max(behind, ahead); step++) {

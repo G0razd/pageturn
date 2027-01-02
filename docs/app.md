@@ -155,7 +155,7 @@
   `Content-Security-Policy: sandbox; default-src 'none'` and `X-Content-Type-Options: nosniff`.
   Hosts that resolve to private addresses cannot be detected on the edge. Tests: `test/{remote,fetchProxy}.test.ts`.
 - **Share** (`share/ShareMenu.tsx`): in the reader top bar. With a `sourceUrl` it offers Copy link (with `at=`),
-  Share… (`navigator.share`) and an iframe embed code; a local file only gets a note that it cannot be shared.
+  Share… (`navigator.share`) and an iframe embed code (`allow="fullscreen; clipboard-write"`); a local file only gets a note that it cannot be shared.
   Tests: `test/share.test.ts`.
 - **Embed** (`embed=1`): no library, back button or install prompt, no IndexedDB writes, no progress saving. The
   top bar is compact and the share menu is replaced by an "Open in Pageturn" link. `vercel.json` sets no framing

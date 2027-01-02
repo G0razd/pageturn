@@ -33,6 +33,8 @@ export const sk: Messages = {
   "lookup.defineLabel": "Vyhľadať definíciu vybraného slova",
   "lookup.explainLabel": "Vysvetliť vybraný text",
   "lookup.copyLabel": "Skopírovať vybraný text",
+  "lookup.copyBlocked":
+    "Prehliadač kopírovanie nepovolil. Text zostal vybraný: skopírujte ho klávesnicou alebo cez ponuku prehliadača.",
   "lookup.close": "Zavrieť",
   "lookup.languageLabel": "Jazyk",
   "lookup.loading": "Hľadám…",

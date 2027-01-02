@@ -6,6 +6,7 @@ import {
   dragDirection,
   dragProgress,
   flipRoles,
+  isSideways,
   pagesOf,
   placementOf,
   prefetchOrder,
@@ -13,10 +14,11 @@ import {
   spreadCount,
   spreadOfPage,
   stackDepth,
+  swipeDirection,
   tapDirection,
   type FlipRoles,
 } from "./spreads.ts";
-import { isEnlarged, mayTurn } from "./zoom.ts";
+import { isEnlarged, mayTurn, zoomScale } from "./zoom.ts";
 
 export interface PageSource {
   count: number;
@@ -88,6 +90,7 @@ const RELEASE_MS = 520;
 export class BookEngine {
   private readonly host: HTMLElement;
   private readonly area: HTMLElement;
+  private readonly stage: HTMLElement;
   private readonly options: BookEngineOptions;
   private readonly source: PageSource;
   private readonly tilt: HTMLDivElement;
@@ -109,6 +112,7 @@ export class BookEngine {
   constructor(host: HTMLElement, options: BookEngineOptions) {
     this.host = host;
     this.area = host.parentElement ?? host;
+    this.stage = host.closest<HTMLElement>(".pt-stage") ?? host;
     this.options = options;
     this.source = options.source;
     this.total = spreadCount(this.source.count, this.source.spread);
@@ -129,10 +133,10 @@ export class BookEngine {
     host.replaceChildren(floor, enter);
     host.style.setProperty("--page-w", `${this.source.width}px`);
 
-    this.host.addEventListener("pointerdown", this.onPointerDown);
-    this.host.addEventListener("pointermove", this.onPointerMove);
-    this.host.addEventListener("pointerup", this.onPointerUp);
-    this.host.addEventListener("pointercancel", this.onPointerCancel);
+    this.stage.addEventListener("pointerdown", this.onPointerDown);
+    this.stage.addEventListener("pointermove", this.onPointerMove);
+    this.stage.addEventListener("pointerup", this.onPointerUp);
+    this.stage.addEventListener("pointercancel", this.onPointerCancel);
     this.host.addEventListener("click", this.onClick);
     this.host.addEventListener("pointerleave", this.onPagesLeave);
     window.visualViewport?.addEventListener("resize", this.onZoom);
@@ -187,10 +191,10 @@ export class BookEngine {
     this.finishActive();
     cancelAnimationFrame(this.tiltFrame);
     clearTimeout(this.prefetchTimer);
-    this.host.removeEventListener("pointerdown", this.onPointerDown);
-    this.host.removeEventListener("pointermove", this.onPointerMove);
-    this.host.removeEventListener("pointerup", this.onPointerUp);
-    this.host.removeEventListener("pointercancel", this.onPointerCancel);
+    this.stage.removeEventListener("pointerdown", this.onPointerDown);
+    this.stage.removeEventListener("pointermove", this.onPointerMove);
+    this.stage.removeEventListener("pointerup", this.onPointerUp);
+    this.stage.removeEventListener("pointercancel", this.onPointerCancel);
     this.host.removeEventListener("click", this.onClick);
     this.host.removeEventListener("pointerleave", this.onPagesLeave);
     window.visualViewport?.removeEventListener("resize", this.onZoom);
@@ -582,7 +586,12 @@ export class BookEngine {
     if (active?.peek && this.leaving !== active && !this.press) this.unpeel(active);
   };
 
+  private isOnBook(event: Event): boolean {
+    return event.target instanceof Node && this.host.contains(event.target);
+  }
+
   private readonly onPointerDown = (event: PointerEvent) => {
+    if (event.pointerType === "mouse" && !this.isOnBook(event)) return;
     this.suppressClick = false;
     this.touch = event.pointerType !== "mouse";
     if (event.button !== 0 || this.press) return;
@@ -610,7 +619,7 @@ export class BookEngine {
     const active = this.active;
     const peeled = active?.peek && active.to === to && active.curl ? active : null;
     if (!peeled) this.finishActive();
-    if (to < 0 || to >= this.total || this.options.turnStyle() === "none") return false;
+    if (to < 0 || to >= this.total) return false;
     const style = this.styleFor(to);
     if (peeled?.curl) {
       peeled.peek = false;
@@ -629,7 +638,7 @@ export class BookEngine {
     }
     press.dragging = true;
     window.getSelection()?.removeAllRanges();
-    this.pages.setPointerCapture(event.pointerId);
+    (this.touch ? this.stage : this.pages).setPointerCapture(event.pointerId);
     this.host.classList.add("dragging");
     return true;
   }
@@ -637,7 +646,7 @@ export class BookEngine {
   private readonly onPointerMove = (event: PointerEvent) => {
     const press = this.press;
     if (!press) {
-      this.hover(event);
+      if (this.isOnBook(event)) this.hover(event);
       return;
     }
     if (press.pointerId !== event.pointerId) return;
@@ -645,8 +654,7 @@ export class BookEngine {
     const dy = event.clientY - press.y0;
     if (Math.hypot(dx, dy) > 6) press.moved = true;
     if (!press.dragging) {
-      const horizontal = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2;
-      if (!press.grab || !horizontal) return;
+      if (!press.grab || !isSideways(dx, dy) || this.options.turnStyle() === "none") return;
       press.direction = dragDirection(event.pointerType, dx, press.direction);
       if (dx * press.direction > 0) return;
       if (!this.startDrag(press, event)) {
@@ -680,12 +688,25 @@ export class BookEngine {
     if (!press || press.pointerId !== event.pointerId) return;
     this.press = null;
     this.suppressClick = press.moved;
-    if (!press.dragging) return;
+    if (!press.dragging) {
+      if (press.grab && this.touch && this.options.turnStyle() === "none") this.turnWithoutDrag(press, event);
+      return;
+    }
     this.host.classList.remove("dragging");
     const elapsed = Math.max(1, event.timeStamp - press.t0);
     const velocity = (event.clientX - press.x0) / elapsed;
     this.release(shouldCompleteDrag(press.progress, velocity, press.direction), press.progress);
   };
+
+  private turnWithoutDrag(press: Press, event: PointerEvent) {
+    const direction = swipeDirection({
+      dx: event.clientX - press.x0,
+      dy: event.clientY - press.y0,
+      ms: event.timeStamp - press.t0,
+      width: this.pages.getBoundingClientRect().width,
+    });
+    if (direction) this.go(this.target() + direction);
+  }
 
   private readonly onPointerCancel = (event: PointerEvent) => {
     const press = this.press;
@@ -770,10 +791,6 @@ function div(className: string): HTMLDivElement {
   const element = document.createElement("div");
   element.className = className;
   return element;
-}
-
-function zoomScale(): number {
-  return window.visualViewport?.scale ?? 1;
 }
 
 function clampUnit(value: number): number {

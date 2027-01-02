@@ -12,6 +12,7 @@ import type { PageRendering } from "./pageRender.ts";
 import { heldPage } from "./spreads.ts";
 import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
+import { useHeldSwipe } from "./useHeldSwipe.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
@@ -100,6 +101,11 @@ export function PagedBookView({
       },
     };
   }, [book, size, aspect, compact, settledGeometry, paint]);
+
+  useHeldSwipe(area, source, (direction) => {
+    if (direction === 1) flip.current?.next();
+    else flip.current?.prev();
+  });
 
   const navigate = (request: NavRequest) => {
     const unit =

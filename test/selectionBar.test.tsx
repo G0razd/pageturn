@@ -135,3 +135,40 @@ it("stays hidden when the cancelled press was the start of a scroll", () => {
   wait();
   expect(buttons()).toEqual([]);
 });
+
+const pressCopy = () =>
+  act(async () =>
+    document.querySelector<HTMLButtonElement>('[aria-label="Copy the selected text"]')!.click(),
+  );
+
+function refuseClipboard(textareaCopies: boolean) {
+  vi.stubGlobal("navigator", {
+    language: "en",
+    clipboard: { writeText: () => Promise.reject(new Error("NotAllowedError")) },
+  });
+  const copied: string[] = [];
+  document.execCommand = () => {
+    copied.push(document.querySelector("textarea")!.value);
+    getSelection()!.removeAllRanges();
+    return textareaCopies;
+  };
+  return copied;
+}
+
+it("copies another way when the browser refuses the clipboard", async () => {
+  const copied = refuseClipboard(true);
+  show([]);
+  select("em", "em");
+  await pressCopy();
+  expect(copied).toEqual(["Turtle"]);
+  expect(document.querySelector('[role="alert"]')).toBeNull();
+});
+
+it("says so when nothing could be copied, and keeps the text selected", async () => {
+  refuseClipboard(false);
+  show([]);
+  select("em", "em");
+  await pressCopy();
+  expect(document.querySelector('[role="alert"]')!.textContent).toContain("Your browser blocked the copy.");
+  expect(getSelection()!.toString()).toBe("Turtle");
+});

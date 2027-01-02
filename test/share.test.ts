@@ -33,7 +33,7 @@ describe("buildEmbedUrl and buildEmbedCode", () => {
 
   it("writes a ready iframe with an escaped title", () => {
     expect(buildEmbedCode(ORIGIN, "https://e.com/a.pdf", 'Tom "Sawyer" <1>')).toBe(
-      `<iframe src="${ORIGIN}/?url=https%3A%2F%2Fe.com%2Fa.pdf&amp;embed=1" style="width:100%;height:600px;border:0" allow="fullscreen" loading="lazy" title="Tom &quot;Sawyer&quot; &lt;1&gt;"></iframe>`,
+      `<iframe src="${ORIGIN}/?url=https%3A%2F%2Fe.com%2Fa.pdf&amp;embed=1" style="width:100%;height:600px;border:0" allow="fullscreen; clipboard-write" loading="lazy" title="Tom &quot;Sawyer&quot; &lt;1&gt;"></iframe>`,
     );
   });
 });

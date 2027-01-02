@@ -33,6 +33,8 @@ export const ja: Messages = {
   "lookup.defineLabel": "選択した単語の意味を調べる",
   "lookup.explainLabel": "選択したテキストを解説する",
   "lookup.copyLabel": "選択したテキストをコピー",
+  "lookup.copyBlocked":
+    "ブラウザがコピーをブロックしました。テキストは選択されたままです。キーボードかブラウザのメニューからコピーしてください。",
   "lookup.close": "閉じる",
   "lookup.languageLabel": "言語",
   "lookup.loading": "検索中…",

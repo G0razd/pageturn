@@ -33,6 +33,8 @@ export const fr: Messages = {
   "lookup.defineLabel": "Définir le mot sélectionné",
   "lookup.explainLabel": "Expliquer le texte sélectionné",
   "lookup.copyLabel": "Copier le texte sélectionné",
+  "lookup.copyBlocked":
+    "Votre navigateur a bloqué la copie. Le texte est toujours sélectionné : copiez-le au clavier ou depuis le menu du navigateur.",
   "lookup.close": "Fermer",
   "lookup.languageLabel": "Langue",
   "lookup.loading": "Recherche…",
