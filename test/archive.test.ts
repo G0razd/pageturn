@@ -140,6 +140,16 @@ describe("a zipped web page", () => {
     expect(allText(book)).not.toMatch(/11|12/);
   });
 
+  it("carries a sentence over two text files that end with a line break", async () => {
+    const book = await open({
+      "1.txt": strToU8("It was in the spring of\n"),
+      "2.txt": strToU8("the year that the lantern burned.\n\n"),
+    });
+    expect(book.chapters.map(({ html }) => html).join("")).toContain(
+      "<p>It was in the spring of the year that the lantern burned.</p>",
+    );
+  });
+
   it("opens a long text file beside more pictures", async () => {
     const book = await open({ "a.jpg": PICTURE, "b.jpg": PICTURE, "story.txt": strToU8(STORY) });
     expect(book.format).toBe("txt");

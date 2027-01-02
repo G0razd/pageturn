@@ -197,8 +197,11 @@ function appendLine(paragraph: DraftParagraph, { text, page }: PageLine, joint: 
   paragraph.length += text.length;
 }
 
+const typicalLength = (lines: PageLine[]) =>
+  median(lines.filter(({ text }) => text).map(({ text }) => text.length));
+
 export function joinLines(lines: PageLine[], rules: JoinRules): PageParagraph[] {
-  const typical = median(lines.filter(({ text }) => text).map(({ text }) => text.length));
+  const typical = typicalLength(lines);
   const drafts: DraftParagraph[] = [];
   let current: DraftParagraph | null = null;
   let previous: PageLine | null = null;
@@ -267,11 +270,41 @@ function withoutPageNumbers(texts: string[]): string[][] {
   return spreads ? pages.map((_, page) => spreads.slice(page * 2, page * 2 + 2).flat()) : pages;
 }
 
+const QUOTED_SENTENCE_END = /[.!?…][’')\]]+$/;
+
+const isCapitals = (text: string) => /\p{Lu}/u.test(text) && !/\p{Ll}/u.test(text);
+
+const endsPage = (text: string) => SENTENCE_END.test(text) || QUOTED_SENTENCE_END.test(text);
+
+function runsOverPage(lines: PageLine[], at: number, next: number, typical: number): boolean {
+  const before = lines[at]!;
+  const after = lines[next]!;
+  if (before.page === after.page) return false;
+  const isLabel = (text: string, neighbour?: PageLine) =>
+    isCapitals(text) || (!neighbour?.text && isShortLine(text, typical));
+  if (isLabel(before.text, lines[at - 1])) return false;
+  if (startsLowercase(after.text)) return true;
+  return (
+    !endsPage(before.text) && !isShortLine(before.text, typical) && !isLabel(after.text, lines[next + 1])
+  );
+}
+
+function withoutPageEdges(lines: PageLine[]): PageLine[] {
+  const typical = typicalLength(lines);
+  const shown = lines.flatMap(({ text }, index) => (text ? [index] : []));
+  return shown.flatMap((at, position) => {
+    const next = shown[position + 1];
+    return next !== undefined && runsOverPage(lines, at, next, typical)
+      ? [lines[at]!]
+      : lines.slice(at, next);
+  });
+}
+
 export function reflowOcrPages(pages: string[]): string {
   const lines = withoutPageNumbers(pages).flatMap((page, index) =>
     page.map((text): PageLine => ({ text, page: index })),
   );
-  return joinLines(lines, OCR_RULES)
+  return joinLines(withoutPageEdges(lines), OCR_RULES)
     .map(({ text }) => text)
     .join("\n\n");
 }

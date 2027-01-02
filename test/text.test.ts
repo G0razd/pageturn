@@ -207,6 +207,73 @@ describe("reflowOcrPages", () => {
     expect(reflowOcrPages(["The rain went on\r11", "and on.\r12"])).toBe("The rain went on and on.");
   });
 
+  it("carries a sentence over the line breaks at the end of a file", () => {
+    for (const end of ["\n", "\r\n", "\n\n\n"])
+      expect(
+        reflowOcrPages([
+          `It was in the spring of${end}`,
+          `the year that the lan-${end}`,
+          `tern burned.${end}`,
+        ]),
+      ).toBe("It was in the spring of the year that the lantern burned.");
+    expect(reflowOcrPages(["It was in the spring of\n\n11\n", "\nthe year.\n\n12\n"])).toBe(
+      "It was in the spring of the year.",
+    );
+  });
+
+  it("carries a sentence over an abbreviation at the end of a file", () => {
+    expect(reflowOcrPages(["It was the book of J. Novák, Ph.D.\n", "who came in the spring.\n"])).toBe(
+      "It was the book of J. Novák, Ph.D. who came in the spring.",
+    );
+  });
+
+  it("ends a paragraph with a finished sentence at the end of a file", () => {
+    expect(reflowOcrPages(["The rain went on and on.\n", "Then the rain stopped.\n"])).toBe(
+      "The rain went on and on.\n\nThen the rain stopped.",
+    );
+    expect(reflowOcrPages(["‘The rain went on and on.’\n", "Then the rain stopped.\n"])).toBe(
+      "‘The rain went on and on.’\n\nThen the rain stopped.",
+    );
+  });
+
+  it("splits at an empty line inside a page whose sentence runs on", () => {
+    expect(reflowOcrPages(["The rain went on\n\nIt was in the spring of\n", "the year.\n"])).toBe(
+      "The rain went on\n\nIt was in the spring of the year.",
+    );
+  });
+
+  it("keeps a title and a footer at the edge of a file apart from the text", () => {
+    const line = "The rain went on and on until the spring of";
+    const pages = (first: string, second: string) =>
+      reflowOcrPages([`${line}\n${first}`, second]).split("\n\n");
+    expect(pages("The Lantern\n", `${line}\n`)).toEqual([`${line} The Lantern`, line]);
+    expect(pages("\nThe Lantern\n", `the year and ${line}\n`)).toEqual([
+      line,
+      "The Lantern",
+      `the year and ${line}`,
+    ]);
+    expect(pages("", `The Lantern\n\n${line}\n`)).toEqual([line, "The Lantern", line]);
+    expect(pages("", `12\n\n${line}\n`)).toEqual([line, "# 12", line]);
+  });
+
+  it("keeps a running head in capitals at the edge of a file apart from the sentence", () => {
+    const line = "The rain went on and on until the spring of";
+    const head = "THE ADVENTURE OF THE BLUE LANTERN 155";
+    expect(reflowOcrPages([`${line}\n`, `${head}\n\n${line}\n`])).toBe(`${line}\n\n${head}\n\n${line}`);
+    expect(reflowOcrPages([`${line}\n\n${head}\n`, `the year.\n`])).toBe(`${line}\n\n${head}\n\nthe year.`);
+  });
+
+  it("carries a sentence on over a year on the last line of a file", () => {
+    expect(reflowOcrPages(["It was in the spring of\n1914\n", "that the war began.\n"])).toBe(
+      "It was in the spring of 1914 that the war began.",
+    );
+  });
+
+  it("carries a sentence on to a name at the start of the next file", () => {
+    const line = "The rain went on and on until the spring of";
+    expect(reflowOcrPages([`${line}\n`, `Prague\n${line}\n`])).toBe(`${line} Prague ${line}`);
+  });
+
   it("joins a sentence over an empty page", () => {
     expect(reflowOcrPages(["The rain went on", " \n\n", "and on."])).toBe("The rain went on and on.");
   });

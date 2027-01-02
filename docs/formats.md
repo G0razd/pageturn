@@ -270,7 +270,10 @@ way, so the book type is decided after listing the entries (a ZIP named `.cbz` s
 4. More than half are `.txt` / `.html` files → a page-per-file text book: pages are natural-sorted by path, and
    `text.ts#reflowOcrPages` joins the OCR lines: a line break inside a paragraph is a space, a line ending in `-` before a
    lowercase letter joins without the hyphen, a paragraph starts after a blank line, after a short (< 60% of the median
-   line) sentence-ending line, or before a line opening with a dialogue dash or quote (`“ „ " – — » >> ,,`). A page
+   line) sentence-ending line, or before a line opening with a dialogue dash or quote (`“ „ " – — » >> ,,`).
+   Empty lines at the end of one file and the start of the next do not end a paragraph when the sentence runs on: the
+   next file starts with a lowercase letter, or the last line is full and ends no sentence. A line in
+   capitals, or a short line that stands alone there (a title, a footer, a chapter number), stays apart. A page
    number on the first or last line of a page is dropped by the rule exports use (`pageNumbers.ts`, described in
    `reader.md`), so a year or a chapter number there stays. A file that holds two pages, with a
    number above and the next one below, is read as two halves. Here a Roman numeral that reads as a heading (`IV`) always
