@@ -3,13 +3,13 @@ import {
   headingOf,
   isShortLine,
   joinLines,
-  PAGE_NUMBER,
   SENTENCE_END,
   startsLowercase,
   type JoinRules,
   type PageLine,
   type PageParagraph,
 } from "../book/text.ts";
+import { EDGE_DEPTH, isNumberLine, isPageNumber, printedPageNumbers } from "./pageNumbers.ts";
 
 const PDF_RULES: JoinRules = {
   wordBreak: /\p{L}-$/u,
@@ -35,11 +35,9 @@ interface Page {
   lines: string[];
   headers: string[];
   footers: string[];
+  printedNumber: ReturnType<typeof printedPageNumbers>[number];
 }
 
-const ROMAN_PAGE_NUMBER = /^[-–—.\s]*((?=[ivxlc])c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3}))[-–—.\s]*$/i;
-const ROMAN_VALUES: Record<string, number> = { i: 1, v: 5, x: 10, l: 50, c: 100 };
-const EDGE_ROUNDS = 2;
 const NEARBY_PAGES = [-2, -1, 1, 2];
 
 const trimmedLines = (text: string) => {
@@ -47,49 +45,39 @@ const trimmedLines = (text: string) => {
   return trimmed ? trimmed.split("\n").map((line) => line.trim()) : [];
 };
 
-function pageNumberIn(line: string): number | null {
-  if (PAGE_NUMBER.test(line)) return Number(/\d+/.exec(line)![0]);
-  const roman = ROMAN_PAGE_NUMBER.exec(line)?.[1]?.toLowerCase();
-  if (!roman) return null;
-  const values = [...roman].map((letter) => ROMAN_VALUES[letter]!);
-  return values.reduce((sum, value, index) => sum + (value < (values[index + 1] ?? 0) ? -value : value), 0);
-}
+const edgeKey = (line: string) => line.replace(/^\d+\s+|\s+\d+$/g, "");
 
-function edgeKey(line: string, page: number): string {
-  const number = pageNumberIn(line);
-  return number === null ? line.replace(/^\d+\s+|\s+\d+$/g, "") : `# ${number - page}`;
-}
-
-function keysRepeatedNearby(edges: (string | undefined)[][]): Set<string>[] {
-  const keys = edges.map(
-    (lines, page) => new Set(lines.flatMap((line) => (line ? [edgeKey(line, page)] : []))),
-  );
+function repeatsNearby(edges: (string | undefined)[]): boolean[] {
+  const keys = edges.map((line) => (line && !isNumberLine(line) ? edgeKey(line) : null));
   return keys.map(
-    (own, page) =>
-      new Set([...own].filter((key) => NEARBY_PAGES.some((distance) => keys[page + distance]?.has(key)))),
+    (key, page) => key !== null && NEARBY_PAGES.some((distance) => keys[page + distance] === key),
   );
 }
 
-const numberIn = (line: string | undefined) => (line && pageNumberIn(line) !== null ? line : undefined);
-
-const withoutNumbers = (lines: string[]) => lines.filter((line) => pageNumberIn(line) === null);
+function withoutPageNumber(page: Page): Page {
+  const { lines, printedNumber } = page;
+  const isPrinted = (line: string | undefined) => !!line && isPageNumber(line, printedNumber);
+  const kept = isPrinted(lines[lines.length - 1])
+    ? lines.slice(0, -1)
+    : isPrinted(lines[0])
+      ? lines.slice(1)
+      : null;
+  return kept ? { ...page, lines: trimmedLines(kept.join("\n")), printedNumber: null } : page;
+}
 
 function peelEdges(pages: Page[]): Page[] {
-  const tops = pages.map(({ lines }) => lines[0]);
-  const bottoms = pages.map(({ lines }) => lines[lines.length - 1]);
-  const topKeys = keysRepeatedNearby(tops.map((top, page) => [top, numberIn(bottoms[page])]));
-  const bottomKeys = keysRepeatedNearby(bottoms.map((bottom, page) => [bottom, numberIn(tops[page])]));
-  return pages.map(({ lines, headers, footers }, page) => {
-    const repeats = (line: string | undefined, keys: Set<string>[]) =>
-      !!line && keys[page]!.has(edgeKey(line, page));
-    const top = repeats(lines[0], topKeys) ? lines.slice(0, 1) : [];
-    const rest = lines.slice(top.length);
-    const bottom = repeats(rest[rest.length - 1], bottomKeys) ? rest.slice(-1) : [];
-    return {
+  const topRepeats = repeatsNearby(pages.map(({ lines }) => lines[0]));
+  const bottomRepeats = repeatsNearby(pages.map(({ lines }) => lines[lines.length - 1]));
+  return pages.map((page, index) => {
+    const top = topRepeats[index] ? page.lines.slice(0, 1) : [];
+    const rest = page.lines.slice(top.length);
+    const bottom = bottomRepeats[index] ? rest.slice(-1) : [];
+    return withoutPageNumber({
+      ...page,
       lines: trimmedLines(rest.slice(0, rest.length - bottom.length).join("\n")),
-      headers: [...headers, ...withoutNumbers(top)],
-      footers: [...withoutNumbers(bottom), ...footers],
-    };
+      headers: [...page.headers, ...top],
+      footers: [...bottom, ...page.footers],
+    });
   });
 }
 
@@ -111,12 +99,15 @@ function withHeaders(body: PageParagraph[], pages: Page[]): PageParagraph[] {
 }
 
 export function pageParagraphs(texts: string[]): PageParagraph[] {
-  let pages = texts.map((text): Page => ({
-    lines: trimmedLines(text),
+  const textLines = texts.map(trimmedLines);
+  const printedNumbers = printedPageNumbers(textLines);
+  let pages = textLines.map((lines, page): Page => ({
+    lines,
     headers: [],
     footers: [],
+    printedNumber: printedNumbers[page]!,
   }));
-  for (let round = 0; round < EDGE_ROUNDS; round++) pages = peelEdges(pages);
+  for (let round = 0; round < EDGE_DEPTH; round++) pages = peelEdges(pages);
   const lines = pages.flatMap((page, index) => page.lines.map((text): PageLine => ({ text, page: index })));
   return withHeaders(joinLines(lines, PDF_RULES), pages);
 }

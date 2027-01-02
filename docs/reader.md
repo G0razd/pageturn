@@ -415,8 +415,16 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   page text with a blank line before each line that the page itself sets apart (`formats.md`). A paragraph starts after a blank line; unless the next line starts in
   lowercase, after a line under 60% of the median, after a finished sentence at a page edge, or after one whose line had
   room for the next word (shorter than the median even with it); and at a quote or dash after a
-  finished sentence. A number (arabic or Roman) on the first or last line of a page is dropped only when a page nearby (up to two away) counts on from it.
-  A first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
+  finished sentence.
+- **Page numbers of a paged book** (`pageNumbers.ts`): a number (Arabic or Roman) alone on the first or last line of a
+  page is dropped only when it belongs to the run of page numbers around it, at most one per page. A run is the numbers
+  that count up with the pages, each with another up to two pages away. It counts as page numbers when it is longer than
+  the stretch of pages without numbers around it and no longer run covers the same pages; of two equal runs, Arabic wins
+  over Roman and the outer line over the inner one, and if that does not decide, both stay. Numbers from 1000 to 2100 may
+  be years: fewer than five of them go only when a gap in the PDF sets them apart, and never next to a longer run of
+  smaller numbers. In doubt a number stays, since a stray page number is better than a lost word.
+- **Running headers and footers** (`pageParagraphs.ts`):
+  a first or last line that repeats on a page nearby (a running header or footer) stays, as its own paragraph beside
   the paragraph it would interrupt.
 - **No text**: when no chapter holds text (`text.ts#hasText`), `runExport` throws the translated `export.noText` before it
   builds a file: for a PDF or DjVu in every text format, for a comic in copy, TXT and Markdown.
@@ -508,7 +516,7 @@ pages done of total, Cancel, success or error line) and `ExportPanel` lists the 
   `book.destroy()` (through `afterPrint` for PDF print). `pdf` means print, or the original file for a PDF source. Nothing
   is saved to the library; `App` renders it before the library so no library flash. `from` sets the file input `accept`.
 
-Tests: `test/pdfExport.test.ts`, `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/printOptionsForm.test.tsx`, `test/convertRoute.test.ts`.
+Tests: `test/pdfExport.test.ts`, `test/pageNumbers.test.ts`, `test/export{Formats,Text,Containers,Look,Links,CutChapters,Controller,Print}.test.ts`, `test/printOptionsForm.test.tsx`, `test/convertRoute.test.ts`.
 
 ## Performance (`src/perf/`)
 
