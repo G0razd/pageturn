@@ -2,7 +2,7 @@ import { t } from "../i18n/translate.ts";
 import { makeFB2 } from "foliate-js/fb2.js";
 import { BookError } from "./bookError.ts";
 import { joinVerses, prepareFb2 } from "./fb2Poems.ts";
-import { putPictures, takePictures } from "./fb2Pictures.ts";
+import { hasOwnCover, putPictures, takePictures } from "./fb2Pictures.ts";
 import { decodeFb2, parseFb2 } from "./fb2Xml.ts";
 import { reflowBook } from "./foliate.ts";
 import type { ReflowBook } from "./types.ts";
@@ -15,13 +15,13 @@ async function readFb2(file: Blob) {
   const pictures = takePictures(doc);
   const changed = prepareFb2(doc) || pictures.length > 0;
   const ready = changed ? new XMLSerializer().serializeToString(doc.documentElement) : xml;
-  return { book: await makeFB2(new Blob([ready])), pictures };
+  return { book: await makeFB2(new Blob([ready])), pictures, ownCover: hasOwnCover(doc) };
 }
 
 export async function openFb2(file: Blob): Promise<ReflowBook> {
-  const { book, pictures } = await readFb2(file);
+  const { book, pictures, ownCover } = await readFb2(file);
   const getCover = book.getCover;
-  book.getCover = async () => getCover();
+  book.getCover = async () => (ownCover ? getCover() : null);
   book.isExternal = isExternal;
   for (const section of book.sections) {
     section.linear = undefined;

@@ -2,6 +2,7 @@ import DOMPurify from "dompurify";
 import { inBookRem, sizesTextInRem } from "./bookRem.ts";
 import { unwrapLayoutTables } from "./layoutTables.ts";
 import { parseCss } from "./parseCss.ts";
+import { isOwnAddress, isOwnSrcset, withoutRemoteAddresses } from "./remoteAddresses.ts";
 import { ownClass, RootStyles, type BookSheet, type RootReach } from "./rootReach.ts";
 import { insideRoot, type RootElement } from "./rootSelectors.ts";
 import { textSizes, type TextSizes } from "./textScale.ts";
@@ -20,7 +21,11 @@ const ROOT_DROPPED_PROPERTIES =
   /^(?:width|height|(?:min|max)-(?:width|height)|margin.*|padding.*|border.*|display|float|overflow.*|transform|font-size|direction)$/i;
 
 const LINK_ATTRIBUTE = /^(?:xlink:)?href$/;
-const PICTURE_ELEMENTS = new Set(["image", "feimage"]);
+const LINK_ELEMENTS = new Set(["a", "area"]);
+const ADDRESS_ATTRIBUTE = /^(?:src|poster|background)$/;
+const PAINT = /^(?:fill|stroke|filter|mask|clip-path|marker-(?:start|mid|end))$/;
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
 const FILE_PROTOCOLS = new Set(["blob:", "data:"]);
 
 function opensFile(url: string): boolean {
@@ -31,14 +36,21 @@ function opensFile(url: string): boolean {
   }
 }
 
+const isLink = (element: Element) =>
+  LINK_ELEMENTS.has(element.nodeName.toLowerCase()) || element.namespaceURI === MATHML_NAMESPACE;
+
+function keepsAddress(element: Element, name: string, value: string): boolean {
+  if (LINK_ATTRIBUTE.test(name)) return isLink(element) ? !opensFile(value) : isOwnAddress(value);
+  if (name === "srcset") return isOwnSrcset(value);
+  return !ADDRESS_ATTRIBUTE.test(name) || isOwnAddress(value);
+}
+
 if (DOMPurify.isSupported)
   DOMPurify.addHook("uponSanitizeAttribute", (element, attribute) => {
-    if (
-      LINK_ATTRIBUTE.test(attribute.attrName) &&
-      !PICTURE_ELEMENTS.has(element.nodeName.toLowerCase()) &&
-      opensFile(attribute.attrValue)
-    )
-      attribute.keepAttr = false;
+    const { attrName, attrValue } = attribute;
+    if (!keepsAddress(element, attrName, attrValue)) attribute.keepAttr = false;
+    else if (attrName === "style" || (element.namespaceURI === SVG_NAMESPACE && PAINT.test(attrName)))
+      attribute.attrValue = withoutRemoteAddresses(attrValue);
   });
 
 export function sanitizeHtml(html: string): string {
@@ -249,13 +261,15 @@ export function scopeBookStyles(sheets: BookSheet[], docs: Document[], scope: st
     scopeRule: ruleScoper(scope, (selectors) => roots.reach(selectors, units)),
   }));
   const rewrite = (writer: (scopeRule: ScopeRule) => WriteRule) =>
-    scoped
-      .map(({ css, scopeRule }) => {
-        const rules = parseCss(css);
-        return rules ? writeRules(rules, writer(scopeRule)) : "";
-      })
-      .filter(Boolean)
-      .join("\n");
+    withoutRemoteAddresses(
+      scoped
+        .map(({ css, scopeRule }) => {
+          const rules = parseCss(css);
+          return rules ? writeRules(rules, writer(scopeRule)) : "";
+        })
+        .filter(Boolean)
+        .join("\n"),
+    );
   const variables = new Map(scoped.flatMap(({ css, scopeRule }) => pageVariables(parseCss(css), scopeRule)));
   return {
     css: rewrite((scopeRule) => layoutRule(scope, scopeRule, keptStyle)),

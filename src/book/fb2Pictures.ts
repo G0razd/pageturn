@@ -1,3 +1,5 @@
+import { isOwnAddress } from "./remoteAddresses.ts";
+
 const XLINK = "http://www.w3.org/1999/xlink";
 const PICTURE_KEY = "pageturn-picture-";
 
@@ -14,8 +16,16 @@ function pictureSource(picture: Element, files: Map<string, Element>): string {
   return file ? `data:${file.getAttribute("content-type")};base64,${file.textContent}` : href;
 }
 
+const pictureFiles = (doc: Document) =>
+  new Map(Array.from(doc.querySelectorAll("binary"), (file) => [file.id, file]));
+
+export function hasOwnCover(doc: Document): boolean {
+  const picture = doc.querySelector("coverpage image");
+  return !!picture && isOwnAddress(pictureSource(picture, pictureFiles(doc)));
+}
+
 export function takePictures(doc: Document): Fb2Picture[] {
-  const files = new Map(Array.from(doc.querySelectorAll("binary"), (file) => [file.id, file]));
+  const files = pictureFiles(doc);
   return Array.from(doc.querySelectorAll("body image"), (picture, index) => {
     const taken = {
       source: pictureSource(picture, files),

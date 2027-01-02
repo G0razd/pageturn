@@ -453,7 +453,7 @@ DjVu: print renders every page); `exportFileName(title, ext)` keeps Unicode lett
   not a class on `<body>`: opening a book drops the classes of its body, so an exported EPUB would lose its look when
   opened again. `withoutDeadAddresses` takes `blob:` addresses out of the css in both formats; a `blob:` picture in a
   `style` attribute is collected and rewritten like an `img`, or becomes `none` when it cannot be read. Sound and video are
-  not exported: `dropSessionMedia` removes a player whose only addresses are `blob:` and keeps one with an address on the internet. SVG pictures (`image`,
+  not exported: `dropSessionMedia` removes a player whose only addresses are `blob:` (an address on the internet is dropped when the book opens). SVG pictures (`image`,
   `feImage`) are collected and rewritten like `img`, always to `xlink:href`, because older e-readers do not know `href`.
 - **Links** (`links.ts`): `placeFinder` maps every id to the chapter that holds it, once per export. `rewriteLinks` and
   both contents lists use it: `chapter-<n>.xhtml#<id>` in EPUB, `#<id>` or `#ch-<n>` in HTML. A link whose id is gone

@@ -79,7 +79,7 @@ describe("a zipped web page", () => {
     });
     expect([book.format, book.title]).toEqual(["html", "The Lantern"]);
     expect(allText(book)).toContain("The lantern burned all night.");
-    expect(sources(book)).toEqual(["blob:test/1", "blob:test/2", "images/none.jpg"]);
+    expect(sources(book)).toEqual(["blob:test/1", "blob:test/2"]);
     expect(book.chapters.some(({ html }) => html.includes("srcset"))).toBe(false);
     expect(made.map(({ type, size }) => [type, size])).toEqual([
       ["image/jpeg", 8],

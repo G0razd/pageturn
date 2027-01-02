@@ -164,7 +164,8 @@
   header.
 - **Privacy**: files are parsed in the browser and never uploaded. The one exception is the user tapping Define or
   Explain on a selection (see `reader.md`): the selected word or phrase is sent to Wiktionary, Wikipedia or the Free
-  Dictionary API, and only then.
+  Dictionary API, and only then. Opening, converting or exporting a book contacts no address written inside it: remote
+  pictures, sound, video, fonts and backgrounds are left out (`formats.md`, step 5). A link works when the reader clicks it.
 
 ## SEO pages
 

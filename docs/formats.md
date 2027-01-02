@@ -73,7 +73,11 @@ already rewritten to blob URLs. We then:
    stays 1. Print and HTML export set `--pt-font-size` themselves; EPUB export writes plain `rem`. A `rem` in a media
    query stays as it is. Tests: `test/{bookRem,rootStyles,textScale}.test.ts`.
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed for pictures but dropped from links, and
-   scripts, forms, iframes and styles are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
+   scripts, forms, iframes and styles are removed. Whatever the browser would load by itself keeps only an address inside
+   the book (`blob:`, `data:` or `#`), so no server learns that the book was opened (`remoteAddresses.ts`): any other
+   `src`, `srcset`, `poster`, `background` or SVG `href` is dropped, and a `url()` or `image-set()` address in an inline
+   style, an SVG paint attribute or the book CSS becomes `data:,`, which keeps the rest of the rule. The cover of an FB2
+   follows the same rule (`fb2Pictures.ts#hasOwnCover`). Tests: `test/remoteAddresses.test.ts`. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
    more) becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`), so DOMPurify vets the final markup: rows are
    `div.pt-unwrapped-row` (flex, cells side by side, only when a row has more than one cell) and cells
    `div.pt-unwrapped-cell` (a space after each cell and a line break after each row keep the words apart for search),
