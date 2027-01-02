@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { openArrivingPdf, openBook } from "../book/open.ts";
 import type { Book } from "../book/types.ts";
 import { usePasswordQuestion, type PasswordQuestion } from "../ui/usePasswordQuestion.ts";
@@ -15,7 +15,7 @@ export type Opening =
   | { status: "downloading"; loaded: number; total: number | null }
   | { status: "opening" }
   | { status: "locked"; question: PasswordQuestion }
-  | { status: "ready"; book: Book; file?: Blob | Promise<Blob> }
+  | { status: "ready"; book: Book; file?: Blob | Promise<Blob>; onPageError(failure: unknown): void }
   | { status: "failed"; error: Error };
 
 interface OpenHandlers {
@@ -42,6 +42,12 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
   const { question, askUntil } = usePasswordQuestion();
   const latest = useRef(handlers);
   latest.current = handlers;
+  const failedBooks = useRef(new WeakSet<Book>());
+  const pageFailed = useCallback((failedBook: Book, failure: unknown) => {
+    if (failedBooks.current.has(failedBook)) return;
+    failedBooks.current.add(failedBook);
+    latest.current.onError?.(asError(failure));
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -71,15 +77,17 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
     const open = async () => {
       try {
         const ready = await (file ? openWhole(file, fileName ?? nameOf(file)) : openLink());
-        opened = ready.book;
-        if (!live) return opened.destroy();
-        report({ status: "ready", ...ready });
-        latest.current.onOpen?.(opened);
+        const current = ready.book;
+        opened = current;
+        if (!live) return current.destroy();
+        report({ status: "ready", ...ready, onPageError: (failure) => pageFailed(current, failure) });
+        latest.current.onOpen?.(current);
         await ready.file;
       } catch (failure) {
         if (!live) return;
         download.abort();
         report({ status: "failed", error: asError(failure) });
+        if (opened) failedBooks.current.add(opened);
         opened?.destroy();
         opened = undefined;
         latest.current.onError?.(asError(failure));
@@ -93,9 +101,9 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
       download.abort();
       opened?.destroy();
     };
-  }, [book, file, url, fileName, askUntil]);
+  }, [book, file, url, fileName, askUntil, pageFailed]);
 
-  if (book) return { status: "ready", book };
+  if (book) return { status: "ready", book, onPageError: (failure) => pageFailed(book, failure) };
   if (question) return { status: "locked", question };
   return isSameSource(state.source, source) ? state.opening : OPENING;
 }

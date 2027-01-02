@@ -9,6 +9,7 @@ export function renderPageInBox(
   host: HTMLElement,
   box: Box,
   light: boolean,
+  onError: (failure: unknown) => void = console.error,
 ): PageRendering {
   const { backing, sheet, canvas, textLayer } = createPageSheet(index);
   host.replaceChildren(backing);
@@ -28,7 +29,9 @@ export function renderPageInBox(
     await rendering.done;
   };
   return {
-    done: draw(),
+    done: draw().catch((failure: unknown) => {
+      if (!cancelled) onError(failure);
+    }),
     cancel() {
       cancelled = true;
       rendering?.cancel();

@@ -88,6 +88,7 @@ function HostedReader({
           bookId={bookId}
           title={title}
           shadow={shadow}
+          onPageError={opening.onPageError}
           originalFile={opening.file}
           initial={initialLocation}
           plugins={plugins}

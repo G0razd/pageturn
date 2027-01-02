@@ -95,7 +95,10 @@ it("says so too when the connection is lost after the first page, and closes the
   const server = servePdf(pdf);
   await open();
   await reaches("ready");
-  const destroy = vi.spyOn(opened[0]!, "destroy");
+  const { onPageError } = opening as Extract<Opening, { status: "ready" }>;
+  const destroy = vi
+    .spyOn(opened[0]!, "destroy")
+    .mockImplementation(() => onPageError(new Error("Transport destroyed")));
   await act(async () => server.cutConnection());
   await reaches("failed");
   expect((opening as Extract<Opening, { status: "failed" }>).error.message).toBe(INTERRUPTED);

@@ -81,6 +81,7 @@ export function Reader({
   plugins = BUILT_IN_PLUGINS,
   problem,
   shadow = true,
+  onPageError,
 }: {
   book: Book;
   bookId?: string;
@@ -97,6 +98,7 @@ export function Reader({
   plugins?: readonly ReaderPlugin[];
   problem?: { text: string; onClose(): void };
   shadow?: boolean;
+  onPageError?(failure: unknown): void;
 }) {
   const t = useT();
   const { locale } = useLocale();
@@ -492,6 +494,7 @@ export function Reader({
             light={light}
             focus={focus}
             parallax={settings.parallax}
+            onPageError={onPageError}
             {...viewProps}
           />
         )}
@@ -501,6 +504,7 @@ export function Reader({
             columnWidth={settings.columnWidth}
             light={light}
             decorations={decorations}
+            onPageError={onPageError}
             {...viewProps}
           />
         )}

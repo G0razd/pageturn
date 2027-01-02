@@ -25,6 +25,7 @@ export function PagedScrollView({
   initial,
   decorations,
   onPosition,
+  onPageError,
   ref,
 }: {
   book: PagedBook;
@@ -33,6 +34,7 @@ export function PagedScrollView({
   initial: Location;
   decorations: Decorations;
   onPosition(position: ViewPosition, byReader: boolean): void;
+  onPageError?(failure: unknown): void;
   ref?: Ref<ViewHandle>;
 }) {
   const t = useT();
@@ -47,6 +49,8 @@ export function PagedScrollView({
   const held = useRef<number | null>(place.current.page);
   const glide = useRef<Glide | null>(null);
   const sought = useRef<TextSpan | null>(null);
+  const onPageErrorRef = useRef(onPageError);
+  onPageErrorRef.current = onPageError;
   const decorationsRef = useRef(decorations);
   decorationsRef.current = decorations;
 
@@ -132,7 +136,7 @@ export function PagedScrollView({
           const index = Number(page.dataset.index);
           if (entry.isIntersecting && !renderings.has(index)) {
             const box = { width, height: strip.heights[index]! };
-            const rendering = renderPageInBox(book, index, page, box, light);
+            const rendering = renderPageInBox(book, index, page, box, light, onPageErrorRef.current);
             renderings.set(index, rendering);
             void rendering.done.then(() => {
               paint();

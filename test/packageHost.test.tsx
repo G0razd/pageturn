@@ -5,6 +5,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { PagedBook, ReflowBook } from "../src/book/types.ts";
 import { withTitle } from "../src/book/withTitle.ts";
 import { PageturnReader, type PageturnReaderProps } from "../src/package/PageturnReader.tsx";
+import { useOpenBook } from "../src/package/useOpenBook.ts";
+import { prepareBlobs } from "./blobs.ts";
+import { until } from "./until.ts";
 
 let root: Root;
 
@@ -116,3 +119,55 @@ it("draws the book flat only when the host asks for it", async () => {
   await show(book, { shadow: false });
   expect(isFlat()).toBe(true);
 });
+
+it.each(["scroll", "book"] as const)(
+  "tells the host once about failed pages and keeps reading in %s view",
+  async (view) => {
+    const { book, drawn } = pagedBook([1, 2]);
+    await show(book, { settings: { view } });
+    await until(() => expect(onError).toHaveBeenCalled());
+    await until(() => expect(drawn).toContain(0));
+    drawn.length = 0;
+    await show(book, { settings: { view: view === "book" ? "scroll" : "book" } });
+    await until(() => expect(drawn).toContain(0));
+    expect(onError.mock.calls.map(([{ message }]) => message)).toEqual(["damaged page"]);
+    expect(ui().querySelector('[role="alert"]')).toBeNull();
+  },
+);
+
+it.each(["scroll", "book"] as const)(
+  "shows the other pages when page 1 is damaged in %s view",
+  async (view) => {
+    const { book, drawn } = pagedBook([0]);
+    await show(book, { settings: { view } });
+    await until(() => expect(drawn).toContain(1));
+    expect(onError).toHaveBeenCalledOnce();
+  },
+);
+
+it("does not report a page that was still being drawn when the reader went away", async () => {
+  const { book } = pagedBook([]);
+  let fail!: (failure: Error) => void;
+  const renderPage = vi.fn<() => Promise<void>>(() => new Promise((_, reject) => (fail = reject)));
+  await show({ ...book, pageCount: 1, renderPage });
+  await until(() => expect(renderPage).toHaveBeenCalledOnce());
+  await act(async () => root.render(null));
+  await act(async () => fail(new Error("Transport destroyed")));
+  expect(onError).not.toHaveBeenCalled();
+});
+
+it("reports the failed pages of a book opened from a file through onError", async () => {
+  let pageFails: ((failure: unknown) => void) | undefined;
+  const file = new Blob(["The lantern burned."]);
+  prepareBlobs();
+  function Probe() {
+    const opening = useOpenBook({ file, fileName: "lantern.txt" }, { onError });
+    if (opening.status === "ready") pageFails = opening.onPageError;
+    return null;
+  }
+  await act(async () => root.render(<Probe />));
+  await until(() => expect(pageFails).toBeDefined(), 10_000);
+  pageFails!("page 3");
+  pageFails!("page 4");
+  expect(onError.mock.calls.map(([{ message }]) => message)).toEqual(["page 3"]);
+}, 15_000);

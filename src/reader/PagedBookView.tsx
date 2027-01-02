@@ -13,6 +13,7 @@ import { heldPage } from "./spreads.ts";
 import "./textLayer.css";
 import { useDebounced } from "./useDebounced.ts";
 import { useHeldSwipe } from "./useHeldSwipe.ts";
+import { firstPageAspect } from "./usePageAspects.ts";
 import { useLayoutSize } from "./useLayoutSize.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
@@ -28,6 +29,7 @@ export function PagedBookView({
   initial,
   decorations,
   onPosition,
+  onPageError,
   ref,
 }: {
   book: PagedBook;
@@ -39,6 +41,7 @@ export function PagedBookView({
   initial: Location;
   decorations: Decorations;
   onPosition(position: ViewPosition, byReader: boolean): void;
+  onPageError?(failure: unknown): void;
   ref?: Ref<ViewHandle>;
 }) {
   const t = useT();
@@ -49,6 +52,8 @@ export function PagedBookView({
   const [aspect, setAspect] = useState<number | null>(null);
   const lightRef = useRef(light);
   lightRef.current = light;
+  const onPageErrorRef = useRef(onPageError);
+  onPageErrorRef.current = onPageError;
   const decorationsRef = useRef(decorations);
   decorationsRef.current = decorations;
   const settledGeometry = useDebounced(geometry, LAYOUT_SETTLE_MS);
@@ -63,7 +68,7 @@ export function PagedBookView({
 
   useEffect(() => {
     let cancelled = false;
-    void Promise.resolve(book.pageAspect(0)).then((value) => {
+    void firstPageAspect(book).then((value) => {
       if (!cancelled) setAspect(value);
     });
     return () => {
@@ -91,7 +96,14 @@ export function PagedBookView({
       pageClass: (index) => (index === 0 ? "pt-pdf-page pt-cover-page" : "pt-pdf-page"),
       fill(index, element) {
         const box = { width: pageWidth, height: pageHeight };
-        const rendering = renderPageInBox(book, index, element, box, lightRef.current);
+        const rendering = renderPageInBox(
+          book,
+          index,
+          element,
+          box,
+          lightRef.current,
+          onPageErrorRef.current,
+        );
         renderings.set(index, rendering);
         return rendering.done.then(paint);
       },
