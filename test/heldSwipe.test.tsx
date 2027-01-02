@@ -130,6 +130,18 @@ it("keeps a sideways finger on the stage, which outlives the page under it, and 
   expect(captured).toEqual([document.querySelector(".pt-stage")]);
 });
 
+it("keeps a still finger on the stage when the page under it is redrawn", () => {
+  show(layout(4));
+  finger("pointerdown", 300);
+  expect(captured).toEqual([]);
+  show(null);
+  expect(captured).toEqual([document.querySelector(".pt-stage")]);
+  finger("pointerup", 300);
+  captured.length = 0;
+  finger("pointerdown", 300);
+  expect(captured).toEqual([document.querySelector(".pt-stage")]);
+});
+
 it("turns nothing for a swipe before the book was ever drawn", () => {
   show(null);
   swipe(300, 60);

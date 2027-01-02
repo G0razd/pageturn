@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, type CSSProperties, type Ref } from "react";
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type Ref } from "react";
 import { effectiveTurn, flipWindow, type PageTurn } from "../perf/policy.ts";
 import { BookEngine, type PageSource } from "./bookEngine.ts";
 import "./book3d.css";
@@ -57,7 +57,7 @@ export function FlipBook({
     [],
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = host.current;
     if (!element) return;
     const book = new BookEngine(element, {

@@ -1,6 +1,7 @@
 import type { FlipWindow, TurnStyle } from "../perf/policy.ts";
 import { cornerYFor, curlStart, curlTravel, restCorner, type CurlSize, type Point } from "./curl.ts";
 import { CurlTurn, type CurlLayer } from "./curlTurn.ts";
+import { holdFinger } from "./holdFinger.ts";
 import {
   anchorPage,
   dragDirection,
@@ -188,6 +189,7 @@ export class BookEngine {
   }
 
   destroy() {
+    if (this.press && this.touch) holdFinger(this.stage, this.press.pointerId);
     this.finishActive();
     cancelAnimationFrame(this.tiltFrame);
     clearTimeout(this.prefetchTimer);

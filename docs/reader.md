@@ -95,7 +95,7 @@ wrapper around `BookEngine`, which takes a `PageSource` (page count, page size, 
   enlarged page; the root then gets `overscroll-behavior-x: none`, or a drag past the left edge goes Back and closes the book. The mouse and links work as before.
 - **Swipe during a redraw** (`useHeldSwipe.ts`): a redraw removes the pages, and the engine with them. This hook watches the stage
   too and takes only a swipe the engine could not finish: it turns when the new pages are drawn, once, and the last swipe wins.
-  A sideways finger is captured by the stage, or the browser drops the rest of its events with the removed page. With
+  A sideways finger, and any finger down while the pages go, is captured by the stage (`holdFinger`), or the browser drops the rest of its events with the removed page. With
   page turn `none` nothing can be dragged, so the engine turns when the finger lifts (`swipeDirection`). In the dev server
   StrictMode draws the book twice and loses a held swipe; try it in a build. Tests: `test/{heldSwipe,bookEngine}.test.*`.
 - **3D**: the book sits on a leather board with page-stack edges whose depth follows the pages read and left

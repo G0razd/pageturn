@@ -1,5 +1,6 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import type { PageSource } from "./bookEngine.ts";
+import { holdFinger } from "./holdFinger.ts";
 import { isSideways, swipeDirection } from "./spreads.ts";
 import { mayTurn, zoomScale } from "./zoom.ts";
 
@@ -24,7 +25,7 @@ export function useHeldSwipe(
   const wasDrawn = useRef(false);
   const held = useRef<Direction | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     shown.current = drawing;
     if (!drawing) return;
     wasDrawn.current = true;
@@ -46,11 +47,11 @@ export function useHeldSwipe(
         at: event.timeStamp,
         drawing: shown.current,
       };
+      if (!shown.current) holdFinger(stage, event.pointerId);
     };
     const onMove = (event: PointerEvent) => {
       if (press?.pointerId !== event.pointerId || stage.hasPointerCapture(event.pointerId)) return;
-      if (isSideways(event.clientX - press.x, event.clientY - press.y))
-        stage.setPointerCapture(event.pointerId);
+      if (isSideways(event.clientX - press.x, event.clientY - press.y)) holdFinger(stage, event.pointerId);
     };
     const onUp = (event: PointerEvent) => {
       if (press?.pointerId !== event.pointerId) return;
