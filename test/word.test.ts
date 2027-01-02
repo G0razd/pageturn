@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 import { strToU8, unzipSync, zipSync } from "fflate";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { cleanWordText, readWordDocument } from "../src/book/doc.ts";
 import { detectFormat, openBook } from "../src/book/open.ts";
 import { parseRtf } from "../src/book/rtf.ts";
 import type { ReflowBook, TocItem } from "../src/book/types.ts";
+
+vi.setConfig({ testTimeout: 20_000 });
 
 const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 

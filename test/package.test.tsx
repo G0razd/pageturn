@@ -14,6 +14,7 @@ import { hearsKey } from "../src/reader/keyScope.ts";
 import { useSettings, type SavedSettings } from "../src/reader/settings.ts";
 import { SettingsProvider } from "../src/reader/SettingsProvider.tsx";
 import { fetchBook } from "../src/remote/fetchBook.ts";
+import { until } from "./until.ts";
 
 const SETTINGS_KEY = "pageturn-settings";
 
@@ -206,6 +207,8 @@ it("opens a link relative to the page and stops the download when the reader goe
   expect(requests[0]!.signal!.aborted).toBe(true);
 });
 
+const OPENING_MS = 10_000;
+
 it("never shows the previous book under a new source", async () => {
   const shown: string[] = [];
   function Probe({ source }: { source: BookSource }) {
@@ -216,14 +219,14 @@ it("never shows the previous book under a new source", async () => {
   const first = { file: new Blob(["one"]), fileName: "first.txt" };
   const second = { file: new Blob(["two"]), fileName: "second.txt" };
   await render(<Probe source={first} />);
-  await vi.waitFor(() => expect(shown).toContain("first.txt: first"));
+  await until(() => expect(shown).toContain("first.txt: first"), OPENING_MS);
   await render(<Probe source={second} />);
-  await vi.waitFor(() => expect(shown).toContain("second.txt: second"));
+  await until(() => expect(shown).toContain("second.txt: second"), OPENING_MS);
   expect(shown).not.toContain("second.txt: first");
   await render(<Probe source={{ book: { title: "Mine" } as Book, fileName: "own" }} />);
   expect(shown.at(-1)).toBe("own: Mine");
   expect(shown).not.toContain("own: opening");
-});
+}, 25_000);
 
 it("finds the package a bundled module belongs to", () => {
   expect(

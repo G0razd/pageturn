@@ -5,8 +5,8 @@ const realSetTimeout = globalThis.setTimeout;
 
 export const flushEvents = () => act(() => new Promise<void>((resolve) => realSetTimeout(resolve, 0)));
 
-export async function until(check: () => void) {
-  const giveUpAt = performance.now() + LONGEST_WAIT_MS;
+export async function until(check: () => void, longestWaitMs = LONGEST_WAIT_MS) {
+  const giveUpAt = performance.now() + longestWaitMs;
   for (;;) {
     await flushEvents();
     try {
