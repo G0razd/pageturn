@@ -1,6 +1,6 @@
 import type { Chapter } from "../book/types.ts";
-import { countInBook } from "./applyToBook.ts";
 import { sameLanguage } from "./language.ts";
+import { countMatches } from "./rules.ts";
 import { parseRuleSet, type RuleSetData } from "./ruleSetJson.ts";
 
 const files = import.meta.glob<unknown>("../book/fixes/*.json", { eager: true, import: "default" });
@@ -21,6 +21,7 @@ export function suggestedFixes(
 ): BuiltinFix[] {
   return fixes.filter(
     (fix) =>
-      sameLanguage(fix.language, language) && fix.rules.some((rule) => countInBook(chapters, rule) > 0),
+      sameLanguage(fix.language, language) &&
+      fix.rules.some((rule) => chapters.some(({ text }) => countMatches(text, rule) > 0)),
   );
 }

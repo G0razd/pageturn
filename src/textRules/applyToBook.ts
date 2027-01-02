@@ -5,6 +5,9 @@ import {
   applyRulesToHtml,
   compileRules,
   countMatches,
+  previewMatches,
+  textPieces,
+  type RulePreview,
   type TextRule,
   type TextRuleSet,
 } from "./rules.ts";
@@ -54,6 +57,26 @@ export function applyRulesToBook(base: BookText, rules: readonly TextRule[]): Bo
   };
 }
 
+const knownPieces = new WeakMap<Chapter, { html: string; pieces: string[] }>();
+
+function chapterPieces(chapter: Chapter): string[] {
+  const known = knownPieces.get(chapter);
+  if (known?.html === chapter.html) return known.pieces;
+  const pieces = textPieces(chapter.html);
+  knownPieces.set(chapter, { html: chapter.html, pieces });
+  return pieces;
+}
+
 export function countInBook(chapters: readonly Chapter[], rule: TextRule): number {
-  return chapters.reduce((total, chapter) => total + countMatches(chapter.text, rule), 0);
+  if (!compileRules([rule]).length) return 0;
+  return countMatches(chapters.flatMap(chapterPieces), rule);
+}
+
+export function previewInChapter(
+  chapter: Chapter | undefined,
+  rules: readonly TextRule[],
+  limit: number,
+): RulePreview[] {
+  if (!chapter || !compileRules(rules).length) return [];
+  return previewMatches(chapterPieces(chapter), rules, limit);
 }

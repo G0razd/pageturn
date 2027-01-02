@@ -4,6 +4,7 @@ import {
   activeRules,
   applyRulesToBook,
   countInBook,
+  previewInChapter,
   runsInLanguage,
   setsForBook,
   type BookText,
@@ -117,6 +118,62 @@ describe("book layer", () => {
 
   it("counts matches over all chapters", () => {
     expect(countInBook(base.chapters, plain("è", "č"))).toBe(2);
+  });
+
+  describe("words that cross formatting", () => {
+    const chapter = {
+      html: '<p><span class="dropcap">T</span>he end. The <i>start</i></p>',
+      text: "The end. The start",
+      title: "",
+    };
+    const book: BookText = { title: "", author: "", chapters: [chapter], toc: [] };
+
+    it("counts and previews only the word that Apply changes", () => {
+      const rule = plain("The", "A");
+      expect(applyRulesToBook(book, [rule]).chapters[0]!.text).toBe("The end. A start");
+      expect(countInBook([chapter], rule)).toBe(1);
+      expect(previewInChapter(chapter, [rule], 5)).toEqual([
+        { before: "The end. The start", after: "The end. A start" },
+      ]);
+    });
+
+    it("counts a pattern for the start of a text once for every piece of text", () => {
+      const rule = regex("^[a-z]+", "x");
+      expect(applyRulesToBook(book, [rule]).chapters[0]!.text).toBe("Tx end. The x");
+      expect(countInBook([chapter], rule)).toBe(2);
+      expect(previewInChapter(chapter, [rule], 5).map(({ after }) => after)).toEqual([
+        "Tx end. The x",
+        "Tx end. The x",
+      ]);
+    });
+
+    it("shows a match with the text around it from the neighbouring pieces", () => {
+      const long = {
+        html: "<p>0123456789012345678901234567<b>x</b>0123456789012345678901234567</p>",
+        text: "",
+        title: "",
+      };
+      expect(previewInChapter(long, [plain("x", "y")], 5)).toEqual([
+        {
+          before: "456789012345678901234567x012345678901234567890123",
+          after: "456789012345678901234567y012345678901234567890123",
+        },
+      ]);
+    });
+
+    it("adds nothing for the text outside the shown part", () => {
+      const far = { html: `<p>x<b>${"0".repeat(40)}</b>1<i>2</i></p>`, text: "", title: "" };
+      expect(previewInChapter(far, [plain("x", "y"), regex("$", "!")], 1)).toEqual([
+        { before: `x${"0".repeat(24)}`, after: `y!${"0".repeat(24)}!` },
+      ]);
+    });
+
+    it("counts again when a chapter got another text", () => {
+      const changing = { ...chapter };
+      expect(countInBook([changing], plain("end", "x"))).toBe(1);
+      changing.html = "<p>end end</p>";
+      expect(countInBook([changing], plain("end", "x"))).toBe(2);
+    });
   });
 
   it("picks this book's sets and every global set, and runs only those of the book's language", () => {

@@ -222,7 +222,8 @@ find → replace rules for letters the automatic encoding repair (`book/encoding
   of the book, assigns the ruled text onto the book object and bumps a version that re-keys the stage, like the
   encoding fix does. Toggling the encoding fix goes through `changeBase()`, which restores the unruled text, makes the change and reapplies the rules.
 - **Preview**: before/after snippets of the first matches in the current chapter and a per-rule count for the whole
-  book, computed on the unruled base text.
+  book, computed on the unruled base text. Both look at the text nodes that Apply changes (`textPieces`), so a word cut
+  by formatting, such as one with a drop cap, is not counted.
 - **Saving** (`store.ts`): IndexedDB store `pageturn-text-rules`; a set is saved when the reader presses Apply (on)
   or Undo (off), and enabled sets run again when the book opens. `useTextRules` changes the open book first and stores
   after; when the browser refuses, `save` answers false and the drawer says that the rules hold only until the book is
