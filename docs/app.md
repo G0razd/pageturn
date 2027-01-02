@@ -238,7 +238,9 @@ build at all.
 - `VITE_VISIT_COUNTER=on` adds Vercel Web Analytics to the app page (`index.html`, the landing page and the reader)
   through the `pageturn-visit-counter` plugin in `vite.config.ts` (`features/visitCounter.ts#withVisitCounter`). It sets
   no cookies and stores no personal data; it counts page views and unique visitors per day from a hashed request. The
-  address is reported without its query and hash, so the link of an opened book never reaches the counter. The
+  address is reported without its query and hash, so the link of an opened book never reaches the counter.
+  A book embedded on another site (`embed=1`, read the same way as in `share/links.ts#parseLaunchParams`) is not
+  counted, because its visitors came to the other site. The
   static guide and blog pages are not counted; their readers are counted once they open the app. The project's Web
   Analytics must be enabled once (Vercel → `pageturn-ebook-reader` → Analytics → Enable), and the numbers are read
   there. Tests: `test/features.test.ts`.
