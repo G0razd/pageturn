@@ -1,7 +1,7 @@
-export function rememberPageTexts(read: (index: number) => Promise<string>) {
-  const texts = new Map<number, Promise<string>>();
+export function rememberPageTexts<T>(read: (index: number) => Promise<T>) {
+  const texts = new Map<number, Promise<T>>();
   return {
-    get(index: number): Promise<string> {
+    get(index: number): Promise<T> {
       const known = texts.get(index);
       if (known) return known;
       const text = read(index);

@@ -292,6 +292,10 @@ its promise in `loadPart`, which keeps the original message. Tests: `test/damage
 
 pdf.js 4.10.38, legacy build (same version as vymenne-listy). Units are pages. The outline becomes the TOC, with destinations
 resolved to page indexes. `pageText(i)` extracts and caches page text for search.
+`paragraphText(i)` is the same text with a blank line before each line that starts a paragraph on the page
+(`pdfLines.ts`): one with a gap above it, more than 1.3 times the line spacing around it, or one indented after a finished
+sentence, unless the line before it opens a list item or a numbered reference. A line that starts in lowercase, turned or vertical text, and the top of a column never count, and neither does an
+indent in text written from right to left.
 
 A PDF that needs a password goes through pdf.js's `onPassword` to the `askPassword(wrong)` given to `openBook`: `wrong` is
 false for the first question and true after a wrong password; a rejected promise means the reader left. Without

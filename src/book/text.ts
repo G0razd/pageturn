@@ -153,7 +153,7 @@ function dropPageNumbers(page: string): string[] {
   return lines.filter((line, index) => !((index === first || index === last) && PAGE_NUMBER.test(line)));
 }
 
-const median = (values: number[]) => {
+export const median = (values: number[]) => {
   const sorted = [...values].sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)] ?? 0;
 };

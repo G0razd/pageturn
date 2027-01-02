@@ -8,7 +8,7 @@ import type { ExportFormat } from "../src/export/formats.ts";
 import { pageParagraphs } from "../src/export/pageParagraphs.ts";
 import { runExport } from "../src/export/runExport.ts";
 import { setActiveLocale } from "../src/i18n/translate.ts";
-import { pdfFile, prepareNodePdf } from "./pdfFile.ts";
+import { pdfFile, prepareNodePdf, type PdfFileLine } from "./pdfFile.ts";
 import { MESSAGES } from "../src/i18n/messages/all.ts";
 import { registerMessages } from "../src/i18n/messages/index.ts";
 
@@ -78,6 +78,65 @@ describe("the text of a PDF", () => {
     await runExport(book, "copy");
     expect(copyAllText).toHaveBeenCalledWith(`harbour\n\n${text}`);
   });
+});
+
+describe("sixty paragraphs of a PDF", () => {
+  const WORDS =
+    "the keeper of harbour lamp went down to sea and nobody saw him before morning when boats came back with fish".split(
+      " ",
+    );
+  const WIDTH = 60;
+
+  const PARAGRAPHS = Array.from({ length: 60 }, (_, paragraph) => {
+    const count = 24 + ((paragraph * 7) % 31);
+    const words = Array.from(
+      { length: count },
+      (_, word) => WORDS[(paragraph * 5 + word * (1 + (paragraph % 3))) % WORDS.length]!,
+    );
+    return `Then ${words.join(" ")}.`;
+  });
+
+  function wrapped(text: string): string[] {
+    const lines = [""];
+    for (const word of text.split(" ")) {
+      const last = lines[lines.length - 1]!;
+      if (last && `${last} ${word}`.length > WIDTH) lines.push(word);
+      else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+    }
+    return lines;
+  }
+
+  async function exportedParagraphs(first: Omit<PdfFileLine, "text">): Promise<string[]> {
+    const lines = PARAGRAPHS.flatMap((paragraph) =>
+      wrapped(paragraph).map((text, index): PdfFileLine => (index ? { text } : { text, ...first })),
+    );
+    const pages: PdfFileLine[][] = [];
+    for (let start = 0; start < lines.length; start += 30)
+      pages.push([...lines.slice(start, start + 30), { text: String(pages.length + 1), gap: 20 }]);
+    const text = await saved(await openBook(pdfFile(pages), "sixty.pdf"), "txt");
+    return text.split("\n\n").slice(1);
+  }
+
+  it("come out one by one when their first line is indented", async () => {
+    expect(await exportedParagraphs({ indent: 18 })).toEqual(PARAGRAPHS);
+  });
+
+  it("come out one by one when there is a gap above them", async () => {
+    expect(await exportedParagraphs({ gap: 8 })).toEqual(PARAGRAPHS);
+  });
+
+  it("lose no word when nothing marks them", async () => {
+    const found = await exportedParagraphs({});
+    expect(found.join(" ")).toBe(PARAGRAPHS.join(" "));
+    expect(found).toHaveLength(49);
+  });
+});
+
+it("the search text of a PDF has no blank line where a paragraph starts", async () => {
+  const pages = [["One line of the text.", { text: "Another line.", indent: 18 }, "And one more line."]];
+  const book = (await openBook(pdfFile(pages), "lines.pdf")) as PagedBook;
+  expect(await book.pageText(0)).toBe("One line of the text.\nAnother line.\nAnd one more line.");
+  expect(await book.paragraphText!(0)).toBe("One line of the text.\n\nAnother line.\nAnd one more line.");
 });
 
 describe("pageParagraphs", () => {

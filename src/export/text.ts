@@ -85,7 +85,8 @@ export async function extractPageTexts(book: PagedBook, { onProgress, signal }: 
   const pages: string[] = [];
   for (let index = 0; index < book.pageCount; index++) {
     signal?.throwIfAborted();
-    pages.push(plainCopyText((await book.pageText(index)).replace(LINE_END_HYPHEN, "-")));
+    const text = await (book.paragraphText?.(index) ?? book.pageText(index));
+    pages.push(plainCopyText(text.replace(LINE_END_HYPHEN, "-")));
     onProgress?.(index + 1, book.pageCount);
   }
   return pages;

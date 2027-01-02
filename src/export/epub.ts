@@ -8,6 +8,7 @@ import { bodyCss, withoutDeadAddresses } from "./bookCss.ts";
 import { parseBody } from "./dom.ts";
 import {
   blobImageUrls,
+  dropSessionMedia,
   fetchImages,
   hasSvg,
   imageExtension,
@@ -140,7 +141,8 @@ ${spine.join("\n")}
   );
 }
 
-export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise<Uint8Array> {
+export async function buildEpub(source: ExportBook, signal?: AbortSignal): Promise<Uint8Array> {
+  const book = { ...source, chapters: dropSessionMedia(source.chapters) };
   const language = knownLanguage(book.language) ?? "und";
   const find = placeFinder(book.chapters);
   const urls = book.chapters.flatMap((chapter) => blobImageUrls(chapter.html));
