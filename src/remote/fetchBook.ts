@@ -1,10 +1,18 @@
+import type { ArrivingFile } from "../book/arrivingFile.ts";
 import { t } from "../i18n/translate.ts";
 import { MAX_REMOTE_BYTES, parseHttpUrl } from "./allowedUrl.ts";
+import { byteRelay, partReader, sizeInParts } from "./arrivingFile.ts";
 import { deriveFileName } from "./fileName.ts";
 
 export interface FetchedBook {
   blob: Blob;
   name: string;
+}
+
+interface Download {
+  name: string;
+  whole: Promise<Blob>;
+  arrivingPdf: ArrivingFile | null;
 }
 
 export type DownloadProxy = (url: string) => string;
@@ -18,7 +26,11 @@ function httpErrorMessage(status: number) {
   return t("error.downloadFailed", { status });
 }
 
-async function readBody(response: Response, onProgress: (loaded: number, total: number | null) => void) {
+async function readBody(
+  response: Response,
+  onProgress: (loaded: number, total: number | null) => void,
+  onBytes?: (bytes: Uint8Array) => void,
+) {
   const declared = Number(response.headers.get("content-length"));
   const total = declared > 0 ? declared : null;
   if (total && total > MAX_REMOTE_BYTES) throw tooLarge();
@@ -35,6 +47,7 @@ async function readBody(response: Response, onProgress: (loaded: number, total: 
       void reader.cancel();
       throw tooLarge();
     }
+    onBytes?.(value);
     onProgress(loaded, total);
   }
   return new Blob(chunks);
@@ -42,37 +55,48 @@ async function readBody(response: Response, onProgress: (loaded: number, total: 
 
 async function request(url: string, proxy?: DownloadProxy, signal?: AbortSignal) {
   try {
-    return await fetch(url, { signal });
+    return { response: await fetch(url, { signal }), isDirect: true };
   } catch (failure) {
     if (!proxy) throw failure;
-    return fetch(proxy(url), { signal });
+    return { response: await fetch(proxy(url), { signal }), isDirect: false };
   }
 }
 
-export async function fetchBook(
+export async function startDownload(
   rawUrl: string,
   onProgress: (loaded: number, total: number | null) => void,
   proxy?: DownloadProxy,
   signal?: AbortSignal,
-): Promise<FetchedBook> {
+): Promise<Download> {
   const url = parseHttpUrl(rawUrl);
   if (!url) throw new Error(t("error.invalidLink"));
   let response: Response;
+  let isDirect: boolean;
   try {
-    response = await request(url.href, proxy, signal);
+    ({ response, isDirect } = await request(url.href, proxy, signal));
   } catch (failure) {
     throw new Error(t("error.unreachable"), { cause: failure });
   }
   if (!response.ok) throw new Error(httpErrorMessage(response.status));
   const contentType = response.headers.get("content-type");
   if (/^text\/html/i.test(contentType ?? "")) throw new Error(t("error.webPage"));
-  let blob: Blob;
-  try {
-    blob = await readBody(response, onProgress);
-  } catch (failure) {
-    if (failure instanceof Error && failure.message === tooLarge().message) throw failure;
-    throw new Error(t("error.interrupted"), { cause: failure });
-  }
   const name = deriveFileName(url.href, response.headers.get("content-disposition"), contentType);
-  return { blob, name };
+  const isPdf = /\.pdf$/i.test(name) || /^application\/pdf/i.test(contentType ?? "");
+  const size = isDirect && isPdf ? sizeInParts(response) : null;
+  const relay = byteRelay();
+  const whole = readBody(response, onProgress, size === null ? undefined : relay.add).catch(
+    (failure: unknown) => {
+      if (failure instanceof Error && failure.message === tooLarge().message) throw failure;
+      throw new Error(t("error.interrupted"), { cause: failure });
+    },
+  );
+  whole.catch(() => undefined);
+  if (size === null) return { name, whole, arrivingPdf: null };
+  const readPart = partReader(response.url || url.href, size, response.headers.get("etag"));
+  return { name, whole, arrivingPdf: { size, whole, onBytes: relay.onBytes, readPart } };
+}
+
+export async function fetchBook(...request: Parameters<typeof startDownload>): Promise<FetchedBook> {
+  const { name, whole } = await startDownload(...request);
+  return { blob: await whole, name };
 }

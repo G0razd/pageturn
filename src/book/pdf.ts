@@ -1,6 +1,7 @@
 import {
   getDocument,
   GlobalWorkerOptions,
+  PDFDataRangeTransport,
   PasswordResponses,
   TextLayer,
   type PDFDocumentProxy,
@@ -9,6 +10,7 @@ import {
 import workerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url&no-inline";
 import { t } from "../i18n/translate.ts";
 import { textLayerScale } from "../reader/textLayerScale.ts";
+import type { ArrivingFile } from "./arrivingFile.ts";
 import { BookError } from "./bookError.ts";
 import { assetUrl } from "./assets.ts";
 import { rememberPageTexts } from "./pageTexts.ts";
@@ -45,6 +47,7 @@ async function outlineToToc(pdf: PDFDocumentProxy, outline: Outline | null): Pro
 
 const WORKER_FAILURE = "Setting up fake worker failed";
 const SAMPLE_PAGES = 8;
+const PART_BYTES = 16 * 1024;
 
 function pageString(content: TextContent): string {
   return content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("");
@@ -94,12 +97,36 @@ async function detectPdfTextFix(pdf: PDFDocumentProxy): Promise<TextFixControl |
   };
 }
 
-async function openDocument(data: Uint8Array, askPassword?: AskPassword): Promise<PDFDocumentProxy> {
+function partsOf(file: ArrivingFile): PDFDataRangeTransport {
+  const parts = new PDFDataRangeTransport(file.size, null);
+  const closed = new AbortController();
+  parts.abort = () => closed.abort();
+  parts.requestDataRange = (begin, end) =>
+    void file.readPart(begin, end, closed.signal).then((bytes) => {
+      if (bytes && !closed.signal.aborted) parts.onDataRange(begin, bytes);
+    });
+  file.onBytes((bytes) => {
+    if (!closed.signal.aborted) parts.onDataProgressiveRead(bytes.slice());
+  });
+  return parts;
+}
+
+async function arrivalFailure({ whole, size }: ArrivingFile): Promise<never> {
+  if ((await whole).size !== size) throw new Error("The file has another size than the server said");
+  return new Promise(() => undefined);
+}
+
+async function openDocument(
+  source: { data: Uint8Array } | { range: PDFDataRangeTransport; rangeChunkSize: number },
+  askPassword?: AskPassword,
+  givenUp?: AbortSignal,
+): Promise<PDFDocumentProxy> {
   const task = getDocument({
-    data,
+    ...source,
     cMapUrl: assetUrl("pdfCharacterMaps")?.replace(/[/]?$/, "/"),
     cMapPacked: true,
   });
+  givenUp?.addEventListener("abort", () => void task.destroy(), { once: true });
   if (askPassword)
     task.onPassword = (answer: (password: unknown) => void, reason: number) =>
       askPassword(reason === PasswordResponses.INCORRECT_PASSWORD).then(answer, () =>
@@ -117,14 +144,39 @@ async function openDocument(data: Uint8Array, askPassword?: AskPassword): Promis
   }
 }
 
-export async function openPdf(file: Blob, fileName: string, askPassword?: AskPassword): Promise<PagedBook> {
+export async function openPdf(
+  file: Blob | ArrivingFile,
+  fileName: string,
+  askPassword?: AskPassword,
+): Promise<PagedBook> {
   GlobalWorkerOptions.workerSrc = assetUrl("pdfWorker") ?? GlobalWorkerOptions.workerSrc;
-  const pdf = await openDocument(new Uint8Array(await file.arrayBuffer()), askPassword);
+  if (!("readPart" in file)) {
+    const data = new Uint8Array(await file.arrayBuffer());
+    return readDocument(await openDocument({ data }, askPassword), fileName);
+  }
+  const givenUp = new AbortController();
+  const opening = openDocument(
+    { range: partsOf(file), rangeChunkSize: PART_BYTES },
+    askPassword,
+    givenUp.signal,
+  ).then((pdf) => readDocument(pdf, fileName, file.whole));
+  try {
+    return await Promise.race([opening, arrivalFailure(file)]);
+  } catch (failure) {
+    givenUp.abort();
+    throw failure;
+  }
+}
+
+async function readDocument(
+  pdf: PDFDocumentProxy,
+  fileName: string,
+  arrival?: Promise<unknown>,
+): Promise<PagedBook> {
   const { info } = (await pdf.getMetadata().catch(() => ({ info: {} }))) as {
     info: { Title?: string; Author?: string; Language?: string };
   };
-  const toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
-  const textFix = await detectPdfTextFix(pdf);
+  let textFix: TextFixControl | undefined;
   const pageContent = async (page: PDFPageProxy) => {
     const content = await page.getTextContent();
     return textFix?.isEnabled() ? fixedContent(content, textFix.fix) : content;
@@ -135,21 +187,14 @@ export async function openPdf(file: Blob, fileName: string, askPassword?: AskPas
       .then(pageContent)
       .then(pageTexts),
   );
-  return {
+  const book: PagedBook = {
     kind: "paged",
     format: "pdf",
     pageCount: pdf.numPages,
     title: info.Title?.trim() || fileName.replace(/\.pdf$/i, ""),
     author: info.Author?.trim() ?? "",
     language: info.Language,
-    toc,
-    textFix: textFix && {
-      ...textFix,
-      setEnabled(value) {
-        textFix.setEnabled(value);
-        texts.clear();
-      },
-    },
+    toc: [],
     pageText: (index) => texts.get(index).then(({ text }) => text),
     paragraphText: (index) => texts.get(index).then(({ paragraphs }) => paragraphs),
     async pageAspect(index) {
@@ -189,4 +234,21 @@ export async function openPdf(file: Blob, fileName: string, askPassword?: AskPas
       void pdf.destroy();
     },
   };
+  const readTocAndTextFix = async () => {
+    book.toc = await outlineToToc(pdf, await pdf.getOutline().catch(() => null));
+    const found = await detectPdfTextFix(pdf);
+    if (!found) return;
+    textFix = found;
+    texts.clear();
+    book.textFix = {
+      ...found,
+      setEnabled(value) {
+        found.setEnabled(value);
+        texts.clear();
+      },
+    };
+  };
+  if (arrival) book.complete = arrival.then(readTocAndTextFix).catch(() => undefined);
+  else await readTocAndTextFix();
+  return book;
 }

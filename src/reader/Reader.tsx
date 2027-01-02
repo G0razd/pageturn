@@ -52,6 +52,7 @@ import { useElementSize } from "./useElementSize.ts";
 import { TocPanel } from "./TocPanel.tsx";
 import { useBookColors } from "./useBookColors.ts";
 import { useBoxSize } from "./useBoxSize.ts";
+import { useCompletedBook } from "./useCompletedBook.ts";
 import { useDrawerFocus } from "./useDrawerFocus.ts";
 import { useFullscreen } from "./useFullscreen.ts";
 import { usePageSlider } from "./usePageSlider.ts";
@@ -85,7 +86,7 @@ export function Reader({
   onProgress(location: Location, fraction: number, moved: boolean): NewerPlace | void;
   newerPlace?(): NewerPlace;
   source?: { url: string };
-  originalFile?: Blob;
+  originalFile?: Blob | Promise<Blob>;
   embed?: boolean;
   contained?: boolean;
   hide?: readonly TopbarAction[];
@@ -99,6 +100,8 @@ export function Reader({
   const bookScale = reflow ? book.textScale : undefined;
   const textFix = book.textFix;
   const [textRefreshes, setTextRefreshes] = useState(0);
+  const refreshText = () => setTextRefreshes((count) => count + 1);
+  useCompletedBook(book, refreshText);
   const textRules = useTextRules(book, bookId);
   const ruleDraft = useRuleDraft(textRules.sets, bookId, reflow ? book.language : undefined);
   const textVersion = `${textRefreshes}-${textRules.version}`;
@@ -182,7 +185,7 @@ export function Reader({
     openPanel: setPanel,
     changeText: (change) => {
       textRules.changeBase(change);
-      setTextRefreshes((count) => count + 1);
+      refreshText();
     },
   });
   const pluginButtons = contributions(active, "toolbar");

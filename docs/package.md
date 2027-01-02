@@ -48,6 +48,11 @@ password of a protected PDF; without it such a PDF is refused, and the component
 (`txt`, `md`, `html`, `epub`, or `copy` to the clipboard). `pdf-print` prints every book except a PDF; a PDF has
 `pdf-original`, which saves the file you pass as `originalFile`.
 
+A `url` to a large PDF shows its first page before the whole file has arrived, when the server sends files in parts
+([formats.md](formats.md), "PDF"). On another domain the server must also let the page read that it does:
+`Access-Control-Expose-Headers: Accept-Ranges`. Otherwise the reader waits for the whole file. `onOpen` then gets the book
+early: its `toc` is filled in when `book.complete` resolves.
+
 ## Assets
 
 The PDF worker and the RAR decoder are separate files in `dist/assets`, found through `import.meta.url`. Vite's

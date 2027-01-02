@@ -1,4 +1,5 @@
 import { t } from "../i18n/translate.ts";
+import type { ArrivingFile } from "./arrivingFile.ts";
 import type { AskPassword, Book } from "./types.ts";
 import { BookError, loadPart, openingError } from "./bookError.ts";
 import { markedCharset } from "./charset.ts";
@@ -132,6 +133,19 @@ export async function openBook(file: Blob, name: string, askPassword?: AskPasswo
     return await readBook(format, file, name, askPassword);
   } catch (failure) {
     throw openingError(failure);
+  }
+}
+
+export async function openArrivingPdf(
+  file: ArrivingFile,
+  name: string,
+  askPassword?: AskPassword,
+): Promise<Book | null> {
+  try {
+    return await (await loadPart(import("./pdf.ts"))).openPdf(file, name, askPassword);
+  } catch (failure) {
+    if (failure instanceof BookError) throw failure;
+    return null;
   }
 }
 

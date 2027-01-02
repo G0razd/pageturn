@@ -54,6 +54,7 @@ export interface PagedBook extends BookMeta {
   format: "pdf" | "djvu";
   pageCount: number;
   toc: TocItem[];
+  complete?: Promise<void>;
   pageText(index: number): Promise<string>;
   paragraphText?(index: number): Promise<string>;
   pageAspect(index: number): Promise<number> | number;

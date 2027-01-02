@@ -15,7 +15,7 @@ import { bookToText, extractPageTexts, hasText } from "./text.ts";
 import type { ProgressOptions } from "./text.ts";
 
 export interface ExportOptions extends ProgressOptions {
-  originalFile?: Blob;
+  originalFile?: Blob | Promise<Blob>;
   print?: PrintSetup;
 }
 
@@ -52,10 +52,13 @@ export async function runExport(
   { originalFile, print, ...progress }: ExportOptions = {},
 ): Promise<ExportResult> {
   if (!exportFormats(book).includes(format)) throw new Error(`Cannot export this book as ${format}`);
+  if (book.kind === "paged" && book.complete) await book.complete;
   const mime = exportFileType(format)?.mime ?? "application/octet-stream";
   if (format === "pdf-original") {
     if (!originalFile) throw new Error("The original file is not available");
-    return download(book, format, new Blob([originalFile], { type: mime }));
+    const file = await originalFile;
+    progress.signal?.throwIfAborted();
+    return download(book, format, new Blob([file], { type: mime }));
   }
   if (format === "pdf-print") {
     const setup = print ?? loadPrintSetup();

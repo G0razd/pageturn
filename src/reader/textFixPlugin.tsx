@@ -5,18 +5,21 @@ export const textFixPlugin: ReaderPlugin = {
   id: "text-fix",
   setup(reader) {
     const { book } = reader;
-    const { textFix } = book;
-    if (!textFix) return {};
+    const isArriving = book.kind === "paged" && book.complete !== undefined;
+    if (!book.textFix && !isArriving) return {};
     return {
-      Notice: () => (
-        <TextFixNotice
-          paged={book.kind === "paged"}
-          enabled={textFix.isEnabled()}
-          onChange={(enabled) => {
-            reader.changeText(() => textFix.setEnabled(enabled));
-          }}
-        />
-      ),
+      Notice: () => {
+        const { textFix } = book;
+        return textFix ? (
+          <TextFixNotice
+            paged={book.kind === "paged"}
+            enabled={textFix.isEnabled()}
+            onChange={(enabled) => {
+              reader.changeText(() => textFix.setEnabled(enabled));
+            }}
+          />
+        ) : null;
+      },
     };
   },
 };

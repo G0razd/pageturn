@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import type { PagedBook } from "../book/types.ts";
 
 export async function readAspects(
-  book: Pick<PagedBook, "pageCount" | "pageAspect">,
+  book: Pick<PagedBook, "pageCount" | "pageAspect" | "complete">,
   isCancelled: () => boolean,
   onAspects: (aspects: number[]) => void,
 ): Promise<void> {
   const first = await book.pageAspect(0);
   if (isCancelled()) return;
   onAspects(Array.from({ length: book.pageCount }, () => first));
+  await book.complete;
   const aspects = [first];
   for (let index = 1; index < book.pageCount; index++) {
     const aspect = await Promise.resolve(book.pageAspect(index)).catch(() => first);

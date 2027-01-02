@@ -318,6 +318,17 @@ false for the first question and true after a wrong password; a rejected promise
 `askPassword`, or after leaving, `openBook` throws the translated `pdf.encrypted`. PDFs inside a ZIP or RAR ask too.
 Tests: `test/pdfPassword.test.ts`.
 
+The React package opens a linked PDF while it still arrives (`open.ts#openArrivingPdf`, `remote/arrivingFile.ts`). One
+download runs to the end, as for any link, and its bytes go to pdf.js as they come. pdf.js asks for the other places it
+needs with `Range` requests of at least 16 KB, so the first page does not wait for the end of the file. This needs a direct
+answer (not through the proxy) with `Accept-Ranges: bytes`, a `Content-Length` over 128 KB and no `Content-Encoding`. A
+part that is refused, lost or from another version of the file (`ETag`, `Content-Range`) is ignored, since the download
+brings the same bytes later, and after a refusal no more parts are asked for. If opening fails, the whole file is opened
+the usual way, so the error texts are the same. A connection lost after the first page closes the book with
+`error.interrupted`. Until the file is whole, `toc` is empty and broken text is not repaired: both read pages all over the
+file. `PagedBook.complete` resolves when they are there; the reader (`useCompletedBook.ts`), exports and the page shapes of
+the scroll view wait for it. Tests: `test/arrivingPdf.test.ts`, `test/arrivingBook.test.tsx`.
+
 Chinese, Japanese and Korean PDFs may name a standard character map (`90ms-RKSJ-H`, `UniGB-UCS2-H`) instead of
 carrying it, and an Identity-H font of an Adobe CJK collection without a ToUnicode map needs one too. Without the map
 the text is missing on the page, in search and in exports. `scripts/character-maps.mjs` is a Vite plugin that serves

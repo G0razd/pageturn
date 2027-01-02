@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { openBook } from "../book/open.ts";
+import { openArrivingPdf, openBook } from "../book/open.ts";
 import type { Book } from "../book/types.ts";
 import { usePasswordQuestion, type PasswordQuestion } from "../ui/usePasswordQuestion.ts";
-import { fetchBook, type DownloadProxy } from "../remote/fetchBook.ts";
+import { startDownload, type DownloadProxy } from "../remote/fetchBook.ts";
 
 export interface BookSource {
   book?: Book;
@@ -15,7 +15,7 @@ export type Opening =
   | { status: "downloading"; loaded: number; total: number | null }
   | { status: "opening" }
   | { status: "locked"; question: PasswordQuestion }
-  | { status: "ready"; book: Book; file?: Blob }
+  | { status: "ready"; book: Book; file?: Blob | Promise<Blob> }
   | { status: "failed"; error: Error };
 
 interface OpenHandlers {
@@ -50,27 +50,38 @@ export function useOpenBook({ book, file, url, fileName }: BookSource, handlers:
     const report = (next: Opening) => {
       if (live) setState({ source: { book, file, url, fileName }, opening: next });
     };
-    const load = async () => {
-      if (file) return { blob: file, name: fileName ?? nameOf(file) };
-      const fetched = await fetchBook(
+    const askPassword = askUntil(download.signal);
+    const openWhole = async (blob: Blob, name: string) => {
+      report(OPENING);
+      return { book: await openBook(blob, name, askPassword), file: blob };
+    };
+    const openLink = async () => {
+      const { name, whole, arrivingPdf } = await startDownload(
         absoluteUrl(url!),
-        (loaded, total) => report({ status: "downloading", loaded, total }),
+        (loaded, total) => {
+          if (!opened) report({ status: "downloading", loaded, total });
+        },
         latest.current.proxy,
         download.signal,
       );
-      return { blob: fetched.blob, name: fileName ?? fetched.name };
+      const title = fileName ?? name;
+      const early = arrivingPdf && (await openArrivingPdf(arrivingPdf, title, askPassword));
+      return early ? { book: early, file: whole } : openWhole(await whole, title);
     };
     const open = async () => {
       try {
-        const { blob, name } = await load();
-        report(OPENING);
-        opened = await openBook(blob, name, askUntil(download.signal));
+        const ready = await (file ? openWhole(file, fileName ?? nameOf(file)) : openLink());
+        opened = ready.book;
         if (!live) return opened.destroy();
-        report({ status: "ready", book: opened, file: blob });
+        report({ status: "ready", ...ready });
         latest.current.onOpen?.(opened);
+        await ready.file;
       } catch (failure) {
         if (!live) return;
+        download.abort();
         report({ status: "failed", error: asError(failure) });
+        opened?.destroy();
+        opened = undefined;
         latest.current.onError?.(asError(failure));
       }
     };
