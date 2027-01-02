@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Book } from "../src/book/types.ts";
 import type { Reader } from "../src/reader/Reader.tsx";
 import type { FetchedBook } from "../src/remote/fetchBook.ts";
+import { flushEvents, until } from "./until.ts";
 
 interface Launch {
   files?: { getFile(): Promise<File> }[];
@@ -57,7 +58,6 @@ vi.setConfig({ testTimeout: 20_000 });
 let root: Root | null = null;
 let deliver: (launch: Launch) => void;
 
-const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
 const shown = () => document.querySelector("#reader")?.textContent ?? null;
 const address = () => `${window.location.pathname}${window.location.search}${window.location.hash}`;
 const urls = () => downloads.map(({ url }) => url);
@@ -82,22 +82,22 @@ async function load(path: string, { reload = false, launch }: { reload?: boolean
   const { createElement } = await import("react");
   root = createRoot(document.querySelector("#ui")!);
   await act(async () => root!.render(createElement(App)));
-  await settle();
+  await flushEvents();
 }
 
 const send = async (launch: Launch) => {
   await act(async () => deliver(launch));
-  await settle();
+  await flushEvents();
 };
 
 const finish = async (index: number, name: string) => {
   await act(async () => downloads[index]!.finish(name));
-  await settle();
+  await flushEvents();
 };
 
 const fail = async (index: number) => {
   await act(async () => downloads[index]!.fail(new Error("The link is dead.")));
-  await settle();
+  await flushEvents();
 };
 
 beforeEach(() => {
@@ -121,31 +121,31 @@ afterEach(() => {
 it("opens a link handed to the running app at its place", async () => {
   await load("/#/library", { launch: { files: [], targetURL: "http://localhost:3000/" } });
   await send({ files: [], targetURL: `${TARGET}&at=3.500` });
-  expect(urls()).toEqual([LINK]);
+  await until(() => expect(urls()).toEqual([LINK]));
   await finish(0, "shared");
-  expect(shown()).toBe("shared 3/0.5");
-  expect(address()).toBe("/#/read/shared");
+  await until(() => expect(shown()).toBe("shared 3/0.5"));
+  await until(() => expect(address()).toBe("/#/read/shared"));
 });
 
 it("opens an embed link as a normal book in the running app", async () => {
   await load("/#/library");
   await send({ targetURL: `${TARGET}&embed=1` });
   await finish(0, "shared");
-  expect(address()).toBe("/#/read/shared");
+  await until(() => expect(address()).toBe("/#/read/shared"));
 });
 
 it("downloads the link the app was started with once", async () => {
   await load(SHARED, { launch: { files: [], targetURL: TARGET } });
-  expect(urls()).toEqual([LINK]);
+  await until(() => expect(urls()).toEqual([LINK]));
   await finish(0, "shared");
   await send({ targetURL: TARGET });
-  expect(urls()).toEqual([LINK, LINK]);
+  await until(() => expect(urls()).toEqual([LINK, LINK]));
 });
 
 it("opens a file handed to the app and not its address", async () => {
   await load("/#/library");
   await send({ files: [{ getFile: async () => new File(["x"], "local") }], targetURL: TARGET });
-  expect(shown()).toBe("local 0/0");
+  await until(() => expect(shown()).toBe("local 0/0"));
   expect(urls()).toEqual([]);
 });
 
@@ -161,7 +161,7 @@ it("ignores an address on another site or without a book link", async () => {
 it("opens the reader's own book after a reload, not the link before it", async () => {
   await load(`${SHARED}#/read/own`, { reload: true });
   expect(urls()).toEqual([]);
-  expect(shown()).toBe("own 0/0");
+  await until(() => expect(shown()).toBe("own 0/0"));
 });
 
 it.each([SHARED, `/#/open?url=${encodeURIComponent(LINK)}`])(
@@ -169,10 +169,9 @@ it.each([SHARED, `/#/open?url=${encodeURIComponent(LINK)}`])(
   async (path) => {
     await load(path);
     await finish(0, "shared");
-    expect(address()).toBe("/#/read/shared");
+    await until(() => expect(address()).toBe("/#/read/shared"));
     await act(async () => window.history.back());
-    await settle();
-    expect(address()).toBe("/");
+    await until(() => expect(address()).toBe("/"));
   },
 );
 
@@ -180,19 +179,20 @@ it("keeps the link while it downloads and drops it soon after the download faile
   await load(SHARED);
   expect(address()).toBe("/?url=https%3A%2F%2Fexample.com%2Fshared.epub");
   await load(address(), { reload: true });
-  expect(urls()).toEqual([LINK]);
-  vi.useFakeTimers({ shouldAdvanceTime: true });
+  await until(() => expect(urls()).toEqual([LINK]));
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   await fail(0);
-  expect(document.querySelector('[role="alert"]')?.textContent).toContain("The link is dead.");
+  await until(() => expect(alert()).toContain("The link is dead."));
   expect(address()).toBe("/?url=https%3A%2F%2Fexample.com%2Fshared.epub");
   vi.advanceTimersByTime(3000);
-  expect(address()).toBe("/");
+  await until(() => expect(address()).toBe("/"));
 });
 
 it("keeps the address of an embedded book, also when it failed", async () => {
   await load(`${SHARED}&embed=1`);
-  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   await fail(0);
+  await until(() => expect(alert()).toBe("The link is dead."));
   vi.advanceTimersByTime(3000);
   expect(address()).toBe("/?url=https%3A%2F%2Fexample.com%2Fshared.epub&embed=1");
 });
@@ -205,13 +205,13 @@ const alert = () => document.querySelector('[role="alert"]')?.textContent?.trim(
 it.each(["www.example.com/book.epub", "javascript%3Aalert(1)"])(
   "says on the start page that the link to %s is wrong and then drops it",
   async (wrong) => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     await load(`/?url=${wrong}`);
-    expect(alert()).toBe(INVALID);
+    await until(() => expect(alert()).toBe(INVALID));
     expect(document.querySelector(".pt-library")).not.toBeNull();
     expect(urls()).toEqual([]);
     vi.advanceTimersByTime(3000);
-    expect(address()).toBe("/");
+    await until(() => expect(address()).toBe("/"));
   },
 );
 
@@ -236,7 +236,7 @@ it("keeps an embedded frame with a wrong link a small frame that says so", async
 it("says that a wrong link handed to the running app is wrong", async () => {
   await load("/#/library");
   await send({ targetURL: "http://localhost:3000/?url=www.example.com/book.epub" });
-  expect(alert()).toBe(INVALID);
+  await until(() => expect(alert()).toBe(INVALID));
 });
 
 it("starts without a message when the address holds no link", async () => {
@@ -248,11 +248,11 @@ it("starts without a message when the address holds no link", async () => {
 it("opens the stored book at the shared place when the download fails", async () => {
   keep("https://EXAMPLE.com/shared.epub");
   await load(`${SHARED}&at=3.500`);
-  expect(urls()).toEqual([LINK]);
+  await until(() => expect(urls()).toEqual([LINK]));
   expect(shown()).toBeNull();
   await fail(0);
-  expect(shown()).toBe("kept 3/0.5");
-  expect(address()).toBe("/#/read/kept");
+  await until(() => expect(shown()).toBe("kept 3/0.5"));
+  await until(() => expect(address()).toBe("/#/read/kept"));
   expect(alert()).toBeNull();
 });
 
@@ -263,12 +263,10 @@ it("takes back the removal of a book whose link is opened again, also when it wa
   await act(async () => document.querySelector<HTMLButtonElement>(".pt-book-remove")!.click());
   expect(undo()).toBe(true);
   await send({ targetURL: TARGET });
-  await act(async () => window.history.back());
   await act(async () =>
-    [...document.querySelectorAll("button")].find(({ textContent }) => textContent === "Cancel")?.click(),
+    [...document.querySelectorAll("button")].find(({ textContent }) => textContent === "Cancel")!.click(),
   );
-  await settle();
-  expect(document.querySelector(".pt-library")).not.toBeNull();
+  await until(() => expect(document.querySelector(".pt-library")).not.toBeNull());
   expect(undo()).toBe(false);
 });
 
@@ -276,33 +274,33 @@ it("opens the downloaded book although an older one is stored", async () => {
   keep(LINK);
   await load(SHARED);
   await finish(0, "newer");
-  expect(shown()).toBe("newer 0/0");
+  await until(() => expect(shown()).toBe("newer 0/0"));
 });
 
 it("keeps the library out of an embedded frame whose download fails", async () => {
   keep(LINK);
   await load(`${SHARED}&embed=1`);
   await fail(0);
+  await until(() => expect(alert()).toBe("The link is dead."));
   expect(shown()).toBeNull();
-  expect(alert()).toBe("The link is dead.");
 });
 
 it("opens a link clicked again after a reload, which hands over nothing", async () => {
   await load(SHARED, { reload: true });
   await finish(0, "shared");
   await send({ targetURL: TARGET });
-  expect(urls()).toEqual([LINK, LINK]);
+  await until(() => expect(urls()).toEqual([LINK, LINK]));
 });
 
 it("opens another link handed over first than the one in the address", async () => {
   await load(SHARED);
   await send({ targetURL: `${TARGET}&at=3.500` });
   await finish(1, "shared");
-  expect(shown()).toBe("shared 3/0.5");
+  await until(() => expect(shown()).toBe("shared 3/0.5"));
 });
 
 it("lets a clicked link win over a book of the shelf that still opens", async () => {
   await load("/#/read/own", { launch: { targetURL: TARGET } });
   await finish(0, "shared");
-  expect(shown()).toBe("shared 0/0");
+  await until(() => expect(shown()).toBe("shared 0/0"));
 });

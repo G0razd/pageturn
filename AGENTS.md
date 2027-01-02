@@ -32,6 +32,8 @@ Use the local binaries or the package scripts, never `npx`. `corepack pnpm forma
   render. If a test has to render a whole page to reach a rule, move the rule.
 - Mutation-check every new test: break the production line it covers and watch it fail. Assert literals, never a
   value derived from the code under test.
+- A page test waits for the state it expects with `until(() => expect(…))` from `test/until.ts`, never for a fixed
+  number of milliseconds: a busy PC is slower than any number you pick.
 - No new dependencies unless the maintainer agreed to them.
 - Imports carry the `.ts`/`.tsx` extension, except in `api/*.ts` (Vercel type-checks them; an extension fails the
   deploy).
