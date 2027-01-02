@@ -10,6 +10,8 @@ import { unzipFile } from "./zip.ts";
 
 defineGroupBy(Object, Map);
 
+const STYLESHEET = /\.css$/i;
+
 function decoded(name: string, decode: (name: string) => string): string {
   try {
     return decode(name);
@@ -29,6 +31,7 @@ export async function openEpub(file: Blob): Promise<ReflowBook> {
       return bytes ? plainMathTags(xlinkSvgPictures(plainSvgLinks(decoder.decode(bytes)))) : null;
     },
     loadBlob: (name) => {
+      if (STYLESHEET.test(name)) return new Blob([], { type: "text/css" });
       const bytes = entry(name);
       return bytes ? new Blob([bytes]) : null;
     },

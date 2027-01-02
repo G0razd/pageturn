@@ -194,6 +194,30 @@ describe("a body style in a sheet most pages use", () => {
   });
 });
 
+describe("a book that counts its sizes in rem", () => {
+  const RULES = `html { font-size: 62.5% } p { font-size: 1.6rem; margin: 2rem 0; line-height: 2.4rem }
+@media (min-width: 40rem) { h1 { font-size: 3rem } }`;
+
+  it("counts them from the html size and the text size of the reader", async () => {
+    const book = await open(RULES, [ONE]);
+    expect(rulesFor(book.css, ".book-content p")).toBe(
+      ".book-content p { font-size: calc(var(--pt-font-size, 1rem) * 1); margin: calc(var(--pt-font-size, 1rem) * 1.25) 0; }",
+    );
+    expect(book.css).toContain("@media (min-width: 40rem) {");
+    expect(book.css).toContain(".book-content h1 { font-size: calc(var(--pt-font-size, 1rem) * 1.875); }");
+    expect(book.lineCss).toBe(".book-content p { line-height: calc(var(--pt-font-size, 1rem) * 1.5); }");
+    expect(book.textScale).toBe(1);
+  });
+
+  it("does the same for a size an element sets itself", async () => {
+    const book = await open("html { font-size: 62.5% }", [
+      { ...ONE, body: '<p style="font-size: 1.6rem">One.</p>' },
+    ]);
+    expect(book.chapters[0]!.html).toBe('<p style="font-size: calc(var(--pt-font-size, 1rem) * 1)">One.</p>');
+    expect(book.textScale).toBe(1);
+  });
+});
+
 describe("rootMatch", () => {
   const doc = new DOMParser().parseFromString(
     '<html xmlns="http://www.w3.org/1999/xhtml" class="page"><body class="calibre wide"><p class="calibre">x</p></body></html>',

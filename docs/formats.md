@@ -63,6 +63,15 @@ already rewritten to blob URLs. We then:
    and its selector reach more than half of the sections. Otherwise it stays with the sections it reaches: their content
    is wrapped in `<article class="pt-own-<unit>">` and the rule goes to that class, so the reader, print and exports all
    follow it. Such a rule never sets the page colours or the text size of the book. Tests: `test/rootStyles.test.ts`.
+   An `@import` of a file in the book is replaced by that file's text, with its media condition and also inside an
+   imported sheet (`cssImports.ts#sheetReader`), before the scoping, so it is cleaned like any other book style. An
+   import that points to the internet, to a missing file or back to itself is left out (`epub.ts` hands foliate an empty
+   sheet for the circle). Tests: `test/{cssImports,epub}.test.ts`.
+   A `rem` in the book CSS or in an inline style becomes `calc(var(--pt-font-size, 1rem) * n)` (`bookRem.ts`), where `n`
+   counts from the size the book sets on `html` (`textScale.ts#textSizes`), so it follows the reader's text size. A tiny
+   `html` size such as `62.5%` with text sized in `rem` and no size on `body` is only a base for `rem`, so the text scale
+   stays 1. Print and HTML export set `--pt-font-size` themselves; EPUB export writes plain `rem`. A `rem` in a media
+   query stays as it is. Tests: `test/{bookRem,rootStyles,textScale}.test.ts`.
 5. Sanitise each body with DOMPurify. `blob:` and `data:` URLs are allowed for pictures but dropped from links, and
    scripts, forms, iframes and styles are removed. Before that, a layout table (one that holds at least 80% of the body's text and 4,000 characters or
    more) becomes plain blocks (`layoutTables.ts#unwrapLayoutTables`), so DOMPurify vets the final markup: rows are

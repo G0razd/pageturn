@@ -27,8 +27,15 @@ function sizePx(size: string, parent: number, root: number): number {
   return UNIT_PX[unit] ? Number(number) * UNIT_PX[unit] : parent;
 }
 
-export function textScale(htmlSize: string, bodySize: string): number {
+export interface TextSizes {
+  textScale: number;
+  rem: number;
+}
+
+export function textSizes(htmlSize: string, bodySize: string, textInRem: boolean): TextSizes {
   const root = sizePx(htmlSize, DEFAULT_PX, DEFAULT_PX);
-  const scale = sizePx(bodySize, root, root) / DEFAULT_PX;
-  return +Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale)).toFixed(2);
+  const body = sizePx(bodySize, root, root) / DEFAULT_PX;
+  const rootOnlyScalesRem = textInRem && !bodySize && body < MIN_SCALE;
+  const scale = rootOnlyScalesRem ? 1 : Math.min(MAX_SCALE, Math.max(MIN_SCALE, body));
+  return { textScale: +scale.toFixed(2), rem: root / DEFAULT_PX / scale };
 }

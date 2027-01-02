@@ -201,3 +201,58 @@ describe("a reading order that names an item the book does not have", () => {
     expect(linksOf(book, 1)).toEqual([{ text: "back", href: "#c0", unit: "0" }]);
   });
 });
+
+describe("a style sheet that only imports others", () => {
+  class ParsedSheet {
+    cssRules: CSSRuleList | null = null;
+    replaceSync(css: string) {
+      const style = document.createElement("style");
+      style.textContent = css;
+      document.head.append(style);
+      this.cssRules = style.sheet!.cssRules;
+      style.remove();
+    }
+  }
+
+  const LINKED = page("<p>The lantern burned.</p>").replace(
+    "</head>",
+    '<link rel="stylesheet" href="css/main.css"/></head>',
+  );
+  const sheets = ["main", "base", "verse"].map((name) => ({ href: `css/${name}.css`, type: "text/css" }));
+
+  async function cssOf(files: Record<string, string>) {
+    vi.stubGlobal("CSSStyleSheet", ParsedSheet);
+    vi.stubGlobal("CSSFontFaceRule", class {});
+    const asked = refuseNetwork();
+    const book = await open([{ href: "one.xhtml" }, ...sheets], { "one.xhtml": LINKED, ...files });
+    expect(book.chapters[0]!.text).toBe("The lantern burned.");
+    expect(asked).toEqual([]);
+    return book.css;
+  }
+
+  it("gives the book the look of the imported ones", async () => {
+    const css = await cssOf({
+      "css/main.css": '@import "base.css";',
+      "css/base.css": "@import url(verse.css); p { text-indent: 1em; position: absolute }",
+      "css/verse.css": ".verse { text-align: center }",
+    });
+    expect(css).toBe(".book-content .verse { text-align: center; }\n.book-content p { text-indent: 1em; }");
+  });
+
+  it("leaves out an import that comes back to itself", async () => {
+    const css = await cssOf({
+      "css/main.css": '@import "main.css"; @import "base.css"; p { text-indent: 1em }',
+      "css/base.css": '@import "main.css"; .verse { text-align: center }',
+      "css/verse.css": "",
+    });
+    expect(css).toBe(".book-content .verse { text-align: center; }\n.book-content p { text-indent: 1em; }");
+  });
+
+  it("leaves out a missing file and an address on the internet", async () => {
+    const css = await cssOf({
+      "css/main.css":
+        '@import "verse.css"; @import "gone.css"; @import url(https://fonts.example/a.css); p { text-indent: 1em }',
+    });
+    expect(css).toBe(".book-content p { text-indent: 1em; }");
+  });
+});

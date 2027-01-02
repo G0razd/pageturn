@@ -1,8 +1,10 @@
 import DOMPurify from "dompurify";
+import { inBookRem, sizesTextInRem } from "./bookRem.ts";
 import { unwrapLayoutTables } from "./layoutTables.ts";
+import { parseCss } from "./parseCss.ts";
 import { ownClass, RootStyles, type BookSheet, type RootReach } from "./rootReach.ts";
 import { insideRoot, type RootElement } from "./rootSelectors.ts";
-import { textScale } from "./textScale.ts";
+import { textSizes, type TextSizes } from "./textScale.ts";
 
 const ALLOWED_URI = /^(?:(?:https?|mailto|tel|blob|data):|#|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i;
 const DROPPED_PROPERTIES =
@@ -105,10 +107,14 @@ export function keepsProperty(property: string, root: boolean): boolean {
   );
 }
 
-function keptStyle(style: CSSStyleDeclaration, keeps: (property: string) => boolean): string {
-  for (const property of Array.from(style)) if (!keeps(property)) style.removeProperty(property);
-  return style.cssText;
-}
+type KeptStyle = (style: CSSStyleDeclaration, keeps: (property: string) => boolean) => string;
+
+const styleKeeper =
+  (rem: number): KeptStyle =>
+  (style, keeps) => {
+    for (const property of Array.from(style)) if (!keeps(property)) style.removeProperty(property);
+    return inBookRem(style.cssText, rem);
+  };
 
 export function blockDirection(scope: string, direction: string): string {
   return `:where(${scope} > :not([dir])) { direction: ${direction} }`;
@@ -137,7 +143,7 @@ function writeRules(rules: CSSRuleList, write: WriteRule): string {
 }
 
 const layoutRule =
-  (scope: string, scopeRule: ScopeRule): WriteRule =>
+  (scope: string, scopeRule: ScopeRule, keptStyle: KeptStyle): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [rule.cssText];
     const { inner, whole, own } = scopeRule(rule.selectorText);
@@ -154,7 +160,7 @@ const layoutRule =
   };
 
 const colorRule =
-  (page: string, scopeRule: ScopeRule, variables: Map<string, string>): WriteRule =>
+  (page: string, scopeRule: ScopeRule, keptStyle: KeptStyle, variables: Map<string, string>): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [];
     const { inner, whole, own } = scopeRule(rule.selectorText);
@@ -173,7 +179,7 @@ const colorRule =
   };
 
 const typeRule =
-  (scope: string, scopeRule: ScopeRule, property: string): WriteRule =>
+  (scope: string, scopeRule: ScopeRule, keptStyle: KeptStyle, property: string): WriteRule =>
   (rule) => {
     if (rule instanceof CSSFontFaceRule) return [];
     const { inner, whole, own } = scopeRule(rule.selectorText);
@@ -208,18 +214,6 @@ export function pageColors(ink: string, paper: string): string {
   return [...declare("--paper", paper, "#fff"), ...declare("--ink", ink, "#000")].join(" ");
 }
 
-function parseCss(css: string): CSSRuleList | null {
-  if (!css.trim()) return null;
-  try {
-    const sheet = new CSSStyleSheet();
-    sheet.replaceSync(css.replace(/@import[^;]*;/gi, ""));
-    return sheet.cssRules;
-  } catch (error) {
-    console.warn("Book stylesheet ignored", error);
-    return null;
-  }
-}
-
 const ruleScoper =
   (scope: string, reach: (selectors: string[]) => RootReach): ScopeRule =>
   (selectorText) => {
@@ -228,7 +222,7 @@ const ruleScoper =
     return { inner: scopeSelectors(selectorText, scope).inner, whole, own };
   };
 
-function bookTextScale(sheets: BookSheet[], roots: RootStyles): number {
+function bookTextSizes(sheets: BookSheet[], docs: Document[], roots: RootStyles): TextSizes {
   const sizes: Record<RootElement, string> = { html: "", body: "" };
   for (const { css, units } of sheets)
     for (const rule of Array.from(parseCss(css) ?? [])) {
@@ -239,11 +233,17 @@ function bookTextScale(sheets: BookSheet[], roots: RootStyles): number {
         if (root) sizes[root] = rule.style.getPropertyValue("font-size");
       }
     }
-  return textScale(sizes.html, sizes.body);
+  const inlineStyles = docs.flatMap((doc) =>
+    Array.from(doc.querySelectorAll("[style]"), (element) => element.getAttribute("style")!),
+  );
+  const textInRem = [...sheets.map(({ css }) => css), ...inlineStyles].some(sizesTextInRem);
+  return textSizes(sizes.html, sizes.body, textInRem);
 }
 
 export function scopeBookStyles(sheets: BookSheet[], docs: Document[], scope: string, page: string) {
   const roots = new RootStyles(docs);
+  const { textScale, rem } = bookTextSizes(sheets, docs, roots);
+  const keptStyle = styleKeeper(rem);
   const scoped = sheets.map(({ css, units }) => ({
     css,
     scopeRule: ruleScoper(scope, (selectors) => roots.reach(selectors, units)),
@@ -258,11 +258,12 @@ export function scopeBookStyles(sheets: BookSheet[], docs: Document[], scope: st
       .join("\n");
   const variables = new Map(scoped.flatMap(({ css, scopeRule }) => pageVariables(parseCss(css), scopeRule)));
   return {
-    css: rewrite((scopeRule) => layoutRule(scope, scopeRule)),
-    colorCss: rewrite((scopeRule) => colorRule(page, scopeRule, variables)),
-    fontCss: rewrite((scopeRule) => typeRule(scope, scopeRule, "font-family")),
-    lineCss: rewrite((scopeRule) => typeRule(scope, scopeRule, "line-height")),
-    textScale: bookTextScale(sheets, roots),
+    css: rewrite((scopeRule) => layoutRule(scope, scopeRule, keptStyle)),
+    colorCss: rewrite((scopeRule) => colorRule(page, scopeRule, keptStyle, variables)),
+    fontCss: rewrite((scopeRule) => typeRule(scope, scopeRule, keptStyle, "font-family")),
+    lineCss: rewrite((scopeRule) => typeRule(scope, scopeRule, keptStyle, "line-height")),
+    textScale,
+    rem,
   };
 }
 

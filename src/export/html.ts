@@ -13,7 +13,7 @@ import {
 } from "./images.ts";
 
 const DEFAULT_CSS = `
-body { max-width: 42em; margin: 2em auto; padding: 0 1em; font: 1.1rem/1.6 Georgia, "Times New Roman", serif; color: #222; background: #fff; }
+body { max-width: 42em; margin: 2em auto; padding: 0 1em; --pt-font-size: 1.1rem; font: var(--pt-font-size)/1.6 Georgia, "Times New Roman", serif; color: #222; background: #fff; }
 h1, h2, h3 { line-height: 1.25; }
 img { max-width: 100%; height: auto; }
 svg { max-width: 100%; }

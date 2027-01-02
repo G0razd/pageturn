@@ -6,9 +6,11 @@ import type {
   FoliateTocItem,
 } from "foliate-js/mobi.js";
 import { t } from "../i18n/translate.ts";
+import { inlineBookRem } from "./bookRem.ts";
 import { unwrapCharacterData } from "./characterData.ts";
 import { HEADING_SELECTOR, headingText, untitledSection } from "./headings.ts";
 import { markCoverPage } from "./coverPage.ts";
+import { sheetReader } from "./cssImports.ts";
 import { inRootDirection } from "./rootDirection.ts";
 import { ownClass, ownUnits, type BookSheet } from "./rootReach.ts";
 import { sanitizeHtml, scopeBookStyles } from "./sanitize.ts";
@@ -93,7 +95,7 @@ async function loadSectionDocuments(book: FoliateBook, finish?: FinishSection) {
 }
 
 async function collectSheets(docs: Document[]): Promise<BookSheet[]> {
-  const linked = new Map<string, string>();
+  const { read, expand } = sheetReader(async (url) => (await fetch(url)).text());
   const sheets = new Map<string, BookSheet>();
   const add = (css: string, unit: number) => {
     const sheet = sheets.get(css) ?? { css, units: [] };
@@ -104,11 +106,10 @@ async function collectSheets(docs: Document[]): Promise<BookSheet[]> {
     for (const link of Array.from(doc.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet'][href]"))) {
       const href = link.getAttribute("href")!;
       if (!href.startsWith("blob:")) continue;
-      const css = linked.get(href) ?? (await (await fetch(href)).text());
-      linked.set(href, css);
-      add(css, unit);
+      add(await read(href), unit);
     }
-    for (const style of Array.from(doc.querySelectorAll("style"))) add(style.textContent ?? "", unit);
+    for (const style of Array.from(doc.querySelectorAll("style")))
+      add(await expand(style.textContent ?? ""), unit);
   }
   return [...sheets.values()];
 }
@@ -210,7 +211,7 @@ export async function reflowBook(
   };
   await walkToc(book.toc);
 
-  const { textScale, ...styles } = scopeBookStyles(
+  const { textScale, rem, ...styles } = scopeBookStyles(
     await collectSheets(unitDocs),
     unitDocs,
     BOOK_SCOPE,
@@ -255,7 +256,7 @@ export async function reflowBook(
 
   const chapters: Chapter[] = [];
   for (const [unit, doc] of unitDocs.entries()) {
-    const content = sanitizeHtml(doc.body.innerHTML);
+    const content = inlineBookRem(sanitizeHtml(doc.body.innerHTML), rem);
     const styled = styledAlone.has(unit)
       ? `<article class="${ownClass(unit)}">${content}</article>`
       : content;

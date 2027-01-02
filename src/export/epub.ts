@@ -3,6 +3,7 @@ import { escapeHtml, stripInvalidXml } from "./escape.ts";
 import { knownLanguage } from "./language.ts";
 import { placeFinder, rewriteLinks, type FindPlace, type LinkPlace } from "./links.ts";
 import type { ExportBook, ExportTocItem } from "./model.ts";
+import { plainRem } from "../book/bookRem.ts";
 import { bodyCss, withoutDeadAddresses } from "./bookCss.ts";
 import { parseBody } from "./dom.ts";
 import {
@@ -176,10 +177,10 @@ export async function buildEpub(book: ExportBook, signal?: AbortSignal): Promise
       ),
     ),
     "OEBPS/nav.xhtml": text(navXhtml(book, language, find)),
-    "OEBPS/style.css": text(bodyCss(withoutDeadAddresses(book.css))),
+    "OEBPS/style.css": text(plainRem(bodyCss(withoutDeadAddresses(book.css)))),
   };
   book.chapters.forEach((chapter, index) => {
-    const html = rewriteLinks(rewriteImageSources(chapter.html, resolve), find, placeHref);
+    const html = rewriteLinks(rewriteImageSources(plainRem(chapter.html), resolve), find, placeHref);
     files[`OEBPS/${chapterPath(index)}`] = text(chapterXhtml(chapter.title, html, language));
   });
   for (const image of images) files[`OEBPS/${image.path}`] = image.bytes;
