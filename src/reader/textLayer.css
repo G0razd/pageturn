@@ -1,3 +1,7 @@
+.hiddenCanvasElement {
+  display: none;
+}
+
 .pt-pdf-backing {
   position: relative;
   isolation: isolate;

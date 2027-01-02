@@ -120,7 +120,8 @@ export function Reader({
     () => (reflow ? shownSettings(saved, bookScale, screen) : resolveAuto(saved, screen)),
     [reflow, saved, bookScale, screen],
   );
-  const stage = useRef<HTMLElement>(null);
+  const Stage = contained ? "div" : "main";
+  const stage = useRef<HTMLDivElement>(null);
   const stageSize = useElementSize(stage, `${saved.view}-${textVersion}`) ?? box;
   const limits = shownLimits(wanted, stageSize);
   const settings = withinLimits(wanted, limits);
@@ -447,7 +448,7 @@ export function Reader({
         />
       )}
 
-      <main
+      <Stage
         className="pt-stage"
         ref={stage}
         key={`${settings.view}-${textVersion}`}
@@ -513,7 +514,7 @@ export function Reader({
             <span>{problem.text}</span>
           </ReaderNotice>
         )}
-      </main>
+      </Stage>
 
       <footer className="pt-bottombar">
         <button

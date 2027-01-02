@@ -4,8 +4,11 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { PagedBook, ReflowBook } from "../src/book/types.ts";
 import { withTitle } from "../src/book/withTitle.ts";
+import { I18nProvider } from "../src/i18n/I18nProvider.tsx";
 import { PageturnReader, type PageturnReaderProps } from "../src/package/PageturnReader.tsx";
 import { useOpenBook } from "../src/package/useOpenBook.ts";
+import { Reader } from "../src/reader/Reader.tsx";
+import { SettingsProvider } from "../src/reader/SettingsProvider.tsx";
 import { prepareBlobs } from "./blobs.ts";
 import { until } from "./until.ts";
 
@@ -171,3 +174,23 @@ it("reports the failed pages of a book opened from a file through onError", asyn
   pageFails!("page 4");
   expect(onError.mock.calls.map(([{ message }]) => message)).toEqual(["page 3"]);
 }, 15_000);
+
+it("leaves the one <main> to the host page, and keeps it in the app", async () => {
+  await act(async () => root.render(<PageturnReader locale="en" settings={{ view: "scroll" }} />));
+  expect(ui().querySelector("div.pt-stage")).not.toBeNull();
+  expect(ui().querySelector("main")).toBeNull();
+  const { book } = pagedBook([]);
+  await show(book);
+  expect(ui().querySelector("div.pt-stage .pt-pdf-scroll")).not.toBeNull();
+  expect(ui().querySelector("main")).toBeNull();
+  await act(async () =>
+    root.render(
+      <I18nProvider locale="en">
+        <SettingsProvider settings={{ view: "scroll" }}>
+          <Reader book={book} initial={{ unit: 0, progress: 0 }} plugins={[]} onProgress={() => undefined} />
+        </SettingsProvider>
+      </I18nProvider>,
+    ),
+  );
+  expect(ui().querySelectorAll("main.pt-stage")).toHaveLength(1);
+});

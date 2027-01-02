@@ -79,6 +79,8 @@ DjVu needs a script the package does not contain, because DjVu.js is GPL-2.0+ an
   and `cqw`/`cqh` in reader styles, never `@media (max-width)` and `vw`/`vh`. Touch sizes come from `--pt-tap`.
 - `reader.css` holds everything the reader needs, with colours and resets under `.pageturn`. The app puts that class on
   `<html>`; the package on its own outer element. `styles.css` is for the app's other pages.
+- With `contained` the reader and its loading screen use a `<div>` where the app has `<main>`, so your page keeps its only one.
+- pdf.js adds a canvas to `<body>` to measure text. `textLayer.css` hides it, or it would make the page taller.
 - The reader leaves `<html>` alone. The app sets its language and direction with `useDocumentLocale`.
 
 ## Limits

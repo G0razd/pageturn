@@ -13,6 +13,7 @@ export function OpeningFrame({
   children: ReactNode;
 }) {
   const [settings] = useSettings();
+  const Stage = contained ? "div" : "main";
   return (
     <div
       className={`pt-reader pt-opening theme-${settings.theme}${contained ? " contained" : ""}`}
@@ -24,9 +25,9 @@ export function OpeningFrame({
           <strong>{title}</strong>
         </div>
       </header>
-      <main className="pt-stage">
+      <Stage className="pt-stage">
         <div className="pt-book-area">{children}</div>
-      </main>
+      </Stage>
       <footer className="pt-bottombar">
         <span className="pt-icon-button pt-opening-slot" aria-hidden="true" />
       </footer>
