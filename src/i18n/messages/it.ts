@@ -392,6 +392,7 @@ export const it: Messages = {
   "export.working": "Elaborazione…",
   "export.cancel": "Annulla",
   "export.copied": "Tutto il testo è stato copiato negli appunti.",
+  "export.copyReady": "Il browser ha bloccato la copia. Il testo è pronto: premi «Copia».",
   "export.saved": "Salvato: {name}",
   "export.printed": "Finestra di stampa aperta.",
   "export.cancelled": "Annullato.",

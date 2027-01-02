@@ -74,6 +74,7 @@ it("offers the same in the export panel of the reader", () => {
           state={{ status: "idle" }}
           onRun={() => undefined}
           onCancel={() => undefined}
+          onCopy={() => undefined}
         />,
       ),
     );

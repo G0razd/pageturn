@@ -390,6 +390,7 @@ export const id: Messages = {
   "export.working": "Memproses…",
   "export.cancel": "Batal",
   "export.copied": "Semua teks disalin ke papan klip.",
+  "export.copyReady": "Browser Anda memblokir penyalinan. Teksnya sudah siap: tekan “Salin”.",
   "export.saved": "Disimpan: {name}",
   "export.printed": "Dialog cetak dibuka.",
   "export.cancelled": "Dibatalkan.",

@@ -381,6 +381,7 @@ export const hi: Messages = {
   "export.working": "काम हो रहा है…",
   "export.cancel": "रद्द करें",
   "export.copied": "पूरा टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया।",
+  "export.copyReady": "आपके ब्राउज़र ने कॉपी करने से रोक दिया। टेक्स्ट तैयार है: “कॉपी करें” दबाएँ।",
   "export.saved": "सहेजा गया: {name}",
   "export.printed": "प्रिंट डायलॉग खुल गया।",
   "export.cancelled": "रद्द किया गया।",

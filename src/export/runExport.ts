@@ -1,6 +1,7 @@
 import type { Book } from "../book/types.ts";
 import { t } from "../i18n/translate.ts";
 import { copyAllText, downloadBlob } from "./download.ts";
+import { CopyRefused } from "./copyRefused.ts";
 import { buildEpub } from "./epub.ts";
 import { exportFileName, exportFileType, exportFormats } from "./formats.ts";
 import type { ExportFormat } from "./formats.ts";
@@ -36,6 +37,15 @@ async function download(book: Book, format: ExportFormat, blob: Blob): Promise<E
   return { kind: "downloaded", fileName, bytes: blob.size };
 }
 
+export async function copyText(text: string): Promise<ExportResult> {
+  try {
+    await copyAllText(text);
+  } catch {
+    throw new CopyRefused(text);
+  }
+  return { kind: "copied", characters: text.length };
+}
+
 export async function runExport(
   book: Book,
   format: ExportFormat,
@@ -57,9 +67,7 @@ export async function runExport(
   if ((book.kind === "paged" || TEXT_ONLY.has(format)) && !hasText(exportBook))
     throw new Error(t("export.noText"));
   if (format === "copy") {
-    const text = bookToText(exportBook);
-    await copyAllText(text);
-    return { kind: "copied", characters: text.length };
+    return copyText(bookToText(exportBook));
   }
   if (format === "txt") return download(book, format, new Blob([bookToText(exportBook)], { type: mime }));
   if (format === "md") return download(book, format, new Blob([bookToMarkdown(exportBook)], { type: mime }));

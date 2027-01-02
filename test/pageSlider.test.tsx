@@ -73,9 +73,11 @@ it("turns the book once at the end of a drag, not at every step", () => {
   move(500, "input");
   expect(onSeek).not.toHaveBeenCalled();
   expect(shown()).toEqual(["500", "0.5"]);
+  act(() => input().focus());
   send("pointerup");
-  send("change");
   expect(onSeek.mock.calls).toEqual([[0.5]]);
+  send("change");
+  expect(onSeek).toHaveBeenCalledTimes(1);
 });
 
 it("adds up the steps of a held key and moves the book when it is let go", () => {

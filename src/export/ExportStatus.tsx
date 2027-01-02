@@ -2,7 +2,15 @@ import { useT } from "../i18n/I18nProvider.tsx";
 import type { ExportState } from "./exportController.ts";
 import "./export.css";
 
-export function ExportStatus({ state, onCancel }: { state: ExportState; onCancel(): void }) {
+export function ExportStatus({
+  state,
+  onCancel,
+  onCopy,
+}: {
+  state: ExportState;
+  onCancel(): void;
+  onCopy?(text: string): void;
+}) {
   const t = useT();
   if (state.status === "idle") return null;
   if (state.status === "running") {
@@ -22,6 +30,15 @@ export function ExportStatus({ state, onCancel }: { state: ExportState; onCancel
       </div>
     );
   }
+  if (state.status === "copyReady")
+    return (
+      <div className="pt-export-status" role="alert">
+        <p>{t("export.copyReady")}</p>
+        <button className="pt-button" onClick={() => onCopy?.(state.text)}>
+          {t("share.copy")}
+        </button>
+      </div>
+    );
   if (state.status === "failed")
     return (
       <p className="pt-error" role="alert">

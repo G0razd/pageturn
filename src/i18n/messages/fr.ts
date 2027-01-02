@@ -396,6 +396,7 @@ export const fr: Messages = {
   "export.working": "Traitement en cours…",
   "export.cancel": "Annuler",
   "export.copied": "Tout le texte a été copié dans le presse-papiers.",
+  "export.copyReady": "Votre navigateur a bloqué la copie. Le texte est prêt : appuyez sur « Copier ».",
   "export.saved": "Enregistré : {name}",
   "export.printed": "Fenêtre d’impression ouverte.",
   "export.cancelled": "Annulé.",

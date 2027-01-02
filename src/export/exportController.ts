@@ -1,3 +1,4 @@
+import { CopyRefused } from "./copyRefused.ts";
 import type { ExportResult } from "./runExport.ts";
 
 export type ExportState =
@@ -5,6 +6,7 @@ export type ExportState =
   | { status: "running"; key: string; progress: { done: number; total: number } | null }
   | { status: "done"; key: string; result: ExportResult }
   | { status: "cancelled"; key: string }
+  | { status: "copyReady"; key: string; text: string }
   | { status: "failed"; key: string; message: string };
 
 export interface ExportContext {
@@ -45,7 +47,8 @@ export function createExportController() {
       },
       (error: unknown) => {
         if (id !== current) return;
-        set({ status: "failed", key, message: messageOf(error) });
+        if (error instanceof CopyRefused) set({ status: "copyReady", key, text: error.text });
+        else set({ status: "failed", key, message: messageOf(error) });
       },
     );
   };
