@@ -27,7 +27,7 @@ import { topbarItems, topbarLayout, type TopbarAction } from "./topbar.ts";
 import { copyAsPlainText } from "./selectionText.ts";
 import { Drawer } from "./Drawer.tsx";
 import { isTextField } from "./textField.ts";
-import { keyStep, pageStep } from "./pageKeys.ts";
+import { pageStep } from "./pageKeys.ts";
 import { pageLabel } from "./pageLabel.ts";
 import { isMiddleThird, isOver, revealOnPointer } from "./immersive.ts";
 import { useKeyScope } from "./keyScope.ts";
@@ -54,6 +54,7 @@ import { useBookColors } from "./useBookColors.ts";
 import { useBoxSize } from "./useBoxSize.ts";
 import { useDrawerFocus } from "./useDrawerFocus.ts";
 import { useFullscreen } from "./useFullscreen.ts";
+import { usePageSlider } from "./usePageSlider.ts";
 import { useSavedPlace, type NewerPlace } from "./useSavedPlace.ts";
 import type { ViewHandle, ViewPosition } from "./view.ts";
 
@@ -118,7 +119,6 @@ export function Reader({
   const [panel, setPanel] = useState<string | null>(null);
   useDrawerFocus(panel === "settings" ? null : panel);
   const [position, setPosition] = useState<ViewPosition>({ location: initial, fraction: 0 });
-  const [scrub, setScrub] = useState<number | null>(null);
   const [focus, setFocus] = useState(false);
   const colorCss = useBookColors(book, settings, textVersion, root);
   const [peek, setPeek] = useState(false);
@@ -132,6 +132,11 @@ export function Reader({
   );
   const view = useRef<ViewHandle>(null);
   const { latest, report } = useSavedPlace({ view, initial, onProgress, newerPlace });
+  const slider = usePageSlider({
+    fraction: position.fraction,
+    onSeek: (fraction) => view.current?.seek(fraction),
+    onStep: (step) => view.current?.[step](),
+  });
 
   const heads = useMemo(() => (book.kind === "reflow" ? runningHeads(book) : []), [book, textVersion]);
   const unitLabel = useCallback(
@@ -239,7 +244,7 @@ export function Reader({
   const geometry = useMemo(() => geometryOptions(wanted), [typography]);
   const barsHidden = focus && !peek && panel !== "settings";
   const style = { ...typographyStyle(settings), ...themeStyle(settings) } as CSSProperties;
-  const percent = formatPercent(scrub ?? position.fraction);
+  const percent = formatPercent(slider.shown);
   const title = shownTitle(book.title, settings.cleanTitles);
   const subtitle = position.label ?? unitLabel(position.location.unit);
   const where =
@@ -508,27 +513,9 @@ export function Reader({
         <input
           className="pt-progress"
           type="range"
-          min={0}
-          max={1000}
-          value={Math.round((scrub ?? position.fraction) * 1000)}
           aria-label={t("reader.position")}
-          style={{ "--pt-fill": `${(scrub ?? position.fraction) * 100}%` } as CSSProperties}
-          onChange={(event) => setScrub(Number(event.target.value) / 1000)}
-          onPointerUp={(event) => {
-            if (scrub !== null) view.current?.seek(scrub);
-            setScrub(null);
-            event.currentTarget.blur();
-          }}
-          onKeyDown={(event) => {
-            const step = keyStep(event);
-            if (!step) return;
-            event.preventDefault();
-            view.current?.[step]();
-          }}
-          onKeyUp={() => {
-            if (scrub !== null) view.current?.seek(scrub);
-            setScrub(null);
-          }}
+          style={{ "--pt-fill": `${slider.shown * 100}%` } as CSSProperties}
+          {...slider.inputProps}
         />
         <span className="pt-where">{where}</span>
         <button className="pt-icon-button" onClick={() => view.current?.next()} aria-label={t("reader.next")}>

@@ -40,6 +40,11 @@ where that scroll ends. Text fields, setting sliders and anything that already h
 it, Space on a button or link presses that, and an open
 drawer scrolls with Page Down and Space. On the page slider the same keys move by one page.
 
+**Page slider** (`usePageSlider.ts`, `test/pageSlider.test.tsx`): the book moves when the slider is let go, not at every
+step of a drag. Letting go is a pointer release, a key release or the browser's own `change` event, the only one a screen
+reader may send. React's `onChange` runs on every step, so the hook listens to `change` itself. A cancelled touch or a
+lost focus moves nothing, and the slider shows the real place again.
+
 **Fields on touch screens**: one rule in `reader.css` under `(pointer: coarse)` keeps the text of every `input`, `select`
 and `textarea` at 16 px or more, in the app and in the package, because an iPhone zooms the page into a smaller field.
 Do not set field sizes for touch in a panel's own styles.
